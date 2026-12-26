@@ -13,17 +13,17 @@
    "total": 59.5,
    "market": 1.5,
    "edge": {
-    "pts": 0.6,
+    "pts": 1.8,
     "side": "home",
-    "cover": 0.5
+    "cover": 0.51
    },
    "ml": {
     "home": "-107",
     "away": "-119"
    },
    "spreadOdds": {
-    "home": "-123",
-    "away": "-103"
+    "home": "-119",
+    "away": "-107"
    },
    "home": {
     "id": "254",
@@ -457,36 +457,34 @@
      ]
     }
    },
-   "pHome": 0.48,
-   "spread": 1,
+   "pHome": 0.51,
+   "spread": -0.5,
    "proj": {
-    "margin": -0.9,
+    "margin": 0.3,
     "total": 59.6,
-    "home": 29,
+    "home": 30,
     "away": 30,
     "parts": {
-     "elo": -0.3,
-     "net": 0.1,
+     "elo": -0.7,
+     "net": 0.3,
      "home": 0,
-     "rest": 0.2,
+     "rest": 0.5,
      "tz": 0,
      "dist": 0,
      "alt": 0,
      "fcs": 0,
-     "st": 0,
+     "st": -0.1,
      "p4": 0,
      "aggr": -0.1,
-     "ret": 0,
-     "gc": 0.2,
+     "ret": -0.1,
+     "gc": 0.5,
      "fcsm": 0,
-     "fpi": -2.2,
-     "mkt": 1.2,
      "inj": 0
     },
     "wx": null,
     "sim": {
-     "m10": -22,
-     "m90": 20,
+     "m10": -21,
+     "m90": 21,
      "t10": 38,
      "t90": 80,
      "pRaw": 0.408
@@ -571,591 +569,7 @@
      }
     ]
    },
-   "score": 4.04
-  },
-  {
-   "id": "401874320",
-   "date": "2027-01-01T17:00:00.000Z",
-   "venue": "AT&T Stadium",
-   "tv": "TNT",
-   "neutral": true,
-   "line": "ND -9.5",
-   "total": 43.5,
-   "market": -9.5,
-   "edge": {
-    "pts": 1.1,
-    "side": "home",
-    "cover": 0.5
-   },
-   "ml": {
-    "home": "-365",
-    "away": "+285"
-   },
-   "spreadOdds": {
-    "home": "-121",
-    "away": "-105"
-   },
-   "home": {
-    "id": "87",
-    "name": "Notre Dame",
-    "logo": "/img/cfb/logos/87.png",
-    "color": "#062340",
-    "rank": 3,
-    "elo": 1908,
-    "rec": "11-1",
-    "talentRk": 2,
-    "style": {
-     "run": 0.49,
-     "osr": 0.51,
-     "oepa": 0.38,
-     "dsr": 0.36,
-     "depa": -0.06,
-     "xpl": 1.22,
-     "havoc": 0.19
-    },
-    "off": [
-     {
-      "name": "CJ Carr",
-      "pos": "QB",
-      "fv": 57,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/87.png",
-      "cls": "RS-So",
-      "inj": null,
-      "fvx": 57
-     },
-     {
-      "name": "Jonaz Walton",
-      "pos": "RB",
-      "fv": 53,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/87.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 53
-     },
-     {
-      "name": "Guerby Lambert",
-      "pos": "OL",
-      "fv": 52,
-      "plus": false,
-      "star": null,
-      "riser": true,
-      "logo": "/img/cfb/logos/87.png",
-      "cls": "RS-So",
-      "inj": null,
-      "fvx": 52
-     },
-     {
-      "name": "Anthonie Knapp",
-      "pos": "OL",
-      "fv": 51,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/87.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 51
-     },
-     {
-      "name": "Nolan James Jr.",
-      "pos": "RB",
-      "fv": 51,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/87.png",
-      "cls": "RS-Fr",
-      "inj": null,
-      "fvx": 51
-     }
-    ],
-    "def": [
-     {
-      "name": "Leonard Moore",
-      "pos": "CB",
-      "fv": 67,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/87.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 67
-     },
-     {
-      "name": "Boubacar Traore",
-      "pos": "EDGE",
-      "fv": 53,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/87.png",
-      "cls": "RS-Jr",
-      "inj": null,
-      "fvx": 53
-     },
-     {
-      "name": "Kyngstonn Viliamu-Asa",
-      "pos": "LB",
-      "fv": 48,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/87.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 48
-     },
-     {
-      "name": "Rodney Dunham",
-      "pos": "EDGE",
-      "fv": 47,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/87.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 47
-     },
-     {
-      "name": "Francis Brewu",
-      "pos": "DL",
-      "fv": 46,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/87.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 46
-     }
-    ],
-    "injAdj": 0,
-    "injPts": 0,
-    "qbOut": null,
-    "kOut": null,
-    "out": [],
-    "seasonOut": [
-     {
-      "name": "Luke Talich",
-      "pos": "S",
-      "fv": 32,
-      "fvx": 32
-     }
-    ],
-    "talentAdj": 265,
-    "stars": {
-     "off": [
-      {
-       "name": "CJ Carr",
-       "pos": "QB",
-       "fv": 57,
-       "play": 0.96,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 18.2,
-       "line": "220 pass yds · 2 pass TD",
-       "fvx": 57
-      },
-      {
-       "name": "Jordan Faison",
-       "pos": "WR",
-       "fv": 32,
-       "play": 0.95,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 14.4,
-       "line": "63 yds · 4.6 rec · 0.6 TD",
-       "fvx": 32
-      },
-      {
-       "name": "Nolan James Jr.",
-       "pos": "RB",
-       "fv": 51,
-       "play": 0.95,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 13.5,
-       "line": "60 yds · 1.4 rec · 1 TD",
-       "fvx": 51
-      }
-     ],
-     "def": [
-      {
-       "name": "Boubacar Traore",
-       "pos": "EDGE",
-       "fv": 53,
-       "pts": 9.5,
-       "line": "3.7 tkl · 0.9 TFL · 0.5 sk · 0.4 PD",
-       "fvx": 53
-      },
-      {
-       "name": "Adon Shuler",
-       "pos": "S",
-       "fv": 33,
-       "pts": 5.8,
-       "line": "4.3 tkl · 0.3 TFL",
-       "fvx": 33
-      },
-      {
-       "name": "Jaylen Sneed",
-       "pos": "LB",
-       "fv": 21,
-       "pts": 5.6,
-       "line": "4.3 tkl · 0.2 TFL",
-       "fvx": 21
-      }
-     ]
-    }
-   },
-   "away": {
-    "id": "2294",
-    "name": "Iowa",
-    "logo": "/img/cfb/logos/2294.png",
-    "color": "#231f20",
-    "rank": 11,
-    "elo": 1833,
-    "rec": "11-2",
-    "talentRk": 16,
-    "style": {
-     "run": 0.53,
-     "osr": 0.46,
-     "oepa": 0.15,
-     "dsr": 0.38,
-     "depa": -0.03,
-     "xpl": 1.13,
-     "havoc": 0.17
-    },
-    "off": [
-     {
-      "name": "Trevor Lauck",
-      "pos": "OL",
-      "fv": 54,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2294.png",
-      "cls": "RS-Jr",
-      "inj": null,
-      "fvx": 54
-     },
-     {
-      "name": "Kade Pieper",
-      "pos": "OL",
-      "fv": 53,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2294.png",
-      "cls": "RS-Jr",
-      "inj": null,
-      "fvx": 53
-     },
-     {
-      "name": "DJ Vonnahme",
-      "pos": "TE",
-      "fv": 45,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2294.png",
-      "cls": "RS-So",
-      "inj": null,
-      "fvx": 45
-     },
-     {
-      "name": "Tony Diaz",
-      "pos": "WR",
-      "fv": 25,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2294.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 25
-     },
-     {
-      "name": "Cael Winter",
-      "pos": "OL",
-      "fv": 24,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2294.png",
-      "cls": "RS-Jr",
-      "inj": null,
-      "fvx": 24
-     }
-    ],
-    "def": [
-     {
-      "name": "Bryce Hawthorne",
-      "pos": "DL",
-      "fv": 49,
-      "plus": false,
-      "star": null,
-      "riser": true,
-      "logo": "/img/cfb/logos/2294.png",
-      "cls": "RS-Jr",
-      "inj": null,
-      "fvx": 49
-     },
-     {
-      "name": "Cam Buffington",
-      "pos": "LB",
-      "fv": 48,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2294.png",
-      "cls": "RS-So",
-      "inj": null,
-      "fvx": 48
-     },
-     {
-      "name": "Jayden Montgomery",
-      "pos": "LB",
-      "fv": 35,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2294.png",
-      "cls": "RS-Sr",
-      "inj": null,
-      "fvx": 35
-     },
-     {
-      "name": "Iose Epenesa",
-      "pos": "EDGE",
-      "fv": 33,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2294.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 33
-     },
-     {
-      "name": "Deshaun Lee",
-      "pos": "CB",
-      "fv": 29,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2294.png",
-      "cls": "RS-Sr",
-      "inj": null,
-      "fvx": 29
-     }
-    ],
-    "injAdj": 0,
-    "injPts": 0,
-    "qbOut": null,
-    "kOut": null,
-    "out": [],
-    "seasonOut": [
-     {
-      "name": "Kamari Moulton",
-      "pos": "RB",
-      "fv": 27,
-      "fvx": 27
-     }
-    ],
-    "talentAdj": 100,
-    "stars": {
-     "off": [
-      {
-       "name": "Hank Brown",
-       "pos": "QB",
-       "fv": 20,
-       "play": 0.91,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 11.5,
-       "line": "130 pass yds · 0.8 pass TD",
-       "fvx": 20
-      },
-      {
-       "name": "Tony Diaz",
-       "pos": "WR",
-       "fv": 25,
-       "play": 0.94,
-       "st": null,
-       "more": 1.01,
-       "miss": 0,
-       "pts": 10.2,
-       "line": "51 yds · 3.2 rec · 0.3 TD",
-       "fvx": 25
-      },
-      {
-       "name": "DJ Vonnahme",
-       "pos": "TE",
-       "fv": 45,
-       "play": 0.88,
-       "st": null,
-       "more": 1.01,
-       "miss": 0,
-       "pts": 7.8,
-       "line": "30 yds · 2.8 rec · 0.3 TD",
-       "fvx": 45
-      }
-     ],
-     "def": [
-      {
-       "name": "Jayden Montgomery",
-       "pos": "LB",
-       "fv": 35,
-       "pts": 9.7,
-       "line": "6.8 tkl · 0.7 TFL · 0.3 sk · 0.4 PD",
-       "fvx": 35
-      },
-      {
-       "name": "Zach Lutmer",
-       "pos": "S",
-       "fv": 28,
-       "pts": 8.1,
-       "line": "6.6 tkl · 0.4 PD",
-       "fvx": 28
-      },
-      {
-       "name": "Deshaun Lee",
-       "pos": "CB",
-       "fv": 29,
-       "pts": 6.7,
-       "line": "3.4 tkl · 0.8 PD",
-       "fvx": 29
-      }
-     ]
-    }
-   },
-   "pHome": 0.77,
-   "spread": -10.5,
-   "proj": {
-    "margin": 10.6,
-    "total": 44.8,
-    "home": 28,
-    "away": 17,
-    "parts": {
-     "elo": 1.4,
-     "net": 1.5,
-     "home": 0,
-     "rest": 0.1,
-     "tz": 0,
-     "dist": 0,
-     "alt": 0,
-     "fcs": 0,
-     "st": 0,
-     "p4": 0,
-     "aggr": 0.6,
-     "ret": 0.2,
-     "gc": 1,
-     "fcsm": 0,
-     "fpi": 6.1,
-     "mkt": -0.1,
-     "inj": 0
-    },
-    "wx": null,
-    "sim": {
-     "m10": -7,
-     "m90": 29,
-     "t10": 28,
-     "t90": 63,
-     "pRaw": 0.749
-    },
-    "over": 0.51
-   },
-   "stars": {
-    "off": [
-     {
-      "name": "CJ Carr",
-      "pos": "QB",
-      "fv": 57,
-      "play": 0.96,
-      "st": null,
-      "more": 1,
-      "miss": 0,
-      "pts": 18.2,
-      "line": "220 pass yds · 2 pass TD",
-      "team": "ND",
-      "logo": "/img/cfb/logos/87.png",
-      "fvx": 57
-     },
-     {
-      "name": "Jordan Faison",
-      "pos": "WR",
-      "fv": 32,
-      "play": 0.95,
-      "st": null,
-      "more": 1,
-      "miss": 0,
-      "pts": 14.4,
-      "line": "63 yds · 4.6 rec · 0.6 TD",
-      "team": "ND",
-      "logo": "/img/cfb/logos/87.png",
-      "fvx": 32
-     },
-     {
-      "name": "Nolan James Jr.",
-      "pos": "RB",
-      "fv": 51,
-      "play": 0.95,
-      "st": null,
-      "more": 1,
-      "miss": 0,
-      "pts": 13.5,
-      "line": "60 yds · 1.4 rec · 1 TD",
-      "team": "ND",
-      "logo": "/img/cfb/logos/87.png",
-      "fvx": 51
-     }
-    ],
-    "def": [
-     {
-      "name": "Jayden Montgomery",
-      "pos": "LB",
-      "fv": 35,
-      "pts": 9.7,
-      "line": "6.8 tkl · 0.7 TFL · 0.3 sk · 0.4 PD",
-      "team": "IOWA",
-      "logo": "/img/cfb/logos/2294.png",
-      "fvx": 35
-     },
-     {
-      "name": "Boubacar Traore",
-      "pos": "EDGE",
-      "fv": 53,
-      "pts": 9.5,
-      "line": "3.7 tkl · 0.9 TFL · 0.5 sk · 0.4 PD",
-      "team": "ND",
-      "logo": "/img/cfb/logos/87.png",
-      "fvx": 53
-     },
-     {
-      "name": "Zach Lutmer",
-      "pos": "S",
-      "fv": 28,
-      "pts": 8.1,
-      "line": "6.6 tkl · 0.4 PD",
-      "team": "IOWA",
-      "logo": "/img/cfb/logos/2294.png",
-      "fvx": 28
-     }
-    ]
-   },
-   "score": 3.39
+   "score": 4.07
   },
   {
    "id": "401874342",
@@ -1167,9 +581,9 @@
    "total": 50.5,
    "market": -17.5,
    "edge": {
-    "pts": 3.2,
+    "pts": 5.5,
     "side": "away",
-    "cover": 0.51
+    "cover": 0.52
    },
    "ml": {
     "home": "-785",
@@ -1611,16 +1025,16 @@
      ]
     }
    },
-   "pHome": 0.84,
-   "spread": -14.5,
+   "pHome": 0.8,
+   "spread": -12,
    "proj": {
-    "margin": 14.3,
+    "margin": 12,
     "total": 49.1,
-    "home": 32,
-    "away": 17,
+    "home": 31,
+    "away": 19,
     "parts": {
-     "elo": 3.9,
-     "net": 0.7,
+     "elo": 8.6,
+     "net": 1.6,
      "home": 0,
      "rest": 0,
      "tz": 0,
@@ -1629,18 +1043,16 @@
      "fcs": 0,
      "st": 0,
      "p4": 0,
-     "aggr": -0.3,
-     "ret": -0.2,
-     "gc": 1.2,
+     "aggr": -0.6,
+     "ret": -0.3,
+     "gc": 2.7,
      "fcsm": 0,
-     "fpi": 7.6,
-     "mkt": 1.2,
      "inj": 0
     },
     "wx": null,
     "sim": {
-     "m10": -4,
-     "m90": 34,
+     "m10": -6,
+     "m90": 32,
      "t10": 31,
      "t90": 69,
      "pRaw": 0.771
@@ -1725,7 +1137,589 @@
      }
     ]
    },
-   "score": 3.37
+   "score": 3.46
+  },
+  {
+   "id": "401874320",
+   "date": "2027-01-01T17:00:00.000Z",
+   "venue": "AT&T Stadium",
+   "tv": "TNT",
+   "neutral": true,
+   "line": "ND -9.5",
+   "total": 43.5,
+   "market": -9.5,
+   "edge": {
+    "pts": 0.7,
+    "side": "home",
+    "cover": 0.5
+   },
+   "ml": {
+    "home": "-365",
+    "away": "+285"
+   },
+   "spreadOdds": {
+    "home": "-121",
+    "away": "-105"
+   },
+   "home": {
+    "id": "87",
+    "name": "Notre Dame",
+    "logo": "/img/cfb/logos/87.png",
+    "color": "#062340",
+    "rank": 3,
+    "elo": 1908,
+    "rec": "11-1",
+    "talentRk": 2,
+    "style": {
+     "run": 0.49,
+     "osr": 0.51,
+     "oepa": 0.38,
+     "dsr": 0.36,
+     "depa": -0.06,
+     "xpl": 1.22,
+     "havoc": 0.19
+    },
+    "off": [
+     {
+      "name": "CJ Carr",
+      "pos": "QB",
+      "fv": 57,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/87.png",
+      "cls": "RS-So",
+      "inj": null,
+      "fvx": 57
+     },
+     {
+      "name": "Jonaz Walton",
+      "pos": "RB",
+      "fv": 53,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/87.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 53
+     },
+     {
+      "name": "Guerby Lambert",
+      "pos": "OL",
+      "fv": 52,
+      "plus": false,
+      "star": null,
+      "riser": true,
+      "logo": "/img/cfb/logos/87.png",
+      "cls": "RS-So",
+      "inj": null,
+      "fvx": 52
+     },
+     {
+      "name": "Anthonie Knapp",
+      "pos": "OL",
+      "fv": 51,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/87.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 51
+     },
+     {
+      "name": "Nolan James Jr.",
+      "pos": "RB",
+      "fv": 51,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/87.png",
+      "cls": "RS-Fr",
+      "inj": null,
+      "fvx": 51
+     }
+    ],
+    "def": [
+     {
+      "name": "Leonard Moore",
+      "pos": "CB",
+      "fv": 67,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/87.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 67
+     },
+     {
+      "name": "Boubacar Traore",
+      "pos": "EDGE",
+      "fv": 53,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/87.png",
+      "cls": "RS-Jr",
+      "inj": null,
+      "fvx": 53
+     },
+     {
+      "name": "Kyngstonn Viliamu-Asa",
+      "pos": "LB",
+      "fv": 48,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/87.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 48
+     },
+     {
+      "name": "Rodney Dunham",
+      "pos": "EDGE",
+      "fv": 47,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/87.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 47
+     },
+     {
+      "name": "Francis Brewu",
+      "pos": "DL",
+      "fv": 46,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/87.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 46
+     }
+    ],
+    "injAdj": 0,
+    "injPts": 0,
+    "qbOut": null,
+    "kOut": null,
+    "out": [],
+    "seasonOut": [
+     {
+      "name": "Luke Talich",
+      "pos": "S",
+      "fv": 32,
+      "fvx": 32
+     }
+    ],
+    "talentAdj": 265,
+    "stars": {
+     "off": [
+      {
+       "name": "CJ Carr",
+       "pos": "QB",
+       "fv": 57,
+       "play": 0.96,
+       "st": null,
+       "more": 1,
+       "miss": 0,
+       "pts": 18.2,
+       "line": "220 pass yds · 2 pass TD",
+       "fvx": 57
+      },
+      {
+       "name": "Jordan Faison",
+       "pos": "WR",
+       "fv": 32,
+       "play": 0.95,
+       "st": null,
+       "more": 1,
+       "miss": 0,
+       "pts": 14.4,
+       "line": "63 yds · 4.6 rec · 0.6 TD",
+       "fvx": 32
+      },
+      {
+       "name": "Nolan James Jr.",
+       "pos": "RB",
+       "fv": 51,
+       "play": 0.95,
+       "st": null,
+       "more": 1,
+       "miss": 0,
+       "pts": 13.5,
+       "line": "60 yds · 1.4 rec · 1 TD",
+       "fvx": 51
+      }
+     ],
+     "def": [
+      {
+       "name": "Boubacar Traore",
+       "pos": "EDGE",
+       "fv": 53,
+       "pts": 9.5,
+       "line": "3.7 tkl · 0.9 TFL · 0.5 sk · 0.4 PD",
+       "fvx": 53
+      },
+      {
+       "name": "Adon Shuler",
+       "pos": "S",
+       "fv": 33,
+       "pts": 5.8,
+       "line": "4.3 tkl · 0.3 TFL",
+       "fvx": 33
+      },
+      {
+       "name": "Jaylen Sneed",
+       "pos": "LB",
+       "fv": 21,
+       "pts": 5.6,
+       "line": "4.3 tkl · 0.2 TFL",
+       "fvx": 21
+      }
+     ]
+    }
+   },
+   "away": {
+    "id": "2294",
+    "name": "Iowa",
+    "logo": "/img/cfb/logos/2294.png",
+    "color": "#231f20",
+    "rank": 11,
+    "elo": 1833,
+    "rec": "11-2",
+    "talentRk": 17,
+    "style": {
+     "run": 0.53,
+     "osr": 0.46,
+     "oepa": 0.15,
+     "dsr": 0.38,
+     "depa": -0.03,
+     "xpl": 1.13,
+     "havoc": 0.17
+    },
+    "off": [
+     {
+      "name": "Trevor Lauck",
+      "pos": "OL",
+      "fv": 54,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2294.png",
+      "cls": "RS-Jr",
+      "inj": null,
+      "fvx": 54
+     },
+     {
+      "name": "Kade Pieper",
+      "pos": "OL",
+      "fv": 53,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2294.png",
+      "cls": "RS-Jr",
+      "inj": null,
+      "fvx": 53
+     },
+     {
+      "name": "DJ Vonnahme",
+      "pos": "TE",
+      "fv": 45,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2294.png",
+      "cls": "RS-So",
+      "inj": null,
+      "fvx": 45
+     },
+     {
+      "name": "Tony Diaz",
+      "pos": "WR",
+      "fv": 25,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2294.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 25
+     },
+     {
+      "name": "Cael Winter",
+      "pos": "OL",
+      "fv": 24,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2294.png",
+      "cls": "RS-Jr",
+      "inj": null,
+      "fvx": 24
+     }
+    ],
+    "def": [
+     {
+      "name": "Bryce Hawthorne",
+      "pos": "DL",
+      "fv": 49,
+      "plus": false,
+      "star": null,
+      "riser": true,
+      "logo": "/img/cfb/logos/2294.png",
+      "cls": "RS-Jr",
+      "inj": null,
+      "fvx": 49
+     },
+     {
+      "name": "Cam Buffington",
+      "pos": "LB",
+      "fv": 48,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2294.png",
+      "cls": "RS-So",
+      "inj": null,
+      "fvx": 48
+     },
+     {
+      "name": "Jayden Montgomery",
+      "pos": "LB",
+      "fv": 35,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2294.png",
+      "cls": "RS-Sr",
+      "inj": null,
+      "fvx": 35
+     },
+     {
+      "name": "Iose Epenesa",
+      "pos": "EDGE",
+      "fv": 33,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2294.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 33
+     },
+     {
+      "name": "Deshaun Lee",
+      "pos": "CB",
+      "fv": 29,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2294.png",
+      "cls": "RS-Sr",
+      "inj": null,
+      "fvx": 29
+     }
+    ],
+    "injAdj": 0,
+    "injPts": 0,
+    "qbOut": null,
+    "kOut": null,
+    "out": [],
+    "seasonOut": [
+     {
+      "name": "Kamari Moulton",
+      "pos": "RB",
+      "fv": 27,
+      "fvx": 27
+     }
+    ],
+    "talentAdj": 99,
+    "stars": {
+     "off": [
+      {
+       "name": "Hank Brown",
+       "pos": "QB",
+       "fv": 20,
+       "play": 0.91,
+       "st": null,
+       "more": 1,
+       "miss": 0,
+       "pts": 11.5,
+       "line": "130 pass yds · 0.8 pass TD",
+       "fvx": 20
+      },
+      {
+       "name": "Tony Diaz",
+       "pos": "WR",
+       "fv": 25,
+       "play": 0.94,
+       "st": null,
+       "more": 1.01,
+       "miss": 0,
+       "pts": 10.2,
+       "line": "51 yds · 3.2 rec · 0.3 TD",
+       "fvx": 25
+      },
+      {
+       "name": "DJ Vonnahme",
+       "pos": "TE",
+       "fv": 45,
+       "play": 0.88,
+       "st": null,
+       "more": 1.01,
+       "miss": 0,
+       "pts": 7.8,
+       "line": "30 yds · 2.8 rec · 0.3 TD",
+       "fvx": 45
+      }
+     ],
+     "def": [
+      {
+       "name": "Jayden Montgomery",
+       "pos": "LB",
+       "fv": 35,
+       "pts": 9.7,
+       "line": "6.8 tkl · 0.7 TFL · 0.3 sk · 0.4 PD",
+       "fvx": 35
+      },
+      {
+       "name": "Zach Lutmer",
+       "pos": "S",
+       "fv": 28,
+       "pts": 8.1,
+       "line": "6.6 tkl · 0.4 PD",
+       "fvx": 28
+      },
+      {
+       "name": "Deshaun Lee",
+       "pos": "CB",
+       "fv": 29,
+       "pts": 6.7,
+       "line": "3.4 tkl · 0.8 PD",
+       "fvx": 29
+      }
+     ]
+    }
+   },
+   "pHome": 0.77,
+   "spread": -10,
+   "proj": {
+    "margin": 10.2,
+    "total": 44.8,
+    "home": 28,
+    "away": 17,
+    "parts": {
+     "elo": 3,
+     "net": 3.3,
+     "home": 0,
+     "rest": 0.2,
+     "tz": 0,
+     "dist": 0,
+     "alt": 0,
+     "fcs": 0,
+     "st": -0.1,
+     "p4": 0,
+     "aggr": 1.2,
+     "ret": 0.4,
+     "gc": 2.3,
+     "fcsm": 0,
+     "inj": 0
+    },
+    "wx": null,
+    "sim": {
+     "m10": -7,
+     "m90": 29,
+     "t10": 28,
+     "t90": 63,
+     "pRaw": 0.749
+    },
+    "over": 0.51
+   },
+   "stars": {
+    "off": [
+     {
+      "name": "CJ Carr",
+      "pos": "QB",
+      "fv": 57,
+      "play": 0.96,
+      "st": null,
+      "more": 1,
+      "miss": 0,
+      "pts": 18.2,
+      "line": "220 pass yds · 2 pass TD",
+      "team": "ND",
+      "logo": "/img/cfb/logos/87.png",
+      "fvx": 57
+     },
+     {
+      "name": "Jordan Faison",
+      "pos": "WR",
+      "fv": 32,
+      "play": 0.95,
+      "st": null,
+      "more": 1,
+      "miss": 0,
+      "pts": 14.4,
+      "line": "63 yds · 4.6 rec · 0.6 TD",
+      "team": "ND",
+      "logo": "/img/cfb/logos/87.png",
+      "fvx": 32
+     },
+     {
+      "name": "Nolan James Jr.",
+      "pos": "RB",
+      "fv": 51,
+      "play": 0.95,
+      "st": null,
+      "more": 1,
+      "miss": 0,
+      "pts": 13.5,
+      "line": "60 yds · 1.4 rec · 1 TD",
+      "team": "ND",
+      "logo": "/img/cfb/logos/87.png",
+      "fvx": 51
+     }
+    ],
+    "def": [
+     {
+      "name": "Jayden Montgomery",
+      "pos": "LB",
+      "fv": 35,
+      "pts": 9.7,
+      "line": "6.8 tkl · 0.7 TFL · 0.3 sk · 0.4 PD",
+      "team": "IOWA",
+      "logo": "/img/cfb/logos/2294.png",
+      "fvx": 35
+     },
+     {
+      "name": "Boubacar Traore",
+      "pos": "EDGE",
+      "fv": 53,
+      "pts": 9.5,
+      "line": "3.7 tkl · 0.9 TFL · 0.5 sk · 0.4 PD",
+      "team": "ND",
+      "logo": "/img/cfb/logos/87.png",
+      "fvx": 53
+     },
+     {
+      "name": "Zach Lutmer",
+      "pos": "S",
+      "fv": 28,
+      "pts": 8.1,
+      "line": "6.6 tkl · 0.4 PD",
+      "team": "IOWA",
+      "logo": "/img/cfb/logos/2294.png",
+      "fvx": 28
+     }
+    ]
+   },
+   "score": 3.41
   },
   {
    "id": "401874321",
@@ -1737,8 +1731,8 @@
    "total": 50.5,
    "market": 3.5,
    "edge": {
-    "pts": 0.3,
-    "side": "home",
+    "pts": 0.6,
+    "side": "away",
     "cover": 0.5
    },
    "ml": {
@@ -2222,36 +2216,34 @@
      ]
     }
    },
-   "pHome": 0.41,
-   "spread": 3,
+   "pHome": 0.39,
+   "spread": 4,
    "proj": {
-    "margin": -3.2,
+    "margin": -4.1,
     "total": 50,
     "home": 23,
     "away": 27,
     "parts": {
-     "elo": -2.2,
-     "net": 0.6,
+     "elo": -4.7,
+     "net": 1.2,
      "home": 0,
      "rest": 0.1,
      "tz": 0,
      "dist": 0,
      "alt": 0,
      "fcs": 0,
-     "st": 0,
+     "st": -0.1,
      "p4": 0,
-     "aggr": -0.1,
-     "ret": -0.1,
-     "gc": -0.1,
+     "aggr": -0.2,
+     "ret": -0.3,
+     "gc": -0.2,
      "fcsm": 0,
-     "fpi": -1.9,
-     "mkt": 0.6,
      "inj": 0
     },
     "wx": null,
     "sim": {
-     "m10": -22,
-     "m90": 17,
+     "m10": -23,
+     "m90": 16,
      "t10": 30,
      "t90": 68,
      "pRaw": 0.525
@@ -2336,7 +2328,7 @@
      }
     ]
    },
-   "score": 3.18
+   "score": 3.13
   },
   {
    "id": "401874430",
@@ -2345,10 +2337,10 @@
    "tv": "ESPN",
    "neutral": true,
    "line": "USC -1.5",
-   "total": 63.5,
+   "total": 65.5,
    "market": 1.5,
    "edge": {
-    "pts": 2.4,
+    "pts": 2.7,
     "side": "home",
     "cover": 0.51
    },
@@ -2358,7 +2350,7 @@
    },
    "spreadOdds": {
     "home": "-116",
-    "away": "-123"
+    "away": "-119"
    },
    "home": {
     "id": "145",
@@ -2368,7 +2360,7 @@
     "rank": 21,
     "elo": 1780,
     "rec": "8-4",
-    "talentRk": 17,
+    "talentRk": 16,
     "style": {
      "run": 0.42,
      "osr": 0.49,
@@ -2771,7 +2763,7 @@
     ],
     "talentAdj": 145,
     "optOut": {
-     "share": 0.21,
+     "share": 0.211,
      "who": [
       {
        "name": "Jayden Maiava",
@@ -2862,13 +2854,13 @@
    "pHome": 0.53,
    "spread": -1,
    "proj": {
-    "margin": 0.9,
+    "margin": 1.2,
     "total": 60.9,
     "home": 31,
     "away": 30,
     "parts": {
-     "elo": -0.3,
-     "net": 0.6,
+     "elo": -0.7,
+     "net": 1.3,
      "home": 0,
      "rest": 0,
      "tz": 0,
@@ -2877,12 +2869,10 @@
      "fcs": 0,
      "st": 0,
      "p4": 0,
-     "aggr": -0.2,
+     "aggr": -0.5,
      "ret": 0.1,
-     "gc": -0.3,
+     "gc": -0.7,
      "fcsm": 0,
-     "fpi": 1.4,
-     "mkt": -1.9,
      "inj": 0.6,
      "opt": 1,
      "hc": 0
@@ -2895,7 +2885,7 @@
      "t90": 81,
      "pRaw": 0.541
     },
-    "over": 0.48
+    "over": 0.46
    },
    "stars": {
     "off": [
@@ -2975,7 +2965,7 @@
      }
     ]
    },
-   "score": 2.91
+   "score": 2.9
   },
   {
    "id": "401874426",
@@ -2987,16 +2977,16 @@
    "total": 59.5,
    "market": -3.5,
    "edge": {
-    "pts": 5.1,
+    "pts": 1.9,
     "side": "home",
     "cover": 0.51
    },
    "ml": {
-    "home": "-171",
+    "home": "-175",
     "away": "+135"
    },
    "spreadOdds": {
-    "home": "-105",
+    "home": "-103",
     "away": "-126"
    },
    "home": {
@@ -3463,16 +3453,16 @@
      ]
     }
    },
-   "pHome": 0.73,
-   "spread": -8.5,
+   "pHome": 0.65,
+   "spread": -5.5,
    "proj": {
-    "margin": 8.6,
+    "margin": 5.4,
     "total": 55,
-    "home": 32,
-    "away": 23,
+    "home": 30,
+    "away": 25,
     "parts": {
-     "elo": 2.3,
-     "net": 0.1,
+     "elo": 5,
+     "net": 0.2,
      "home": 0,
      "rest": 0,
      "tz": 0,
@@ -3481,20 +3471,18 @@
      "fcs": 0,
      "st": 0,
      "p4": 0,
-     "aggr": -0.1,
+     "aggr": -0.2,
      "ret": 0,
-     "gc": 0.2,
+     "gc": 0.3,
      "fcsm": 0,
-     "fpi": 4.8,
-     "mkt": 1.3,
      "inj": 0,
      "opt": 0,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -12,
-     "m90": 28,
+     "m10": -15,
+     "m90": 25,
      "t10": 36,
      "t90": 75,
      "pRaw": 0.554
@@ -3579,7 +3567,7 @@
      }
     ]
    },
-   "score": 2
+   "score": 2.16
   },
   {
    "id": "401874427",
@@ -3591,9 +3579,9 @@
    "total": 49.5,
    "market": -7.5,
    "edge": {
-    "pts": 9.4,
+    "pts": 4.6,
     "side": "away",
-    "cover": 0.53
+    "cover": 0.51
    },
    "ml": {
     "home": "-327",
@@ -4068,16 +4056,16 @@
      ]
     }
    },
-   "pHome": 0.45,
-   "spread": 2,
+   "pHome": 0.58,
+   "spread": -3,
    "proj": {
-    "margin": -1.9,
+    "margin": 2.9,
     "total": 56.7,
-    "home": 27,
-    "away": 29,
+    "home": 30,
+    "away": 27,
     "parts": {
-     "elo": 1,
-     "net": -0.3,
+     "elo": 2.1,
+     "net": -0.5,
      "home": 0,
      "rest": 0,
      "tz": 0,
@@ -4086,20 +4074,18 @@
      "fcs": 0,
      "st": 0,
      "p4": 0,
-     "aggr": 0.3,
-     "ret": -0.2,
-     "gc": 0.2,
+     "aggr": 0.7,
+     "ret": -0.4,
+     "gc": 0.3,
      "fcsm": 0,
-     "fpi": -2.2,
-     "mkt": -1.4,
      "inj": 0.4,
      "opt": 0.3,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -22,
-     "m90": 17,
+     "m10": -17,
+     "m90": 22,
      "t10": 37,
      "t90": 77,
      "pRaw": 0.378
@@ -4184,7 +4170,7 @@
      }
     ]
    },
-   "score": 1.9
+   "score": 1.85
   },
   {
    "id": "401874432",
@@ -4196,7 +4182,7 @@
    "total": 37.5,
    "market": 3,
    "edge": {
-    "pts": 0.1,
+    "pts": 1.1,
     "side": "away",
     "cover": 0.5
    },
@@ -4672,16 +4658,16 @@
      ]
     }
    },
-   "pHome": 0.41,
-   "spread": 3,
+   "pHome": 0.39,
+   "spread": 4,
    "proj": {
-    "margin": -3.1,
+    "margin": -4.1,
     "total": 37.5,
     "home": 17,
-    "away": 20,
+    "away": 21,
     "parts": {
-     "elo": -2.5,
-     "net": -0.4,
+     "elo": -5.5,
+     "net": -0.9,
      "home": 0,
      "rest": 0,
      "tz": 0,
@@ -4690,20 +4676,18 @@
      "fcs": 0,
      "st": 0,
      "p4": 0,
-     "aggr": 0.1,
-     "ret": -0.1,
-     "gc": -0.2,
+     "aggr": 0.2,
+     "ret": -0.3,
+     "gc": -0.4,
      "fcsm": 0,
-     "fpi": -2.3,
-     "mkt": -0.4,
      "inj": 0,
      "opt": 2.7,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -23,
-     "m90": 10,
+     "m10": -24,
+     "m90": 9,
      "t10": 22,
      "t90": 54,
      "pRaw": 0.525
@@ -4788,7 +4772,7 @@
      }
     ]
    },
-   "score": 1.59
+   "score": 1.53
   },
   {
    "id": "401915453",
@@ -4800,16 +4784,16 @@
    "total": 51.5,
    "market": -6.5,
    "edge": {
-    "pts": 1.2,
-    "side": "away",
+    "pts": 0.4,
+    "side": "home",
     "cover": 0.5
    },
    "ml": {
-    "home": "-255",
+    "home": "-249",
     "away": "+195"
    },
    "spreadOdds": {
-    "home": "-116",
+    "home": "-119",
     "away": "-109"
    },
    "home": {
@@ -5273,38 +5257,36 @@
      ]
     }
    },
-   "pHome": 0.65,
-   "spread": -5.5,
+   "pHome": 0.69,
+   "spread": -7,
    "proj": {
-    "margin": 5.3,
+    "margin": 6.9,
     "total": 51,
-    "home": 28,
-    "away": 23,
+    "home": 29,
+    "away": 22,
     "parts": {
-     "elo": 2.3,
-     "net": 0.3,
+     "elo": 5,
+     "net": 0.7,
      "home": 0,
      "rest": 0,
      "tz": 0,
      "dist": 0,
      "alt": 0,
      "fcs": 0,
-     "st": 0,
+     "st": 0.1,
      "p4": 0,
-     "aggr": -0.2,
-     "ret": 0,
-     "gc": 0.6,
+     "aggr": -0.4,
+     "ret": 0.1,
+     "gc": 1.2,
      "fcsm": 0,
-     "fpi": 1.5,
-     "mkt": 0.5,
      "inj": 0,
      "opt": 0.2,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -14,
-     "m90": 25,
+     "m10": -12,
+     "m90": 27,
      "t10": 32,
      "t90": 70,
      "pRaw": 0.53
@@ -5388,598 +5370,7 @@
      }
     ]
    },
-   "score": 1.52
-  },
-  {
-   "id": "401874428",
-   "date": "2026-12-30T20:00:00.000Z",
-   "venue": "Nissan Stadium",
-   "tv": "ESPN",
-   "neutral": true,
-   "line": "UK -3.5",
-   "total": 44.5,
-   "market": -3.5,
-   "edge": {
-    "pts": 5.1,
-    "side": "away",
-    "cover": 0.51
-   },
-   "ml": {
-    "home": "-179",
-    "away": "+140"
-   },
-   "spreadOdds": {
-    "home": "-112",
-    "away": "-114"
-   },
-   "home": {
-    "id": "96",
-    "name": "Kentucky",
-    "logo": "/img/cfb/logos/96.png",
-    "color": "#0033a0",
-    "rank": 24,
-    "elo": 1617,
-    "rec": "8-4",
-    "talentRk": 22,
-    "style": {
-     "run": 0.49,
-     "osr": 0.48,
-     "oepa": 0.13,
-     "dsr": 0.45,
-     "depa": 0.12,
-     "xpl": 1.06,
-     "havoc": 0.16
-    },
-    "off": [
-     {
-      "name": "Kenny Darby",
-      "pos": "WR",
-      "fv": 48,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/96.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 48
-     },
-     {
-      "name": "Willie Rodriguez",
-      "pos": "TE",
-      "fv": 48,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/96.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 48
-     },
-     {
-      "name": "Lance Heard",
-      "pos": "OL",
-      "fv": 40,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/96.png",
-      "cls": "Sr",
-      "inj": null,
-      "fvx": 40
-     },
-     {
-      "name": "Coleton Price",
-      "pos": "OL",
-      "fv": 35,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/96.png",
-      "cls": "RS-Sr",
-      "inj": null,
-      "fvx": 35
-     },
-     {
-      "name": "CJ Baxter",
-      "pos": "RB",
-      "fv": 32,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/96.png",
-      "cls": "Sr",
-      "inj": null,
-      "fvx": 32
-     }
-    ],
-    "def": [
-     {
-      "name": "Tavion Gadson",
-      "pos": "DL",
-      "fv": 44,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/96.png",
-      "cls": "RS-Jr",
-      "inj": null,
-      "fvx": 44
-     },
-     {
-      "name": "Ty Bryant",
-      "pos": "S",
-      "fv": 34,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/96.png",
-      "cls": "Sr",
-      "inj": null,
-      "fvx": 34
-     },
-     {
-      "name": "Bo Barnes",
-      "pos": "LB",
-      "fv": 33,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/96.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 33
-     },
-     {
-      "name": "Mi'Quise Humphrey-Grace",
-      "pos": "EDGE",
-      "fv": 28,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/96.png",
-      "cls": "Gr",
-      "inj": null,
-      "fvx": 28
-     },
-     {
-      "name": "Cedric \"CJ\" Works",
-      "pos": "EDGE",
-      "fv": 24,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/96.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 24
-     }
-    ],
-    "injAdj": 0,
-    "injPts": 0,
-    "qbOut": null,
-    "kOut": null,
-    "out": [],
-    "seasonOut": [],
-    "talentAdj": 68,
-    "optOut": {
-     "share": 0.02,
-     "who": [
-      {
-       "name": "Willie Rodriguez",
-       "pos": "TE",
-       "fv": 48,
-       "sit": 0.34,
-       "why": "draft",
-       "fvx": 48
-      }
-     ],
-     "coach": null
-    },
-    "stars": {
-     "off": [
-      {
-       "name": "Kenny Minchey",
-       "pos": "QB",
-       "fv": 21,
-       "play": 0.95,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 12.5,
-       "line": "175 pass yds · 1.1 pass TD",
-       "fvx": 21
-      },
-      {
-       "name": "Kenny Darby",
-       "pos": "WR",
-       "fv": 48,
-       "play": 0.94,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 10.7,
-       "line": "54 yds · 4.1 rec · 0.2 TD",
-       "fvx": 48
-      },
-      {
-       "name": "Willie Rodriguez",
-       "pos": "TE",
-       "fv": 48,
-       "play": 0.94,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 10.4,
-       "line": "41 yds · 4.2 rec · 0.4 TD",
-       "fvx": 48
-      }
-     ],
-     "def": [
-      {
-       "name": "Grant Godfrey",
-       "pos": "LB",
-       "fv": 20,
-       "pts": 11.2,
-       "line": "8.5 tkl · 0.4 TFL · 0.2 sk",
-       "fvx": 20
-      },
-      {
-       "name": "Jordan Castell",
-       "pos": "S",
-       "fv": 23,
-       "pts": 11.1,
-       "line": "7.4 tkl · 0.2 TFL · 0.4 PD",
-       "fvx": 23
-      },
-      {
-       "name": "Ty Bryant",
-       "pos": "S",
-       "fv": 34,
-       "pts": 10,
-       "line": "7.2 tkl",
-       "fvx": 34
-      }
-     ]
-    }
-   },
-   "away": {
-    "id": "213",
-    "name": "Penn State",
-    "logo": "/img/cfb/logos/213.png",
-    "color": "#061440",
-    "rank": null,
-    "elo": 1675,
-    "rec": "7-5",
-    "talentRk": 26,
-    "style": {
-     "run": 0.51,
-     "osr": 0.41,
-     "oepa": 0.16,
-     "dsr": 0.38,
-     "depa": 0.07,
-     "xpl": 1.32,
-     "havoc": 0.19
-    },
-    "off": [
-     {
-      "name": "Anthony Donkoh",
-      "pos": "OL",
-      "fv": 46,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/213.png",
-      "cls": "RS-Jr",
-      "inj": null,
-      "fvx": 46
-     },
-     {
-      "name": "Malachi Goodman",
-      "pos": "OL",
-      "fv": 37,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/213.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 37
-     },
-     {
-      "name": "Benjamin Brahmer",
-      "pos": "TE",
-      "fv": 34,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/213.png",
-      "cls": "Sr",
-      "inj": null,
-      "fvx": 34
-     },
-     {
-      "name": "Koby Howard",
-      "pos": "WR",
-      "fv": 33,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/213.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 33
-     },
-     {
-      "name": "Zay Robinson",
-      "pos": "WR",
-      "fv": 32,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/213.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 32
-     }
-    ],
-    "def": [
-     {
-      "name": "Tony Rojas",
-      "pos": "LB",
-      "fv": 50,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/213.png",
-      "cls": "RS-Jr",
-      "inj": null,
-      "fvx": 50
-     },
-     {
-      "name": "Daryus Dixson",
-      "pos": "CB",
-      "fv": 37,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/213.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 37
-     },
-     {
-      "name": "Audavion Collins",
-      "pos": "CB",
-      "fv": 32,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/213.png",
-      "cls": "RS-Sr",
-      "inj": null,
-      "fvx": 32
-     },
-     {
-      "name": "Josiah Zayas",
-      "pos": "CB",
-      "fv": 28,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/213.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 28
-     },
-     {
-      "name": "Yvan Kemajou",
-      "pos": "EDGE",
-      "fv": 26,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/213.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 26
-     }
-    ],
-    "injAdj": 0,
-    "injPts": 0,
-    "qbOut": null,
-    "kOut": null,
-    "out": [],
-    "seasonOut": [],
-    "talentAdj": 51,
-    "optOut": {
-     "share": 0.007,
-     "who": [],
-     "coach": null
-    },
-    "stars": {
-     "off": [
-      {
-       "name": "Rocco Becht",
-       "pos": "QB",
-       "fv": 20,
-       "play": 0.95,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 17.9,
-       "line": "206 pass yds · 1.6 pass TD",
-       "fvx": 20
-      },
-      {
-       "name": "Chase Sowell",
-       "pos": "WR",
-       "fv": 21,
-       "play": 0.87,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 14,
-       "line": "68 yds · 4.1 rec · 0.5 TD",
-       "fvx": 21
-      },
-      {
-       "name": "Benjamin Brahmer",
-       "pos": "TE",
-       "fv": 34,
-       "play": 0.93,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 8.6,
-       "line": "30 yds · 2.8 rec · 0.5 TD",
-       "fvx": 34
-      }
-     ],
-     "def": [
-      {
-       "name": "Tony Rojas",
-       "pos": "LB",
-       "fv": 50,
-       "pts": 14.1,
-       "line": "7.8 tkl · 1.3 TFL · 0.5 sk · 0.3 PD",
-       "fvx": 50
-      },
-      {
-       "name": "Kooper Ebel",
-       "pos": "LB",
-       "fv": 20,
-       "pts": 9.2,
-       "line": "7.3 tkl · 0.4 TFL · 0.3 PD",
-       "fvx": 20
-      },
-      {
-       "name": "Josiah Zayas",
-       "pos": "CB",
-       "fv": 28,
-       "pts": 5.6,
-       "line": "2.8 tkl · 0.4 TFL",
-       "fvx": 28
-      }
-     ]
-    }
-   },
-   "pHome": 0.45,
-   "spread": 1.5,
-   "proj": {
-    "margin": -1.6,
-    "total": 48.9,
-    "home": 24,
-    "away": 25,
-    "parts": {
-     "elo": -1.2,
-     "net": -0.2,
-     "home": 0,
-     "rest": 0,
-     "tz": 0,
-     "dist": 0,
-     "alt": 0,
-     "fcs": 0,
-     "st": 0,
-     "p4": 0,
-     "aggr": 0.1,
-     "ret": 0.1,
-     "gc": -0.2,
-     "fcsm": 0,
-     "fpi": -1.1,
-     "mkt": 1.4,
-     "inj": 0,
-     "opt": -0.7,
-     "hc": 0
-    },
-    "wx": null,
-    "sim": {
-     "m10": -21,
-     "m90": 18,
-     "t10": 30,
-     "t90": 67,
-     "pRaw": 0.399
-    },
-    "over": 0.54
-   },
-   "stars": {
-    "off": [
-     {
-      "name": "Rocco Becht",
-      "pos": "QB",
-      "fv": 20,
-      "play": 0.95,
-      "st": null,
-      "more": 1,
-      "miss": 0,
-      "pts": 17.9,
-      "line": "206 pass yds · 1.6 pass TD",
-      "team": "PSU",
-      "logo": "/img/cfb/logos/213.png",
-      "fvx": 20
-     },
-     {
-      "name": "Chase Sowell",
-      "pos": "WR",
-      "fv": 21,
-      "play": 0.87,
-      "st": null,
-      "more": 1,
-      "miss": 0,
-      "pts": 14,
-      "line": "68 yds · 4.1 rec · 0.5 TD",
-      "team": "PSU",
-      "logo": "/img/cfb/logos/213.png",
-      "fvx": 21
-     },
-     {
-      "name": "Kenny Minchey",
-      "pos": "QB",
-      "fv": 21,
-      "play": 0.95,
-      "st": null,
-      "more": 1,
-      "miss": 0,
-      "pts": 12.5,
-      "line": "175 pass yds · 1.1 pass TD",
-      "team": "UK",
-      "logo": "/img/cfb/logos/96.png",
-      "fvx": 21
-     }
-    ],
-    "def": [
-     {
-      "name": "Tony Rojas",
-      "pos": "LB",
-      "fv": 50,
-      "pts": 14.1,
-      "line": "7.8 tkl · 1.3 TFL · 0.5 sk · 0.3 PD",
-      "team": "PSU",
-      "logo": "/img/cfb/logos/213.png",
-      "fvx": 50
-     },
-     {
-      "name": "Grant Godfrey",
-      "pos": "LB",
-      "fv": 20,
-      "pts": 11.2,
-      "line": "8.5 tkl · 0.4 TFL · 0.2 sk",
-      "team": "UK",
-      "logo": "/img/cfb/logos/96.png",
-      "fvx": 20
-     },
-     {
-      "name": "Jordan Castell",
-      "pos": "S",
-      "fv": 23,
-      "pts": 11.1,
-      "line": "7.4 tkl · 0.2 TFL · 0.4 PD",
-      "team": "UK",
-      "logo": "/img/cfb/logos/96.png",
-      "fvx": 23
-     }
-    ]
-   },
-   "score": 1.34
+   "score": 1.44
   },
   {
    "id": "401874429",
@@ -5991,7 +5382,7 @@
    "total": 47.5,
    "market": 2.5,
    "edge": {
-    "pts": 4.3,
+    "pts": 3.3,
     "side": "home",
     "cover": 0.51
    },
@@ -6479,38 +5870,36 @@
      ]
     }
    },
-   "pHome": 0.55,
-   "spread": -2,
+   "pHome": 0.52,
+   "spread": -1,
    "proj": {
-    "margin": 1.8,
+    "margin": 0.8,
     "total": 51.2,
-    "home": 27,
+    "home": 26,
     "away": 25,
     "parts": {
-     "elo": -1.5,
-     "net": 0.4,
+     "elo": -3.3,
+     "net": 0.8,
      "home": 0,
      "rest": 0,
      "tz": 0,
      "dist": 0,
      "alt": 0,
      "fcs": 0,
-     "st": -0.1,
+     "st": -0.3,
      "p4": 0,
-     "aggr": 0.1,
+     "aggr": 0.2,
      "ret": 0,
-     "gc": 0.2,
+     "gc": 0.4,
      "fcsm": 0,
-     "fpi": 0.2,
-     "mkt": -0.3,
      "inj": 0,
      "opt": 2.9,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -20,
-     "m90": 18,
+     "m10": -21,
+     "m90": 17,
      "t10": 33,
      "t90": 69,
      "pRaw": 0.557
@@ -6595,170 +5984,170 @@
      }
     ]
    },
-   "score": 1.23
+   "score": 1.28
   },
   {
-   "id": "401874396",
-   "date": "2026-12-31T19:00:00.000Z",
-   "venue": "Sun Bowl",
-   "tv": "CBS",
+   "id": "401874428",
+   "date": "2026-12-30T20:00:00.000Z",
+   "venue": "Nissan Stadium",
+   "tv": "ESPN",
    "neutral": true,
-   "line": "UCLA -6.5",
-   "total": 48.5,
-   "market": -6.5,
+   "line": "UK -3.5",
+   "total": 44.5,
+   "market": -3.5,
    "edge": {
-    "pts": 4.9,
+    "pts": 7.1,
     "side": "away",
-    "cover": 0.51
+    "cover": 0.52
    },
    "ml": {
-    "home": "-255",
-    "away": "+191"
+    "home": "-179",
+    "away": "+140"
    },
    "spreadOdds": {
-    "home": "-123",
-    "away": "-121"
+    "home": "-112",
+    "away": "-114"
    },
    "home": {
-    "id": "26",
-    "name": "UCLA",
-    "logo": "/img/cfb/logos/26.png",
-    "color": "#2774ae",
-    "rank": 15,
-    "elo": 1621,
-    "rec": "10-3",
-    "talentRk": 35,
+    "id": "96",
+    "name": "Kentucky",
+    "logo": "/img/cfb/logos/96.png",
+    "color": "#0033a0",
+    "rank": 24,
+    "elo": 1617,
+    "rec": "8-4",
+    "talentRk": 22,
     "style": {
-     "run": 0.54,
-     "osr": 0.43,
-     "oepa": 0.09,
-     "dsr": 0.36,
-     "depa": -0.11,
-     "xpl": 1.19,
-     "havoc": 0.19
+     "run": 0.49,
+     "osr": 0.48,
+     "oepa": 0.13,
+     "dsr": 0.45,
+     "depa": 0.12,
+     "xpl": 1.06,
+     "havoc": 0.16
     },
     "off": [
      {
-      "name": "Wayne Knight",
+      "name": "Kenny Darby",
+      "pos": "WR",
+      "fv": 48,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/96.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 48
+     },
+     {
+      "name": "Willie Rodriguez",
+      "pos": "TE",
+      "fv": 48,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/96.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 48
+     },
+     {
+      "name": "Lance Heard",
+      "pos": "OL",
+      "fv": 40,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/96.png",
+      "cls": "Sr",
+      "inj": null,
+      "fvx": 40
+     },
+     {
+      "name": "Coleton Price",
+      "pos": "OL",
+      "fv": 35,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/96.png",
+      "cls": "RS-Sr",
+      "inj": null,
+      "fvx": 35
+     },
+     {
+      "name": "CJ Baxter",
       "pos": "RB",
+      "fv": 32,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/96.png",
+      "cls": "Sr",
+      "inj": null,
+      "fvx": 32
+     }
+    ],
+    "def": [
+     {
+      "name": "Tavion Gadson",
+      "pos": "DL",
+      "fv": 44,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/96.png",
+      "cls": "RS-Jr",
+      "inj": null,
+      "fvx": 44
+     },
+     {
+      "name": "Ty Bryant",
+      "pos": "S",
+      "fv": 34,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/96.png",
+      "cls": "Sr",
+      "inj": null,
+      "fvx": 34
+     },
+     {
+      "name": "Bo Barnes",
+      "pos": "LB",
+      "fv": 33,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/96.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 33
+     },
+     {
+      "name": "Mi'Quise Humphrey-Grace",
+      "pos": "EDGE",
       "fv": 28,
       "plus": false,
       "star": null,
       "riser": null,
-      "logo": "/img/cfb/logos/26.png",
+      "logo": "/img/cfb/logos/96.png",
       "cls": "Gr",
       "inj": null,
       "fvx": 28
      },
      {
-      "name": "Eugene Brooks",
-      "pos": "OL",
-      "fv": 25,
+      "name": "Cedric \"CJ\" Works",
+      "pos": "EDGE",
+      "fv": 24,
       "plus": false,
       "star": null,
       "riser": null,
-      "logo": "/img/cfb/logos/26.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 25
-     },
-     {
-      "name": "Nico Iamaleava",
-      "pos": "QB",
-      "fv": 23,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/26.png",
-      "cls": "RS-Jr",
-      "inj": null,
-      "fvx": 23
-     },
-     {
-      "name": "Semaj Morgan",
-      "pos": "WR",
-      "fv": 23,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/26.png",
-      "cls": "Sr",
-      "inj": null,
-      "fvx": 23
-     },
-     {
-      "name": "Brian Rowe Jr.",
-      "pos": "WR",
-      "fv": 22,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/26.png",
+      "logo": "/img/cfb/logos/96.png",
       "cls": "So",
       "inj": null,
-      "fvx": 22
-     }
-    ],
-    "def": [
-     {
-      "name": "Sammy Omosigho",
-      "pos": "LB",
-      "fv": 51,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/26.png",
-      "cls": "Sr",
-      "inj": null,
-      "fvx": 51
-     },
-     {
-      "name": "Scooter Jackson",
-      "pos": "CB",
-      "fv": 43,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/26.png",
-      "cls": "Sr",
-      "inj": null,
-      "fvx": 43
-     },
-     {
-      "name": "Sahir West",
-      "pos": "EDGE",
-      "fv": 41,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/26.png",
-      "cls": "RS-So",
-      "inj": null,
-      "fvx": 41
-     },
-     {
-      "name": "Scott Taylor",
-      "pos": "EDGE",
-      "fv": 29,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/26.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 29
-     },
-     {
-      "name": "Tao Johnson",
-      "pos": "S",
-      "fv": 28,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/26.png",
-      "cls": "RS-Sr",
-      "inj": null,
-      "fvx": 28
+      "fvx": 24
      }
     ],
     "injAdj": 0,
@@ -6767,433 +6156,424 @@
     "kOut": null,
     "out": [],
     "seasonOut": [],
-    "talentAdj": 33,
+    "talentAdj": 68,
     "optOut": {
-     "share": 0.011,
-     "who": [],
+     "share": 0.02,
+     "who": [
+      {
+       "name": "Willie Rodriguez",
+       "pos": "TE",
+       "fv": 48,
+       "sit": 0.34,
+       "why": "draft",
+       "fvx": 48
+      }
+     ],
      "coach": null
     },
     "stars": {
      "off": [
       {
-       "name": "Wayne Knight",
-       "pos": "RB",
-       "fv": 28,
-       "play": 0.96,
+       "name": "Kenny Minchey",
+       "pos": "QB",
+       "fv": 21,
+       "play": 0.95,
        "st": null,
        "more": 1,
        "miss": 0,
-       "pts": 20,
-       "line": "100 yds · 2.1 rec · 1.3 TD",
-       "fvx": 28
+       "pts": 12.5,
+       "line": "175 pass yds · 1.1 pass TD",
+       "fvx": 21
       },
       {
-       "name": "Semaj Morgan",
+       "name": "Kenny Darby",
        "pos": "WR",
-       "fv": 23,
+       "fv": 48,
        "play": 0.94,
        "st": null,
-       "more": 1.01,
+       "more": 1,
        "miss": 0,
-       "pts": 11.6,
-       "line": "55 yds · 4.5 rec · 0.3 TD",
-       "fvx": 23
+       "pts": 10.7,
+       "line": "54 yds · 4.1 rec · 0.2 TD",
+       "fvx": 48
       },
       {
-       "name": "Aidan Mizell",
-       "pos": "WR",
-       "fv": 21,
-       "play": 0.79,
+       "name": "Willie Rodriguez",
+       "pos": "TE",
+       "fv": 48,
+       "play": 0.94,
        "st": null,
-       "more": 1.01,
+       "more": 1,
        "miss": 0,
-       "pts": 9.6,
-       "line": "54 yds · 2.1 rec · 0.3 TD",
-       "fvx": 21
+       "pts": 10.4,
+       "line": "41 yds · 4.2 rec · 0.4 TD",
+       "fvx": 48
       }
      ],
      "def": [
       {
-       "name": "Sammy Omosigho",
+       "name": "Grant Godfrey",
        "pos": "LB",
-       "fv": 51,
-       "pts": 12,
-       "line": "7.4 tkl · 0.9 TFL · 0.4 sk · 0.3 PD",
-       "fvx": 51
+       "fv": 20,
+       "pts": 11.2,
+       "line": "8.5 tkl · 0.4 TFL · 0.2 sk",
+       "fvx": 20
       },
       {
-       "name": "Jalen Woods",
-       "pos": "LB",
-       "fv": 22,
-       "pts": 8.9,
-       "line": "5.8 tkl · 0.5 TFL · 0.2 sk",
-       "fvx": 22
-      },
-      {
-       "name": "Ta'Shawn James",
+       "name": "Jordan Castell",
        "pos": "S",
-       "fv": 22,
-       "pts": 8.2,
-       "line": "5.4 tkl",
-       "fvx": 22
+       "fv": 23,
+       "pts": 11.1,
+       "line": "7.4 tkl · 0.2 TFL · 0.4 PD",
+       "fvx": 23
+      },
+      {
+       "name": "Ty Bryant",
+       "pos": "S",
+       "fv": 34,
+       "pts": 10,
+       "line": "7.2 tkl",
+       "fvx": 34
       }
      ]
     }
    },
    "away": {
-    "id": "2567",
-    "name": "SMU",
-    "logo": "/img/cfb/logos/2567.png",
-    "color": "#a80000",
+    "id": "213",
+    "name": "Penn State",
+    "logo": "/img/cfb/logos/213.png",
+    "color": "#061440",
     "rank": null,
-    "elo": 1642,
+    "elo": 1675,
     "rec": "7-5",
-    "talentRk": 47,
+    "talentRk": 26,
     "style": {
-     "run": 0.46,
-     "osr": 0.47,
-     "oepa": 0.2,
-     "dsr": 0.43,
-     "depa": 0.17,
-     "xpl": 1.27,
-     "havoc": 0.16
+     "run": 0.51,
+     "osr": 0.41,
+     "oepa": 0.16,
+     "dsr": 0.38,
+     "depa": 0.07,
+     "xpl": 1.32,
+     "havoc": 0.19
     },
     "off": [
      {
-      "name": "Randy Pittman Jr.",
+      "name": "Anthony Donkoh",
+      "pos": "OL",
+      "fv": 46,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/213.png",
+      "cls": "RS-Jr",
+      "inj": null,
+      "fvx": 46
+     },
+     {
+      "name": "Malachi Goodman",
+      "pos": "OL",
+      "fv": 37,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/213.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 37
+     },
+     {
+      "name": "Benjamin Brahmer",
       "pos": "TE",
       "fv": 34,
       "plus": false,
       "star": null,
       "riser": null,
-      "logo": "/img/cfb/logos/2567.png",
+      "logo": "/img/cfb/logos/213.png",
       "cls": "Sr",
       "inj": null,
       "fvx": 34
      },
      {
-      "name": "Addison Nichols",
-      "pos": "OL",
-      "fv": 31,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2567.png",
-      "cls": "RS-Sr",
-      "inj": null,
-      "fvx": 31
-     },
-     {
-      "name": "Joshua Bates",
-      "pos": "OL",
-      "fv": 29,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2567.png",
-      "cls": "RS-Jr",
-      "inj": null,
-      "fvx": 29
-     },
-     {
-      "name": "Jalen Cooper",
+      "name": "Koby Howard",
       "pos": "WR",
-      "fv": 29,
+      "fv": 33,
       "plus": false,
       "star": null,
       "riser": null,
-      "logo": "/img/cfb/logos/2567.png",
+      "logo": "/img/cfb/logos/213.png",
       "cls": "So",
       "inj": null,
-      "fvx": 29
+      "fvx": 33
      },
      {
-      "name": "PJ Williams",
-      "pos": "OL",
-      "fv": 27,
+      "name": "Zay Robinson",
+      "pos": "WR",
+      "fv": 32,
       "plus": false,
       "star": null,
       "riser": null,
-      "logo": "/img/cfb/logos/2567.png",
-      "cls": "RS-Sr",
+      "logo": "/img/cfb/logos/213.png",
+      "cls": "Fr",
       "inj": null,
-      "fvx": 27
+      "fvx": 32
      }
     ],
     "def": [
      {
-      "name": "Tyren Polley Jr.",
-      "pos": "S",
-      "fv": 34,
+      "name": "Tony Rojas",
+      "pos": "LB",
+      "fv": 50,
       "plus": false,
       "star": null,
       "riser": null,
-      "logo": "/img/cfb/logos/2567.png",
-      "cls": "So",
+      "logo": "/img/cfb/logos/213.png",
+      "cls": "RS-Jr",
       "inj": null,
-      "fvx": 34
+      "fvx": 50
      },
      {
-      "name": "Marques White",
-      "pos": "EDGE",
-      "fv": 25,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2567.png",
-      "cls": "RS-Gr",
-      "inj": null,
-      "fvx": 25
-     },
-     {
-      "name": "Sael Reyes",
-      "pos": "S",
-      "fv": 24,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2567.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 24
-     },
-     {
-      "name": "Tavion Atkinson",
-      "pos": "EDGE",
-      "fv": 22,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2567.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 22
-     },
-     {
-      "name": "Marcellus Barnes Jr.",
+      "name": "Daryus Dixson",
       "pos": "CB",
-      "fv": 22,
+      "fv": 37,
       "plus": false,
       "star": null,
       "riser": null,
-      "logo": "/img/cfb/logos/2567.png",
-      "cls": "Jr",
+      "logo": "/img/cfb/logos/213.png",
+      "cls": "So",
       "inj": null,
-      "fvx": 22
+      "fvx": 37
+     },
+     {
+      "name": "Audavion Collins",
+      "pos": "CB",
+      "fv": 32,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/213.png",
+      "cls": "RS-Sr",
+      "inj": null,
+      "fvx": 32
+     },
+     {
+      "name": "Josiah Zayas",
+      "pos": "CB",
+      "fv": 28,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/213.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 28
+     },
+     {
+      "name": "Yvan Kemajou",
+      "pos": "EDGE",
+      "fv": 26,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/213.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 26
      }
     ],
-    "injAdj": -18,
-    "injPts": -1,
+    "injAdj": 0,
+    "injPts": 0,
     "qbOut": null,
     "kOut": null,
-    "out": [
-     {
-      "name": "Kendrick Raphael",
-      "pos": "RB",
-      "fv": 25,
-      "status": "Out (season)",
-      "miss": 1,
-      "fvx": 25
-     },
-     {
-      "name": "Yannick Smith",
-      "pos": "WR",
-      "fv": 25,
-      "status": "Out (season)",
-      "miss": 1,
-      "fvx": 25
-     }
-    ],
+    "out": [],
     "seasonOut": [],
-    "talentAdj": 4,
+    "talentAdj": 51,
     "optOut": {
-     "share": 0.009,
+     "share": 0.007,
      "who": [],
      "coach": null
     },
     "stars": {
      "off": [
       {
-       "name": "Kevin Jennings",
+       "name": "Rocco Becht",
        "pos": "QB",
-       "fv": 23,
-       "play": 0.96,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 15.9,
-       "line": "216 pass yds · 1.7 pass TD",
-       "fvx": 23
-      },
-      {
-       "name": "Yamir Knight",
-       "pos": "WR",
        "fv": 20,
        "play": 0.95,
        "st": null,
-       "more": 1.05,
+       "more": 1,
        "miss": 0,
-       "pts": 13.1,
-       "line": "59 yds · 4.8 rec · 0.4 TD",
+       "pts": 17.9,
+       "line": "206 pass yds · 1.6 pass TD",
        "fvx": 20
       },
       {
-       "name": "Dramekco Green",
-       "pos": "RB",
-       "fv": null,
-       "play": 0.69,
+       "name": "Chase Sowell",
+       "pos": "WR",
+       "fv": 21,
+       "play": 0.87,
        "st": null,
-       "more": 2.56,
+       "more": 1,
        "miss": 0,
-       "pts": 8.7,
-       "line": "55 yds · 0.4 TD"
+       "pts": 14,
+       "line": "68 yds · 4.1 rec · 0.5 TD",
+       "fvx": 21
+      },
+      {
+       "name": "Benjamin Brahmer",
+       "pos": "TE",
+       "fv": 34,
+       "play": 0.93,
+       "st": null,
+       "more": 1,
+       "miss": 0,
+       "pts": 8.6,
+       "line": "30 yds · 2.8 rec · 0.5 TD",
+       "fvx": 34
       }
      ],
      "def": [
       {
-       "name": "Marques White",
-       "pos": "EDGE",
-       "fv": 25,
-       "pts": 8.4,
-       "line": "2.5 tkl · 1.1 TFL · 0.8 sk · 0.3 PD",
-       "fvx": 25
+       "name": "Tony Rojas",
+       "pos": "LB",
+       "fv": 50,
+       "pts": 14.1,
+       "line": "7.8 tkl · 1.3 TFL · 0.5 sk · 0.3 PD",
+       "fvx": 50
       },
       {
-       "name": "Alexander Kilgore",
+       "name": "Kooper Ebel",
        "pos": "LB",
        "fv": 20,
-       "pts": 7.1,
-       "line": "6.2 tkl · 0.3 TFL",
+       "pts": 9.2,
+       "line": "7.3 tkl · 0.4 TFL · 0.3 PD",
        "fvx": 20
       },
       {
-       "name": "Brandon Booker",
-       "pos": "LB",
-       "fv": 21,
-       "pts": 7,
-       "line": "5 tkl · 0.4 TFL · 0.2 sk",
-       "fvx": 21
+       "name": "Josiah Zayas",
+       "pos": "CB",
+       "fv": 28,
+       "pts": 5.6,
+       "line": "2.8 tkl · 0.4 TFL",
+       "fvx": 28
       }
      ]
     }
    },
-   "pHome": 0.55,
-   "spread": -1.5,
+   "pHome": 0.4,
+   "spread": 3.5,
    "proj": {
-    "margin": 1.6,
-    "total": 52.8,
-    "home": 27,
+    "margin": -3.6,
+    "total": 48.9,
+    "home": 23,
     "away": 26,
     "parts": {
-     "elo": 1.4,
-     "net": 0.5,
+     "elo": -2.6,
+     "net": -0.3,
      "home": 0,
      "rest": 0,
      "tz": 0,
      "dist": 0,
      "alt": 0,
      "fcs": 0,
-     "st": 0,
+     "st": 0.1,
      "p4": 0,
-     "aggr": -0.1,
-     "ret": -0.1,
-     "gc": 0.3,
+     "aggr": 0.3,
+     "ret": 0.3,
+     "gc": -0.5,
      "fcsm": 0,
-     "fpi": 1.5,
-     "mkt": -2.6,
-     "inj": 1,
-     "opt": -0.1,
+     "inj": 0,
+     "opt": -0.7,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -20,
-     "m90": 21,
-     "t10": 34,
-     "t90": 73,
-     "pRaw": 0.659
+     "m10": -23,
+     "m90": 16,
+     "t10": 30,
+     "t90": 67,
+     "pRaw": 0.399
     },
-    "over": 0.53
+    "over": 0.54
    },
    "stars": {
     "off": [
      {
-      "name": "Wayne Knight",
-      "pos": "RB",
-      "fv": 28,
-      "play": 0.96,
-      "st": null,
-      "more": 1,
-      "miss": 0,
-      "pts": 20,
-      "line": "100 yds · 2.1 rec · 1.3 TD",
-      "team": "UCLA",
-      "logo": "/img/cfb/logos/26.png",
-      "fvx": 28
-     },
-     {
-      "name": "Kevin Jennings",
+      "name": "Rocco Becht",
       "pos": "QB",
-      "fv": 23,
-      "play": 0.96,
-      "st": null,
-      "more": 1,
-      "miss": 0,
-      "pts": 15.9,
-      "line": "216 pass yds · 1.7 pass TD",
-      "team": "SMU",
-      "logo": "/img/cfb/logos/2567.png",
-      "fvx": 23
-     },
-     {
-      "name": "Yamir Knight",
-      "pos": "WR",
       "fv": 20,
       "play": 0.95,
       "st": null,
-      "more": 1.05,
+      "more": 1,
       "miss": 0,
-      "pts": 13.1,
-      "line": "59 yds · 4.8 rec · 0.4 TD",
-      "team": "SMU",
-      "logo": "/img/cfb/logos/2567.png",
+      "pts": 17.9,
+      "line": "206 pass yds · 1.6 pass TD",
+      "team": "PSU",
+      "logo": "/img/cfb/logos/213.png",
       "fvx": 20
+     },
+     {
+      "name": "Chase Sowell",
+      "pos": "WR",
+      "fv": 21,
+      "play": 0.87,
+      "st": null,
+      "more": 1,
+      "miss": 0,
+      "pts": 14,
+      "line": "68 yds · 4.1 rec · 0.5 TD",
+      "team": "PSU",
+      "logo": "/img/cfb/logos/213.png",
+      "fvx": 21
+     },
+     {
+      "name": "Kenny Minchey",
+      "pos": "QB",
+      "fv": 21,
+      "play": 0.95,
+      "st": null,
+      "more": 1,
+      "miss": 0,
+      "pts": 12.5,
+      "line": "175 pass yds · 1.1 pass TD",
+      "team": "UK",
+      "logo": "/img/cfb/logos/96.png",
+      "fvx": 21
      }
     ],
     "def": [
      {
-      "name": "Sammy Omosigho",
+      "name": "Tony Rojas",
       "pos": "LB",
-      "fv": 51,
-      "pts": 12,
-      "line": "7.4 tkl · 0.9 TFL · 0.4 sk · 0.3 PD",
-      "team": "UCLA",
-      "logo": "/img/cfb/logos/26.png",
-      "fvx": 51
+      "fv": 50,
+      "pts": 14.1,
+      "line": "7.8 tkl · 1.3 TFL · 0.5 sk · 0.3 PD",
+      "team": "PSU",
+      "logo": "/img/cfb/logos/213.png",
+      "fvx": 50
      },
      {
-      "name": "Jalen Woods",
+      "name": "Grant Godfrey",
       "pos": "LB",
-      "fv": 22,
-      "pts": 8.9,
-      "line": "5.8 tkl · 0.5 TFL · 0.2 sk",
-      "team": "UCLA",
-      "logo": "/img/cfb/logos/26.png",
-      "fvx": 22
+      "fv": 20,
+      "pts": 11.2,
+      "line": "8.5 tkl · 0.4 TFL · 0.2 sk",
+      "team": "UK",
+      "logo": "/img/cfb/logos/96.png",
+      "fvx": 20
      },
      {
-      "name": "Marques White",
-      "pos": "EDGE",
-      "fv": 25,
-      "pts": 8.4,
-      "line": "2.5 tkl · 1.1 TFL · 0.8 sk · 0.3 PD",
-      "team": "SMU",
-      "logo": "/img/cfb/logos/2567.png",
-      "fvx": 25
+      "name": "Jordan Castell",
+      "pos": "S",
+      "fv": 23,
+      "pts": 11.1,
+      "line": "7.4 tkl · 0.2 TFL · 0.4 PD",
+      "team": "UK",
+      "logo": "/img/cfb/logos/96.png",
+      "fvx": 23
      }
     ]
    },
-   "score": 1.18
+   "score": 1.23
   },
   {
    "id": "401874431",
@@ -7205,7 +6585,7 @@
    "total": 42.5,
    "market": -2.5,
    "edge": {
-    "pts": 4,
+    "pts": 4.1,
     "side": "home",
     "cover": 0.51
    },
@@ -7684,12 +7064,12 @@
    "pHome": 0.68,
    "spread": -6.5,
    "proj": {
-    "margin": 6.5,
+    "margin": 6.6,
     "total": 51.9,
     "home": 29,
     "away": 23,
     "parts": {
-     "elo": 2.2,
+     "elo": 4.8,
      "net": 0,
      "home": 0,
      "rest": 0,
@@ -7699,12 +7079,10 @@
      "fcs": 0,
      "st": -0.1,
      "p4": 0,
-     "aggr": -0.2,
-     "ret": 0.1,
-     "gc": 0.5,
+     "aggr": -0.4,
+     "ret": 0.2,
+     "gc": 1,
      "fcsm": 0,
-     "fpi": 1.1,
-     "mkt": 1.6,
      "inj": 2.8,
      "opt": -7.8,
      "hc": 6.3
@@ -7797,7 +7175,603 @@
      }
     ]
    },
-   "score": 1.05
+   "score": 1.04
+  },
+  {
+   "id": "401874396",
+   "date": "2026-12-31T19:00:00.000Z",
+   "venue": "Sun Bowl",
+   "tv": "CBS",
+   "neutral": true,
+   "line": "UCLA -6.5",
+   "total": 49.5,
+   "market": -6.5,
+   "edge": {
+    "pts": 1.5,
+    "side": "away",
+    "cover": 0.5
+   },
+   "ml": {
+    "home": "-255",
+    "away": "+191"
+   },
+   "spreadOdds": {
+    "home": "-123",
+    "away": "-121"
+   },
+   "home": {
+    "id": "26",
+    "name": "UCLA",
+    "logo": "/img/cfb/logos/26.png",
+    "color": "#2774ae",
+    "rank": 15,
+    "elo": 1621,
+    "rec": "10-3",
+    "talentRk": 35,
+    "style": {
+     "run": 0.54,
+     "osr": 0.43,
+     "oepa": 0.09,
+     "dsr": 0.36,
+     "depa": -0.11,
+     "xpl": 1.19,
+     "havoc": 0.19
+    },
+    "off": [
+     {
+      "name": "Wayne Knight",
+      "pos": "RB",
+      "fv": 28,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/26.png",
+      "cls": "Gr",
+      "inj": null,
+      "fvx": 28
+     },
+     {
+      "name": "Eugene Brooks",
+      "pos": "OL",
+      "fv": 25,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/26.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 25
+     },
+     {
+      "name": "Nico Iamaleava",
+      "pos": "QB",
+      "fv": 23,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/26.png",
+      "cls": "RS-Jr",
+      "inj": null,
+      "fvx": 23
+     },
+     {
+      "name": "Semaj Morgan",
+      "pos": "WR",
+      "fv": 23,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/26.png",
+      "cls": "Sr",
+      "inj": null,
+      "fvx": 23
+     },
+     {
+      "name": "Brian Rowe Jr.",
+      "pos": "WR",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/26.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 22
+     }
+    ],
+    "def": [
+     {
+      "name": "Sammy Omosigho",
+      "pos": "LB",
+      "fv": 51,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/26.png",
+      "cls": "Sr",
+      "inj": null,
+      "fvx": 51
+     },
+     {
+      "name": "Scooter Jackson",
+      "pos": "CB",
+      "fv": 43,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/26.png",
+      "cls": "Sr",
+      "inj": null,
+      "fvx": 43
+     },
+     {
+      "name": "Sahir West",
+      "pos": "EDGE",
+      "fv": 41,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/26.png",
+      "cls": "RS-So",
+      "inj": null,
+      "fvx": 41
+     },
+     {
+      "name": "Scott Taylor",
+      "pos": "EDGE",
+      "fv": 29,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/26.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 29
+     },
+     {
+      "name": "Tao Johnson",
+      "pos": "S",
+      "fv": 28,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/26.png",
+      "cls": "RS-Sr",
+      "inj": null,
+      "fvx": 28
+     }
+    ],
+    "injAdj": 0,
+    "injPts": 0,
+    "qbOut": null,
+    "kOut": null,
+    "out": [],
+    "seasonOut": [],
+    "talentAdj": 33,
+    "optOut": {
+     "share": 0.011,
+     "who": [],
+     "coach": null
+    },
+    "stars": {
+     "off": [
+      {
+       "name": "Wayne Knight",
+       "pos": "RB",
+       "fv": 28,
+       "play": 0.96,
+       "st": null,
+       "more": 1,
+       "miss": 0,
+       "pts": 20,
+       "line": "100 yds · 2.1 rec · 1.3 TD",
+       "fvx": 28
+      },
+      {
+       "name": "Semaj Morgan",
+       "pos": "WR",
+       "fv": 23,
+       "play": 0.94,
+       "st": null,
+       "more": 1.01,
+       "miss": 0,
+       "pts": 11.6,
+       "line": "55 yds · 4.5 rec · 0.3 TD",
+       "fvx": 23
+      },
+      {
+       "name": "Aidan Mizell",
+       "pos": "WR",
+       "fv": 21,
+       "play": 0.79,
+       "st": null,
+       "more": 1.01,
+       "miss": 0,
+       "pts": 9.6,
+       "line": "54 yds · 2.1 rec · 0.3 TD",
+       "fvx": 21
+      }
+     ],
+     "def": [
+      {
+       "name": "Sammy Omosigho",
+       "pos": "LB",
+       "fv": 51,
+       "pts": 12,
+       "line": "7.4 tkl · 0.9 TFL · 0.4 sk · 0.3 PD",
+       "fvx": 51
+      },
+      {
+       "name": "Jalen Woods",
+       "pos": "LB",
+       "fv": 22,
+       "pts": 8.9,
+       "line": "5.8 tkl · 0.5 TFL · 0.2 sk",
+       "fvx": 22
+      },
+      {
+       "name": "Ta'Shawn James",
+       "pos": "S",
+       "fv": 22,
+       "pts": 8.2,
+       "line": "5.4 tkl",
+       "fvx": 22
+      }
+     ]
+    }
+   },
+   "away": {
+    "id": "2567",
+    "name": "SMU",
+    "logo": "/img/cfb/logos/2567.png",
+    "color": "#a80000",
+    "rank": null,
+    "elo": 1642,
+    "rec": "7-5",
+    "talentRk": 47,
+    "style": {
+     "run": 0.46,
+     "osr": 0.47,
+     "oepa": 0.2,
+     "dsr": 0.43,
+     "depa": 0.17,
+     "xpl": 1.27,
+     "havoc": 0.16
+    },
+    "off": [
+     {
+      "name": "Randy Pittman Jr.",
+      "pos": "TE",
+      "fv": 34,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2567.png",
+      "cls": "Sr",
+      "inj": null,
+      "fvx": 34
+     },
+     {
+      "name": "Addison Nichols",
+      "pos": "OL",
+      "fv": 31,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2567.png",
+      "cls": "RS-Sr",
+      "inj": null,
+      "fvx": 31
+     },
+     {
+      "name": "Joshua Bates",
+      "pos": "OL",
+      "fv": 29,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2567.png",
+      "cls": "RS-Jr",
+      "inj": null,
+      "fvx": 29
+     },
+     {
+      "name": "Jalen Cooper",
+      "pos": "WR",
+      "fv": 29,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2567.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 29
+     },
+     {
+      "name": "PJ Williams",
+      "pos": "OL",
+      "fv": 27,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2567.png",
+      "cls": "RS-Sr",
+      "inj": null,
+      "fvx": 27
+     }
+    ],
+    "def": [
+     {
+      "name": "Tyren Polley Jr.",
+      "pos": "S",
+      "fv": 34,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2567.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 34
+     },
+     {
+      "name": "Marques White",
+      "pos": "EDGE",
+      "fv": 25,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2567.png",
+      "cls": "RS-Gr",
+      "inj": null,
+      "fvx": 25
+     },
+     {
+      "name": "Sael Reyes",
+      "pos": "S",
+      "fv": 24,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2567.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 24
+     },
+     {
+      "name": "Tavion Atkinson",
+      "pos": "EDGE",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2567.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 22
+     },
+     {
+      "name": "Marcellus Barnes Jr.",
+      "pos": "CB",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2567.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 22
+     }
+    ],
+    "injAdj": -18,
+    "injPts": -1,
+    "qbOut": null,
+    "kOut": null,
+    "out": [
+     {
+      "name": "Kendrick Raphael",
+      "pos": "RB",
+      "fv": 25,
+      "status": "Out (season)",
+      "miss": 1,
+      "fvx": 25
+     },
+     {
+      "name": "Yannick Smith",
+      "pos": "WR",
+      "fv": 25,
+      "status": "Out (season)",
+      "miss": 1,
+      "fvx": 25
+     }
+    ],
+    "seasonOut": [],
+    "talentAdj": 4,
+    "optOut": {
+     "share": 0.009,
+     "who": [],
+     "coach": null
+    },
+    "stars": {
+     "off": [
+      {
+       "name": "Kevin Jennings",
+       "pos": "QB",
+       "fv": 23,
+       "play": 0.96,
+       "st": null,
+       "more": 1,
+       "miss": 0,
+       "pts": 15.9,
+       "line": "216 pass yds · 1.7 pass TD",
+       "fvx": 23
+      },
+      {
+       "name": "Yamir Knight",
+       "pos": "WR",
+       "fv": 20,
+       "play": 0.95,
+       "st": null,
+       "more": 1.05,
+       "miss": 0,
+       "pts": 13.1,
+       "line": "59 yds · 4.8 rec · 0.4 TD",
+       "fvx": 20
+      },
+      {
+       "name": "Dramekco Green",
+       "pos": "RB",
+       "fv": null,
+       "play": 0.69,
+       "st": null,
+       "more": 2.56,
+       "miss": 0,
+       "pts": 8.7,
+       "line": "55 yds · 0.4 TD"
+      }
+     ],
+     "def": [
+      {
+       "name": "Marques White",
+       "pos": "EDGE",
+       "fv": 25,
+       "pts": 8.4,
+       "line": "2.5 tkl · 1.1 TFL · 0.8 sk · 0.3 PD",
+       "fvx": 25
+      },
+      {
+       "name": "Alexander Kilgore",
+       "pos": "LB",
+       "fv": 20,
+       "pts": 7.1,
+       "line": "6.2 tkl · 0.3 TFL",
+       "fvx": 20
+      },
+      {
+       "name": "Brandon Booker",
+       "pos": "LB",
+       "fv": 21,
+       "pts": 7,
+       "line": "5 tkl · 0.4 TFL · 0.2 sk",
+       "fvx": 21
+      }
+     ]
+    }
+   },
+   "pHome": 0.64,
+   "spread": -5,
+   "proj": {
+    "margin": 5,
+    "total": 52.8,
+    "home": 29,
+    "away": 24,
+    "parts": {
+     "elo": 3,
+     "net": 1.1,
+     "home": 0,
+     "rest": 0,
+     "tz": 0,
+     "dist": 0,
+     "alt": 0,
+     "fcs": 0,
+     "st": 0,
+     "p4": 0,
+     "aggr": -0.3,
+     "ret": -0.3,
+     "gc": 0.7,
+     "fcsm": 0,
+     "inj": 1,
+     "opt": -0.1,
+     "hc": 0
+    },
+    "wx": null,
+    "sim": {
+     "m10": -16,
+     "m90": 25,
+     "t10": 34,
+     "t90": 73,
+     "pRaw": 0.659
+    },
+    "over": 0.53
+   },
+   "stars": {
+    "off": [
+     {
+      "name": "Wayne Knight",
+      "pos": "RB",
+      "fv": 28,
+      "play": 0.96,
+      "st": null,
+      "more": 1,
+      "miss": 0,
+      "pts": 20,
+      "line": "100 yds · 2.1 rec · 1.3 TD",
+      "team": "UCLA",
+      "logo": "/img/cfb/logos/26.png",
+      "fvx": 28
+     },
+     {
+      "name": "Kevin Jennings",
+      "pos": "QB",
+      "fv": 23,
+      "play": 0.96,
+      "st": null,
+      "more": 1,
+      "miss": 0,
+      "pts": 15.9,
+      "line": "216 pass yds · 1.7 pass TD",
+      "team": "SMU",
+      "logo": "/img/cfb/logos/2567.png",
+      "fvx": 23
+     },
+     {
+      "name": "Yamir Knight",
+      "pos": "WR",
+      "fv": 20,
+      "play": 0.95,
+      "st": null,
+      "more": 1.05,
+      "miss": 0,
+      "pts": 13.1,
+      "line": "59 yds · 4.8 rec · 0.4 TD",
+      "team": "SMU",
+      "logo": "/img/cfb/logos/2567.png",
+      "fvx": 20
+     }
+    ],
+    "def": [
+     {
+      "name": "Sammy Omosigho",
+      "pos": "LB",
+      "fv": 51,
+      "pts": 12,
+      "line": "7.4 tkl · 0.9 TFL · 0.4 sk · 0.3 PD",
+      "team": "UCLA",
+      "logo": "/img/cfb/logos/26.png",
+      "fvx": 51
+     },
+     {
+      "name": "Jalen Woods",
+      "pos": "LB",
+      "fv": 22,
+      "pts": 8.9,
+      "line": "5.8 tkl · 0.5 TFL · 0.2 sk",
+      "team": "UCLA",
+      "logo": "/img/cfb/logos/26.png",
+      "fvx": 22
+     },
+     {
+      "name": "Marques White",
+      "pos": "EDGE",
+      "fv": 25,
+      "pts": 8.4,
+      "line": "2.5 tkl · 1.1 TFL · 0.8 sk · 0.3 PD",
+      "team": "SMU",
+      "logo": "/img/cfb/logos/2567.png",
+      "fvx": 25
+     }
+    ]
+   },
+   "score": 0.99
   },
   {
    "id": "401874395",
@@ -7809,7 +7783,7 @@
    "total": 52.5,
    "market": -7,
    "edge": {
-    "pts": 7.6,
+    "pts": 6.5,
     "side": "home",
     "cover": 0.52
    },
@@ -7976,7 +7950,7 @@
       "fvx": 31
      }
     ],
-    "talentAdj": 247,
+    "talentAdj": 248,
     "optOut": {
      "share": 0.08,
      "who": [
@@ -8299,38 +8273,36 @@
      ]
     }
    },
-   "pHome": 0.85,
-   "spread": -14.5,
+   "pHome": 0.83,
+   "spread": -13.5,
    "proj": {
-    "margin": 14.6,
+    "margin": 13.5,
     "total": 51.4,
-    "home": 33,
-    "away": 18,
+    "home": 32,
+    "away": 19,
     "parts": {
-     "elo": 4.4,
-     "net": 1.8,
+     "elo": 9.5,
+     "net": 3.9,
      "home": 0,
      "rest": 0,
      "tz": 0,
      "dist": 0,
      "alt": 0,
      "fcs": 0,
-     "st": -0.1,
+     "st": -0.2,
      "p4": 0,
-     "aggr": 0.2,
-     "ret": 0.1,
-     "gc": 1.7,
+     "aggr": 0.4,
+     "ret": 0.2,
+     "gc": 3.8,
      "fcsm": 0,
-     "fpi": 9.8,
-     "mkt": 0.8,
      "inj": 0,
      "opt": -4,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -1,
-     "m90": 38,
+     "m10": -2,
+     "m90": 37,
      "t10": 32,
      "t90": 71,
      "pRaw": 0.852
@@ -8415,7 +8387,7 @@
      }
     ]
    },
-   "score": 0.8
+   "score": 0.84
   },
   {
    "id": "401874418",
@@ -8913,38 +8885,36 @@
      ]
     }
    },
-   "pHome": 0.48,
-   "spread": 0.5,
+   "pHome": 0.52,
+   "spread": -0.5,
    "proj": {
-    "margin": -0.7,
+    "margin": 0.7,
     "total": 53.8,
     "home": 27,
     "away": 27,
     "parts": {
-     "elo": -1.5,
-     "net": -0.1,
+     "elo": -3.4,
+     "net": -0.2,
      "home": 0,
      "rest": 0,
      "tz": 0,
      "dist": 0,
      "alt": 0,
      "fcs": 0,
-     "st": 0,
-     "p4": 2.4,
-     "aggr": 0.3,
+     "st": -0.1,
+     "p4": 5.1,
+     "aggr": 0.7,
      "ret": 0.1,
-     "gc": -0.5,
+     "gc": -1,
      "fcsm": 0,
-     "fpi": -1.6,
-     "mkt": 0.9,
      "inj": -0.6,
      "opt": 0,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -21,
-     "m90": 21,
+     "m10": -19,
+     "m90": 23,
      "t10": 34,
      "t90": 74,
      "pRaw": 0.306
@@ -9031,6 +9001,620 @@
    "score": 0.54
   },
   {
+   "id": "401874419",
+   "date": "2026-12-26T20:30:00.000Z",
+   "venue": "Bank of America Stadium",
+   "tv": "ABC",
+   "neutral": true,
+   "line": null,
+   "total": null,
+   "market": null,
+   "edge": null,
+   "ml": null,
+   "spreadOdds": null,
+   "home": {
+    "id": "153",
+    "name": "North Carolina",
+    "logo": "/img/cfb/logos/153.png",
+    "color": "#7bafd4",
+    "rank": null,
+    "elo": 1542,
+    "rec": "6-6",
+    "talentRk": 32,
+    "style": {
+     "run": 0.46,
+     "osr": 0.47,
+     "oepa": 0.17,
+     "dsr": 0.44,
+     "depa": 0.08,
+     "xpl": 1.18,
+     "havoc": 0.12
+    },
+    "off": [
+     {
+      "name": "Jelani Thurman",
+      "pos": "TE",
+      "fv": 48,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/153.png",
+      "cls": "Sr",
+      "inj": "Out",
+      "fvx": 48
+     },
+     {
+      "name": "Jordan Shipp",
+      "pos": "WR",
+      "fv": 38,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/153.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 38
+     },
+     {
+      "name": "Demon June",
+      "pos": "RB",
+      "fv": 30,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/153.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 30
+     },
+     {
+      "name": "JacQawn McRoy",
+      "pos": "OL",
+      "fv": 28,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/153.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 28
+     },
+     {
+      "name": "Cristian Alvarez",
+      "pos": "OL",
+      "fv": 25,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/153.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 25
+     }
+    ],
+    "def": [
+     {
+      "name": "Xavier Lewis",
+      "pos": "DL",
+      "fv": 51,
+      "plus": false,
+      "star": null,
+      "riser": true,
+      "logo": "/img/cfb/logos/153.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 51
+     },
+     {
+      "name": "Gregory Smith III",
+      "pos": "S",
+      "fv": 47,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/153.png",
+      "cls": "RS-So",
+      "inj": null,
+      "fvx": 47
+     },
+     {
+      "name": "Calvin Thomas",
+      "pos": "EDGE",
+      "fv": 26,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/153.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 26
+     },
+     {
+      "name": "Javion Butts",
+      "pos": "S",
+      "fv": 26,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/153.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 26
+     },
+     {
+      "name": "Peyton Seelmann",
+      "pos": "LB",
+      "fv": 25,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/153.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 25
+     }
+    ],
+    "injAdj": -50,
+    "injPts": -3.2,
+    "qbOut": {
+     "name": "Billy Edwards Jr.",
+     "backup": "Travis Burgess",
+     "status": "Out",
+     "pts": -2.6
+    },
+    "kOut": null,
+    "out": [
+     {
+      "name": "Billy Edwards Jr.",
+      "pos": "QB",
+      "fv": 20,
+      "status": "Out",
+      "miss": 1,
+      "fvx": 20
+     },
+     {
+      "name": "Jelani Thurman",
+      "pos": "TE",
+      "fv": 48,
+      "status": "Out",
+      "miss": 1,
+      "fvx": 48
+     }
+    ],
+    "seasonOut": [
+     {
+      "name": "Jonathan Agumadu",
+      "pos": "LB",
+      "fv": 22,
+      "fvx": 22
+     }
+    ],
+    "talentAdj": 37,
+    "optOut": {
+     "share": 0.001,
+     "who": [],
+     "coach": null
+    },
+    "stars": {
+     "off": [
+      {
+       "name": "Jordan Shipp",
+       "pos": "WR",
+       "fv": 38,
+       "play": 0.95,
+       "st": null,
+       "more": 1.05,
+       "miss": 0,
+       "pts": 18.9,
+       "line": "91 yds · 6.6 rec · 0.5 TD",
+       "fvx": 38
+      },
+      {
+       "name": "Travis Burgess",
+       "pos": "QB",
+       "fv": null,
+       "play": 0.67,
+       "st": null,
+       "more": 1.49,
+       "miss": 0,
+       "pts": 18.9,
+       "line": "266 pass yds · 1.4 pass TD · 32 yds · 0.2 TD"
+      },
+      {
+       "name": "Benjamin Hall",
+       "pos": "RB",
+       "fv": 23,
+       "play": 0.88,
+       "st": null,
+       "more": 1.22,
+       "miss": 0,
+       "pts": 12.2,
+       "line": "70 yds · 1.5 rec · 0.6 TD",
+       "fvx": 23
+      }
+     ],
+     "def": [
+      {
+       "name": "Peyton Seelmann",
+       "pos": "LB",
+       "fv": 25,
+       "pts": 11.2,
+       "line": "8.1 tkl · 0.5 TFL · 0.4 sk · 0.4 PD",
+       "fvx": 25
+      },
+      {
+       "name": "Derek McDonald",
+       "pos": "LB",
+       "fv": 20,
+       "pts": 10.4,
+       "line": "9.3 tkl",
+       "fvx": 20
+      },
+      {
+       "name": "Xavier Lewis",
+       "pos": "DL",
+       "fv": 51,
+       "pts": 8.8,
+       "line": "4.8 tkl · 0.8 TFL · 0.6 sk",
+       "fvx": 51
+      }
+     ]
+    }
+   },
+   "away": {
+    "id": "356",
+    "name": "Illinois",
+    "logo": "/img/cfb/logos/356.png",
+    "color": "#ff5f05",
+    "rank": null,
+    "elo": 1587,
+    "rec": "6-6",
+    "talentRk": 83,
+    "style": {
+     "run": 0.45,
+     "osr": 0.45,
+     "oepa": 0.13,
+     "dsr": 0.45,
+     "depa": 0.2,
+     "xpl": 1.33,
+     "havoc": 0.14
+    },
+    "off": [
+     {
+      "name": "Collin Dixon",
+      "pos": "WR",
+      "fv": 37,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/356.png",
+      "cls": "RS-Jr",
+      "inj": null,
+      "fvx": 37
+     },
+     {
+      "name": "Champ Smith",
+      "pos": "OL",
+      "fv": 24,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/356.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 24
+     },
+     {
+      "name": "Brayden Trimble",
+      "pos": "WR",
+      "fv": 24,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/356.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 24
+     },
+     {
+      "name": "Nathan Knapik",
+      "pos": "OL",
+      "fv": 23,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/356.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 23
+     },
+     {
+      "name": "Brandon Hansen",
+      "pos": "OL",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/356.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 22
+     }
+    ],
+    "def": [
+     {
+      "name": "Joe Barna",
+      "pos": "DL",
+      "fv": 23,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/356.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 23
+     },
+     {
+      "name": "Tywan Cox",
+      "pos": "CB",
+      "fv": 23,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/356.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 23
+     },
+     {
+      "name": "Matthew Bailey",
+      "pos": "S",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/356.png",
+      "cls": "Gr",
+      "inj": null,
+      "fvx": 22
+     },
+     {
+      "name": "Demetrius John",
+      "pos": "DL",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/356.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 22
+     },
+     {
+      "name": "Tanner Heckel",
+      "pos": "CB",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/356.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 22
+     }
+    ],
+    "injAdj": -8,
+    "injPts": -0.4,
+    "qbOut": null,
+    "kOut": null,
+    "out": [
+     {
+      "name": "Hudson Clement",
+      "pos": "WR",
+      "fv": 20,
+      "status": "Out (season)",
+      "miss": 1,
+      "fvx": 20
+     }
+    ],
+    "seasonOut": [],
+    "talentAdj": -42,
+    "optOut": {
+     "share": 0.063,
+     "who": [
+      {
+       "name": "Collin Dixon",
+       "pos": "WR",
+       "fv": 37,
+       "sit": 0.43,
+       "why": "draft",
+       "fvx": 37
+      }
+     ],
+     "coach": null
+    },
+    "stars": {
+     "off": [
+      {
+       "name": "Collin Dixon",
+       "pos": "WR",
+       "fv": 37,
+       "play": 0.96,
+       "st": null,
+       "more": 1.04,
+       "miss": 0,
+       "pts": 22.5,
+       "line": "93 yds · 6.7 rec · 1.1 TD",
+       "fvx": 37
+      },
+      {
+       "name": "Katin Houser",
+       "pos": "QB",
+       "fv": 21,
+       "play": 0.59,
+       "st": null,
+       "more": 1,
+       "miss": 1,
+       "pts": 10,
+       "line": "135 pass yds · 1.1 pass TD",
+       "fvx": 21
+      },
+      {
+       "name": "Aidan Laughery",
+       "pos": "RB",
+       "fv": 20,
+       "play": 0.93,
+       "st": null,
+       "more": 1.05,
+       "miss": 0,
+       "pts": 9.6,
+       "line": "70 yds · 1.2 rec · 0.2 TD",
+       "fvx": 20
+      }
+     ],
+     "def": [
+      {
+       "name": "Matthew Bailey",
+       "pos": "S",
+       "fv": 22,
+       "pts": 9.8,
+       "line": "7.8 tkl · 0.3 TFL",
+       "fvx": 22
+      },
+      {
+       "name": "Ismael Kante",
+       "pos": "LB",
+       "fv": 20,
+       "pts": 9.3,
+       "line": "6.3 tkl · 0.5 TFL",
+       "fvx": 20
+      },
+      {
+       "name": "James Kreutz",
+       "pos": "LB",
+       "fv": 20,
+       "pts": 9.1,
+       "line": "7.3 tkl · 0.6 TFL",
+       "fvx": 20
+      }
+     ]
+    }
+   },
+   "pHome": 0.57,
+   "spread": -2.5,
+   "proj": {
+    "margin": 2.7,
+    "total": 50,
+    "home": 26,
+    "away": 24,
+    "parts": {
+     "elo": 0.3,
+     "net": 1.2,
+     "home": 0,
+     "rest": 0,
+     "tz": 0,
+     "dist": 0,
+     "alt": 0,
+     "fcs": 0,
+     "st": -0.1,
+     "p4": 0,
+     "aggr": -0.1,
+     "ret": 0,
+     "gc": 1.1,
+     "fcsm": 0,
+     "inj": -2.8,
+     "opt": 3.2,
+     "hc": 0
+    },
+    "wx": null,
+    "sim": {
+     "m10": -16,
+     "m90": 20,
+     "t10": 32,
+     "t90": 68,
+     "pRaw": 0.586
+    }
+   },
+   "stars": {
+    "off": [
+     {
+      "name": "Collin Dixon",
+      "pos": "WR",
+      "fv": 37,
+      "play": 0.96,
+      "st": null,
+      "more": 1.04,
+      "miss": 0,
+      "pts": 22.5,
+      "line": "93 yds · 6.7 rec · 1.1 TD",
+      "team": "ILL",
+      "logo": "/img/cfb/logos/356.png",
+      "fvx": 37
+     },
+     {
+      "name": "Jordan Shipp",
+      "pos": "WR",
+      "fv": 38,
+      "play": 0.95,
+      "st": null,
+      "more": 1.05,
+      "miss": 0,
+      "pts": 18.9,
+      "line": "91 yds · 6.6 rec · 0.5 TD",
+      "team": "UNC",
+      "logo": "/img/cfb/logos/153.png",
+      "fvx": 38
+     },
+     {
+      "name": "Travis Burgess",
+      "pos": "QB",
+      "fv": null,
+      "play": 0.67,
+      "st": null,
+      "more": 1.49,
+      "miss": 0,
+      "pts": 18.9,
+      "line": "266 pass yds · 1.4 pass TD · 32 yds · 0.2 TD",
+      "team": "UNC",
+      "logo": "/img/cfb/logos/153.png"
+     }
+    ],
+    "def": [
+     {
+      "name": "Peyton Seelmann",
+      "pos": "LB",
+      "fv": 25,
+      "pts": 11.2,
+      "line": "8.1 tkl · 0.5 TFL · 0.4 sk · 0.4 PD",
+      "team": "UNC",
+      "logo": "/img/cfb/logos/153.png",
+      "fvx": 25
+     },
+     {
+      "name": "Derek McDonald",
+      "pos": "LB",
+      "fv": 20,
+      "pts": 10.4,
+      "line": "9.3 tkl",
+      "team": "UNC",
+      "logo": "/img/cfb/logos/153.png",
+      "fvx": 20
+     },
+     {
+      "name": "Matthew Bailey",
+      "pos": "S",
+      "fv": 22,
+      "pts": 9.8,
+      "line": "7.8 tkl · 0.3 TFL",
+      "team": "ILL",
+      "logo": "/img/cfb/logos/356.png",
+      "fvx": 22
+     }
+    ]
+   },
+   "score": 0.39
+  },
+  {
    "id": "401874425",
    "date": "2026-12-29T22:30:00.000Z",
    "venue": "Camping World Stadium",
@@ -9040,12 +9624,12 @@
    "total": 51.5,
    "market": -2.5,
    "edge": {
-    "pts": 3.4,
+    "pts": 11.7,
     "side": "home",
-    "cover": 0.51
+    "cover": 0.53
    },
    "ml": {
-    "home": "-145",
+    "home": "-142",
     "away": "+110"
    },
    "spreadOdds": {
@@ -9557,38 +10141,36 @@
      ]
     }
    },
-   "pHome": 0.66,
-   "spread": -6,
+   "pHome": 0.84,
+   "spread": -14,
    "proj": {
-    "margin": 5.9,
+    "margin": 14.2,
     "total": 55.5,
-    "home": 31,
-    "away": 25,
+    "home": 35,
+    "away": 21,
     "parts": {
-     "elo": 1.1,
-     "net": -0.7,
+     "elo": 2.5,
+     "net": -1.5,
      "home": 0,
      "rest": 0,
      "tz": 0,
      "dist": 0,
      "alt": 0,
      "fcs": 0,
-     "st": 0.1,
+     "st": 0.2,
      "p4": 0,
-     "aggr": -0.1,
+     "aggr": -0.3,
      "ret": 0,
-     "gc": 0.4,
+     "gc": 0.8,
      "fcsm": 0,
-     "fpi": -3,
-     "mkt": -4.3,
      "inj": 2.8,
      "opt": 9.6,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -27,
-     "m90": 13,
+     "m10": -18,
+     "m90": 22,
      "t10": 38,
      "t90": 75,
      "pRaw": 0.241
@@ -9673,634 +10255,7 @@
      }
     ]
    },
-   "score": 0.52
-  },
-  {
-   "id": "401874419",
-   "date": "2026-12-26T20:30:00.000Z",
-   "venue": "Bank of America Stadium",
-   "tv": "ABC",
-   "neutral": true,
-   "line": "UNC -8.5",
-   "total": 44.5,
-   "market": -8.5,
-   "edge": {
-    "pts": 5.6,
-    "side": "away",
-    "cover": 0.52
-   },
-   "ml": {
-    "home": "-317",
-    "away": "+308"
-   },
-   "spreadOdds": {
-    "home": "-111",
-    "away": "+108"
-   },
-   "home": {
-    "id": "153",
-    "name": "North Carolina",
-    "logo": "/img/cfb/logos/153.png",
-    "color": "#7bafd4",
-    "rank": null,
-    "elo": 1542,
-    "rec": "6-6",
-    "talentRk": 32,
-    "style": {
-     "run": 0.46,
-     "osr": 0.47,
-     "oepa": 0.17,
-     "dsr": 0.44,
-     "depa": 0.08,
-     "xpl": 1.18,
-     "havoc": 0.12
-    },
-    "off": [
-     {
-      "name": "Jelani Thurman",
-      "pos": "TE",
-      "fv": 48,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/153.png",
-      "cls": "Sr",
-      "inj": "Out",
-      "fvx": 48
-     },
-     {
-      "name": "Jordan Shipp",
-      "pos": "WR",
-      "fv": 38,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/153.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 38
-     },
-     {
-      "name": "Demon June",
-      "pos": "RB",
-      "fv": 30,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/153.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 30
-     },
-     {
-      "name": "JacQawn McRoy",
-      "pos": "OL",
-      "fv": 28,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/153.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 28
-     },
-     {
-      "name": "Cristian Alvarez",
-      "pos": "OL",
-      "fv": 25,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/153.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 25
-     }
-    ],
-    "def": [
-     {
-      "name": "Xavier Lewis",
-      "pos": "DL",
-      "fv": 51,
-      "plus": false,
-      "star": null,
-      "riser": true,
-      "logo": "/img/cfb/logos/153.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 51
-     },
-     {
-      "name": "Gregory Smith III",
-      "pos": "S",
-      "fv": 47,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/153.png",
-      "cls": "RS-So",
-      "inj": null,
-      "fvx": 47
-     },
-     {
-      "name": "Calvin Thomas",
-      "pos": "EDGE",
-      "fv": 26,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/153.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 26
-     },
-     {
-      "name": "Javion Butts",
-      "pos": "S",
-      "fv": 26,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/153.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 26
-     },
-     {
-      "name": "Peyton Seelmann",
-      "pos": "LB",
-      "fv": 25,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/153.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 25
-     }
-    ],
-    "injAdj": -50,
-    "injPts": -3.2,
-    "qbOut": {
-     "name": "Billy Edwards Jr.",
-     "backup": "Travis Burgess",
-     "status": "Out",
-     "pts": -2.6
-    },
-    "kOut": null,
-    "out": [
-     {
-      "name": "Billy Edwards Jr.",
-      "pos": "QB",
-      "fv": 20,
-      "status": "Out",
-      "miss": 1,
-      "fvx": 20
-     },
-     {
-      "name": "Jelani Thurman",
-      "pos": "TE",
-      "fv": 48,
-      "status": "Out",
-      "miss": 1,
-      "fvx": 48
-     }
-    ],
-    "seasonOut": [
-     {
-      "name": "Jonathan Agumadu",
-      "pos": "LB",
-      "fv": 22,
-      "fvx": 22
-     }
-    ],
-    "talentAdj": 37,
-    "optOut": {
-     "share": 0.001,
-     "who": [],
-     "coach": null
-    },
-    "stars": {
-     "off": [
-      {
-       "name": "Jordan Shipp",
-       "pos": "WR",
-       "fv": 38,
-       "play": 0.95,
-       "st": null,
-       "more": 1.05,
-       "miss": 0,
-       "pts": 18.9,
-       "line": "91 yds · 6.6 rec · 0.5 TD",
-       "fvx": 38
-      },
-      {
-       "name": "Travis Burgess",
-       "pos": "QB",
-       "fv": null,
-       "play": 0.67,
-       "st": null,
-       "more": 1.49,
-       "miss": 0,
-       "pts": 18.9,
-       "line": "266 pass yds · 1.4 pass TD · 32 yds · 0.2 TD"
-      },
-      {
-       "name": "Benjamin Hall",
-       "pos": "RB",
-       "fv": 23,
-       "play": 0.88,
-       "st": null,
-       "more": 1.22,
-       "miss": 0,
-       "pts": 12.2,
-       "line": "70 yds · 1.5 rec · 0.6 TD",
-       "fvx": 23
-      }
-     ],
-     "def": [
-      {
-       "name": "Peyton Seelmann",
-       "pos": "LB",
-       "fv": 25,
-       "pts": 11.2,
-       "line": "8.1 tkl · 0.5 TFL · 0.4 sk · 0.4 PD",
-       "fvx": 25
-      },
-      {
-       "name": "Derek McDonald",
-       "pos": "LB",
-       "fv": 20,
-       "pts": 10.4,
-       "line": "9.3 tkl",
-       "fvx": 20
-      },
-      {
-       "name": "Xavier Lewis",
-       "pos": "DL",
-       "fv": 51,
-       "pts": 8.8,
-       "line": "4.8 tkl · 0.8 TFL · 0.6 sk",
-       "fvx": 51
-      }
-     ]
-    }
-   },
-   "away": {
-    "id": "356",
-    "name": "Illinois",
-    "logo": "/img/cfb/logos/356.png",
-    "color": "#ff5f05",
-    "rank": null,
-    "elo": 1587,
-    "rec": "6-6",
-    "talentRk": 83,
-    "style": {
-     "run": 0.45,
-     "osr": 0.45,
-     "oepa": 0.13,
-     "dsr": 0.45,
-     "depa": 0.2,
-     "xpl": 1.33,
-     "havoc": 0.14
-    },
-    "off": [
-     {
-      "name": "Collin Dixon",
-      "pos": "WR",
-      "fv": 37,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/356.png",
-      "cls": "RS-Jr",
-      "inj": null,
-      "fvx": 37
-     },
-     {
-      "name": "Champ Smith",
-      "pos": "OL",
-      "fv": 24,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/356.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 24
-     },
-     {
-      "name": "Brayden Trimble",
-      "pos": "WR",
-      "fv": 24,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/356.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 24
-     },
-     {
-      "name": "Nathan Knapik",
-      "pos": "OL",
-      "fv": 23,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/356.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 23
-     },
-     {
-      "name": "Brandon Hansen",
-      "pos": "OL",
-      "fv": 22,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/356.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 22
-     }
-    ],
-    "def": [
-     {
-      "name": "Joe Barna",
-      "pos": "DL",
-      "fv": 23,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/356.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 23
-     },
-     {
-      "name": "Tywan Cox",
-      "pos": "CB",
-      "fv": 23,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/356.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 23
-     },
-     {
-      "name": "Matthew Bailey",
-      "pos": "S",
-      "fv": 22,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/356.png",
-      "cls": "Gr",
-      "inj": null,
-      "fvx": 22
-     },
-     {
-      "name": "Demetrius John",
-      "pos": "DL",
-      "fv": 22,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/356.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 22
-     },
-     {
-      "name": "Tanner Heckel",
-      "pos": "CB",
-      "fv": 22,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/356.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 22
-     }
-    ],
-    "injAdj": -8,
-    "injPts": -0.4,
-    "qbOut": null,
-    "kOut": null,
-    "out": [
-     {
-      "name": "Hudson Clement",
-      "pos": "WR",
-      "fv": 20,
-      "status": "Out (season)",
-      "miss": 1,
-      "fvx": 20
-     }
-    ],
-    "seasonOut": [],
-    "talentAdj": -42,
-    "optOut": {
-     "share": 0.063,
-     "who": [
-      {
-       "name": "Collin Dixon",
-       "pos": "WR",
-       "fv": 37,
-       "sit": 0.43,
-       "why": "draft",
-       "fvx": 37
-      }
-     ],
-     "coach": null
-    },
-    "stars": {
-     "off": [
-      {
-       "name": "Collin Dixon",
-       "pos": "WR",
-       "fv": 37,
-       "play": 0.96,
-       "st": null,
-       "more": 1.04,
-       "miss": 0,
-       "pts": 22.5,
-       "line": "93 yds · 6.7 rec · 1.1 TD",
-       "fvx": 37
-      },
-      {
-       "name": "Katin Houser",
-       "pos": "QB",
-       "fv": 21,
-       "play": 0.59,
-       "st": null,
-       "more": 1,
-       "miss": 1,
-       "pts": 10,
-       "line": "135 pass yds · 1.1 pass TD",
-       "fvx": 21
-      },
-      {
-       "name": "Aidan Laughery",
-       "pos": "RB",
-       "fv": 20,
-       "play": 0.93,
-       "st": null,
-       "more": 1.05,
-       "miss": 0,
-       "pts": 9.6,
-       "line": "70 yds · 1.2 rec · 0.2 TD",
-       "fvx": 20
-      }
-     ],
-     "def": [
-      {
-       "name": "Matthew Bailey",
-       "pos": "S",
-       "fv": 22,
-       "pts": 9.8,
-       "line": "7.8 tkl · 0.3 TFL",
-       "fvx": 22
-      },
-      {
-       "name": "Ismael Kante",
-       "pos": "LB",
-       "fv": 20,
-       "pts": 9.3,
-       "line": "6.3 tkl · 0.5 TFL",
-       "fvx": 20
-      },
-      {
-       "name": "James Kreutz",
-       "pos": "LB",
-       "fv": 20,
-       "pts": 9.1,
-       "line": "7.3 tkl · 0.6 TFL",
-       "fvx": 20
-      }
-     ]
-    }
-   },
-   "pHome": 0.58,
-   "spread": -3,
-   "proj": {
-    "margin": 2.9,
-    "total": 50,
-    "home": 26,
-    "away": 24,
-    "parts": {
-     "elo": 0.1,
-     "net": 0.5,
-     "home": 0,
-     "rest": 0,
-     "tz": 0,
-     "dist": 0,
-     "alt": 0,
-     "fcs": 0,
-     "st": 0,
-     "p4": 0,
-     "aggr": -0.1,
-     "ret": 0,
-     "gc": 0.5,
-     "fcsm": 0,
-     "fpi": 1.5,
-     "mkt": -0.1,
-     "inj": -2.8,
-     "opt": 3.2,
-     "hc": 0
-    },
-    "wx": null,
-    "sim": {
-     "m10": -16,
-     "m90": 20,
-     "t10": 32,
-     "t90": 68,
-     "pRaw": 0.586
-    },
-    "over": 0.54
-   },
-   "stars": {
-    "off": [
-     {
-      "name": "Collin Dixon",
-      "pos": "WR",
-      "fv": 37,
-      "play": 0.96,
-      "st": null,
-      "more": 1.04,
-      "miss": 0,
-      "pts": 22.5,
-      "line": "93 yds · 6.7 rec · 1.1 TD",
-      "team": "ILL",
-      "logo": "/img/cfb/logos/356.png",
-      "fvx": 37
-     },
-     {
-      "name": "Jordan Shipp",
-      "pos": "WR",
-      "fv": 38,
-      "play": 0.95,
-      "st": null,
-      "more": 1.05,
-      "miss": 0,
-      "pts": 18.9,
-      "line": "91 yds · 6.6 rec · 0.5 TD",
-      "team": "UNC",
-      "logo": "/img/cfb/logos/153.png",
-      "fvx": 38
-     },
-     {
-      "name": "Travis Burgess",
-      "pos": "QB",
-      "fv": null,
-      "play": 0.67,
-      "st": null,
-      "more": 1.49,
-      "miss": 0,
-      "pts": 18.9,
-      "line": "266 pass yds · 1.4 pass TD · 32 yds · 0.2 TD",
-      "team": "UNC",
-      "logo": "/img/cfb/logos/153.png"
-     }
-    ],
-    "def": [
-     {
-      "name": "Peyton Seelmann",
-      "pos": "LB",
-      "fv": 25,
-      "pts": 11.2,
-      "line": "8.1 tkl · 0.5 TFL · 0.4 sk · 0.4 PD",
-      "team": "UNC",
-      "logo": "/img/cfb/logos/153.png",
-      "fvx": 25
-     },
-     {
-      "name": "Derek McDonald",
-      "pos": "LB",
-      "fv": 20,
-      "pts": 10.4,
-      "line": "9.3 tkl",
-      "team": "UNC",
-      "logo": "/img/cfb/logos/153.png",
-      "fvx": 20
-     },
-     {
-      "name": "Matthew Bailey",
-      "pos": "S",
-      "fv": 22,
-      "pts": 9.8,
-      "line": "7.8 tkl · 0.3 TFL",
-      "team": "ILL",
-      "logo": "/img/cfb/logos/356.png",
-      "fvx": 22
-     }
-    ]
-   },
-   "score": 0.38
+   "score": 0.16
   },
   {
    "id": "401874433",
@@ -10312,9 +10267,9 @@
    "total": 55.5,
    "market": 8.5,
    "edge": {
-    "pts": 2.8,
+    "pts": 5.7,
     "side": "home",
-    "cover": 0.51
+    "cover": 0.52
    },
    "ml": {
     "home": "+260",
@@ -10756,7 +10711,7 @@
        "name": "Hunter Tipton",
        "pos": "TE",
        "fv": 28,
-       "sit": 0.31,
+       "sit": 0.32,
        "why": "draft",
        "fvx": 28
       }
@@ -10830,38 +10785,36 @@
      ]
     }
    },
-   "pHome": 0.34,
-   "spread": 5.5,
+   "pHome": 0.42,
+   "spread": 3,
    "proj": {
-    "margin": -5.7,
+    "margin": -2.8,
     "total": 60.1,
-    "home": 27,
-    "away": 33,
+    "home": 29,
+    "away": 31,
     "parts": {
-     "elo": 0.2,
-     "net": 0.5,
+     "elo": 0.4,
+     "net": 1,
      "home": 0,
      "rest": 0,
      "tz": 0,
      "dist": 0,
      "alt": 0,
      "fcs": 0,
-     "st": 0.1,
+     "st": 0.2,
      "p4": 0,
-     "aggr": 0,
-     "ret": -0.3,
+     "aggr": 0.1,
+     "ret": -0.6,
      "gc": 0,
      "fcsm": 0,
-     "fpi": -1.4,
-     "mkt": -0.9,
      "inj": 7.9,
      "opt": -11.9,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -24,
-     "m90": 22,
+     "m10": -21,
+     "m90": 25,
      "t10": 38,
      "t90": 82,
      "pRaw": 0.537
@@ -10946,598 +10899,7 @@
      }
     ]
    },
-   "score": 0
-  },
-  {
-   "id": "401874424",
-   "date": "2026-12-29T19:00:00.000Z",
-   "venue": "Protective Stadium",
-   "tv": "ESPN",
-   "neutral": true,
-   "line": "SC -14.5",
-   "total": 46.5,
-   "market": -14.5,
-   "edge": {
-    "pts": 3.5,
-    "side": "home",
-    "cover": 0.51
-   },
-   "ml": {
-    "home": "-661",
-    "away": "+490"
-   },
-   "spreadOdds": {
-    "home": "-116",
-    "away": "-112"
-   },
-   "home": {
-    "id": "2579",
-    "name": "South Carolina",
-    "logo": "/img/cfb/logos/2579.png",
-    "color": "#73000a",
-    "rank": null,
-    "elo": 1606,
-    "rec": "6-6",
-    "talentRk": 19,
-    "style": {
-     "run": 0.48,
-     "osr": 0.42,
-     "oepa": 0.12,
-     "dsr": 0.42,
-     "depa": 0.14,
-     "xpl": 1.28,
-     "havoc": 0.13
-    },
-    "off": [
-     {
-      "name": "LaNorris Sellers",
-      "pos": "QB",
-      "fv": 47,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2579.png",
-      "cls": "Sr",
-      "inj": null,
-      "fvx": 47
-     },
-     {
-      "name": "Darius Gray",
-      "pos": "OL",
-      "fv": 45,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2579.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 45
-     },
-     {
-      "name": "Jacarrius Peak",
-      "pos": "OL",
-      "fv": 33,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2579.png",
-      "cls": "RS-Sr",
-      "inj": null,
-      "fvx": 33
-     },
-     {
-      "name": "Jabree Coleman",
-      "pos": "RB",
-      "fv": 31,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2579.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 31
-     },
-     {
-      "name": "Matt Fuller",
-      "pos": "RB",
-      "fv": 28,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2579.png",
-      "cls": "RS-So",
-      "inj": null,
-      "fvx": 28
-     }
-    ],
-    "def": [
-     {
-      "name": "Dylan Stewart",
-      "pos": "EDGE",
-      "fv": 58,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2579.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 58
-     },
-     {
-      "name": "Vicari Swain",
-      "pos": "CB",
-      "fv": 34,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2579.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 34
-     },
-     {
-      "name": "Anthony Addison",
-      "pos": "EDGE",
-      "fv": 31,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2579.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 31
-     },
-     {
-      "name": "Fred \"JayR\" Johnson",
-      "pos": "LB",
-      "fv": 31,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2579.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 31
-     },
-     {
-      "name": "Julian Walker",
-      "pos": "EDGE",
-      "fv": 28,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/2579.png",
-      "cls": "Fr",
-      "inj": null,
-      "fvx": 28
-     }
-    ],
-    "injAdj": -10,
-    "injPts": -0.5,
-    "qbOut": null,
-    "kOut": null,
-    "out": [
-     {
-      "name": "Mazeo Bennett Jr.",
-      "pos": "WR",
-      "fv": 26,
-      "status": "Out",
-      "miss": 1,
-      "fvx": 26
-     }
-    ],
-    "seasonOut": [],
-    "talentAdj": 77,
-    "optOut": {
-     "share": 0.002,
-     "who": [],
-     "coach": null
-    },
-    "stars": {
-     "off": [
-      {
-       "name": "LaNorris Sellers",
-       "pos": "QB",
-       "fv": 47,
-       "play": 0.93,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 20.3,
-       "line": "167 pass yds · 1.3 pass TD · 61 yds · 0.6 TD",
-       "fvx": 47
-      },
-      {
-       "name": "Jabree Coleman",
-       "pos": "RB",
-       "fv": 31,
-       "play": 0.93,
-       "st": null,
-       "more": 1.01,
-       "miss": 0,
-       "pts": 7.8,
-       "line": "41 yds · 1.5 rec · 0.4 TD",
-       "fvx": 31
-      },
-      {
-       "name": "DJ Black",
-       "pos": "WR",
-       "fv": 20,
-       "play": 0.81,
-       "st": null,
-       "more": 1.23,
-       "miss": 0,
-       "pts": 6.3,
-       "line": "34 yds · 1.9 rec · 0.2 TD",
-       "fvx": 20
-      }
-     ],
-     "def": [
-      {
-       "name": "Fred \"JayR\" Johnson",
-       "pos": "LB",
-       "fv": 31,
-       "pts": 11.4,
-       "line": "8.5 tkl · 0.7 TFL · 0.3 sk",
-       "fvx": 31
-      },
-      {
-       "name": "Justin Okoronkwo",
-       "pos": "LB",
-       "fv": 25,
-       "pts": 9.9,
-       "line": "7.8 tkl · 0.5 TFL · 0.2 sk",
-       "fvx": 25
-      },
-      {
-       "name": "Peyton Williams",
-       "pos": "S",
-       "fv": 25,
-       "pts": 8.2,
-       "line": "6.6 tkl · 0.3 TFL",
-       "fvx": 25
-      }
-     ]
-    }
-   },
-   "away": {
-    "id": "151",
-    "name": "East Carolina",
-    "logo": "/img/cfb/logos/151.png",
-    "color": "#582c83",
-    "rank": null,
-    "elo": 1500,
-    "rec": "7-5",
-    "talentRk": 99,
-    "style": {
-     "run": 0.52,
-     "osr": 0.39,
-     "oepa": 0.03,
-     "dsr": 0.38,
-     "depa": 0.02,
-     "xpl": 1.2,
-     "havoc": 0.19
-    },
-    "off": [
-     {
-      "name": "TJ Engleman Jr.",
-      "pos": "RB",
-      "fv": 30,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/151.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 30
-     },
-     {
-      "name": "Jeremiah Melvin",
-      "pos": "WR",
-      "fv": 22,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/151.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 22
-     },
-     {
-      "name": "Jason Dickerson",
-      "pos": "WR",
-      "fv": 22,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/151.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 22
-     },
-     {
-      "name": "Ashton Gray",
-      "pos": "RB",
-      "fv": 22,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/151.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 22
-     },
-     {
-      "name": "Ethan Kramer",
-      "pos": "OL",
-      "fv": 20,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/151.png",
-      "cls": "Sr",
-      "inj": null,
-      "fvx": 20
-     }
-    ],
-    "def": [
-     {
-      "name": "Angelo Ross",
-      "pos": "CB",
-      "fv": 24,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/151.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 24
-     },
-     {
-      "name": "Crews Law",
-      "pos": "LB",
-      "fv": 23,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/151.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 23
-     },
-     {
-      "name": "Jordan Miles",
-      "pos": "LB",
-      "fv": 23,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/151.png",
-      "cls": "So",
-      "inj": null,
-      "fvx": 23
-     },
-     {
-      "name": "Kevon Merrell",
-      "pos": "CB",
-      "fv": 22,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/151.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 22
-     },
-     {
-      "name": "Torin Brazell",
-      "pos": "DL",
-      "fv": 22,
-      "plus": false,
-      "star": null,
-      "riser": null,
-      "logo": "/img/cfb/logos/151.png",
-      "cls": "Jr",
-      "inj": null,
-      "fvx": 22
-     }
-    ],
-    "injAdj": 0,
-    "injPts": 0,
-    "qbOut": null,
-    "kOut": null,
-    "out": [],
-    "seasonOut": [],
-    "talentAdj": -58,
-    "optOut": {
-     "share": 0.002,
-     "who": [],
-     "coach": null
-    },
-    "stars": {
-     "off": [
-      {
-       "name": "Landon Sides",
-       "pos": "WR",
-       "fv": 20,
-       "play": 0.82,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 15.8,
-       "line": "63 yds · 5.4 rec · 0.7 TD",
-       "fvx": 20
-      },
-      {
-       "name": "Ray Ray Joseph Jr.",
-       "pos": "WR",
-       "fv": 20,
-       "play": 0.93,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 10.6,
-       "line": "44 yds · 4.6 rec · 0.3 TD",
-       "fvx": 20
-      },
-      {
-       "name": "TJ Engleman Jr.",
-       "pos": "RB",
-       "fv": 30,
-       "play": 0.89,
-       "st": null,
-       "more": 1,
-       "miss": 0,
-       "pts": 10.6,
-       "line": "69 yds · 1 rec · 0.5 TD",
-       "fvx": 30
-      }
-     ],
-     "def": [
-      {
-       "name": "DJ Johnson Jr.",
-       "pos": "LB",
-       "fv": 21,
-       "pts": 8.8,
-       "line": "6.7 tkl · 0.7 TFL",
-       "fvx": 21
-      },
-      {
-       "name": "Crews Law",
-       "pos": "LB",
-       "fv": 23,
-       "pts": 8.2,
-       "line": "6.7 tkl · 0.6 TFL",
-       "fvx": 23
-      },
-      {
-       "name": "Kamaurri McKinley",
-       "pos": "S",
-       "fv": 20,
-       "pts": 7.8,
-       "line": "5.6 tkl · 0.6 TFL",
-       "fvx": 20
-      }
-     ]
-    }
-   },
-   "pHome": 0.9,
-   "spread": -18,
-   "proj": {
-    "margin": 18,
-    "total": 49.9,
-    "home": 34,
-    "away": 16,
-    "parts": {
-     "elo": 2.8,
-     "net": 0.7,
-     "home": 0,
-     "rest": 0,
-     "tz": 0,
-     "dist": 0,
-     "alt": 0,
-     "fcs": 0,
-     "st": 0,
-     "p4": 2.4,
-     "aggr": 0.1,
-     "ret": 0.2,
-     "gc": 1.7,
-     "fcsm": 0,
-     "fpi": 9,
-     "mkt": 1.6,
-     "inj": -0.5,
-     "opt": 0,
-     "hc": 0
-    },
-    "wx": null,
-    "sim": {
-     "m10": -1,
-     "m90": 37,
-     "t10": 32,
-     "t90": 68,
-     "pRaw": 0.727
-    },
-    "over": 0.53
-   },
-   "stars": {
-    "off": [
-     {
-      "name": "LaNorris Sellers",
-      "pos": "QB",
-      "fv": 47,
-      "play": 0.93,
-      "st": null,
-      "more": 1,
-      "miss": 0,
-      "pts": 20.3,
-      "line": "167 pass yds · 1.3 pass TD · 61 yds · 0.6 TD",
-      "team": "SC",
-      "logo": "/img/cfb/logos/2579.png",
-      "fvx": 47
-     },
-     {
-      "name": "Landon Sides",
-      "pos": "WR",
-      "fv": 20,
-      "play": 0.82,
-      "st": null,
-      "more": 1,
-      "miss": 0,
-      "pts": 15.8,
-      "line": "63 yds · 5.4 rec · 0.7 TD",
-      "team": "ECU",
-      "logo": "/img/cfb/logos/151.png",
-      "fvx": 20
-     },
-     {
-      "name": "Ray Ray Joseph Jr.",
-      "pos": "WR",
-      "fv": 20,
-      "play": 0.93,
-      "st": null,
-      "more": 1,
-      "miss": 0,
-      "pts": 10.6,
-      "line": "44 yds · 4.6 rec · 0.3 TD",
-      "team": "ECU",
-      "logo": "/img/cfb/logos/151.png",
-      "fvx": 20
-     }
-    ],
-    "def": [
-     {
-      "name": "Fred \"JayR\" Johnson",
-      "pos": "LB",
-      "fv": 31,
-      "pts": 11.4,
-      "line": "8.5 tkl · 0.7 TFL · 0.3 sk",
-      "team": "SC",
-      "logo": "/img/cfb/logos/2579.png",
-      "fvx": 31
-     },
-     {
-      "name": "Justin Okoronkwo",
-      "pos": "LB",
-      "fv": 25,
-      "pts": 9.9,
-      "line": "7.8 tkl · 0.5 TFL · 0.2 sk",
-      "team": "SC",
-      "logo": "/img/cfb/logos/2579.png",
-      "fvx": 25
-     },
-     {
-      "name": "DJ Johnson Jr.",
-      "pos": "LB",
-      "fv": 21,
-      "pts": 8.8,
-      "line": "6.7 tkl · 0.7 TFL",
-      "team": "ECU",
-      "logo": "/img/cfb/logos/151.png",
-      "fvx": 21
-     }
-    ]
-   },
-   "score": -0.37
+   "score": 0.15
   },
   {
    "id": "401923399",
@@ -11549,9 +10911,9 @@
    "total": 44.5,
    "market": -10,
    "edge": {
-    "pts": 0.6,
+    "pts": 4.5,
     "side": "away",
-    "cover": 0.5
+    "cover": 0.51
    },
    "ml": {
     "home": "-395",
@@ -12011,16 +11373,16 @@
      ]
     }
    },
-   "pHome": 0.75,
-   "spread": -9.5,
+   "pHome": 0.65,
+   "spread": -5.5,
    "proj": {
-    "margin": 9.4,
+    "margin": 5.5,
     "total": 46.9,
-    "home": 28,
-    "away": 19,
+    "home": 26,
+    "away": 21,
     "parts": {
-     "elo": 1.2,
-     "net": 0.6,
+     "elo": 2.6,
+     "net": 1.3,
      "home": 0,
      "rest": 0,
      "tz": 0,
@@ -12029,20 +11391,18 @@
      "fcs": 0,
      "st": 0,
      "p4": 0,
-     "aggr": 0.1,
-     "ret": 0,
-     "gc": 1,
+     "aggr": 0.3,
+     "ret": 0.1,
+     "gc": 2.2,
      "fcsm": 0,
-     "fpi": 6,
-     "mkt": 1.4,
      "inj": 0,
      "opt": -1,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -9,
-     "m90": 30,
+     "m10": -13,
+     "m90": 26,
      "t10": 29,
      "t90": 66,
      "pRaw": 0.759
@@ -12127,7 +11487,596 @@
      }
     ]
    },
-   "score": -0.52
+   "score": -0.32
+  },
+  {
+   "id": "401874424",
+   "date": "2026-12-29T19:00:00.000Z",
+   "venue": "Protective Stadium",
+   "tv": "ESPN",
+   "neutral": true,
+   "line": "SC -14.5",
+   "total": 46.5,
+   "market": -14.5,
+   "edge": {
+    "pts": 2.3,
+    "side": "home",
+    "cover": 0.51
+   },
+   "ml": {
+    "home": "-635",
+    "away": "+490"
+   },
+   "spreadOdds": {
+    "home": "-116",
+    "away": "-112"
+   },
+   "home": {
+    "id": "2579",
+    "name": "South Carolina",
+    "logo": "/img/cfb/logos/2579.png",
+    "color": "#73000a",
+    "rank": null,
+    "elo": 1606,
+    "rec": "6-6",
+    "talentRk": 19,
+    "style": {
+     "run": 0.48,
+     "osr": 0.42,
+     "oepa": 0.12,
+     "dsr": 0.42,
+     "depa": 0.14,
+     "xpl": 1.28,
+     "havoc": 0.13
+    },
+    "off": [
+     {
+      "name": "LaNorris Sellers",
+      "pos": "QB",
+      "fv": 47,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2579.png",
+      "cls": "Sr",
+      "inj": null,
+      "fvx": 47
+     },
+     {
+      "name": "Darius Gray",
+      "pos": "OL",
+      "fv": 45,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2579.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 45
+     },
+     {
+      "name": "Jacarrius Peak",
+      "pos": "OL",
+      "fv": 33,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2579.png",
+      "cls": "RS-Sr",
+      "inj": null,
+      "fvx": 33
+     },
+     {
+      "name": "Jabree Coleman",
+      "pos": "RB",
+      "fv": 31,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2579.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 31
+     },
+     {
+      "name": "Matt Fuller",
+      "pos": "RB",
+      "fv": 28,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2579.png",
+      "cls": "RS-So",
+      "inj": null,
+      "fvx": 28
+     }
+    ],
+    "def": [
+     {
+      "name": "Dylan Stewart",
+      "pos": "EDGE",
+      "fv": 58,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2579.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 58
+     },
+     {
+      "name": "Vicari Swain",
+      "pos": "CB",
+      "fv": 34,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2579.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 34
+     },
+     {
+      "name": "Anthony Addison",
+      "pos": "EDGE",
+      "fv": 31,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2579.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 31
+     },
+     {
+      "name": "Fred \"JayR\" Johnson",
+      "pos": "LB",
+      "fv": 31,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2579.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 31
+     },
+     {
+      "name": "Julian Walker",
+      "pos": "EDGE",
+      "fv": 28,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/2579.png",
+      "cls": "Fr",
+      "inj": null,
+      "fvx": 28
+     }
+    ],
+    "injAdj": -10,
+    "injPts": -0.5,
+    "qbOut": null,
+    "kOut": null,
+    "out": [
+     {
+      "name": "Mazeo Bennett Jr.",
+      "pos": "WR",
+      "fv": 26,
+      "status": "Out",
+      "miss": 1,
+      "fvx": 26
+     }
+    ],
+    "seasonOut": [],
+    "talentAdj": 77,
+    "optOut": {
+     "share": 0.002,
+     "who": [],
+     "coach": null
+    },
+    "stars": {
+     "off": [
+      {
+       "name": "LaNorris Sellers",
+       "pos": "QB",
+       "fv": 47,
+       "play": 0.93,
+       "st": null,
+       "more": 1,
+       "miss": 0,
+       "pts": 20.3,
+       "line": "167 pass yds · 1.3 pass TD · 61 yds · 0.6 TD",
+       "fvx": 47
+      },
+      {
+       "name": "Jabree Coleman",
+       "pos": "RB",
+       "fv": 31,
+       "play": 0.93,
+       "st": null,
+       "more": 1.01,
+       "miss": 0,
+       "pts": 7.8,
+       "line": "41 yds · 1.5 rec · 0.4 TD",
+       "fvx": 31
+      },
+      {
+       "name": "DJ Black",
+       "pos": "WR",
+       "fv": 20,
+       "play": 0.81,
+       "st": null,
+       "more": 1.23,
+       "miss": 0,
+       "pts": 6.3,
+       "line": "34 yds · 1.9 rec · 0.2 TD",
+       "fvx": 20
+      }
+     ],
+     "def": [
+      {
+       "name": "Fred \"JayR\" Johnson",
+       "pos": "LB",
+       "fv": 31,
+       "pts": 11.4,
+       "line": "8.5 tkl · 0.7 TFL · 0.3 sk",
+       "fvx": 31
+      },
+      {
+       "name": "Justin Okoronkwo",
+       "pos": "LB",
+       "fv": 25,
+       "pts": 9.9,
+       "line": "7.8 tkl · 0.5 TFL · 0.2 sk",
+       "fvx": 25
+      },
+      {
+       "name": "Peyton Williams",
+       "pos": "S",
+       "fv": 25,
+       "pts": 8.2,
+       "line": "6.6 tkl · 0.3 TFL",
+       "fvx": 25
+      }
+     ]
+    }
+   },
+   "away": {
+    "id": "151",
+    "name": "East Carolina",
+    "logo": "/img/cfb/logos/151.png",
+    "color": "#582c83",
+    "rank": null,
+    "elo": 1500,
+    "rec": "7-5",
+    "talentRk": 99,
+    "style": {
+     "run": 0.52,
+     "osr": 0.39,
+     "oepa": 0.03,
+     "dsr": 0.38,
+     "depa": 0.02,
+     "xpl": 1.2,
+     "havoc": 0.19
+    },
+    "off": [
+     {
+      "name": "TJ Engleman Jr.",
+      "pos": "RB",
+      "fv": 30,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/151.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 30
+     },
+     {
+      "name": "Jeremiah Melvin",
+      "pos": "WR",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/151.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 22
+     },
+     {
+      "name": "Jason Dickerson",
+      "pos": "WR",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/151.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 22
+     },
+     {
+      "name": "Ashton Gray",
+      "pos": "RB",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/151.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 22
+     },
+     {
+      "name": "Ethan Kramer",
+      "pos": "OL",
+      "fv": 20,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/151.png",
+      "cls": "Sr",
+      "inj": null,
+      "fvx": 20
+     }
+    ],
+    "def": [
+     {
+      "name": "Angelo Ross",
+      "pos": "CB",
+      "fv": 24,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/151.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 24
+     },
+     {
+      "name": "Crews Law",
+      "pos": "LB",
+      "fv": 23,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/151.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 23
+     },
+     {
+      "name": "Jordan Miles",
+      "pos": "LB",
+      "fv": 23,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/151.png",
+      "cls": "So",
+      "inj": null,
+      "fvx": 23
+     },
+     {
+      "name": "Kevon Merrell",
+      "pos": "CB",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/151.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 22
+     },
+     {
+      "name": "Torin Brazell",
+      "pos": "DL",
+      "fv": 22,
+      "plus": false,
+      "star": null,
+      "riser": null,
+      "logo": "/img/cfb/logos/151.png",
+      "cls": "Jr",
+      "inj": null,
+      "fvx": 22
+     }
+    ],
+    "injAdj": 0,
+    "injPts": 0,
+    "qbOut": null,
+    "kOut": null,
+    "out": [],
+    "seasonOut": [],
+    "talentAdj": -58,
+    "optOut": {
+     "share": 0.002,
+     "who": [],
+     "coach": null
+    },
+    "stars": {
+     "off": [
+      {
+       "name": "Landon Sides",
+       "pos": "WR",
+       "fv": 20,
+       "play": 0.82,
+       "st": null,
+       "more": 1,
+       "miss": 0,
+       "pts": 15.8,
+       "line": "63 yds · 5.4 rec · 0.7 TD",
+       "fvx": 20
+      },
+      {
+       "name": "Ray Ray Joseph Jr.",
+       "pos": "WR",
+       "fv": 20,
+       "play": 0.93,
+       "st": null,
+       "more": 1,
+       "miss": 0,
+       "pts": 10.6,
+       "line": "44 yds · 4.6 rec · 0.3 TD",
+       "fvx": 20
+      },
+      {
+       "name": "TJ Engleman Jr.",
+       "pos": "RB",
+       "fv": 30,
+       "play": 0.89,
+       "st": null,
+       "more": 1,
+       "miss": 0,
+       "pts": 10.6,
+       "line": "69 yds · 1 rec · 0.5 TD",
+       "fvx": 30
+      }
+     ],
+     "def": [
+      {
+       "name": "DJ Johnson Jr.",
+       "pos": "LB",
+       "fv": 21,
+       "pts": 8.8,
+       "line": "6.7 tkl · 0.7 TFL",
+       "fvx": 21
+      },
+      {
+       "name": "Crews Law",
+       "pos": "LB",
+       "fv": 23,
+       "pts": 8.2,
+       "line": "6.7 tkl · 0.6 TFL",
+       "fvx": 23
+      },
+      {
+       "name": "Kamaurri McKinley",
+       "pos": "S",
+       "fv": 20,
+       "pts": 7.8,
+       "line": "5.6 tkl · 0.6 TFL",
+       "fvx": 20
+      }
+     ]
+    }
+   },
+   "pHome": 0.88,
+   "spread": -17,
+   "proj": {
+    "margin": 16.8,
+    "total": 49.9,
+    "home": 33,
+    "away": 17,
+    "parts": {
+     "elo": 6.2,
+     "net": 1.5,
+     "home": 0,
+     "rest": 0,
+     "tz": 0,
+     "dist": 0,
+     "alt": 0,
+     "fcs": 0,
+     "st": 0.1,
+     "p4": 5.1,
+     "aggr": 0.3,
+     "ret": 0.4,
+     "gc": 3.8,
+     "fcsm": 0,
+     "inj": -0.5,
+     "opt": 0,
+     "hc": 0
+    },
+    "wx": null,
+    "sim": {
+     "m10": -2,
+     "m90": 36,
+     "t10": 32,
+     "t90": 68,
+     "pRaw": 0.727
+    },
+    "over": 0.53
+   },
+   "stars": {
+    "off": [
+     {
+      "name": "LaNorris Sellers",
+      "pos": "QB",
+      "fv": 47,
+      "play": 0.93,
+      "st": null,
+      "more": 1,
+      "miss": 0,
+      "pts": 20.3,
+      "line": "167 pass yds · 1.3 pass TD · 61 yds · 0.6 TD",
+      "team": "SC",
+      "logo": "/img/cfb/logos/2579.png",
+      "fvx": 47
+     },
+     {
+      "name": "Landon Sides",
+      "pos": "WR",
+      "fv": 20,
+      "play": 0.82,
+      "st": null,
+      "more": 1,
+      "miss": 0,
+      "pts": 15.8,
+      "line": "63 yds · 5.4 rec · 0.7 TD",
+      "team": "ECU",
+      "logo": "/img/cfb/logos/151.png",
+      "fvx": 20
+     },
+     {
+      "name": "Ray Ray Joseph Jr.",
+      "pos": "WR",
+      "fv": 20,
+      "play": 0.93,
+      "st": null,
+      "more": 1,
+      "miss": 0,
+      "pts": 10.6,
+      "line": "44 yds · 4.6 rec · 0.3 TD",
+      "team": "ECU",
+      "logo": "/img/cfb/logos/151.png",
+      "fvx": 20
+     }
+    ],
+    "def": [
+     {
+      "name": "Fred \"JayR\" Johnson",
+      "pos": "LB",
+      "fv": 31,
+      "pts": 11.4,
+      "line": "8.5 tkl · 0.7 TFL · 0.3 sk",
+      "team": "SC",
+      "logo": "/img/cfb/logos/2579.png",
+      "fvx": 31
+     },
+     {
+      "name": "Justin Okoronkwo",
+      "pos": "LB",
+      "fv": 25,
+      "pts": 9.9,
+      "line": "7.8 tkl · 0.5 TFL · 0.2 sk",
+      "team": "SC",
+      "logo": "/img/cfb/logos/2579.png",
+      "fvx": 25
+     },
+     {
+      "name": "DJ Johnson Jr.",
+      "pos": "LB",
+      "fv": 21,
+      "pts": 8.8,
+      "line": "6.7 tkl · 0.7 TFL",
+      "team": "ECU",
+      "logo": "/img/cfb/logos/151.png",
+      "fvx": 21
+     }
+    ]
+   },
+   "score": -0.34
   },
   {
    "id": "401874422",
@@ -12139,7 +12088,7 @@
    "total": 41.5,
    "market": -3.5,
    "edge": {
-    "pts": 3.6,
+    "pts": 2.2,
     "side": "home",
     "cover": 0.51
    },
@@ -12602,16 +12551,16 @@
      ]
     }
    },
-   "pHome": 0.69,
-   "spread": -7,
+   "pHome": 0.66,
+   "spread": -5.5,
    "proj": {
-    "margin": 7.1,
+    "margin": 5.7,
     "total": 46.2,
-    "home": 27,
+    "home": 26,
     "away": 20,
     "parts": {
-     "elo": -1.4,
-     "net": 0.3,
+     "elo": -3,
+     "net": 0.7,
      "home": 0,
      "rest": 0,
      "tz": 0,
@@ -12620,20 +12569,18 @@
      "fcs": 0,
      "st": -0.1,
      "p4": 0,
-     "aggr": 0.2,
-     "ret": 0,
+     "aggr": 0.4,
+     "ret": 0.1,
      "gc": 0.1,
      "fcsm": 0,
-     "fpi": 1.6,
-     "mkt": -1.1,
      "inj": 0,
      "opt": 7.5,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -20,
-     "m90": 19,
+     "m10": -22,
+     "m90": 17,
      "t10": 28,
      "t90": 66,
      "pRaw": 0.685
@@ -12718,7 +12665,7 @@
      }
     ]
    },
-   "score": -0.62
+   "score": -0.55
   },
   {
    "id": "401874423",
@@ -12730,9 +12677,9 @@
    "total": 45.5,
    "market": -1.5,
    "edge": {
-    "pts": 2.1,
+    "pts": 0.6,
     "side": "home",
-    "cover": 0.51
+    "cover": 0.5
    },
    "ml": {
     "home": "-119",
@@ -13200,16 +13147,16 @@
      ]
     }
    },
-   "pHome": 0.6,
-   "spread": -3.5,
+   "pHome": 0.56,
+   "spread": -2,
    "proj": {
-    "margin": 3.6,
+    "margin": 2.1,
     "total": 51,
     "home": 27,
     "away": 24,
     "parts": {
-     "elo": -0.8,
-     "net": -0.1,
+     "elo": -1.7,
+     "net": -0.3,
      "home": 0,
      "rest": 0,
      "tz": 0,
@@ -13217,21 +13164,19 @@
      "alt": 0,
      "fcs": 0,
      "st": -0.1,
-     "p4": 2.4,
+     "p4": 5.1,
      "aggr": 0,
-     "ret": 0.1,
-     "gc": 1.1,
+     "ret": 0.2,
+     "gc": 2.5,
      "fcsm": 0,
-     "fpi": 2.2,
-     "mkt": 2.4,
      "inj": 0,
      "opt": -3.6,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -11,
-     "m90": 27,
+     "m10": -13,
+     "m90": 25,
      "t10": 32,
      "t90": 70,
      "pRaw": 0.43
@@ -13316,7 +13261,7 @@
      }
     ]
    },
-   "score": -0.65
+   "score": -0.57
   },
   {
    "id": "401874420",
@@ -13328,17 +13273,17 @@
    "total": 43.5,
    "market": 6.5,
    "edge": {
-    "pts": 0.7,
+    "pts": 3.3,
     "side": "home",
-    "cover": 0.5
+    "cover": 0.51
    },
    "ml": {
     "home": "+191",
     "away": "-243"
    },
    "spreadOdds": {
-    "home": "-107",
-    "away": "-119"
+    "home": "-105",
+    "away": "-121"
    },
    "home": {
     "id": "2117",
@@ -13791,38 +13736,36 @@
      ]
     }
    },
-   "pHome": 0.34,
-   "spread": 6,
+   "pHome": 0.41,
+   "spread": 3,
    "proj": {
-    "margin": -5.8,
+    "margin": -3.2,
     "total": 46.9,
-    "home": 21,
-    "away": 26,
+    "home": 22,
+    "away": 25,
     "parts": {
-     "elo": -0.1,
-     "net": 0.5,
+     "elo": -0.3,
+     "net": 1.1,
      "home": 0,
      "rest": 0,
      "tz": 0,
      "dist": 0,
      "alt": 0,
      "fcs": 0,
-     "st": -0.1,
+     "st": -0.2,
      "p4": 0,
-     "aggr": 0.2,
-     "ret": 0,
-     "gc": -0.1,
+     "aggr": 0.4,
+     "ret": -0.1,
+     "gc": -0.3,
      "fcsm": 0,
-     "fpi": 1,
-     "mkt": -3.2,
      "inj": 0,
      "opt": -3.9,
      "hc": 0
     },
     "wx": null,
     "sim": {
-     "m10": -20,
-     "m90": 17,
+     "m10": -17,
+     "m90": 20,
      "t10": 28,
      "t90": 66,
      "pRaw": 0.523
@@ -13907,7 +13850,7 @@
      }
     ]
    },
-   "score": -1.59
+   "score": -1.45
   }
  ]
 }
