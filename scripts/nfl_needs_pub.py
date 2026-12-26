@@ -10,8 +10,8 @@ and its final mock, The Big Board (a grade a room) and ProFootballMania (three n
 
 In the file, per team and room on 0-1: `use` = the mean of DraftTek and the goals list, the number that was tested held out
 (scripts/research/ext_needs_dec26, 2020-25: +.105 a pick on WalterFootball's list, t 11.2, 6 of 6 drafts); `by` = each source's own.
-The mocks weigh `use` from March on only: last April's list said nothing about the next draft (t -.70), and no December list is on file
-to test. The log keeps every change so a winter weight can be tested later (retest nfl_mock_pub_needs_winter). `mock` = the
+The mocks weigh `use` in full from three weeks out and at half before March on Noah's call (Dec 26 2026): last April's list said nothing
+about the next draft (t -.70), and no December list is on file to test. The log keeps every change so a winter weight can be tested later (retest nfl_mock_pub_needs_winter). `mock` = the
 final mock's team for each player, read on the last three days before the draft (t 5.3, 6 of 6).
 """
 import datetime, html, json, os, re, subprocess, sys, time

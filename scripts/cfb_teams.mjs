@@ -1250,11 +1250,12 @@ const INVEST = (() => { try { return JSON.parse(fs.readFileSync(new URL('../data
 // draft goals), on top of the room's own need, in log-pick units at days to the draft (Dec 26 2026, scripts/research/ext_needs_dec26,
 // prereg.md first): the published need put on the 544 picks of rounds 1-3 of 2020-25 gained .105 a pick held out (t 11.2, 6 of 6 drafts,
 // fitted 1.33 beside the live terms; round 1 alone t 4.5), and the replayed mock put 4.3 of the round 1 players on their real team, 3.2
-// before. The lists tested are April's. One a year old said nothing (t -.70) and no December list is on file, so the weight
-// climbs from 0 in mid March to its size three weeks out (retest nfl_mock_pub_needs_winter). A room the team has drafted for
+// before. The lists tested are April's. One a year old said nothing (t -.70) and no December list is on file, so the
+// winter weight has no held-out test: it is in at half on Noah's call (Dec 26 2026) and climbs to its size from 45 to 21 days out (retest
+// nfl_mock_pub_needs_winter decides it). A room the team has drafted for
 // drops out. PUB_MOCK: the team WalterFootball's final mock gives a player, in the last days before the draft (t 5.3, 6 of 6;
 // t 4.0 beside the needs). Predictive in full, blend at half, conviction none: it is the league's read of a room, not ours
-const PUB_K = [[21, 1.2], [45, 0]], PUB_W = (asof, year) => byDays(PUB_K)(asof, year), PUB_MOCK = 1.2;
+const PUB_K = [[21, 1.2], [45, 0.6]], PUB_W = (asof, year) => byDays(PUB_K)(asof, year), PUB_MOCK = 1.2;
 const PUB = (() => { try { return JSON.parse(fs.readFileSync(new URL('../data/nfl_needs_pub.json', import.meta.url))); } catch { return null; } })();
 const PUB_SITE = { dt: 'DraftTek', wf: 'WalterFootball', tbb: 'The Big Board', pfm: 'ProFootballMania' };
 // each site's three biggest needs for a team, for the pick's Others line (a tie at third shows up to five, else it is left out)

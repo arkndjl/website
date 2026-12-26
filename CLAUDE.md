@@ -787,7 +787,7 @@
   every run in the last ten days; `--test` in the build gate) -> `data/nfl_needs_pub.json` and a dated log (`scripts/data/snaps/needs/`): DraftTek, WalterFootball's
   draft goals and final mock (April), The Big Board, ProFootballMania. Only sites whose robots.txt and terms are open to us: Tankathon bars AI readers, and ESPN, PFF, NFL.com, Yahoo,
   USA Today, Bleacher Report and Draft Labs are closed too. `use` (DraftTek + the goals) is a term past our own need, `PUB_K` in cfb_teams.mjs: t 11.2, 6 of 6, weight
-  1.2 from 21 days out, 0 before 45 (a year-old list read t -.70 and no December list is on file; retest `nfl_mock_pub_needs_winter`); `PUB_MOCK` 1.2 for the team
+  1.2 from 21 days out, .6 before 45 on Noah's call (Dec 26; a year-old list read t -.70 and no December list is on file, so the winter weight has no held-out test; retest `nfl_mock_pub_needs_winter`); `PUB_MOCK` 1.2 for the team
   WalterFootball's final mock names, last three days (t 5.3). Pred full, blend half, conviction none. The pick's Others line shows each site's top needs all year.
   Two reader bugs fixed in `fetchNflNeeds` with `deals` in data/nfl_invest.json: a pick who was cut keeps no draft slot value (t 2.96), and a man on a new club's deal is paid that deal,
   never his old club's cash. Failed: need x reach, expiring rookie deals (`nfl_mock_need_ideas_dec26`), the same term in the NBA (t .79, `nba_mock_named_club`).
