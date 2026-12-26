@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-26T19:45:10Z",
+ "asof": "2026-12-26T20:20:46Z",
  "recenter": {
   "week": 1.26
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-26",
-  "ageH": -4.2,
+  "ageH": -3.7,
   "stale": false
  },
  "picks": [],
@@ -291,6 +291,22 @@
    "why": "no edge at -131",
    "m": 6.5,
    "tm": 50.6
+  },
+  {
+   "id": "401874426",
+   "sport": "cfb",
+   "kick": "2026-12-30T02:00:00.000Z",
+   "home": "Oregon",
+   "away": "Houston",
+   "mk": "total",
+   "side": "under",
+   "line": 59.5,
+   "price": -116.0,
+   "edge": 5.8,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 8.6,
+   "tm": 53.7
   },
   {
    "id": "401874423",
@@ -413,7 +429,7 @@
    "mk": "total",
    "side": "under",
    "line": 59.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.2,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -469,22 +485,6 @@
    "tm": 50.1
   },
   {
-   "id": "401874426",
-   "sport": "cfb",
-   "kick": "2026-12-30T02:00:00.000Z",
-   "home": "Oregon",
-   "away": "Houston",
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": -105.0,
-   "edge": 5.1,
-   "x": null,
-   "why": "spread market off",
-   "m": 8.6,
-   "tm": 53.7
-  },
-  {
    "id": "401874428",
    "sport": "cfb",
    "kick": "2026-12-30T20:00:00.000Z",
@@ -515,6 +515,22 @@
    "why": "spread market off",
    "m": 1.6,
    "tm": 51.5
+  },
+  {
+   "id": "401874419",
+   "sport": "cfb",
+   "kick": "2026-12-26T20:30:00.000Z",
+   "home": "North Carolina",
+   "away": "Illinois",
+   "mk": "spread",
+   "side": "away",
+   "line": 9.5,
+   "price": -114.0,
+   "edge": 4.7,
+   "x": null,
+   "why": "spread market off",
+   "m": 4.8,
+   "tm": 48.7
   },
   {
    "id": "401874429",
@@ -549,22 +565,6 @@
    "tm": 48.6
   },
   {
-   "id": "401874419",
-   "sport": "cfb",
-   "kick": "2026-12-26T20:30:00.000Z",
-   "home": "North Carolina",
-   "away": "Illinois",
-   "mk": "spread",
-   "side": "away",
-   "line": 8.5,
-   "price": -114.0,
-   "edge": 3.7,
-   "x": null,
-   "why": "spread market off",
-   "m": 4.8,
-   "tm": 48.7
-  },
-  {
    "id": "401874422",
    "sport": "cfb",
    "kick": "2026-12-27T00:30:00.000Z",
@@ -573,7 +573,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -119.0,
+   "price": -103.0,
    "edge": 3.6,
    "x": null,
    "why": "spread market off",
@@ -634,7 +634,7 @@
    "mk": "total",
    "side": "under",
    "line": 59.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -691,16 +691,16 @@
    "state": "under"
   },
   "401874426": {
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": -105.0,
-   "edge": 5.1,
+   "mk": "total",
+   "side": "under",
+   "line": 59.5,
+   "price": -116.0,
+   "edge": 5.8,
    "ev": null,
    "units": 0.0,
    "home": "Oregon",
    "away": "Houston",
-   "state": "off"
+   "state": "under"
   },
   "401874427": {
    "mk": "spread",
@@ -813,9 +813,9 @@
   "401874419": {
    "mk": "spread",
    "side": "away",
-   "line": 8.5,
+   "line": 9.5,
    "price": -114.0,
-   "edge": 3.7,
+   "edge": 4.7,
    "ev": null,
    "units": 0.0,
    "home": "North Carolina",
@@ -862,7 +862,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -119.0,
+   "price": -103.0,
    "edge": 3.6,
    "ev": null,
    "units": 0.0,
@@ -947,13 +947,13 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37453,
+  "snapshots": 37462,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8293,
+    "clvN": 8297,
     "clvRet": -0.0295,
-    "clvT": -19.59,
+    "clvT": -19.6,
     "clv": 0.6,
     "beat": 0.414,
     "still": 0.289
@@ -969,21 +969,21 @@
    },
    {
     "when": "1-6h",
-    "clvN": 453,
-    "clvRet": -0.0568,
-    "clvT": -20.37,
+    "clvN": 454,
+    "clvRet": -0.0569,
+    "clvT": -20.44,
     "clv": 0.02,
     "beat": 0.174,
-    "still": 0.669
+    "still": 0.67
    },
    {
     "when": "<1h",
-    "clvN": 106,
-    "clvRet": -0.0642,
-    "clvT": -11.33,
-    "clv": -0.1,
+    "clvN": 107,
+    "clvRet": -0.0647,
+    "clvT": -11.72,
+    "clv": -0.13,
     "beat": 0.019,
-    "still": 0.849
+    "still": 0.822
    }
   ]
  },
@@ -5730,7 +5730,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-26T19:45:10Z",
+ "checked": "2026-12-26T20:20:46Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
