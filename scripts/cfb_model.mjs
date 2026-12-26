@@ -1254,7 +1254,10 @@ function mdisApply(wf, SEASON) {
   for (const p of q) p.m += p.mc * p.md;
   return now;
 }
-export const HIST_FIT = { first: 2016, P: { k: 20, eloHome: 55, lam: 1.5 }, extra: ['p4', 'aggr', 'ret', ...(GC ? ['gc'] : []), ...(FCSM_ON ? ['fcsm'] : [])], fit: { lam: 0.25 }, fpi: { from: 2023 } };
+export const HIST_FIT = { first: 2016, P: { k: 20, eloHome: 55, lam: 1.5 }, extra: ['p4', 'aggr', 'ret', ...(GC ? ['gc'] : []), ...(FCSM_ON ? ['fcsm'] : [])], fit: { lam: 0.25 },
+  // FPI stack off (Noah, Dec 26 2026): held t -2.30 (2023-25) and -1.90 in rating points, under the ship bar
+  // (data/gate_bar_research.json bar.t); retest cfb_rank_fpi_confirm can put it back as { from: 2023 }
+  fpi: null };
 
 // ESPN FPI stacked onto the model's margin (team model idea 9, scripts/public_ratings_cfb.mjs, Oct 23 2026): margin =
 // a x model + b x (home FPI - away FPI), FPI from the last run published 6 hours or more before kickoff

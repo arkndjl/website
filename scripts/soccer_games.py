@@ -91,6 +91,9 @@ TMAPI = 'https://tmapi-alpha.transfermarkt.technology'
 ET = ZoneInfo('America/New_York')
 FMX_BUDGET = 300          # seconds of new FotMob match pages a run may fetch, all leagues together
 US_BEHIND = 9             # finished big-five matches past Understat's newest before FotMob's xG stands in
+# the FotMob stand-in in the game model is off (Noah, Dec 26 2026): held log loss .97927 to .97780 at t -2.17, under the
+# ship bar (data/gate_bar_research.json bar.t 2.45); the line-ups tab and the backup watch still read FotMob's pages
+FM_STANDIN = False
 US_STANDIN = {}           # league -> {last Understat day, matches behind, FotMob rows joined} (this run)
 
 
@@ -294,7 +297,7 @@ def attach(rows, fresh=False):
             # scripts/research/soccer_fmb5_dec15). Understat's own rows win again as soon as it serves them.
             last = max((m['day'] for m in ms), default=None)
             behind = [e for e in es if e.get('hx') is None and (last is None or e['day'] > last)]
-            if len(behind) >= US_BEHIND and S >= 2021:
+            if FM_STANDIN and len(behind) >= US_BEHIND and S >= 2021:
                 k = fm_xg_join(behind, lg, S, fresh=fresh, budget=max(0.0, fx_end - time.time()))
                 US_STANDIN[lg] = {'last': last, 'behind': len(behind), 'fm': k}
                 n_fb += k

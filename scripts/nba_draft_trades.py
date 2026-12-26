@@ -23,7 +23,9 @@ sys.path.insert(0, os.path.join(HERE, 'research', 'nba_trades_nov26'))
 import parse as PA
 OUT = os.path.join(PA.ROOT, 'data', 'nba_trade_fit.json')
 YEARS = range(2008, 2027)
-KEYS = ['lnpick', 'ln2', 'r2', 'npk']
+# npk (picks the holder has) out on Noah's call, Dec 26 2026: t -2.01 against the slot alone, under the ship bar
+# (data/gate_bar_research.json bar.t); retest nba_trade_npk
+KEYS = ['lnpick', 'ln2', 'r2']
 
 
 def fetch():

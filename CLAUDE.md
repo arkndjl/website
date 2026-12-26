@@ -477,7 +477,8 @@
 
 - Market odds are a consensus, not one venue (Noah, Dec 1): awards, futures and every other market number may read
   Polymarket US, Kalshi, Novig and sportsbook or public prices together wherever that makes the market number more accurate
-  or improves a prediction model. A data-source rule only: picks stay paper, free and with no real money, and a market
+  or improves a prediction model (since Dec 26 the served number is DraftKings alone again: the consensus read t -2.06 against
+  Polymarket, under the ship bar; `SERVED` in futures_markets.py, every venue still logged, retest `fwd_futures_consensus`). A data-source rule only: picks stay paper, free and with no real money, and a market
   input still enters a model only through its held-out gate (2026-27 stays a lockbox).
 - `scripts/futures_board.py <nfl|nba|cfb|cbb>` -> `data/futures_board_<sport>.json` (nfl.yml, nba-xpm.yml, cfb-board.yml,
   cbb-board.yml; `--test` in the build gate): the season sim beside the market for NFL Super Bowl / playoffs / conference /
@@ -514,7 +515,8 @@
   match pages (`fm_lineup` in soccer_data.py) in the game model, the injury term and the lineups tab, and Understat's rows
   win again as soon as it posts them. The weights stay the Understat fit (`xgSource` in data/soccer_games_fit.json): held
   out from Nov 1 of 2022-23 to 2025-26, log loss .9778 against .9793 frozen (t -2.17), and a refit on FotMob was no better
-  (t -.99; `scripts/research/soccer_fmb5_dec15/`).
+  (t -.99; `scripts/research/soccer_fmb5_dec15/`). Off since Dec 26 under the ship bar (`FM_STANDIN` False in soccer_games.py, Noah's
+  call): the game model rates those matches without xG again; the lineups tab and backup watch still read FotMob.
 
 ## Market value and lineup credit in the player metrics (Dec 23; `scripts/research/flagship_dec23/`, `prereg.md` first)
 
@@ -598,7 +600,8 @@
 - A public system is in only with a history nobody rewrote after the games (the list and what is left out are in prereg.md).
   Massey's CFB file (Kaggle masseyratings/rankings, `scripts/.cache/cfb/vs_public/massey/cf<year>.csv`), nfelo's csv and the 538
   archives are never committed. Cards: `gfx.py <outdir> <tag> [sport]` (4:5 and 16:9, from the research file).
-- The CFB ARK Ranking reads ESPN FPI (Dec 9, the audit's PR 1702 and Noah's call here): it ranks on the game model's stacked
+- Since Dec 26 the CFB game model and ranking read no FPI (`HIST_FIT.fpi` null in cfb_model.mjs; t -2.30 and -1.90 are under the ship
+  bar, Noah's call). Until then the CFB ARK Ranking read ESPN FPI (Dec 9, the audit's PR 1702 and Noah's call here): it ranks on the game model's stacked
   margin (`model.stack` in cfb_model.mjs, FPI and Mkt columns in cfb_rank.mjs). The held-out case for the FPI half is this study's
   registered arm `cfb_rank_team_fpi`: held 2023-25 12.483 to 12.348 (t -2.30); in rating points at the stack weights 2024-25 reads
   12.338 to 12.208 (t -1.90), so retest `cfb_rank_fpi_confirm` reads it again with 2026. The study's ARK row is the ranking on its
@@ -1246,7 +1249,8 @@
   the agency on file that day and marks the year done; the board shows Drafted, 1st rd and Pro% (drafted / (drafted + college clients now)).
 - The board shows tendency scores, not x/y/zNIL (Noah, Nov 28): plus scores, 100 = the average agency, 25 = one SD, each the agency's
   mean client value shrunk by (sum + k x mean) / (n + k). Deal+ = -zNIL / SD (paid above worth), Breakout+ = FV - mean FV at his ARK
-  stars and class. A score shows only for a sport where it passed the split-half test (`scripts/research/agencies_nov28/tendency.py`
+  stars and class (CFB Deal t 1.73 and Breakout t 2.18 are under the ship bar, so since Dec 26 no score shows; retest
+  `agency_tendency_cfb`). A score shows only for a sport where it passed the split-half test (`scripts/research/agencies_nov28/tendency.py`
   -> `research/agency_tendency.json`, p < .05 weighted and unweighted; rerun by hand when the ledger grows). Situation+ (FV growth),
   Reach+ (power-conference spot) and Stability+ (stayed) failed Nov 28; CBB had nothing pass. Recruits count for talent only.
   Agency+ (lead column, Nov 28) = mean of z-scored parts: Deal (COMPOSITE; Breakout+ left out, it measures the clients, Noah) as the shrunk edge sum(v - mu) / ((n + k) sd), times n

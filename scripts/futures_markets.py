@@ -49,6 +49,10 @@ ESPN = 'https://sports.core.api.espn.com/v2/sports/{}/leagues/{}/seasons/{}/futu
 LG = {'nba': ('basketball', 'nba'), 'nfl': ('football', 'nfl'), 'cfb': ('football', 'college-football'),
       'cbb': ('basketball', 'mens-college-basketball')}
 CODE = {'DK': 'DraftKings', 'K': 'Kalshi', 'N': 'Novig', 'PM': 'Polymarket'}
+# venues the board's market number reads (Noah, Dec 26 2026): the consensus over Polymarket and Kalshi beat Polymarket
+# alone at t -2.06 on 308 ended markets, short of the ship bar (data/gate_bar_research.json, 2.45), so the number is
+# DraftKings alone again, as before Dec 1; every venue is still read and logged (retest fwd_futures_consensus)
+SERVED = ('DK',)
 TIGHT, WIDE, EDGE = 0.06, 0.30, 0.05
 
 DIVS = [f'{c}{d}' for c in ('afc', 'nfc') for d in ('east', 'north', 'south', 'west')]
