@@ -786,6 +786,14 @@
   `node scripts/mock_trade_bands.mjs 24 pred`) and `QB_TRADE.ln` went from .45 to .15 with it. Failed: six terms on winter boards, six
   more pick terms (a college within 150 miles closest, t 1.99), a mock assembled from the simulations (retests `nfl_mock_winter_boards`,
   `nfl_mock_pick_terms`, `nfl_mock_from_sims`, `nfl_mock_reach_size`).
+- Other sites' team needs (Dec 26, Noah; `scripts/research/ext_needs_dec26/`, `prereg.md` first): `scripts/nfl_needs_pub.py` (cfb-board.yml every three days,
+  every run in the last ten days; `--test` in the build gate) -> `data/nfl_needs_pub.json` and a dated log (`scripts/data/snaps/needs/`): DraftTek, WalterFootball's
+  draft goals and final mock (April), The Big Board, ProFootballMania. Only sites whose robots.txt and terms are open to us: Tankathon bars AI readers, and ESPN, PFF, NFL.com, Yahoo,
+  USA Today, Bleacher Report and Draft Labs are closed too. `use` (DraftTek + the goals) is a term past our own need, `PUB_K` in cfb_teams.mjs: t 11.2, 6 of 6, weight
+  1.2 from 21 days out, .6 before 45 on Noah's call (Dec 26; a year-old list read t -.70 and no December list is on file, so the winter weight has no held-out test; retest `nfl_mock_pub_needs_winter`); `PUB_MOCK` 1.2 for the team
+  WalterFootball's final mock names, last three days (t 5.3). Pred full, blend half, conviction none. The pick's Others line shows each site's top needs all year.
+  Two reader bugs fixed in `fetchNflNeeds` with `deals` in data/nfl_invest.json: a pick who was cut keeps no draft slot value (t 2.96), and a man on a new club's deal is paid that deal,
+  never his old club's cash. Failed: need x reach, expiring rookie deals (`nfl_mock_need_ideas_dec26`), the same term in the NBA (t .79, `nba_mock_named_club`).
 - NFL need weight stays .45 (`NEED_W`): on real picks 2020-25 need beat none (t 3.35) and the fitted weight .92 did not beat .45
   (t 1.32), while the argmax replay leans to .2 (retest `nfl_need_weight`). `scripts/draft_replay7.py` now rebuilds needs for all
   six drafts from the contracts parquet (the csv.gz is gone).

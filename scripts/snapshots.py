@@ -28,6 +28,8 @@ Logs (scripts/data/snaps/), every row with t = the run's UTC stamp (scripts/data
   on3/cfb-<yyyy>.jsonl      {t, slug, n, g, r, nil, tm}  On3 grade, overall rank, NIL valuation, team, on change
   futures/<sport>-<yyyy-mm>.jsonl {t, s, f, a, m, v}  one row a futures market a day (written by scripts/futures_board.py,
                             not here): our sim's chance a team, the market consensus, each venue's own quote
+  needs/nfl-<draft>.jsonl   {t, k, tm, v}  k = site, v = {room: 0-1}, a team's needs on DraftTek, WalterFootball, The Big Board and
+                            ProFootballMania, on change (written by scripts/nfl_needs_pub.py, not here)
 data/snapshots.json: per log, rows, keys and first and last stamp (retests.json `ready` conditions read it).
 
 Public repo: only data the site already shows or reads from public pages. No visitor data, no stakes, no contacts.
@@ -313,7 +315,8 @@ def status(stamp):
                            ('agency', 'agency/rows.jsonl', lambda r: r['k']),
                            ('offers', 'offers/*.jsonl', lambda r: r['rid']),
                            ('on3', 'on3/*.jsonl', lambda r: r['slug']),
-                           ('futures', 'futures/*.jsonl', lambda r: (r['s'], r['f']))):
+                           ('futures', 'futures/*.jsonl', lambda r: (r['s'], r['f'])),
+                           ('needs', 'needs/*.jsonl', lambda r: (r['k'], r['tm']))):
         rs = rows(pat)
         if not rs:
             logs[name] = {'rows': 0, 'keys': 0, 'first': None, 'last': None, 'days': 0}

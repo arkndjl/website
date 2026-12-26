@@ -49,6 +49,7 @@ jobs:
           python3 scripts/cfb_mock_missing.py --test
           python3 scripts/nfl_comp_picks.py --test
           python3 scripts/nfl_invest.py --test
+          python3 scripts/nfl_needs_pub.py --test
       - name: NHL stats feed, projections prior, payroll names, and the game model's settings against its last passing pick
         run: |
           python3 scripts/nhl_data.py --test

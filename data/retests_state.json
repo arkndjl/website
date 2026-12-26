@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-26",
-"n":385,
+"n":389,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":13,
 "shipped":13,
 "due":4,
-"waiting":344
+"waiting":348
 },
 "next":[
 "understat_return",
@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -588,6 +591,7 @@
 "gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
 "due":"2026-12-24",
 "est":0,
+"issue":1857,
 "state":"due"
 },
 {
@@ -2908,6 +2912,23 @@
 "state":"waiting"
 },
 {
+"key":"nfl_mock_pub_needs_2027",
+"t":"NFL mock: April team needs and WalterFootball's final mock, first draft out of sample",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 26 2026, shipped for April: needs t 11.2 (weight 1.2), the final mock's team t 5.3 (weight 1.2), both 6 of 6 drafts 2020-25; the replayed mock put 6.7 of the round 1 players on their real team with both, 3.2 without",
+"trigger":"the 2027 draft, with the lists as the mock read them",
+"gate":"each term's gain on the 2027 picks of rounds 1-3 above 0, and both still past the bar with 2027 as a seventh draft; a term that loses comes out",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"nfl_mock_kalshi",
 "t":"NFL mock: Kalshi draft markets (top 3, 5, 10, round 1) for the chances near the draft",
 "sp":[
@@ -3005,6 +3026,40 @@
 "was":"Dec 21 2026 (the Titans and a corner at 3): 544 real picks of rounds 1-3 2020-25 on the live utility, leave one draft out. New-club free agent pay plus last year's rounds 1-3 picks per starting spot t -.17, two years of it t .60, a filled room (need under .4) t 1.33, filled in the top ten t -2.04, starters signed through the next season t -2.17. The filled room read t 3.87 (5 of 5) on the winter boards, which was not gated, and then nothing on eight unused drafts (2013-19, 2026: t -1.51, 0 of 8, coefficient .00). Top-five picks since 2012 went to a position the team had just paid for 23 times in 75 against 24.6 by the mix. The money and picks term is in the mock all the same on Noah's call (CALLS.invest .3 in scripts/cfb_teams.mjs, the size the fit gave), so this retest decides whether it stays",
 "trigger":"DraftTek final and winter boards for 2026 and 2027 added",
 "gate":"scripts/research/need_invest_dec21/prereg.md: t by draft >= 2 after Holm over the five, more than half the drafts, negative sign",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"nfl_mock_need_ideas_dec26",
+"t":"NFL mock: need x reach, and rookie deals about to expire",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 26 2026, two of the ideas from the second read of the mock: a needy team forgiven its reach t -.08, a cut of .6 for starters on the last year of a rookie deal t 1.03 (picks 1-32 left alone for the option)",
+"trigger":"2026 and 2027 final boards added, and a fitted chance that an expiring starter leaves in place of the flat .6",
+"gate":"prereg.md: leave one draft out, |t| by draft at the bar, more than half the drafts",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"nfl_mock_pub_needs_winter",
+"t":"NFL mock: other sites' team needs before March",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"forward",
+"how":"hand",
+"was":"Dec 26 2026: a published need read on April's lists held out at .105 a pick (t 11.2, 6 of 6 drafts, 2020-25), and the April list of the year before, less what the team then drafted, was worth nothing (pick read t -.70, weight .15). No dated December list is open to us, so the winter weight has no held-out test: it is in at half (.6) on Noah's call until 45 days before the draft and full (1.2) from 21",
+"trigger":"the 2027 draft beside the dated log (scripts/data/snaps/needs/nfl-2027.jsonl, from Dec 26 2026: DraftTek, The Big Board, ProFootballMania, and WalterFootball in April)",
+"gate":"the published need as it stood on Dec 26, Feb 1 and Mar 15 on the live utility, rounds 1-3 of 2027: a gain in log likelihood a pick at every date and |t| over picks at the bar in data/gate_bar_research.json; a loss at the December and February dates takes the winter weight out, the April size stays the April fit's",
 "due":"2027-05-22",
 "est":0,
 "state":"waiting"
@@ -4867,6 +4922,23 @@
 "gate":"leave one class out, 2022-27: squared error of the live grade against the draft-day grade t <= -2 on both lines and |bias| smaller",
 "due":"2027-07-15",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"nba_mock_named_club",
+"t":"NBA mock: the club a final outside mock gives each player",
+"sp":[
+"NBA",
+"CBB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 26 2026, the NFL term carried across: round 1 of 13 drafts 2013-26 (281 picks), WalterFootball's final mock past its own order, t .79, 8 of 13. The NHL has no such mock on a site we may read",
+"trigger":"the 2027 draft, or a second final mock with past years on a site open to us",
+"gate":"prereg.md family N: |t| by draft at the bar, more than half the drafts, positive sign",
+"due":"2027-07-15",
+"est":0,
 "state":"waiting"
 },
 {
