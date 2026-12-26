@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-26T01:51Z",
+ "asof": "2026-12-26T01:56Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -941,7 +941,7 @@
      "rows": 504
     },
     "static/data/pctl-nba.json": {
-     "flags": 7,
+     "flags": 6,
      "rows": 504
     },
     "static/data/xaav-nba.json": {
@@ -1293,24 +1293,6 @@
      "site": "CLE"
     },
     {
-     "d": "2026-12-25",
-     "field": "tm",
-     "file": "static/data/pctl-nba.json",
-     "flag": "moved",
-     "head": "Set to join Portland after release",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-25",
-      "head": "Set to join Portland after release",
-      "kind": "waived"
-     },
-     "pid": "4433",
-     "player": "Gary Trent Jr.",
-     "pos": "G",
-     "rotowire": "POR",
-     "site": "MIL"
-    },
-    {
      "d": "2026-12-24",
      "field": "tm",
      "file": "static/data/pctl-nba.json",
@@ -1336,8 +1318,8 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 20,
-     "rows": 2208
+     "flags": 18,
+     "rows": 2209
     },
     "static/data/nfl-fantasy.json": {
      "flags": 18,
@@ -1488,24 +1470,6 @@
      "site": "CLE"
     },
     {
-     "d": "2026-11-14",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Let go by Houston",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-14",
-      "head": "Let go by Houston",
-      "kind": "waived"
-     },
-     "pid": "19731",
-     "player": "Sabastian Harsh",
-     "pos": "DE",
-     "rotowire": "FA",
-     "site": "HOU"
-    },
-    {
      "d": "2026-09-22",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -1612,24 +1576,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "NO"
-    },
-    {
-     "d": "2026-12-25",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "practice",
-     "head": "Returns to practice squad Friday",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-25",
-      "head": "Returns to practice squad Friday",
-      "kind": "practice"
-     },
-     "pid": "15815",
-     "player": "Erik Ezukanma",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "PHI"
     },
     {
      "d": "2026-08-31",
@@ -6852,6 +6798,24 @@
      "site": "PHI"
     },
     {
+     "d": "2026-12-21",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "13565",
+     "player": "Lil'Jordan Humphrey",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "DEN"
+    },
+    {
      "d": "2026-12-18",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6910,24 +6874,6 @@
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
      "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-21",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "13565",
-     "player": "Lil'Jordan Humphrey",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "DEN"
-    },
-    {
-     "d": "2026-12-21",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
      "head": "Reverts to practice squad",
      "kind": "practice",
      "move": {
@@ -6980,7 +6926,7 @@
    ],
    "joined": 0,
    "players": 2439,
-   "rows": 8414
+   "rows": 8415
   },
   "nhl": {
    "by_file": {
