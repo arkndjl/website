@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-26T13:15:19Z",
+ "asof": "2026-12-26T14:41:06Z",
  "recenter": {
-  "week": 1.22
+  "week": 1.23
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-26",
-  "ageH": -10.7,
+  "ageH": -9.3,
   "stale": false
  },
  "picks": [],
@@ -333,12 +333,28 @@
    "mk": "total",
    "side": "under",
    "line": 62.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.8,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
    "m": 0.8,
    "tm": 59.7
+  },
+  {
+   "id": "401874423",
+   "sport": "cfb",
+   "kick": "2026-12-28T19:00:00.000Z",
+   "home": "Virginia Tech",
+   "away": "Army",
+   "mk": "total",
+   "side": "over",
+   "line": 47.5,
+   "price": -121.0,
+   "edge": 2.3,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 3.6,
+   "tm": 49.8
   },
   {
    "id": "401874420",
@@ -453,22 +469,6 @@
    "tm": 55.5
   },
   {
-   "id": "401874417",
-   "sport": "cfb",
-   "kick": "2026-12-26T17:00:00.000Z",
-   "home": "Northwestern",
-   "away": "Virginia",
-   "mk": "spread",
-   "side": "away",
-   "line": 2.5,
-   "price": -101.0,
-   "edge": 7.9,
-   "x": null,
-   "why": "spread market off",
-   "m": -5.4,
-   "tm": 44.7
-  },
-  {
    "id": "401874395",
    "sport": "cfb",
    "kick": "2027-01-03T00:30:00.000Z",
@@ -485,6 +485,22 @@
    "tm": 50.2
   },
   {
+   "id": "401874417",
+   "sport": "cfb",
+   "kick": "2026-12-26T17:00:00.000Z",
+   "home": "Northwestern",
+   "away": "Virginia",
+   "mk": "spread",
+   "side": "away",
+   "line": 1.5,
+   "price": -109.0,
+   "edge": 6.9,
+   "x": null,
+   "why": "spread market off",
+   "m": -5.4,
+   "tm": 44.7
+  },
+  {
    "id": "401874418",
    "sport": "cfb",
    "kick": "2026-12-26T19:00:00.000Z",
@@ -493,7 +509,7 @@
    "mk": "spread",
    "side": "home",
    "line": -7.5,
-   "price": -119.0,
+   "price": -114.0,
    "edge": 6.4,
    "x": null,
    "why": "spread market off",
@@ -629,22 +645,6 @@
    "tm": 48.8
   },
   {
-   "id": "401874423",
-   "sport": "cfb",
-   "kick": "2026-12-28T19:00:00.000Z",
-   "home": "Virginia Tech",
-   "away": "Army",
-   "mk": "spread",
-   "side": "home",
-   "line": 1.5,
-   "price": -112.0,
-   "edge": 2.1,
-   "x": null,
-   "why": "spread market off",
-   "m": 3.6,
-   "tm": 49.8
-  },
-  {
    "id": "401874320",
    "sport": "cfb",
    "kick": "2027-01-01T17:00:00.000Z",
@@ -714,7 +714,7 @@
    "mk": "total",
    "side": "under",
    "line": 62.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -821,9 +821,9 @@
   "401874417": {
    "mk": "spread",
    "side": "away",
-   "line": 2.5,
-   "price": -101.0,
-   "edge": 7.9,
+   "line": 1.5,
+   "price": -109.0,
+   "edge": 6.9,
    "ev": null,
    "units": 0.0,
    "home": "Northwestern",
@@ -858,7 +858,7 @@
    "mk": "spread",
    "side": "home",
    "line": -7.5,
-   "price": -119.0,
+   "price": -114.0,
    "edge": 6.4,
    "ev": null,
    "units": 0.0,
@@ -927,16 +927,16 @@
    "state": "off"
   },
   "401874423": {
-   "mk": "spread",
-   "side": "home",
-   "line": 1.5,
-   "price": -112.0,
-   "edge": 2.1,
+   "mk": "total",
+   "side": "over",
+   "line": 47.5,
+   "price": -121.0,
+   "edge": 2.3,
    "ev": null,
    "units": 0.0,
    "home": "Virginia Tech",
    "away": "Army",
-   "state": "off"
+   "state": "under"
   },
   "401874420": {
    "mk": "total",
@@ -1003,33 +1003,33 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37336,
+  "snapshots": 37346,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8255,
-    "clvRet": -0.0266,
-    "clvT": -17.94,
+    "clvN": 8257,
+    "clvRet": -0.0264,
+    "clvT": -17.86,
     "clv": 0.66,
-    "beat": 0.413,
-    "still": 0.296
+    "beat": 0.416,
+    "still": 0.294
    },
    {
     "when": "6-24h",
-    "clvN": 961,
-    "clvRet": -0.06,
-    "clvT": -26.57,
-    "clv": 0.05,
-    "beat": 0.201,
-    "still": 0.587
+    "clvN": 962,
+    "clvRet": -0.0594,
+    "clvT": -26.34,
+    "clv": 0.06,
+    "beat": 0.213,
+    "still": 0.575
    },
    {
     "when": "1-6h",
-    "clvN": 438,
-    "clvRet": -0.0565,
-    "clvT": -19.69,
+    "clvN": 440,
+    "clvRet": -0.0562,
+    "clvT": -19.61,
     "clv": 0.07,
-    "beat": 0.178,
+    "beat": 0.18,
     "still": 0.68
    },
    {
@@ -5786,7 +5786,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-26T13:15:19Z",
+ "checked": "2026-12-26T14:41:06Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
