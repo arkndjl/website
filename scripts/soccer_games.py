@@ -91,9 +91,9 @@ TMAPI = 'https://tmapi-alpha.transfermarkt.technology'
 ET = ZoneInfo('America/New_York')
 FMX_BUDGET = 300          # seconds of new FotMob match pages a run may fetch, all leagues together
 US_BEHIND = 9             # finished big-five matches past Understat's newest before FotMob's xG stands in
-# the FotMob stand-in in the game model is off (Noah, Dec 26 2026): held log loss .97927 to .97780 at t -2.17, under the
-# ship bar (data/gate_bar_research.json bar.t 2.45); the line-ups tab and the backup watch still read FotMob's pages
-FM_STANDIN = False
+# the FotMob stand-in stays on under the ship bar (Dec 26 2026): it replaces an input the weights were fit on with xG on
+# every match (an outage fix, Noah's Dec 15 call), and with it off the big five would be served with no xG at all
+FM_STANDIN = True
 US_STANDIN = {}           # league -> {last Understat day, matches behind, FotMob rows joined} (this run)
 
 

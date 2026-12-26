@@ -515,8 +515,8 @@
   match pages (`fm_lineup` in soccer_data.py) in the game model, the injury term and the lineups tab, and Understat's rows
   win again as soon as it posts them. The weights stay the Understat fit (`xgSource` in data/soccer_games_fit.json): held
   out from Nov 1 of 2022-23 to 2025-26, log loss .9778 against .9793 frozen (t -2.17), and a refit on FotMob was no better
-  (t -.99; `scripts/research/soccer_fmb5_dec15/`). Off since Dec 26 under the ship bar (`FM_STANDIN` False in soccer_games.py, Noah's
-  call): the game model rates those matches without xG again; the lineups tab and backup watch still read FotMob.
+  (t -.99; `scripts/research/soccer_fmb5_dec15/`). Kept under the ship bar (Dec 26, `FM_STANDIN`): an outage fix on Noah's call, the
+  weights were fit with xG on every match, and without it the big five are served with none.
 
 ## Market value and lineup credit in the player metrics (Dec 23; `scripts/research/flagship_dec23/`, `prereg.md` first)
 
