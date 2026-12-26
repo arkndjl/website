@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-26T03:32:47Z",
+ "asof": "2026-12-26T05:34:08Z",
  "recenter": {
   "week": 1.23
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-26",
-  "ageH": -20.5,
+  "ageH": -18.4,
   "stale": false
  },
  "picks": [],
@@ -341,6 +341,22 @@
    "tm": 59.7
   },
   {
+   "id": "401874420",
+   "sport": "cfb",
+   "kick": "2026-12-26T22:30:00.000Z",
+   "home": "Central Michigan",
+   "away": "Marshall",
+   "mk": "total",
+   "side": "over",
+   "line": 43.5,
+   "price": -121.0,
+   "edge": 2.2,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": -5.8,
+   "tm": 45.7
+  },
+  {
    "id": "401874321",
    "sport": "cfb",
    "kick": "2027-01-02T01:00:00.000Z",
@@ -365,7 +381,7 @@
    "mk": "total",
    "side": "under",
    "line": 51.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 1.7,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -476,9 +492,9 @@
    "away": "James Madison",
    "mk": "spread",
    "side": "home",
-   "line": -6.5,
-   "price": -109.0,
-   "edge": 5.4,
+   "line": -7.5,
+   "price": -129.0,
+   "edge": 6.4,
    "x": null,
    "why": "spread market off",
    "m": -1.1,
@@ -493,7 +509,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -103.0,
+   "price": 101.0,
    "edge": 5.1,
    "x": null,
    "why": "spread market off",
@@ -557,7 +573,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 3.6,
    "x": null,
    "why": "spread market off",
@@ -605,28 +621,12 @@
    "mk": "spread",
    "side": "away",
    "line": 7.5,
-   "price": -116.0,
+   "price": -114.0,
    "edge": 2.7,
    "x": null,
    "why": "spread market off",
    "m": 4.8,
    "tm": 48.8
-  },
-  {
-   "id": "401874420",
-   "sport": "cfb",
-   "kick": "2026-12-26T22:30:00.000Z",
-   "home": "Central Michigan",
-   "away": "Marshall",
-   "mk": "spread",
-   "side": "away",
-   "line": -3.5,
-   "price": -119.0,
-   "edge": 2.3,
-   "x": null,
-   "why": "spread market off",
-   "m": -5.8,
-   "tm": 45.7
   },
   {
    "id": "401874423",
@@ -653,7 +653,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -121.0,
+   "price": -123.0,
    "edge": 1.1,
    "x": null,
    "why": "spread market off",
@@ -678,7 +678,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -121.0,
+   "price": -123.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -738,7 +738,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -103.0,
+   "price": 101.0,
    "edge": 5.1,
    "ev": null,
    "units": 0.0,
@@ -762,7 +762,7 @@
    "mk": "total",
    "side": "under",
    "line": 51.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -857,9 +857,9 @@
   "401874418": {
    "mk": "spread",
    "side": "home",
-   "line": -6.5,
-   "price": -109.0,
-   "edge": 5.4,
+   "line": -7.5,
+   "price": -129.0,
+   "edge": 6.4,
    "ev": null,
    "units": 0.0,
    "home": "Pittsburgh",
@@ -870,7 +870,7 @@
    "mk": "spread",
    "side": "away",
    "line": 7.5,
-   "price": -116.0,
+   "price": -114.0,
    "edge": 2.7,
    "ev": null,
    "units": 0.0,
@@ -918,7 +918,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 3.6,
    "ev": null,
    "units": 0.0,
@@ -939,16 +939,16 @@
    "state": "off"
   },
   "401874420": {
-   "mk": "spread",
-   "side": "away",
-   "line": -3.5,
-   "price": -119.0,
-   "edge": 2.3,
+   "mk": "total",
+   "side": "over",
+   "line": 43.5,
+   "price": -121.0,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "Central Michigan",
    "away": "Marshall",
-   "state": "off"
+   "state": "under"
   }
  },
  "record": {
@@ -1003,25 +1003,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37258,
+  "snapshots": 37273,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8235,
-    "clvRet": -0.0258,
-    "clvT": -17.43,
-    "clv": 0.68,
+    "clvN": 8239,
+    "clvRet": -0.0265,
+    "clvT": -17.89,
+    "clv": 0.66,
     "beat": 0.414,
-    "still": 0.296
+    "still": 0.295
    },
    {
     "when": "6-24h",
-    "clvN": 945,
-    "clvRet": -0.0598,
-    "clvT": -26.14,
-    "clv": 0.06,
+    "clvN": 948,
+    "clvRet": -0.0602,
+    "clvT": -26.45,
+    "clv": 0.05,
     "beat": 0.204,
-    "still": 0.588
+    "still": 0.581
    },
    {
     "when": "1-6h",
@@ -5786,7 +5786,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-26T03:32:47Z",
+ "checked": "2026-12-26T05:34:08Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
