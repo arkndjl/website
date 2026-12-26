@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-26T20:20:46Z",
+ "asof": "2026-12-26T20:41:05Z",
  "recenter": {
-  "week": 1.26
+  "week": 1.27
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-26",
-  "ageH": -3.7,
+  "ageH": -3.3,
   "stale": false
  },
  "picks": [],
@@ -333,7 +333,7 @@
    "mk": "total",
    "side": "under",
    "line": 63.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.9,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -382,11 +382,11 @@
    "side": "under",
    "line": 50.5,
    "price": -121.0,
-   "edge": 1.9,
+   "edge": 1.8,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
    "m": -3.2,
-   "tm": 48.6
+   "tm": 48.7
   },
   {
    "id": "401915453",
@@ -517,22 +517,6 @@
    "tm": 51.5
   },
   {
-   "id": "401874419",
-   "sport": "cfb",
-   "kick": "2026-12-26T20:30:00.000Z",
-   "home": "North Carolina",
-   "away": "Illinois",
-   "mk": "spread",
-   "side": "away",
-   "line": 9.5,
-   "price": -114.0,
-   "edge": 4.7,
-   "x": null,
-   "why": "spread market off",
-   "m": 4.8,
-   "tm": 48.7
-  },
-  {
    "id": "401874429",
    "sport": "cfb",
    "kick": "2026-12-31T17:00:00.000Z",
@@ -549,6 +533,22 @@
    "tm": 49.9
   },
   {
+   "id": "401874422",
+   "sport": "cfb",
+   "kick": "2026-12-27T00:30:00.000Z",
+   "home": "UCF",
+   "away": "Minnesota",
+   "mk": "spread",
+   "side": "home",
+   "line": 3.5,
+   "price": -101.0,
+   "edge": 3.6,
+   "x": null,
+   "why": "spread market off",
+   "m": 7.1,
+   "tm": 44.9
+  },
+  {
    "id": "401874424",
    "sport": "cfb",
    "kick": "2026-12-29T19:00:00.000Z",
@@ -558,27 +558,11 @@
    "side": "home",
    "line": 14.5,
    "price": -116.0,
-   "edge": 4.0,
+   "edge": 3.5,
    "x": null,
    "why": "spread market off",
-   "m": 18.5,
+   "m": 18,
    "tm": 48.6
-  },
-  {
-   "id": "401874422",
-   "sport": "cfb",
-   "kick": "2026-12-27T00:30:00.000Z",
-   "home": "UCF",
-   "away": "Minnesota",
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": -103.0,
-   "edge": 3.6,
-   "x": null,
-   "why": "spread market off",
-   "m": 7.1,
-   "tm": 44.9
   },
   {
    "id": "401874425",
@@ -671,7 +655,7 @@
    "side": "under",
    "line": 50.5,
    "price": -121.0,
-   "edge": 1.9,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "Wake Forest",
@@ -682,7 +666,7 @@
    "mk": "total",
    "side": "under",
    "line": 63.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.9,
    "ev": null,
    "units": 0.0,
@@ -810,18 +794,6 @@
    "away": "Oklahoma State",
    "state": "off"
   },
-  "401874419": {
-   "mk": "spread",
-   "side": "away",
-   "line": 9.5,
-   "price": -114.0,
-   "edge": 4.7,
-   "ev": null,
-   "units": 0.0,
-   "home": "North Carolina",
-   "away": "Illinois",
-   "state": "off"
-  },
   "401874433": {
    "mk": "total",
    "side": "over",
@@ -839,7 +811,7 @@
    "side": "home",
    "line": 14.5,
    "price": -116.0,
-   "edge": 4.0,
+   "edge": 3.5,
    "ev": null,
    "units": 0.0,
    "home": "South Carolina",
@@ -862,7 +834,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -103.0,
+   "price": -101.0,
    "edge": 3.6,
    "ev": null,
    "units": 0.0,
@@ -947,13 +919,13 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37462,
+  "snapshots": 37470,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8297,
+    "clvN": 8300,
     "clvRet": -0.0295,
-    "clvT": -19.6,
+    "clvT": -19.62,
     "clv": 0.6,
     "beat": 0.414,
     "still": 0.289
@@ -969,9 +941,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 454,
-    "clvRet": -0.0569,
-    "clvT": -20.44,
+    "clvN": 455,
+    "clvRet": -0.057,
+    "clvT": -20.5,
     "clv": 0.02,
     "beat": 0.174,
     "still": 0.67
@@ -5730,7 +5702,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-26T20:20:46Z",
+ "checked": "2026-12-26T20:41:05Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
