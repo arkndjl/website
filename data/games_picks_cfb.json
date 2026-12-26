@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-26T23:11:38Z",
+ "asof": "2026-12-26T23:42:57Z",
  "recenter": {
   "week": 1.25
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-26",
-  "ageH": -0.8,
+  "ageH": -0.3,
   "stale": false
  },
  "picks": [],
@@ -357,6 +357,22 @@
    "tm": 59.6
   },
   {
+   "id": "401874429",
+   "sport": "cfb",
+   "kick": "2026-12-31T17:00:00.000Z",
+   "home": "Nebraska",
+   "away": "Florida",
+   "mk": "total",
+   "side": "over",
+   "line": 46.5,
+   "price": -137.0,
+   "edge": 3.4,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 0.8,
+   "tm": 49.9
+  },
+  {
    "id": "401874422",
    "sport": "cfb",
    "kick": "2026-12-27T00:30:00.000Z",
@@ -365,7 +381,7 @@
    "mk": "total",
    "side": "over",
    "line": 41.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.4,
    "x": 7.5,
    "why": "edge under 7.5 (side: over)",
@@ -380,9 +396,9 @@
    "away": "SMU",
    "mk": "total",
    "side": "over",
-   "line": 48.5,
-   "price": -137.0,
-   "edge": 3.0,
+   "line": 49.5,
+   "price": -116.0,
+   "edge": 2.0,
    "x": 7.5,
    "why": "edge under 7.5 (side: over)",
    "m": 5,
@@ -531,22 +547,6 @@
    "why": "spread market off",
    "m": 5.5,
    "tm": 45.6
-  },
-  {
-   "id": "401874429",
-   "sport": "cfb",
-   "kick": "2026-12-31T17:00:00.000Z",
-   "home": "Nebraska",
-   "away": "Florida",
-   "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": 101.0,
-   "edge": 3.3,
-   "x": null,
-   "why": "spread market off",
-   "m": 0.8,
-   "tm": 49.9
   },
   {
    "id": "401874424",
@@ -707,16 +707,16 @@
    "state": "under"
   },
   "401874429": {
-   "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": 101.0,
-   "edge": 3.3,
+   "mk": "total",
+   "side": "over",
+   "line": 46.5,
+   "price": -137.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Nebraska",
    "away": "Florida",
-   "state": "off"
+   "state": "under"
   },
   "401874428": {
    "mk": "spread",
@@ -745,9 +745,9 @@
   "401874396": {
    "mk": "total",
    "side": "over",
-   "line": 48.5,
-   "price": -137.0,
-   "edge": 3.0,
+   "line": 49.5,
+   "price": -116.0,
+   "edge": 2.0,
    "ev": null,
    "units": 0.0,
    "home": "UCLA",
@@ -818,7 +818,7 @@
    "mk": "total",
    "side": "over",
    "line": 41.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.4,
    "ev": null,
    "units": 0.0,
@@ -891,15 +891,15 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37556,
+  "snapshots": 37561,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8323,
+    "clvN": 8325,
     "clvRet": -0.0295,
-    "clvT": -19.68,
+    "clvT": -19.69,
     "clv": 0.59,
-    "beat": 0.413,
+    "beat": 0.412,
     "still": 0.291
    },
    {
@@ -5674,7 +5674,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-26T23:11:38Z",
+ "checked": "2026-12-26T23:42:57Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
