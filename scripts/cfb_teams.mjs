@@ -979,7 +979,7 @@ export async function fetchNflNeeds(orderTeams, season = SEASON) {
       for (const p of csvRows(await r.text())) if (p.position === 'K' && +p.fg_att > 0) { const k = nameKey(p.player_display_name); fg[k] = { ...(fg[k] || {}), [y === season ? 'now' : 'last']: [+p.fg_made, +p.fg_att] }; }
     } catch (e) { console.log(`nflverse kicking ${y}: ${e.message}`); }
   }
-  const needs = {};
+  const needs = {}, later = INVEST?.deals || {};
   for (const [abbr, t] of Object.entries(orderTeams)) {
     const [dc, ro] = await Promise.all([
       espnJson(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${t.espnId}/depthcharts`),
@@ -1009,8 +1009,12 @@ export async function fetchNflNeeds(orderTeams, season = SEASON) {
         // Herbert's 2026 is $24M on a ~$50M-a-year deal): cash from two seasons back through the deal's last year
         const c = a.contract || {}, age = a.age ?? 27, exp = a.experience?.years ?? 3, left = c.yearsRemaining ?? null;
         const deal = (a.contracts || []).filter(x => x.salary > 0 && (!x.season || x.season.year >= season - 2)).map(x => x.salary);
-        const pay = Math.max(c.salary ?? 0, deal.length ? deal.reduce((p, x) => p + x, 0) / deal.length : 0);
-        const rookie = exp <= 4 && d.year && season - d.year <= 3;
+        // a man who changed clubs is paid what his new deal pays: ESPN's years carry the cash of the club he left (Kyler Murray
+        // read $29.8M in Minnesota on a $1.3M deal)
+        const nw = later[`${nameKey(a.displayName)}|${abbr}`], pay = nw?.[2] ? nw[0] : Math.max(c.salary ?? 0, deal.length ? deal.reduce((p, x) => p + x, 0) / deal.length : 0);
+        // his draft slot counts on his first deal only: a pick who was cut and signed again is worth what he signed for (Dec 26 2026,
+        // scripts/research/ext_needs_dec26: held out t 2.96, 5 of 6 drafts)
+        const rookie = exp <= 4 && d.year && season - d.year <= 3 && !(nw && nw[1] > d.year);
         const draftQ = rookie ? (d.pick ? Math.max(0.15, 1 - 0.13 * Math.log(d.pick)) : 0.05) : 0;
         let q = Math.max(draftQ, Math.min(1, pay / NFL_TOP_PAY[g]));
         if (age >= (g === 'QB' ? 35 : 30)) q *= 0.7;
@@ -1242,6 +1246,23 @@ export const CALLS = { qbFirst: 0.2, invest: 0.3, rbSet: 0.3 };
 const RB_LEAD = 0.3;
 const INVEST_ROUNDS = 3;
 const INVEST = (() => { try { return JSON.parse(fs.readFileSync(new URL('../data/nfl_invest.json', import.meta.url))); } catch { return null; } })();
+// What other sites say a team needs (scripts/nfl_needs_pub.py -> data/nfl_needs_pub.json: DraftTek's six bands and WalterFootball's
+// draft goals), on top of the room's own need, in log-pick units at days to the draft (Dec 26 2026, scripts/research/ext_needs_dec26,
+// prereg.md first): the published need put on the 544 picks of rounds 1-3 of 2020-25 gained .105 a pick held out (t 11.2, 6 of 6 drafts,
+// fitted 1.33 beside the live terms; round 1 alone t 4.5), and the replayed mock put 4.3 of the round 1 players on their real team, 3.2
+// before. The lists tested are April's. One a year old said nothing (t -.70) and no December list is on file, so the
+// winter weight has no held-out test: it is in at half on Noah's call (Dec 26 2026) and climbs to its size from 45 to 21 days out (retest
+// nfl_mock_pub_needs_winter decides it). A room the team has drafted for
+// drops out. PUB_MOCK: the team WalterFootball's final mock gives a player, in the last days before the draft (t 5.3, 6 of 6;
+// t 4.0 beside the needs). Predictive in full, blend at half, conviction none: it is the league's read of a room, not ours
+const PUB_K = [[21, 1.2], [45, 0.6]], PUB_W = (asof, year) => byDays(PUB_K)(asof, year), PUB_MOCK = 1.2;
+const PUB = (() => { try { return JSON.parse(fs.readFileSync(new URL('../data/nfl_needs_pub.json', import.meta.url))); } catch { return null; } })();
+const PUB_SITE = { dt: 'DraftTek', wf: 'WalterFootball', tbb: 'The Big Board', pfm: 'ProFootballMania' };
+// each site's three biggest needs for a team, for the pick's Others line (a tie at third shows up to five, else it is left out)
+const pubTop = team => Object.entries(PUB?.teams?.[team]?.by || {}).map(([k, g]) => {
+  const L = Object.entries(g).sort((a, b) => b[1] - a[1]), at = L[2]?.[1] ?? 0;
+  return [PUB_SITE[k] || k, L.filter(x => x[1] > at || (x[1] === at && L.filter(y => y[1] >= at).length <= 5)).map(x => x[0])];
+}).filter(([, g]) => g.length);
 const LINE_GROUP = { OT: 'OL', G: 'OL', C: 'OL', OL: 'OL' };
 const MOVE_COST = 1.5;                                                      // FV: the risk in a position change
 const MOVE_GROUP = { IOL: 'OL', OT: 'OL', DL: 'DL', EDGE: 'EDGE', LB: 'LB', S: 'S', CB: 'CB', TE: 'TE', WR: 'WR' };   // ATH stays put
@@ -1577,7 +1598,7 @@ export function draftOdds(rows, priors = DEFAULT_PRIORS) {
 const TIER_NAME = { p: 'Platinum', g: 'Gold', s: 'Silver', b: 'Bronze' };
 const ROLE_NAME = { every: 'every-down back', early: 'early-down back', third: '3rd-down back' };
 const ordinal = n => { const t = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'; return `${n}${t}`; };
-function pickReport(k, { p, needs: scored, dup, room: ctxRoom = [], top = 0, rep = 0, meet = 0, spent = [], firstOf = false, draftYear }, conv) {
+function pickReport(k, { p, needs: scored, dup, room: ctxRoom = [], top = 0, rep = 0, meet = 0, spent = [], firstOf = false, pub = [], named = false, draftYear }, conv) {
   const needs = scored.map(([g]) => g), nk = k.group || k.pos, lines = [], ni = needs.indexOf(nk);
   // need: where the position ranks among the team's needs, and who's in the room now
   let need = ni === 0 ? `${nk} #1` : ni > 0 ? `${nk} #${ni + 1} (top: ${needs[0]})`
@@ -1590,6 +1611,7 @@ function pickReport(k, { p, needs: scored, dup, room: ctxRoom = [], top = 0, rep
   lines.push(['Need', need + '.']);
   // every need the team has left at this pick (NEED_MIN and up), with its weight: 1 = an empty room
   if (scored.length) lines.push(['Needs', scored.map(([g, v]) => `${g} ${v.toFixed(2).replace(/^0/, '')}`).join(', ') + '.']);
+  if (pub.length) lines.push(['Others', pub.map(([s, g]) => `${s} ${g.join(', ')}`).join('; ') + (named ? "; WalterFootball's final mock has him here" : '') + '.']);   // PUB_K
   if (ctxRoom.length) lines.push(['Room', ctxRoom.join('; ') + '.']);
   if (spent.length) lines.push(['Added', `${spent.join(', ')} in ${draftYear - 1}.`]);   // CALLS.invest
   // trade: a move up (the pick and what it cost on the market value chart) or a pick acquired moving down
@@ -1760,6 +1782,9 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     const r = round <= REPEAT_ROUNDS && tank.recentR1?.[team], g = LINE_GROUP[nk] || nk;
     return r ? (r[1]?.includes(g) ? REPEAT_LN[0] : 0) + (r[2]?.includes(g) ? REPEAT_LN[1] : 0) : 0;
   };
+  const pubOn = PUB && PUB.draft === P.draftYear, pubW = !pubOn || conv ? 0 : PUB_W(P.asof || new Date(), P.draftYear) * (mode === 'blend' ? 0.5 : 1);
+  const pubMock = pubOn && !conv ? PUB.mock || {} : {}, pubM = Object.keys(pubMock).length ? PUB_MOCK * (mode === 'blend' ? 0.5 : 1) : 0, filled = new Set();
+  const pubOf = (team, nk, p) => (pubW && !filled.has(team + '|' + nk) ? pubW * (PUB.teams[team]?.use?.[nk] || 0) : 0) + (pubM && pubMock[nameKey(p.name)] === team ? pubM : 0);
   const qbPrem = pick => qbTop * Math.exp(-((pick ?? 99) - 1) / QB_TOP_TAU);
   const meets = P.meetings || {}, hasMeet = Object.keys(meets).length > 0;
   const meetKey = new Map();
@@ -1781,7 +1806,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     if (own.some(o => o.pick < pick)) return here.trade?.up ? 0 : -CALLS.qbFirst * half;
     return own.some(o => o.pick > pick) ? CALLS.qbFirst * half : 0;
   };
-  const MAX_BONUS = MAX_BONUS0 + (hasMeet ? MEET_LN[2] : 0) + CALLS.qbFirst * half;   // the scans below reach as far down as a visit can lift a player
+  const MAX_BONUS = MAX_BONUS0 + (hasMeet ? MEET_LN[2] : 0) + CALLS.qbFirst * half + pubW + pubM;   // the scans below reach as far down as a visit can lift a player
   const reachLn = conv ? 0 : REACH_LN * (mode === 'blend' ? 0.5 : 1);
   const qbWaive = conv ? 0 : QB_REACH(P.asof || new Date(), P.draftYear) * (mode === 'blend' ? 0.5 : 1);
   const reachOf = (p, pick, qb = false) => !pick ? 0 : Math.max(0, reachLn * Math.max(0, Math.log(p._x / pick)) - (qb ? qbWaive * Math.exp(-(pick - 1) / QB_TOP_TAU) : 0));
@@ -1796,7 +1821,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     const wantsQb = pos === 'QB' && !dup && (tn.QB?.score ?? 0) >= NEED_MIN, top = wantsQb ? qbPrem(pick) : 0;   // QB premium at the top (QB_TOP)
     // about the pick, not the player, so the trades read him without either (slotV): the reach, and which of its firsts it is
     const reach = reachOf(p, pick, wantsQb) - (wantsQb ? qbFirst(team, round, pick) : 0);
-    return { reach, v: -Math.log(p._x) + need + top - dup - run - qbBlock - (moved ? MOVE_LN : 0) - repeatOf(team, round, nk) - investOf(team, round, nk) - rbSet(team, round, nk) + MEET_LN[meetOf(team, p)] - reach };
+    return { reach, v: -Math.log(p._x) + need + top - dup - run - qbBlock - (moved ? MOVE_LN : 0) - repeatOf(team, round, nk) - investOf(team, round, nk) - rbSet(team, round, nk) + MEET_LN[meetOf(team, p)] + pubOf(team, nk, p) - reach };
   };
   // a player's best fit for a team (over his position, a projected move and, for a lineman, the OL rooms)
   const fitFor = (team, round, p, pick = null) => {
@@ -1944,7 +1969,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     if (!best) break;
     const { p: pl, pos: bestPos, nk } = best, ni = needs.indexOf(nk);
     if (noise) {
-      taken.add(pl); (teamPos[o.team] ||= []).push(bestPos);
+      taken.add(pl); filled.add(o.team + '|' + nk); (teamPos[o.team] ||= []).push(bestPos);
       (roundCount[o.round] ||= {})[bestPos] = (roundCount[o.round][bestPos] || 0) + 1;
       if (tn[nk]) tn[nk].score *= SPEC_SLOT[nk] ? 0 : 1 - Math.max(0.15, 1 - 0.13 * Math.log(o.pick)) / (NFL_STARTERS[nk] || 2);
       picks.push({ pick: o.pick, round: o.round, team: o.team, key: pl.name + '|' + pl.team });
@@ -1952,10 +1977,10 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     }
     const wantedQb = bestPos === 'QB' && !(teamPos[o.team] || []).includes('QB') && (tn.QB?.score ?? 0) >= NEED_MIN, top = wantedQb ? qbPrem(o.pick) : 0;
     const spent = investOf(o.team, o.round, nk) > 0 && spentOn[o.team][nk].v >= 0.2 ? spentOn[o.team][nk].who : [], firstOf = wantedQb && qbFirst(o.team, o.round, o.pick) > 0;
-    taken.add(pl); (teamPos[o.team] ||= []).push(bestPos);
+    taken.add(pl); filled.add(o.team + '|' + nk); (teamPos[o.team] ||= []).push(bestPos);
     (roundCount[o.round] ||= {})[bestPos] = (roundCount[o.round][bestPos] || 0) + 1;
     const moved = bestPos !== pl.pos;
-    ctx.push({ top, spent, firstOf, meet: meetOf(o.team, pl), rep: (tank.recentR1?.[o.team]?.[1] || []).includes(LINE_GROUP[nk] || nk) ? 1 : (tank.recentR1?.[o.team]?.[2] || []).includes(LINE_GROUP[nk] || nk) ? 2 : 0, draftYear: P.draftYear ?? SEASON + 1, p: pl, needs: needs.map(g => [g, tn[g].score]), room: tn[nk]?.room || [], score: tn[nk]?.score ?? null, dup: (teamPos[o.team] || []).filter(x => x === bestPos).length - 1 });
+    ctx.push({ pub: pubOn ? pubTop(o.team) : [], named: pubM && pubMock[nameKey(pl.name)] === o.team, top, spent, firstOf, meet: meetOf(o.team, pl), rep: (tank.recentR1?.[o.team]?.[1] || []).includes(LINE_GROUP[nk] || nk) ? 1 : (tank.recentR1?.[o.team]?.[2] || []).includes(LINE_GROUP[nk] || nk) ? 2 : 0, draftYear: P.draftYear ?? SEASON + 1, p: pl, needs: needs.map(g => [g, tn[g].score]), room: tn[nk]?.room || [], score: tn[nk]?.score ?? null, dup: (teamPos[o.team] || []).filter(x => x === bestPos).length - 1 });
     // the pick joins the room: his draft capital fills part of the need for the team's later picks
     if (tn[nk]) tn[nk].score *= SPEC_SLOT[nk] ? 0 : 1 - Math.max(0.15, 1 - 0.13 * Math.log(o.pick)) / (NFL_STARTERS[nk] || 2);
     picks.push({ pick: o.pick, round: o.round, team: o.team, teamName: o.teamName, from: o.from, comp: o.comp, trade: o.trade || null,
