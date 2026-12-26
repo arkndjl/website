@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-26T23:42:57Z",
+ "asof": "2026-12-26T23:56:27Z",
  "recenter": {
   "week": 1.25
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-26",
-  "ageH": -0.3,
+  "ageH": -0.1,
   "stale": false
  },
  "picks": [],
@@ -293,6 +293,22 @@
    "tm": 50.6
   },
   {
+   "id": "401874427",
+   "sport": "cfb",
+   "kick": "2026-12-30T16:30:00.000Z",
+   "home": "Auburn",
+   "away": "Louisville",
+   "mk": "total",
+   "side": "over",
+   "line": 49.5,
+   "price": -121.0,
+   "edge": 5.9,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 2.9,
+   "tm": 55.4
+  },
+  {
    "id": "401874426",
    "sport": "cfb",
    "kick": "2026-12-30T02:00:00.000Z",
@@ -307,22 +323,6 @@
    "why": "edge under 8 (game: non-conference)",
    "m": 5.4,
    "tm": 53.7
-  },
-  {
-   "id": "401874427",
-   "sport": "cfb",
-   "kick": "2026-12-30T16:30:00.000Z",
-   "home": "Auburn",
-   "away": "Louisville",
-   "mk": "total",
-   "side": "over",
-   "line": 50.5,
-   "price": -126.0,
-   "edge": 4.9,
-   "x": 7.5,
-   "why": "edge under 7.5 (side: over)",
-   "m": 2.9,
-   "tm": 55.4
   },
   {
    "id": "401874423",
@@ -355,22 +355,6 @@
    "why": "edge under 8 (game: non-conference)",
    "m": 1.2,
    "tm": 59.6
-  },
-  {
-   "id": "401874429",
-   "sport": "cfb",
-   "kick": "2026-12-31T17:00:00.000Z",
-   "home": "Nebraska",
-   "away": "Florida",
-   "mk": "total",
-   "side": "over",
-   "line": 46.5,
-   "price": -137.0,
-   "edge": 3.4,
-   "x": 7.5,
-   "why": "edge under 7.5 (side: over)",
-   "m": 0.8,
-   "tm": 49.9
   },
   {
    "id": "401874422",
@@ -549,6 +533,22 @@
    "tm": 45.6
   },
   {
+   "id": "401874429",
+   "sport": "cfb",
+   "kick": "2026-12-31T17:00:00.000Z",
+   "home": "Nebraska",
+   "away": "Florida",
+   "mk": "spread",
+   "side": "home",
+   "line": -2.5,
+   "price": 101.0,
+   "edge": 3.3,
+   "x": null,
+   "why": "spread market off",
+   "m": 0.8,
+   "tm": 49.9
+  },
+  {
    "id": "401874424",
    "sport": "cfb",
    "kick": "2026-12-29T19:00:00.000Z",
@@ -673,9 +673,9 @@
   "401874427": {
    "mk": "total",
    "side": "over",
-   "line": 50.5,
-   "price": -126.0,
-   "edge": 4.9,
+   "line": 49.5,
+   "price": -121.0,
+   "edge": 5.9,
    "ev": null,
    "units": 0.0,
    "home": "Auburn",
@@ -707,16 +707,16 @@
    "state": "under"
   },
   "401874429": {
-   "mk": "total",
-   "side": "over",
-   "line": 46.5,
-   "price": -137.0,
-   "edge": 3.4,
+   "mk": "spread",
+   "side": "home",
+   "line": -2.5,
+   "price": 101.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Nebraska",
    "away": "Florida",
-   "state": "under"
+   "state": "off"
   },
   "401874428": {
    "mk": "spread",
@@ -891,16 +891,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37561,
+  "snapshots": 37566,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8325,
+    "clvN": 8328,
     "clvRet": -0.0295,
     "clvT": -19.69,
     "clv": 0.59,
     "beat": 0.412,
-    "still": 0.291
+    "still": 0.292
    },
    {
     "when": "6-24h",
@@ -5674,7 +5674,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-26T23:42:57Z",
+ "checked": "2026-12-26T23:56:27Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
