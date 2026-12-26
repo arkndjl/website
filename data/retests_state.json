@@ -1,6 +1,6 @@
 {
-"asof":"2026-12-25",
-"n":384,
+"asof":"2026-12-26",
+"n":385,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":13,
 "shipped":13,
 "due":4,
-"waiting":343
+"waiting":344
 },
 "next":[
 "understat_return",
@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -588,6 +591,7 @@
 "gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
 "due":"2026-12-24",
 "est":0,
+"issue":1857,
 "state":"due"
 },
 {
@@ -4906,6 +4910,29 @@
 "state":"waiting"
 },
 {
+"key":"gate_bar_band_2026",
+"t":"Twelve changes shipped at a held t between 2 and the new bar (2.45)",
+"sp":[
+"CFB",
+"NFL",
+"CBB",
+"NBA",
+"NHL",
+"Soccer",
+"Tennis"
+],
+"ar":"process",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 26 2026 (scripts/research/gate_bar_dec26): reads of 2 to 2.5 repeated their sign on a second read 64% of the time against 57% for chance and 86% for reads of 2.5 to 3, so each of these is more likely chance than real. ARKLOG rows 354 (FPI on the CFB margin), 893 (tennis rating refit), 928 (G League term in the NBA 1Y / 3Y projections), 1199 (VORA on team-adjusted ARKPM), 1213 (NBA Trade%), 1324 (agency Deal+ and Breakout+), 1378 (CBB live season line), 1426 (NHL first-year OVR), 1622 (futures consensus), 1703 (FPI beside the CFB ranking), 1748 (FotMob for the big five), 1825 (the mock's RB room call)",
+"pr":1861,
+"trigger":"each change's own 2026-27 outcome is in (season over, or the 2027 draft for the mock and Trade%)",
+"gate":"each change's own registered test rerun with 2026-27 as the held season: it stays at |t| >= the ship bar (data/gate_bar_research.json bar.t) on 2026-27 alone or on the pooled held seasons, and comes off otherwise; FotMob comes off once Understat returns either way",
+"due":"2027-07-15",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"nba_itg_inputs",
 "t":"2025-26 Inside the Game stats against 2026-27 pARKPM sides and team net, past the live pARKPM",
 "sp":[
@@ -4946,7 +4973,7 @@
 "ar":"value",
 "kind":"deferred",
 "how":"hand",
-"was":"Dec 23 2026: a ridge on the season's stints (penalty 5,000, half its size, the team's mean out). Fit on odd games and scored on even ones the within-team error read t -2.60 (8 of 13 seasons), and next-season team net R2 went .6765 to .6881 (P(better) 1.00, 9 of 9 pairs). It cleared its own gate and missed Holm over the seven tests of the day, and it shipped the same day on Noah's call (scripts/nba_credit.py, data/nba_credit.json, tw and t0 on a row)",
+"was":"Dec 23 2026: a ridge on the season's stints (penalty 5,000, half its size, the team's mean out). Fit on odd games and scored on even ones the within-team error read t -2.60 (8 of 13 seasons), and next-season team net R2 went .6765 to .6881 (P(better) 1.00, 9 of 9 pairs). It cleared its own gate and missed Holm over the seven tests of the day, and it shipped the same day on Noah's call (scripts/nba_credit.py, data/nba_credit.json, tw and t0 on a row). Dec 26 2026: the ship bar moved to |t| >= 2.45 and took the place of Holm (scripts/research/gate_bar_dec26), so t -2.60 passes on its own test; the 2026-27 confirm stays",
 "trigger":"2026-27 finished",
 "gate":"2026-27 alone at penalty 5,000 and size .5: even-games within-team error lower, the 14-season t <= -2.9, and 2025-26 to 2026-27 team net R2 above ARKPM before the layer (t0); else it comes off",
 "due":"2027-07-20",
