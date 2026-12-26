@@ -8,9 +8,14 @@ A team and position: the pay of every free agent signed from another club the of
 pay, plus the draft value (1 - .13 ln pick, .15 at least) of every pick of rounds 1-3 spent there in the draft before, per starting
 spot, 1.5 at most. The same number as `inv` in scripts/research/need_invest_dec21/test.py, which failed as a term past the need
 score (t -.17); it is in the mocks as Noah's call (Dec 21 2026), at its fitted size.
+
+`deals` = every player whose newest deal came after his first one (name|team: yearly pay in dollars, year signed, 1 = a new club).
+The needs read it (fetchNflNeeds): a man on a second deal is no longer worth his draft slot, and what a former club still pays
+him is no part of what this one does (Dec 26 2026; the draft-slot half held out t 2.96, scripts/research/ext_needs_dec26).
 """
 import collections, csv, datetime, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import names
 from nfl_comp_picks import NICK, NV, ROOT, TEAMS, fetch
 OUT = os.path.join(ROOT, 'data', 'nfl_invest.json')
 DP = 'https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv'
@@ -50,14 +55,30 @@ def build(S, picks):
     return {t: {g: dict(v=round(min(MAX, v), 3), who=[n for _, n in sorted(why[t][g], reverse=True)[:3]]) for g, v in sorted(T[t].items(), key=lambda x: -x[1]) if v >= .01} for t in sorted(T)}
 
 
+def deals(rows, y):
+    """{name key|team: [pay, year, 1 when it was a new club]}: only men inside four years of their first deal, or on a deal of the last
+    two offseasons with a new club. A man traded on his deal is listed as "MIN/LV", the club that has him first"""
+    by = collections.defaultdict(list); out = {}; club = lambda t: NICK.get(t) or (PFR.get(t.split('/')[0], t.split('/')[0]) if '/' in t else None)
+    for r in rows:
+        if r['y'] <= y: by[r['id']].append(dict(r, team=club(r['team'])))
+    for L in by.values():
+        first, last = min(x['y'] for x in L), max(x['y'] for x in L)
+        if last <= first or last < y - 3: continue
+        before = max((x for x in L if x['y'] < last), key=lambda x: x['y'])['team']
+        for r in sorted((x for x in L if x['y'] == last and x['team']), key=lambda x: x['apy']):
+            new = int(r['team'] != before and last >= y - 1)
+            if first >= y - 3 or new: out[f"{names.key(r['name']).replace(' ', '')}|{r['team']}"] = [round(r['apy'] * 1e6), last, new]
+    return dict(sorted(out.items()))
+
+
 def load(y, fresh=True):
     import pandas as pd
-    d = pd.read_parquet(fetch(NV, 'contracts.parquet', fresh), columns=['player', 'position', 'team', 'year_signed', 'apy_cap_pct', 'gsis_id', 'otc_id'])
+    d = pd.read_parquet(fetch(NV, 'contracts.parquet', fresh), columns=['player', 'position', 'team', 'year_signed', 'apy_cap_pct', 'apy', 'gsis_id', 'otc_id'])
     d = d[d.year_signed.notna() & (d.year_signed > 0)]
-    rows = [dict(id=r.gsis_id if isinstance(r.gsis_id, str) else f'o{r.otc_id}', name=r.player, pos=r.position, team=str(r.team), y=int(r.year_signed), pct=r.apy_cap_pct if r.apy_cap_pct == r.apy_cap_pct else 0.0) for r in d.itertuples()]
+    rows = [dict(id=r.gsis_id if isinstance(r.gsis_id, str) else f'o{r.otc_id}', name=r.player, pos=r.position, team=str(r.team), y=int(r.year_signed), pct=r.apy_cap_pct if r.apy_cap_pct == r.apy_cap_pct else 0.0, apy=r.apy if r.apy == r.apy else 0.0) for r in d.itertuples()]
     P = [(PFR.get(r['team'], r['team']), DRAFT[r['position']], r['pfr_player_name'], int(r['pick'])) for r in csv.DictReader(open(fetch(DP, 'draft_picks.csv', fresh), encoding='utf-8'))
          if int(r['season']) == y and int(r['round']) <= 3 and r['position'] in DRAFT]
-    return signings(rows, y), P
+    return signings(rows, y), P, deals(rows, y)
 
 
 def check(T):
@@ -72,16 +93,18 @@ def main():
     if '--stale' in sys.argv and old.get('draft') == y:
         age = (datetime.date.today() - datetime.date.fromisoformat(old['asof'])).days
         if age < int(sys.argv[sys.argv.index('--stale') + 1]): print(f'{age} days old: kept'); return
-    T = build(*load(y - 1, '--cached' not in sys.argv)); check(T)
-    json.dump(dict(asof=datetime.date.today().isoformat(), draft=y, teams=T), open(OUT, 'w'), indent=1)
+    S, P, D = load(y - 1, '--cached' not in sys.argv); T = build(S, P); check(T)
+    json.dump(dict(asof=datetime.date.today().isoformat(), draft=y, teams=T, deals=D), open(OUT, 'w'), indent=None, separators=(',', ':'))
     print(f'{y}: {len(T)} teams, {sum(len(v) for v in T.values())} rooms')
 
 
 def _test():
-    c = lambda i, t, yy, p, pos='CB': dict(id=i, name=i, pos=pos, team=t, y=yy, pct=p)
+    c = lambda i, t, yy, p, pos='CB': dict(id=i, name=i, pos=pos, team=t, y=yy, pct=p, apy=1.5)
     S = signings([c('new', 'Saints', 2022, .01), c('new', 'Titans', 2026, .05), c('stay', 'Titans', 2022, .01), c('stay', 'Titans', 2026, .05), c('rookie', 'Titans', 2026, .05)], 2026)
     assert [(t, g, n) for t, g, n, _ in S] == [('TEN', 'CB', 'new')], S               # a re-signing and a rookie deal are no signing
     T = build(S, [('TEN', 'CB', 'pick', 1)]); assert abs(T['TEN']['CB']['v'] - (.05 * CAP / 25e6 + 1) / 3) < .001, T
+    D = deals([c('old', 'Saints', 2024, .01), c('old', 'TEN/LV', 2026, .05), c('one', 'Titans', 2026, .05)], 2026)
+    assert list(D) == ['old|TEN'] and D['old|TEN']== [1500000, 2026, 1], D      # a first deal is no second one
     if os.path.exists(OUT): check(json.load(open(OUT))['teams'])
     print('nfl_invest: ok')
 
