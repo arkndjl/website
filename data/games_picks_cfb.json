@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-26T19:35:27Z",
+ "asof": "2026-12-26T19:41:10Z",
  "recenter": {
-  "week": 1.28
+  "week": 1.27
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-26",
-  "ageH": -4.4,
+  "ageH": -4.3,
   "stale": false
  },
  "picks": [],
@@ -309,6 +309,22 @@
    "tm": 49.7
   },
   {
+   "id": "401874430",
+   "sport": "cfb",
+   "kick": "2026-12-31T20:45:00.000Z",
+   "home": "Ole Miss",
+   "away": "USC",
+   "mk": "total",
+   "side": "under",
+   "line": 63.5,
+   "price": -126.0,
+   "edge": 3.9,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 0.9,
+   "tm": 59.6
+  },
+  {
    "id": "401874433",
    "sport": "cfb",
    "kick": "2027-01-02T20:30:00.000Z",
@@ -339,22 +355,6 @@
    "why": "edge under 7.5 (side: over)",
    "m": -5.8,
    "tm": 45.6
-  },
-  {
-   "id": "401874430",
-   "sport": "cfb",
-   "kick": "2026-12-31T20:45:00.000Z",
-   "home": "Ole Miss",
-   "away": "USC",
-   "mk": "total",
-   "side": "under",
-   "line": 62.5,
-   "price": -116.0,
-   "edge": 2.9,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": 0.9,
-   "tm": 59.6
   },
   {
    "id": "401874321",
@@ -557,7 +557,7 @@
    "mk": "spread",
    "side": "away",
    "line": 8.5,
-   "price": -119.0,
+   "price": -116.0,
    "edge": 3.7,
    "x": null,
    "why": "spread market off",
@@ -681,9 +681,9 @@
   "401874430": {
    "mk": "total",
    "side": "under",
-   "line": 62.5,
-   "price": -116.0,
-   "edge": 2.9,
+   "line": 63.5,
+   "price": -126.0,
+   "edge": 3.9,
    "ev": null,
    "units": 0.0,
    "home": "Ole Miss",
@@ -814,7 +814,7 @@
    "mk": "spread",
    "side": "away",
    "line": 8.5,
-   "price": -119.0,
+   "price": -116.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -947,7 +947,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37447,
+  "snapshots": 37449,
   "buckets": [
    {
     "when": "24h+",
@@ -978,12 +978,12 @@
    },
    {
     "when": "<1h",
-    "clvN": 104,
-    "clvRet": -0.0662,
-    "clvT": -11.82,
-    "clv": -0.11,
+    "clvN": 105,
+    "clvRet": -0.0652,
+    "clvT": -11.57,
+    "clv": -0.1,
     "beat": 0.019,
-    "still": 0.846
+    "still": 0.848
    }
   ]
  },
@@ -5730,7 +5730,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-26T19:35:27Z",
+ "checked": "2026-12-26T19:41:10Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
