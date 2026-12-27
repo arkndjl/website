@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-27T18:29:48Z",
+ "asof": "2026-12-27T18:54:40Z",
  "recenter": {
-  "2026-12-28": -0.05
+  "2026-12-28": 0.11
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-27T14:50:51Z",
-  "ageH": 3.6,
+  "ageH": 4.1,
   "stale": false
  },
  "picks": [],
@@ -1937,36 +1937,20 @@
  "withdrawn": [],
  "board": [
   {
-   "id": "401922258",
-   "sport": "cbb",
-   "kick": "2026-12-29T01:00:00Z",
-   "home": "Tarleton State",
-   "away": "West Florida",
-   "mk": "total",
-   "side": "under",
-   "line": 164.5,
-   "price": -1491.0,
-   "edge": 24.3,
-   "x": 6.0,
-   "why": "gap too big: a bad line",
-   "m": 6.0,
-   "tm": 140.2
-  },
-  {
-   "id": "401911400",
+   "id": "401921041",
    "sport": "cbb",
    "kick": "2026-12-29T00:00:00Z",
-   "home": "Kentucky",
-   "away": "Gardner-Webb",
+   "home": "Ole Miss",
+   "away": "Jackson State",
    "mk": "total",
    "side": "over",
-   "line": 132.5,
-   "price": -751.0,
-   "edge": 16.6,
+   "line": 130.5,
+   "price": -589.0,
+   "edge": 10.8,
    "x": 5.0,
-   "why": "gap too big: a bad line",
-   "m": 32.2,
-   "tm": 149.1
+   "why": "no edge at -589",
+   "m": 34.2,
+   "tm": 141.3
   },
   {
    "id": "401921138",
@@ -1977,12 +1961,12 @@
    "mk": "total",
    "side": "under",
    "line": 135.5,
-   "price": -116.0,
-   "edge": 4.0,
+   "price": -126.0,
+   "edge": 4.1,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
    "m": 36.5,
-   "tm": 131.5
+   "tm": 131.4
   },
   {
    "id": "401921814",
@@ -1992,13 +1976,29 @@
    "away": "Washington State",
    "mk": "spread",
    "side": "home",
-   "line": 20.5,
-   "price": -121.0,
-   "edge": 1.8,
+   "line": 19.5,
+   "price": -142.0,
+   "edge": 2.8,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
    "m": 22.3,
-   "tm": 152.9
+   "tm": 152.8
+  },
+  {
+   "id": "401922258",
+   "sport": "cbb",
+   "kick": "2026-12-29T01:00:00Z",
+   "home": "Tarleton State",
+   "away": "West Florida",
+   "mk": "total",
+   "side": "under",
+   "line": 143.5,
+   "price": -131.0,
+   "edge": 3.4,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 6.0,
+   "tm": 140.1
   },
   {
    "id": "401924726",
@@ -2009,12 +2009,12 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -131.0,
+   "price": -137.0,
    "edge": 2.3,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
    "m": 16.8,
-   "tm": 160.9
+   "tm": 160.8
   },
   {
    "id": "401917946",
@@ -2030,23 +2030,23 @@
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
    "m": 15.5,
-   "tm": 157.8
+   "tm": 157.7
   },
   {
-   "id": "401921041",
+   "id": "401911400",
    "sport": "cbb",
    "kick": "2026-12-29T00:00:00Z",
-   "home": "Ole Miss",
-   "away": "Jackson State",
+   "home": "Kentucky",
+   "away": "Gardner-Webb",
    "mk": "spread",
-   "side": "away",
-   "line": 35.5,
+   "side": "home",
+   "line": 30.5,
    "price": -126.0,
-   "edge": 1.3,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": 34.2,
-   "tm": 141.4
+   "edge": 1.7,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 32.2,
+   "tm": 149.0
   },
   {
    "id": "401906799",
@@ -2058,11 +2058,11 @@
    "side": "over",
    "line": 153.5,
    "price": -126.0,
-   "edge": 2.2,
+   "edge": 2.1,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 17.4,
-   "tm": 155.7
+   "tm": 155.6
   },
   {
    "id": "401909749",
@@ -2073,12 +2073,12 @@
    "mk": "spread",
    "side": "home",
    "line": 36.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 0.8,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": 37.3,
-   "tm": 150.3
+   "tm": 150.2
   },
   {
    "id": "401911388",
@@ -2094,7 +2094,7 @@
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
    "m": 11.7,
-   "tm": 144.7
+   "tm": 144.6
   },
   {
    "id": "401906814",
@@ -2102,24 +2102,24 @@
    "kick": "2026-12-29T01:00:00Z",
    "home": "Oklahoma",
    "away": "UL Monroe",
-   "mk": "spread",
-   "side": "home",
-   "line": 26.5,
+   "mk": "total",
+   "side": "under",
+   "line": 144.5,
    "price": -137.0,
-   "edge": 0.3,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
+   "edge": 0.4,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
    "m": 26.8,
-   "tm": 144.2
+   "tm": 144.1
   }
  ],
  "games": {
   "401921814": {
    "mk": "spread",
    "side": "home",
-   "line": 20.5,
-   "price": -121.0,
-   "edge": 1.8,
+   "line": 19.5,
+   "price": -142.0,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "LSU",
@@ -2131,7 +2131,7 @@
    "side": "over",
    "line": 153.5,
    "price": -126.0,
-   "edge": 2.2,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Mississippi State",
@@ -2142,7 +2142,7 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -131.0,
+   "price": -137.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -2154,7 +2154,7 @@
    "mk": "spread",
    "side": "home",
    "line": 36.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2163,11 +2163,11 @@
    "state": "under"
   },
   "401921041": {
-   "mk": "spread",
-   "side": "away",
-   "line": 35.5,
-   "price": -126.0,
-   "edge": 1.3,
+   "mk": "total",
+   "side": "over",
+   "line": 130.5,
+   "price": -589.0,
+   "edge": 10.8,
    "ev": null,
    "units": 0.0,
    "home": "Ole Miss",
@@ -2178,8 +2178,8 @@
    "mk": "total",
    "side": "under",
    "line": 135.5,
-   "price": -116.0,
-   "edge": 4.0,
+   "price": -126.0,
+   "edge": 4.1,
    "ev": null,
    "units": 0.0,
    "home": "Texas Tech",
@@ -2187,11 +2187,11 @@
    "state": "under"
   },
   "401911400": {
-   "mk": "total",
-   "side": "over",
-   "line": 132.5,
-   "price": -751.0,
-   "edge": 16.6,
+   "mk": "spread",
+   "side": "home",
+   "line": 30.5,
+   "price": -126.0,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "Kentucky",
@@ -2199,11 +2199,11 @@
    "state": "under"
   },
   "401906814": {
-   "mk": "spread",
-   "side": "home",
-   "line": 26.5,
+   "mk": "total",
+   "side": "under",
+   "line": 144.5,
    "price": -137.0,
-   "edge": 0.3,
+   "edge": 0.4,
    "ev": null,
    "units": 0.0,
    "home": "Oklahoma",
@@ -2237,9 +2237,9 @@
   "401922258": {
    "mk": "total",
    "side": "under",
-   "line": 164.5,
-   "price": -1491.0,
-   "edge": 24.3,
+   "line": 143.5,
+   "price": -131.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Tarleton State",
@@ -2299,12 +2299,12 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50080,
+  "snapshots": 50089,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 1219,
-    "clvRet": 0.0904,
+    "clvRet": 0.0905,
     "clvT": 9.91,
     "clv": 2.92,
     "beat": 0.508,
@@ -22172,7 +22172,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-27T18:29:48Z",
+ "checked": "2026-12-27T18:54:40Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
