@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-27T01:10:36Z",
+ "asof": "2026-12-27T01:15:42Z",
  "recenter": {
-  "2026-12-28": -0.07
+  "2026-12-28": -0.08
  },
  "monitor": {
   "clocks": {
@@ -1969,22 +1969,6 @@
    "tm": 153.0
   },
   {
-   "id": "401922258",
-   "sport": "cbb",
-   "kick": "2026-12-29T01:00:00Z",
-   "home": "Tarleton State",
-   "away": "West Florida",
-   "mk": "spread",
-   "side": "home",
-   "line": -13.5,
-   "price": -9900.0,
-   "edge": 19.5,
-   "x": 4.5,
-   "why": "gap too big: a bad line",
-   "m": 6.0,
-   "tm": 140.4
-  },
-  {
    "id": "401906814",
    "sport": "cbb",
    "kick": "2026-12-29T01:00:00Z",
@@ -2009,7 +1993,7 @@
    "mk": "spread",
    "side": "away",
    "line": 16.5,
-   "price": -110.0,
+   "price": -110,
    "edge": 4.8,
    "x": 4.5,
    "why": "no edge at -110",
@@ -2030,7 +2014,23 @@
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
    "m": 16.8,
-   "tm": 161.0
+   "tm": 160.9
+  },
+  {
+   "id": "401922258",
+   "sport": "cbb",
+   "kick": "2026-12-29T01:00:00Z",
+   "home": "Tarleton State",
+   "away": "West Florida",
+   "mk": "total",
+   "side": "under",
+   "line": 143.5,
+   "price": -110,
+   "edge": 3.1,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 6.0,
+   "tm": 140.4
   },
   {
    "id": "401921041",
@@ -2041,7 +2041,7 @@
    "mk": "total",
    "side": "under",
    "line": 142.5,
-   "price": -109.0,
+   "price": -110,
    "edge": 1.0,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2057,7 +2057,7 @@
    "mk": "total",
    "side": "over",
    "line": 148.5,
-   "price": -112.0,
+   "price": -110,
    "edge": 0.8,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2106,7 +2106,7 @@
    "mk": "total",
    "side": "under",
    "line": 142.5,
-   "price": -109.0,
+   "price": -110,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -2118,7 +2118,7 @@
    "mk": "total",
    "side": "over",
    "line": 148.5,
-   "price": -112.0,
+   "price": -110,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2142,7 +2142,7 @@
    "mk": "spread",
    "side": "away",
    "line": 16.5,
-   "price": -110.0,
+   "price": -110,
    "edge": 4.8,
    "ev": null,
    "units": 0.0,
@@ -2151,11 +2151,11 @@
    "state": "under"
   },
   "401922258": {
-   "mk": "spread",
-   "side": "home",
-   "line": -13.5,
-   "price": -9900.0,
-   "edge": 19.5,
+   "mk": "total",
+   "side": "under",
+   "line": 143.5,
+   "price": -110,
+   "edge": 3.1,
    "ev": null,
    "units": 0.0,
    "home": "Tarleton State",
@@ -2215,16 +2215,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49872,
+  "snapshots": 49877,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 1177,
-    "clvRet": 0.071,
-    "clvT": 8.08,
-    "clv": 2.48,
+    "clvN": 1180,
+    "clvRet": 0.0715,
+    "clvT": 8.13,
+    "clv": 2.49,
     "beat": 0.49,
-    "still": 0.199
+    "still": 0.2
    },
    {
     "when": "6-24h",
@@ -22088,7 +22088,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-27T01:10:36Z",
+ "checked": "2026-12-27T01:15:42Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
