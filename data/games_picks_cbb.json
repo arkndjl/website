@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-27T13:24:31Z",
+ "asof": "2026-12-27T13:27:20Z",
  "recenter": {
-  "2026-12-28": -0.36
+  "2026-12-28": -0.38
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-27T10:21:45Z",
-  "ageH": 3.0,
+  "ageH": 3.1,
   "stale": false
  },
  "picks": [],
@@ -2022,15 +2022,31 @@
    "kick": "2026-12-29T01:00:00Z",
    "home": "Tarleton State",
    "away": "West Florida",
-   "mk": "spread",
-   "side": "away",
-   "line": 7.5,
-   "price": -137.0,
-   "edge": 1.5,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
+   "mk": "total",
+   "side": "under",
+   "line": 143.5,
+   "price": 108.0,
+   "edge": 2.8,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
    "m": 6.0,
    "tm": 140.7
+  },
+  {
+   "id": "401911400",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:00:00Z",
+   "home": "Kentucky",
+   "away": "Gardner-Webb",
+   "mk": "spread",
+   "side": "home",
+   "line": 30.5,
+   "price": -126.0,
+   "edge": 1.7,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 32.2,
+   "tm": 149.6
   },
   {
    "id": "401921041",
@@ -2041,7 +2057,7 @@
    "mk": "spread",
    "side": "away",
    "line": 35.5,
-   "price": -137.0,
+   "price": -131.0,
    "edge": 1.3,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2063,22 +2079,6 @@
    "why": "edge under 6 (season: late)",
    "m": 37.3,
    "tm": 150.7
-  },
-  {
-   "id": "401911400",
-   "sport": "cbb",
-   "kick": "2026-12-29T00:00:00Z",
-   "home": "Kentucky",
-   "away": "Gardner-Webb",
-   "mk": "total",
-   "side": "over",
-   "line": 148.5,
-   "price": -121.0,
-   "edge": 1.1,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 32.2,
-   "tm": 149.6
   },
   {
    "id": "401906814",
@@ -2150,7 +2150,7 @@
    "mk": "spread",
    "side": "away",
    "line": 35.5,
-   "price": -137.0,
+   "price": -131.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2171,11 +2171,11 @@
    "state": "under"
   },
   "401911400": {
-   "mk": "total",
-   "side": "over",
-   "line": 148.5,
-   "price": -121.0,
-   "edge": 1.1,
+   "mk": "spread",
+   "side": "home",
+   "line": 30.5,
+   "price": -126.0,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "Kentucky",
@@ -2207,11 +2207,11 @@
    "state": "under"
   },
   "401922258": {
-   "mk": "spread",
-   "side": "away",
-   "line": 7.5,
-   "price": -137.0,
-   "edge": 1.5,
+   "mk": "total",
+   "side": "under",
+   "line": 143.5,
+   "price": 108.0,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "Tarleton State",
@@ -2271,7 +2271,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49978,
+  "snapshots": 49984,
   "buckets": [
    {
     "when": "24h+",
@@ -22144,7 +22144,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-27T13:24:31Z",
+ "checked": "2026-12-27T13:27:20Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
