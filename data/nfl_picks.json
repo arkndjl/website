@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 16,
- "asof": "2026-12-27T21:01:14Z",
+ "asof": "2026-12-27T22:50:35Z",
  "picks": [
   {
    "id": "2026_16_BUF_DEN",
@@ -38,7 +38,8 @@
    "units": 1.0,
    "flagged": "2026-12-22T10:06:24Z",
    "now": null,
-   "started": true
+   "started": true,
+   "won": false
   },
   {
    "id": "2026_16_SF_KC",
@@ -55,11 +56,8 @@
    "p": 0.583,
    "units": 1.0,
    "flagged": "2026-12-22T10:06:24Z",
-   "now": {
-    "line": 1.5,
-    "ml": 100.0
-   },
-   "started": false
+   "now": null,
+   "started": true
   }
  ],
  "upsetBt": {
@@ -984,25 +982,25 @@
  },
  "record": {
   "upset": {
-   "n": 15,
+   "n": 16,
    "won": 6,
    "w": 6,
-   "l": 9,
+   "l": 10,
    "p": 0,
-   "units": 0.6,
-   "roi": 0.037,
+   "units": -0.4,
+   "roi": -0.027,
    "sized": {
-    "units": 1.7,
-    "risked": 13.5,
-    "roi": 0.126
+    "units": 0.7,
+    "risked": 14.5,
+    "roi": 0.048
    },
-   "clv": 0.5,
-   "clvPos": 0.6,
-   "clvN": 15,
-   "clvRet": 0.0057,
-   "clvT": 0.19,
-   "beat": 0.6,
-   "still": 0.2
+   "clv": 0.44,
+   "clvPos": 0.562,
+   "clvN": 16,
+   "clvRet": -0.001,
+   "clvT": -0.03,
+   "beat": 0.562,
+   "still": 0.188
   },
   "fav": {
    "n": 5,
@@ -1028,17 +1026,17 @@
  },
  "sofar": {
   "upset": {
-   "n": 24,
+   "n": 25,
    "w": 13,
-   "l": 11,
+   "l": 12,
    "p": 0,
-   "units": 6.8,
-   "roi": 0.284,
-   "t": 1.14,
+   "units": 5.8,
+   "roi": 0.233,
+   "t": 0.95,
    "sized": {
-    "risked": 24.0,
-    "units": 6.8,
-    "roi": 0.284
+    "risked": 25.0,
+    "units": 5.8,
+    "roi": 0.233
    },
    "won": 13
   },
@@ -1589,7 +1587,15 @@
    "edge": 5.0,
    "p": 0.577,
    "units": 1.0,
-   "flagged": "2026-12-22T10:06:24Z"
+   "flagged": "2026-12-22T10:06:24Z",
+   "res": -10.0,
+   "close": -3.0,
+   "won": false,
+   "profit": -1.0,
+   "ats": -1.0,
+   "clvRet": -0.1013,
+   "clv": -0.5,
+   "beat": -1
   },
   {
    "id": "2026_16_SF_KC",
