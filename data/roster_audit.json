@@ -1,14 +1,33 @@
 {
- "asof": "2026-12-27T18:27Z",
+ "asof": "2026-12-27T20:53Z",
  "sports": {
   "cbb": {
    "by_file": {
     "static/data/depth/cbb.json": {
-     "flags": 0,
+     "flags": 1,
      "rows": 5303
     }
    },
-   "flags": [],
+   "flags": [
+    {
+     "d": "2026-12-27",
+     "field": "depth",
+     "file": "static/data/depth/cbb.json",
+     "flag": "exit",
+     "head": "No longer with Volunteers",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-27",
+      "head": "No longer with Volunteers",
+      "kind": "exit"
+     },
+     "pid": "20721",
+     "player": "Christian Fermin",
+     "pos": "3rd unit",
+     "rotowire": "Tennessee",
+     "site": "Tennessee"
+    }
+   ],
    "joined": 0,
    "players": 1217,
    "rows": 5303
@@ -6421,7 +6440,7 @@
     }
    ],
    "joined": 0,
-   "players": 2444,
+   "players": 2448,
    "rows": 8440
   },
   "nhl": {
