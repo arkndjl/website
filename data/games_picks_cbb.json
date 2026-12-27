@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-27T17:36:17Z",
+ "asof": "2026-12-27T17:42:20Z",
  "recenter": {
-  "2026-12-28": -0.27
+  "2026-12-28": -0.35
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-27T14:50:51Z",
-  "ageH": 2.8,
+  "ageH": 2.9,
   "stale": false
  },
  "picks": [],
@@ -1961,12 +1961,28 @@
    "mk": "total",
    "side": "under",
    "line": 164.5,
-   "price": -908.0,
+   "price": -823.0,
    "edge": 15.1,
    "x": 6.0,
-   "why": "no edge at -908",
+   "why": "no edge at -823",
    "m": 32.2,
    "tm": 149.4
+  },
+  {
+   "id": "401906799",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:30:00Z",
+   "home": "Mississippi State",
+   "away": "Campbell",
+   "mk": "total",
+   "side": "under",
+   "line": 161.5,
+   "price": -336.0,
+   "edge": 5.5,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 17.4,
+   "tm": 156.0
   },
   {
    "id": "401921138",
@@ -2049,22 +2065,6 @@
    "tm": 158.1
   },
   {
-   "id": "401906799",
-   "sport": "cbb",
-   "kick": "2026-12-29T00:30:00Z",
-   "home": "Mississippi State",
-   "away": "Campbell",
-   "mk": "total",
-   "side": "over",
-   "line": 153.5,
-   "price": -126.0,
-   "edge": 2.5,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 17.4,
-   "tm": 156.0
-  },
-  {
    "id": "401911388",
    "sport": "cbb",
    "kick": "2026-12-28T22:00:00Z",
@@ -2128,10 +2128,10 @@
   },
   "401906799": {
    "mk": "total",
-   "side": "over",
-   "line": 153.5,
-   "price": -126.0,
-   "edge": 2.5,
+   "side": "under",
+   "line": 161.5,
+   "price": -336.0,
+   "edge": 5.5,
    "ev": null,
    "units": 0.0,
    "home": "Mississippi State",
@@ -2190,7 +2190,7 @@
    "mk": "total",
    "side": "under",
    "line": 164.5,
-   "price": -908.0,
+   "price": -823.0,
    "edge": 15.1,
    "ev": null,
    "units": 0.0,
@@ -2299,7 +2299,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50062,
+  "snapshots": 50064,
   "buckets": [
    {
     "when": "24h+",
@@ -22172,7 +22172,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-27T17:36:17Z",
+ "checked": "2026-12-27T17:42:20Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
