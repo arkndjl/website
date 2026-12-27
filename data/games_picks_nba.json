@@ -1,10 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-27T03:01:34Z",
+ "asof": "2026-12-27T05:25:27Z",
  "recenter": {
-  "2026-12-26": 1.09,
-  "2026-12-27": 1.18
+  "2026-12-27": 1.2
  },
  "monitor": {
   "clocks": {
@@ -354,7 +353,7 @@
  },
  "model": {
   "asof": "2026-12-27T02:54:09Z",
-  "ageH": 0.1,
+  "ageH": 2.5,
   "stale": false
  },
  "picks": [],
@@ -369,45 +368,13 @@
    "away": "MIN",
    "mk": "spread",
    "side": "home",
-   "line": -2.5,
-   "price": -121.0,
-   "edge": 4.2,
+   "line": -1.5,
+   "price": -107.0,
+   "edge": 3.2,
    "x": 4.0,
-   "why": "no edge at -121",
+   "why": "edge under 4 (line: <4)",
    "m": 1.7,
    "tm": 225.7
-  },
-  {
-   "id": "401910195",
-   "sport": "nba",
-   "kick": "2026-12-27T20:30:00Z",
-   "home": "HOU",
-   "away": "OKC",
-   "mk": "total",
-   "side": "over",
-   "line": 217.5,
-   "price": -112.0,
-   "edge": 4.9,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: over)",
-   "m": 17.6,
-   "tm": 222.4
-  },
-  {
-   "id": "401910194",
-   "sport": "nba",
-   "kick": "2026-12-27T03:30:00Z",
-   "home": "LAC",
-   "away": "MEM",
-   "mk": "spread",
-   "side": "home",
-   "line": -9.5,
-   "price": -116.0,
-   "edge": 2.5,
-   "x": 3.5,
-   "why": "edge under 3.5 (line: 9-15)",
-   "m": -7.0,
-   "tm": 222.8
   },
   {
    "id": "401910202",
@@ -426,6 +393,22 @@
    "tm": 215.2
   },
   {
+   "id": "401910195",
+   "sport": "nba",
+   "kick": "2026-12-27T20:30:00Z",
+   "home": "HOU",
+   "away": "OKC",
+   "mk": "total",
+   "side": "over",
+   "line": 218.5,
+   "price": -116.0,
+   "edge": 3.9,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: over)",
+   "m": 17.6,
+   "tm": 222.4
+  },
+  {
    "id": "401910196",
    "sport": "nba",
    "kick": "2026-12-27T23:00:00Z",
@@ -442,22 +425,6 @@
    "tm": 230.1
   },
   {
-   "id": "401910197",
-   "sport": "nba",
-   "kick": "2026-12-27T23:00:00Z",
-   "home": "MIA",
-   "away": "CHA",
-   "mk": "total",
-   "side": "over",
-   "line": 218.5,
-   "price": -116.0,
-   "edge": 3.2,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: over)",
-   "m": 7.6,
-   "tm": 221.7
-  },
-  {
    "id": "401910201",
    "sport": "nba",
    "kick": "2026-12-28T00:00:00Z",
@@ -466,7 +433,7 @@
    "mk": "spread",
    "side": "away",
    "line": 3.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.7,
    "x": 4.0,
    "why": "edge under 4 (line: <4)",
@@ -506,6 +473,22 @@
    "tm": 220.8
   },
   {
+   "id": "401910203",
+   "sport": "nba",
+   "kick": "2026-12-28T01:00:00Z",
+   "home": "DEN",
+   "away": "IND",
+   "mk": "spread",
+   "side": "away",
+   "line": 10.5,
+   "price": -126.0,
+   "edge": 1.4,
+   "x": 3.5,
+   "why": "edge under 3.5 (line: 9-15)",
+   "m": 9.1,
+   "tm": 230.8
+  },
+  {
    "id": "401910200",
    "sport": "nba",
    "kick": "2026-12-27T23:00:00Z",
@@ -514,7 +497,7 @@
    "mk": "total",
    "side": "over",
    "line": 233.5,
-   "price": -116.0,
+   "price": -126.0,
    "edge": 2.4,
    "x": 6.5,
    "why": "edge under 6.5 (side: over)",
@@ -522,18 +505,34 @@
    "tm": 235.9
   },
   {
+   "id": "401910197",
+   "sport": "nba",
+   "kick": "2026-12-27T23:00:00Z",
+   "home": "MIA",
+   "away": "CHA",
+   "mk": "total",
+   "side": "over",
+   "line": 219.5,
+   "price": -112.0,
+   "edge": 2.2,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: over)",
+   "m": 7.6,
+   "tm": 221.7
+  },
+  {
    "id": "401910198",
    "sport": "nba",
    "kick": "2026-12-27T23:00:00Z",
    "home": "NY",
    "away": "BKN",
-   "mk": "spread",
-   "side": "home",
-   "line": 11.5,
-   "price": -112.0,
-   "edge": 0.9,
-   "x": 3.5,
-   "why": "edge under 3.5 (line: 9-15)",
+   "mk": "total",
+   "side": "over",
+   "line": 212.5,
+   "price": -116.0,
+   "edge": 1.5,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: over)",
    "m": 12.4,
    "tm": 214.0
   },
@@ -546,49 +545,21 @@
    "mk": "spread",
    "side": "home",
    "line": -8.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.0,
    "x": 4.5,
    "why": "edge under 4.5 (line: 4-9)",
    "m": -7.5,
    "tm": 221.5
-  },
-  {
-   "id": "401910203",
-   "sport": "nba",
-   "kick": "2026-12-28T01:00:00Z",
-   "home": "DEN",
-   "away": "IND",
-   "mk": "total",
-   "side": "under",
-   "line": 231.5,
-   "price": -107.0,
-   "edge": 0.7,
-   "x": 6.5,
-   "why": "edge under 6.5 (total: mid)",
-   "m": 9.1,
-   "tm": 230.8
   }
  ],
  "games": {
-  "401910194": {
-   "mk": "spread",
-   "side": "home",
-   "line": -9.5,
-   "price": -116.0,
-   "edge": 2.5,
-   "ev": null,
-   "units": 0.0,
-   "home": "LAC",
-   "away": "MEM",
-   "state": "under"
-  },
   "401910195": {
    "mk": "total",
    "side": "over",
-   "line": 217.5,
-   "price": -112.0,
-   "edge": 4.9,
+   "line": 218.5,
+   "price": -116.0,
+   "edge": 3.9,
    "ev": null,
    "units": 0.0,
    "home": "HOU",
@@ -610,9 +581,9 @@
   "401910197": {
    "mk": "total",
    "side": "over",
-   "line": 218.5,
-   "price": -116.0,
-   "edge": 3.2,
+   "line": 219.5,
+   "price": -112.0,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "MIA",
@@ -620,11 +591,11 @@
    "state": "under"
   },
   "401910198": {
-   "mk": "spread",
-   "side": "home",
-   "line": 11.5,
-   "price": -112.0,
-   "edge": 0.9,
+   "mk": "total",
+   "side": "over",
+   "line": 212.5,
+   "price": -116.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "NY",
@@ -647,7 +618,7 @@
    "mk": "total",
    "side": "over",
    "line": 233.5,
-   "price": -116.0,
+   "price": -126.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -659,7 +630,7 @@
    "mk": "spread",
    "side": "away",
    "line": 3.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -680,11 +651,11 @@
    "state": "under"
   },
   "401910203": {
-   "mk": "total",
-   "side": "under",
-   "line": 231.5,
-   "price": -107.0,
-   "edge": 0.7,
+   "mk": "spread",
+   "side": "away",
+   "line": 10.5,
+   "price": -126.0,
+   "edge": 1.4,
    "ev": null,
    "units": 0.0,
    "home": "DEN",
@@ -694,9 +665,9 @@
   "401910204": {
    "mk": "spread",
    "side": "home",
-   "line": -2.5,
-   "price": -121.0,
-   "edge": 4.2,
+   "line": -1.5,
+   "price": -107.0,
+   "edge": 3.2,
    "ev": null,
    "units": 0.0,
    "home": "GS",
@@ -707,7 +678,7 @@
    "mk": "spread",
    "side": "home",
    "line": -8.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -780,7 +751,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 10082,
+  "snapshots": 10093,
   "buckets": [
    {
     "when": "24h+",
@@ -793,11 +764,11 @@
    },
    {
     "when": "6-24h",
-    "clvN": 1980,
+    "clvN": 1983,
     "clvRet": -0.0139,
-    "clvT": -5.11,
+    "clvT": -5.09,
     "clv": 0.52,
-    "beat": 0.473,
+    "beat": 0.474,
     "still": 0.346
    },
    {
@@ -7455,7 +7426,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-27T03:01:34Z",
+ "checked": "2026-12-27T05:25:27Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
