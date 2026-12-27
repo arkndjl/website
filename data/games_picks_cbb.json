@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-27T10:17:31Z",
+ "asof": "2026-12-27T10:26:52Z",
  "recenter": {
-  "2026-12-28": -0.35
+  "2026-12-28": -0.38
  },
  "monitor": {
   "clocks": {
@@ -1928,8 +1928,8 @@
   }
  },
  "model": {
-  "asof": "2026-12-27T01:06:53Z",
-  "ageH": 9.2,
+  "asof": "2026-12-27T10:21:45Z",
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [],
@@ -1985,6 +1985,22 @@
    "tm": 153.3
   },
   {
+   "id": "401921138",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:30:00Z",
+   "home": "Texas Tech",
+   "away": "Mississippi Valley State",
+   "mk": "total",
+   "side": "under",
+   "line": 135.5,
+   "price": -120.0,
+   "edge": 3.6,
+   "x": 5.0,
+   "why": "edge under 5 (total: low)",
+   "m": 36.5,
+   "tm": 131.9
+  },
+  {
    "id": "401924726",
    "sport": "cbb",
    "kick": "2026-12-29T03:00:00Z",
@@ -2033,6 +2049,22 @@
    "tm": 141.8
   },
   {
+   "id": "401909749",
+   "sport": "cbb",
+   "kick": "2026-12-29T02:00:00Z",
+   "home": "Arizona",
+   "away": "Incarnate Word",
+   "mk": "total",
+   "side": "over",
+   "line": 149.5,
+   "price": -168.0,
+   "edge": 1.2,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 37.3,
+   "tm": 150.7
+  },
+  {
    "id": "401911400",
    "sport": "cbb",
    "kick": "2026-12-29T00:00:00Z",
@@ -2057,7 +2089,7 @@
    "mk": "spread",
    "side": "home",
    "line": 26.5,
-   "price": -148.0,
+   "price": -142.0,
    "edge": 0.3,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2102,6 +2134,18 @@
    "away": "Cornell",
    "state": "under"
   },
+  "401909749": {
+   "mk": "total",
+   "side": "over",
+   "line": 149.5,
+   "price": -168.0,
+   "edge": 1.2,
+   "ev": null,
+   "units": 0.0,
+   "home": "Arizona",
+   "away": "Incarnate Word",
+   "state": "under"
+  },
   "401921041": {
    "mk": "spread",
    "side": "away",
@@ -2112,6 +2156,18 @@
    "units": 0.0,
    "home": "Ole Miss",
    "away": "Jackson State",
+   "state": "under"
+  },
+  "401921138": {
+   "mk": "total",
+   "side": "under",
+   "line": 135.5,
+   "price": -120.0,
+   "edge": 3.6,
+   "ev": null,
+   "units": 0.0,
+   "home": "Texas Tech",
+   "away": "Mississippi Valley State",
    "state": "under"
   },
   "401911400": {
@@ -2130,7 +2186,7 @@
    "mk": "spread",
    "side": "home",
    "line": 26.5,
-   "price": -148.0,
+   "price": -142.0,
    "edge": 0.3,
    "ev": null,
    "units": 0.0,
@@ -2215,16 +2271,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49957,
+  "snapshots": 49966,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 1212,
-    "clvRet": 0.0836,
-    "clvT": 9.32,
-    "clv": 2.76,
-    "beat": 0.502,
-    "still": 0.196
+    "clvN": 1213,
+    "clvRet": 0.0837,
+    "clvT": 9.31,
+    "clv": 2.77,
+    "beat": 0.503,
+    "still": 0.195
    },
    {
     "when": "6-24h",
@@ -22088,7 +22144,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-27T10:17:31Z",
+ "checked": "2026-12-27T10:26:52Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
