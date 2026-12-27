@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-27T16:51:33Z",
+ "asof": "2026-12-27T16:57:33Z",
  "recenter": {
   "2026-12-28": -0.0
  },
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-27T14:50:51Z",
-  "ageH": 2.0,
+  "ageH": 2.1,
   "stale": false
  },
  "picks": [],
@@ -1961,10 +1961,10 @@
    "mk": "total",
    "side": "over",
    "line": 126.5,
-   "price": -751.0,
+   "price": -823.0,
    "edge": 14.9,
    "x": 5.0,
-   "why": "no edge at -751",
+   "why": "no edge at -823",
    "m": 34.2,
    "tm": 141.4
   },
@@ -1977,10 +1977,10 @@
    "mk": "total",
    "side": "under",
    "line": 164.5,
-   "price": -908.0,
+   "price": -823.0,
    "edge": 15.4,
    "x": 6.0,
-   "why": "no edge at -908",
+   "why": "no edge at -823",
    "m": 32.2,
    "tm": 149.1
   },
@@ -2001,6 +2001,22 @@
    "tm": 131.5
   },
   {
+   "id": "401921814",
+   "sport": "cbb",
+   "kick": "2026-12-29T01:00:00Z",
+   "home": "LSU",
+   "away": "Washington State",
+   "mk": "spread",
+   "side": "home",
+   "line": 19.5,
+   "price": -131.0,
+   "edge": 2.8,
+   "x": 3.5,
+   "why": "edge under 3.5 (inj: with)",
+   "m": 22.3,
+   "tm": 152.9
+  },
+  {
    "id": "401922258",
    "sport": "cbb",
    "kick": "2026-12-29T01:00:00Z",
@@ -2009,28 +2025,12 @@
    "mk": "total",
    "side": "under",
    "line": 143.5,
-   "price": -137.0,
+   "price": -131.0,
    "edge": 3.3,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 6.0,
    "tm": 140.2
-  },
-  {
-   "id": "401921814",
-   "sport": "cbb",
-   "kick": "2026-12-29T01:00:00Z",
-   "home": "LSU",
-   "away": "Washington State",
-   "mk": "spread",
-   "side": "home",
-   "line": 20.5,
-   "price": -131.0,
-   "edge": 1.8,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": 22.3,
-   "tm": 152.9
   },
   {
    "id": "401924726",
@@ -2073,7 +2073,7 @@
    "mk": "spread",
    "side": "home",
    "line": 36.5,
-   "price": -131.0,
+   "price": -112.0,
    "edge": 0.8,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2089,7 +2089,7 @@
    "mk": "spread",
    "side": "away",
    "line": 12.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.8,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2105,7 +2105,7 @@
    "mk": "spread",
    "side": "home",
    "line": 26.5,
-   "price": -142.0,
+   "price": -137.0,
    "edge": 0.3,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2117,9 +2117,9 @@
   "401921814": {
    "mk": "spread",
    "side": "home",
-   "line": 20.5,
+   "line": 19.5,
    "price": -131.0,
-   "edge": 1.8,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "LSU",
@@ -2154,7 +2154,7 @@
    "mk": "spread",
    "side": "home",
    "line": 36.5,
-   "price": -131.0,
+   "price": -112.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2166,7 +2166,7 @@
    "mk": "total",
    "side": "over",
    "line": 126.5,
-   "price": -751.0,
+   "price": -823.0,
    "edge": 14.9,
    "ev": null,
    "units": 0.0,
@@ -2190,7 +2190,7 @@
    "mk": "total",
    "side": "under",
    "line": 164.5,
-   "price": -908.0,
+   "price": -823.0,
    "edge": 15.4,
    "ev": null,
    "units": 0.0,
@@ -2202,7 +2202,7 @@
    "mk": "spread",
    "side": "home",
    "line": 26.5,
-   "price": -142.0,
+   "price": -137.0,
    "edge": 0.3,
    "ev": null,
    "units": 0.0,
@@ -2226,7 +2226,7 @@
    "mk": "spread",
    "side": "away",
    "line": 12.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2238,7 +2238,7 @@
    "mk": "total",
    "side": "under",
    "line": 143.5,
-   "price": -137.0,
+   "price": -131.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -2299,7 +2299,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50042,
+  "snapshots": 50047,
   "buckets": [
    {
     "when": "24h+",
@@ -22172,7 +22172,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-27T16:51:33Z",
+ "checked": "2026-12-27T16:57:33Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
