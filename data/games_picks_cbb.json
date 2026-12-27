@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-27T14:53:09Z",
+ "asof": "2026-12-27T14:57:57Z",
  "recenter": {
-  "2026-12-28": -0.35
+  "2026-12-28": -0.25
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-27T14:50:51Z",
-  "ageH": 0.0,
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [],
@@ -1951,22 +1951,6 @@
    "why": "gap too big: a bad line",
    "m": 11.7,
    "tm": 145.0
-  },
-  {
-   "id": "401917946",
-   "sport": "cbb",
-   "kick": "2026-12-29T00:30:00Z",
-   "home": "Central Arkansas",
-   "away": "Stetson",
-   "mk": "total",
-   "side": "under",
-   "line": 164.5,
-   "price": -292.0,
-   "edge": 6.4,
-   "x": 6.0,
-   "why": "no edge at -292",
-   "m": 15.5,
-   "tm": 158.1
   },
   {
    "id": "401906799",
@@ -2015,6 +1999,22 @@
    "why": "edge under 5 (total: low)",
    "m": 36.5,
    "tm": 131.8
+  },
+  {
+   "id": "401917946",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:30:00Z",
+   "home": "Central Arkansas",
+   "away": "Stetson",
+   "mk": "total",
+   "side": "over",
+   "line": 154.5,
+   "price": -150.0,
+   "edge": 3.6,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 15.5,
+   "tm": 158.1
   },
   {
    "id": "401924726",
@@ -2212,10 +2212,10 @@
   },
   "401917946": {
    "mk": "total",
-   "side": "under",
-   "line": 164.5,
-   "price": -292.0,
-   "edge": 6.4,
+   "side": "over",
+   "line": 154.5,
+   "price": -150.0,
+   "edge": 3.6,
    "ev": null,
    "units": 0.0,
    "home": "Central Arkansas",
@@ -2299,7 +2299,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49995,
+  "snapshots": 50000,
   "buckets": [
    {
     "when": "24h+",
@@ -22172,7 +22172,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-27T14:53:09Z",
+ "checked": "2026-12-27T14:57:57Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
