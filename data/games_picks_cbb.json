@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-27T10:26:52Z",
+ "asof": "2026-12-27T10:30:12Z",
  "recenter": {
   "2026-12-28": -0.38
  },
@@ -1937,6 +1937,22 @@
  "withdrawn": [],
  "board": [
   {
+   "id": "401921138",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:30:00Z",
+   "home": "Texas Tech",
+   "away": "Mississippi Valley State",
+   "mk": "spread",
+   "side": "home",
+   "line": 14.5,
+   "price": -9900.0,
+   "edge": 22.0,
+   "x": 4.5,
+   "why": "gap too big: a bad line",
+   "m": 36.5,
+   "tm": 131.9
+  },
+  {
    "id": "401906799",
    "sport": "cbb",
    "kick": "2026-12-29T00:30:00Z",
@@ -1983,22 +1999,6 @@
    "why": "no edge at -422",
    "m": 22.3,
    "tm": 153.3
-  },
-  {
-   "id": "401921138",
-   "sport": "cbb",
-   "kick": "2026-12-29T00:30:00Z",
-   "home": "Texas Tech",
-   "away": "Mississippi Valley State",
-   "mk": "total",
-   "side": "under",
-   "line": 135.5,
-   "price": -120.0,
-   "edge": 3.6,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 36.5,
-   "tm": 131.9
   },
   {
    "id": "401924726",
@@ -2073,7 +2073,7 @@
    "mk": "total",
    "side": "over",
    "line": 148.5,
-   "price": -137.0,
+   "price": -126.0,
    "edge": 1.1,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2159,11 +2159,11 @@
    "state": "under"
   },
   "401921138": {
-   "mk": "total",
-   "side": "under",
-   "line": 135.5,
-   "price": -120.0,
-   "edge": 3.6,
+   "mk": "spread",
+   "side": "home",
+   "line": 14.5,
+   "price": -9900.0,
+   "edge": 22.0,
    "ev": null,
    "units": 0.0,
    "home": "Texas Tech",
@@ -2174,7 +2174,7 @@
    "mk": "total",
    "side": "over",
    "line": 148.5,
-   "price": -137.0,
+   "price": -126.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -2271,16 +2271,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49966,
+  "snapshots": 49969,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 1213,
-    "clvRet": 0.0837,
-    "clvT": 9.31,
-    "clv": 2.77,
-    "beat": 0.503,
-    "still": 0.195
+    "clvRet": 0.0829,
+    "clvT": 9.25,
+    "clv": 2.75,
+    "beat": 0.502,
+    "still": 0.196
    },
    {
     "when": "6-24h",
@@ -22144,7 +22144,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-27T10:26:52Z",
+ "checked": "2026-12-27T10:30:12Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
