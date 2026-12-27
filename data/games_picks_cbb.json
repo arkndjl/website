@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-27T02:05:04Z",
+ "asof": "2026-12-27T02:08:28Z",
  "recenter": {
   "2026-12-28": -0.08
  },
@@ -1937,6 +1937,22 @@
  "withdrawn": [],
  "board": [
   {
+   "id": "401921041",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:00:00Z",
+   "home": "Ole Miss",
+   "away": "Jackson State",
+   "mk": "spread",
+   "side": "away",
+   "line": 55.5,
+   "price": -9900.0,
+   "edge": 21.3,
+   "x": 3.5,
+   "why": "gap too big: a bad line",
+   "m": 34.2,
+   "tm": 141.5
+  },
+  {
    "id": "401906799",
    "sport": "cbb",
    "kick": "2026-12-29T00:30:00Z",
@@ -2033,22 +2049,6 @@
    "tm": 144.7
   },
   {
-   "id": "401921041",
-   "sport": "cbb",
-   "kick": "2026-12-29T00:00:00Z",
-   "home": "Ole Miss",
-   "away": "Jackson State",
-   "mk": "total",
-   "side": "under",
-   "line": 142.5,
-   "price": -110,
-   "edge": 1.0,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 34.2,
-   "tm": 141.5
-  },
-  {
    "id": "401911400",
    "sport": "cbb",
    "kick": "2026-12-29T00:00:00Z",
@@ -2057,7 +2057,7 @@
    "mk": "total",
    "side": "over",
    "line": 148.5,
-   "price": -110,
+   "price": -112.0,
    "edge": 0.8,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2103,11 +2103,11 @@
    "state": "under"
   },
   "401921041": {
-   "mk": "total",
-   "side": "under",
-   "line": 142.5,
-   "price": -110,
-   "edge": 1.0,
+   "mk": "spread",
+   "side": "away",
+   "line": 55.5,
+   "price": -9900.0,
+   "edge": 21.3,
    "ev": null,
    "units": 0.0,
    "home": "Ole Miss",
@@ -2118,7 +2118,7 @@
    "mk": "total",
    "side": "over",
    "line": 148.5,
-   "price": -110,
+   "price": -112.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2215,7 +2215,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49892,
+  "snapshots": 49894,
   "buckets": [
    {
     "when": "24h+",
@@ -22088,7 +22088,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-27T02:05:04Z",
+ "checked": "2026-12-27T02:08:28Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
