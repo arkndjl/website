@@ -493,8 +493,8 @@ def build(season, fresh=False):
     team_adj(players, {r['id']: r['st'] for r in rows}, team_ratings(season, fresh), season)      # before pARKPM: pD-ARKPM reads the board's D-ARKPM
     for p in players: pxpm(p, gmax, hist, season)
     badges(players, h, fetch(season, fresh, 'totals'), gmax)
-    if fresh:
-        try:   # the season in progress: today's club from RotoWire's transaction news (Nov 5 2026)
+    if fresh and season == current_season():
+        try:   # the season in progress only: today's club from RotoWire's transaction news (Nov 5 2026); a finished season keeps its clubs
             import rotowire_moves
             rotowire_moves.retag('nba', players, club='tm', label='xpm')
         except ImportError:
@@ -564,7 +564,9 @@ if __name__ == '__main__':
         rebadge()
     elif a and a[0] == '--current':
         s = current_season()
-        ok = build(s, fresh=True) or build(s - 1, fresh=True)    # before opening night: last season's final
+        # before opening night (no file for the season yet): last season's final. Once the season has a file, a bbref miss
+        # leaves both files alone: on Dec 27 2026 a miss rebuilt 2025-26 with today's clubs on 124 rows
+        ok = build(s, fresh=True) or (not os.path.exists(os.path.join(OUT, f'{s}.json')) and build(s - 1, fresh=True))
         write_index(pulled=bool(ok)); sys.exit(0)
     else:
         lo, hi = int(a[0]), int(a[1] if len(a) > 1 else a[0])
