@@ -11327,7 +11327,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 28 2026 21:40 UTC",
+   "t": "every feed at the last build · Dec 28 2026 21:42 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -11352,7 +11352,7 @@
    "bins": [
     [
      0,
-     97
+     98
     ],
     [
      6,
@@ -11360,7 +11360,7 @@
     ],
     [
      12,
-     2
+     1
     ],
     [
      18,
@@ -11453,7 +11453,7 @@
      "rule monitor",
      "predictions",
      "",
-     44,
+     45,
      "limit 36 h"
     ],
     [
@@ -11461,13 +11461,6 @@
      "predictions",
      "",
      15,
-     "limit 36 h"
-    ],
-    [
-     "units",
-     "NBA",
-     "",
-     14,
      "limit 36 h"
     ],
     [
@@ -11480,6 +11473,13 @@
     [
      "recruit transactions",
      "college football",
+     "",
+     10,
+     "limit 36 h"
+    ],
+    [
+     "recruit transactions",
+     "college basketball",
      "",
      10,
      "limit 36 h"
@@ -15459,19 +15459,19 @@
     ],
     [
      40,
-     19
+     20
     ],
     [
      50,
-     15
+     14
     ],
     [
      60,
-     8
+     7
     ],
     [
      70,
-     12
+     13
     ],
     [
      80,
@@ -15527,7 +15527,7 @@
      "HOU at LAL",
      "NBA",
      "",
-     86.6
+     86.5
     ],
     [
      "VGK at MIN",
@@ -15542,16 +15542,16 @@
      85.7
     ],
     [
-     "MIN at DEN",
-     "NBA",
-     "",
-     85.3
-    ],
-    [
      "NJD at UTA",
      "NHL",
      "",
      84.6
+    ],
+    [
+     "MIN at DEN",
+     "NBA",
+     "",
+     83.4
     ]
    ],
    "dec": 1
@@ -24111,6 +24111,14 @@
      "/img/nba/lal.png"
     ],
     [
+     "Stephen Curry",
+     "G",
+     "GS",
+     41.9,
+     "34 min",
+     "/img/nba/gs.png"
+    ],
+    [
      "Giannis Antetokounmpo",
      "F",
      "MIA",
@@ -24119,11 +24127,19 @@
      "/img/nba/mia.png"
     ],
     [
+     "Anthony Edwards",
+     "G",
+     "MIN",
+     40.4,
+     "36 min",
+     "/img/nba/min.png"
+    ],
+    [
      "Nikola Jokic",
      "C",
      "DEN",
-     38.9,
-     "32 min",
+     40.3,
+     "33 min",
      "/img/nba/den.png"
     ],
     [
@@ -24141,22 +24157,6 @@
      37.5,
      "32 min",
      "/img/nba/bos.png"
-    ],
-    [
-     "Paolo Banchero",
-     "F",
-     "ORL",
-     37.2,
-     "34 min",
-     "/img/nba/orl.png"
-    ],
-    [
-     "Deni Avdija",
-     "F",
-     "POR",
-     36.9,
-     "35 min",
-     "/img/nba/por.png"
     ]
    ],
    "dec": 1
@@ -24671,7 +24671,7 @@
      "SG · 23",
      "OKC",
      2.8,
-     "pARKPM +1.8",
+     "pARKPM +1.9",
      "/img/nba/okc.png"
     ],
     [
@@ -24695,7 +24695,7 @@
      "PF · 19",
      "MEM",
      2.6,
-     "pARKPM +1.7",
+     "pARKPM +1.8",
      "/img/nba/mem.png"
     ],
     [
@@ -24727,7 +24727,7 @@
      "SG · 28",
      "ATL",
      2.6,
-     "pARKPM +0.5",
+     "pARKPM +0.6",
      "/img/nba/atl.png"
     ],
     [
@@ -25598,7 +25598,7 @@
      "Boston Celtics",
      "NBA",
      "BOS",
-     28.0,
+     27.0,
      "rank 1-8",
      "/img/nba/bos.png"
     ],
@@ -26340,7 +26340,7 @@
      "Denver Nuggets",
      "18-12",
      "DEN",
-     5.7,
+     6.0,
      "rank 1-13",
      "/img/nba/den.png"
     ],
@@ -26369,27 +26369,27 @@
      "/img/nba/phi.png"
     ],
     [
-     "Minnesota Timberwolves",
-     "21-12",
-     "MIN",
-     3.4,
-     "rank 3-18",
-     "/img/nba/min.png"
-    ],
-    [
      "Miami Heat",
      "20-12",
      "MIA",
      2.9,
-     "rank 3-19",
+     "rank 4-19",
      "/img/nba/mia.png"
+    ],
+    [
+     "Minnesota Timberwolves",
+     "21-12",
+     "MIN",
+     2.8,
+     "rank 4-19",
+     "/img/nba/min.png"
     ],
     [
      "Los Angeles Lakers",
      "24-8",
      "LAL",
      2.6,
-     "rank 4-19",
+     "rank 4-20",
      "/img/nba/lal.png"
     ]
    ],
@@ -28843,17 +28843,17 @@
      "Boston Celtics",
      "NBA",
      "BOS",
-     36.7,
-     "xW 59.6",
+     35.5,
+     "xW 59.4",
      "/img/nba/bos.png"
     ],
     [
-     "Houston Rockets",
+     "San Antonio Spurs",
      "NBA",
-     "HOU",
-     18.3,
-     "xW 57.8",
-     "/img/nba/hou.png"
+     "SA",
+     18.8,
+     "xW 58.8",
+     "/img/nba/sa.png"
     ],
     [
      "Carolina Hurricanes",
@@ -29420,67 +29420,71 @@
    "pct": true,
    "xlo": 0,
    "ylo": 0,
-   "xhi": 0.367,
-   "yhi": 0.367,
+   "xhi": 0.355,
+   "yhi": 0.355,
    "series": [
     {
      "n": "teams",
      "pts": [
       [
-       0.1095,
-       0.367
+       0.1158,
+       0.355
       ],
       [
        0.0885,
-       0.183
+       0.184
       ],
       [
-       0.272,
-       0.182
+       0.2719,
+       0.188
       ],
       [
        0.0299,
-       0.056
+       0.058
       ],
       [
-       0.0688,
+       0.0631,
        0.05
       ],
       [
        0.0162,
-       0.016
+       0.017
       ],
       [
-       0.0688,
-       0.02
+       0.0756,
+       0.017
       ],
       [
-       0.0795,
-       0.023
+       0.0341,
+       0.019
       ],
       [
-       0.0377,
-       0.016
+       0.0756,
+       0.026
       ],
       [
        0.0445,
-       0.012
+       0.014
       ],
       [
        0.0211,
-       0.009
+       0.008
       ],
       [
        0.0358,
-       0.029
+       0.028
       ],
       [
        0.0069,
-       0.007
+       0.006
+      ],
+      [
+       0.0038,
+       0.002
       ],
       [
        0.0014,
-       0.003
+       0.002
       ],
       [
        0.0088,
@@ -29488,18 +29492,14 @@
       ],
       [
        0.011,
-       0.004
+       0.005
       ],
       [
-       0.0033,
-       0.004
-      ],
-      [
-       0.042,
+       0.0419,
        0.003
       ],
       [
-       0.012,
+       0.0119,
        0.001
       ],
       [
@@ -29512,7 +29512,7 @@
       ],
       [
        0.0006,
-       0.0
+       0.001
       ],
       [
        0.0003,
@@ -29528,7 +29528,7 @@
       ],
       [
        0.0145,
-       0.01
+       0.011
       ],
       [
        0.0003,
@@ -29629,31 +29629,31 @@
      "Boston Celtics",
      "NBA",
      "BOS",
-     36.7,
-     "market 10.9%",
+     35.5,
+     "market 11.6%",
      "/img/nba/bos.png"
-    ],
-    [
-     "Houston Rockets",
-     "NBA",
-     "HOU",
-     18.3,
-     "market 8.8%",
-     "/img/nba/hou.png"
     ],
     [
      "San Antonio Spurs",
      "NBA",
      "SA",
-     18.2,
+     18.8,
      "market 27.2%",
      "/img/nba/sa.png"
+    ],
+    [
+     "Houston Rockets",
+     "NBA",
+     "HOU",
+     18.4,
+     "market 8.8%",
+     "/img/nba/hou.png"
     ],
     [
      "Denver Nuggets",
      "NBA",
      "DEN",
-     5.6,
+     5.8,
      "market 3.0%",
      "/img/nba/den.png"
     ],
@@ -29662,7 +29662,7 @@
      "NBA",
      "NY",
      5.0,
-     "market 6.9%",
+     "market 6.3%",
      "/img/nba/ny.png"
     ],
     [
@@ -33410,11 +33410,11 @@
     ],
     [
      40,
-     3
+     2
     ],
     [
      45,
-     3
+     4
     ],
     [
      50,
@@ -33440,7 +33440,7 @@
      "Victor Wembanyama",
      "C",
      "SAS",
-     603.2,
+     603.3,
      "6 seasons"
     ],
     [
@@ -33454,14 +33454,14 @@
      "Shai Gilgeous-Alexander",
      "PG",
      "OKC",
-     239.9,
+     240.0,
      "5 seasons"
     ],
     [
      "Ausar Thompson",
      "SF",
      "DET",
-     209.8,
+     209.9,
      "6 seasons"
     ],
     [
@@ -33482,34 +33482,34 @@
      "Dyson Daniels",
      "SF",
      "ATL",
-     164.0,
+     164.1,
      "4 seasons"
     ],
     [
      "Brandin Podziemski",
      "SG",
      "GSW",
-     154.1,
+     154.2,
      "6 seasons"
     ],
     [
      "Amen Thompson",
      "SF",
      "HOU",
-     150.9,
+     151.0,
      "6 seasons"
     ],
     [
      "Cam Spencer",
      "PG",
      "MEM",
-     147.2,
+     147.3,
      "3 seasons"
     ]
    ],
    "dec": 1
   },
-  "foot": "$9.9M a win · minimum $2.45M · the price rises 7% a year (an assumption)",
+  "foot": "$9.91M a win · minimum $2.45M · the price rises 7% a year (an assumption)",
   "x": 1
  },
  "xTerm": {
