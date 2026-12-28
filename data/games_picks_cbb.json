@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-28T02:06:10Z",
+ "asof": "2026-12-28T02:27:52Z",
  "recenter": {
-  "2026-12-28": 0.01,
+  "2026-12-28": 0.05,
   "2026-12-29": -0.28
  },
  "monitor": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-28T01:55:14Z",
-  "ageH": 0.2,
+  "ageH": 0.5,
   "stale": false
  },
  "picks": [],
@@ -1978,28 +1978,12 @@
    "mk": "total",
    "side": "under",
    "line": 158.5,
-   "price": -148.0,
+   "price": -142.0,
    "edge": 2.3,
    "x": 2.5,
    "why": "edge under 2.5 (conf: ACC)",
-   "m": 0.2,
+   "m": 0.4,
    "tm": 156.2
-  },
-  {
-   "id": "401921138",
-   "sport": "cbb",
-   "kick": "2026-12-29T00:30:00Z",
-   "home": "Texas Tech",
-   "away": "Mississippi Valley State",
-   "mk": "total",
-   "side": "under",
-   "line": 135.5,
-   "price": -126.0,
-   "edge": 4.0,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 36.5,
-   "tm": 131.5
   },
   {
    "id": "401918095",
@@ -2018,6 +2002,22 @@
    "tm": 138.0
   },
   {
+   "id": "401922258",
+   "sport": "cbb",
+   "kick": "2026-12-29T01:00:00Z",
+   "home": "Tarleton State",
+   "away": "West Florida",
+   "mk": "total",
+   "side": "under",
+   "line": 143.5,
+   "price": -126.0,
+   "edge": 3.3,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 6.0,
+   "tm": 140.2
+  },
+  {
    "id": "401921814",
    "sport": "cbb",
    "kick": "2026-12-29T01:00:00Z",
@@ -2031,23 +2031,7 @@
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
    "m": 22.4,
-   "tm": 152.8
-  },
-  {
-   "id": "401922258",
-   "sport": "cbb",
-   "kick": "2026-12-29T01:00:00Z",
-   "home": "Tarleton State",
-   "away": "West Florida",
-   "mk": "total",
-   "side": "under",
-   "line": 143.5,
-   "price": -131.0,
-   "edge": 3.2,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 6.0,
-   "tm": 140.3
+   "tm": 152.7
   },
   {
    "id": "401924726",
@@ -2063,39 +2047,23 @@
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
    "m": 16.8,
-   "tm": 160.9
+   "tm": 160.8
   },
   {
-   "id": "401921041",
-   "sport": "cbb",
-   "kick": "2026-12-29T00:00:00Z",
-   "home": "Ole Miss",
-   "away": "Jackson State",
-   "mk": "spread",
-   "side": "away",
-   "line": 35.5,
-   "price": -131.0,
-   "edge": 1.3,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": 34.2,
-   "tm": 141.3
-  },
-  {
-   "id": "401906799",
+   "id": "401921138",
    "sport": "cbb",
    "kick": "2026-12-29T00:30:00Z",
-   "home": "Mississippi State",
-   "away": "Campbell",
+   "home": "Texas Tech",
+   "away": "Mississippi Valley State",
    "mk": "total",
-   "side": "over",
-   "line": 153.5,
-   "price": -116.0,
-   "edge": 2.2,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 17.4,
-   "tm": 155.7
+   "side": "under",
+   "line": 133.5,
+   "price": -112.0,
+   "edge": 2.1,
+   "x": 5.0,
+   "why": "edge under 5 (total: low)",
+   "m": 36.5,
+   "tm": 131.4
   },
   {
    "id": "401911400",
@@ -2111,7 +2079,55 @@
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": 32.1,
-   "tm": 149.1
+   "tm": 149.0
+  },
+  {
+   "id": "401906799",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:30:00Z",
+   "home": "Mississippi State",
+   "away": "Campbell",
+   "mk": "total",
+   "side": "over",
+   "line": 153.5,
+   "price": -116.0,
+   "edge": 2.1,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 17.4,
+   "tm": 155.6
+  },
+  {
+   "id": "401906814",
+   "sport": "cbb",
+   "kick": "2026-12-29T01:00:00Z",
+   "home": "Oklahoma",
+   "away": "UL Monroe",
+   "mk": "total",
+   "side": "over",
+   "line": 142.5,
+   "price": -116.0,
+   "edge": 1.6,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 26.8,
+   "tm": 144.1
+  },
+  {
+   "id": "401921041",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:00:00Z",
+   "home": "Ole Miss",
+   "away": "Jackson State",
+   "mk": "total",
+   "side": "under",
+   "line": 142.5,
+   "price": -121.0,
+   "edge": 1.3,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 34.2,
+   "tm": 141.2
   },
   {
    "id": "401917946",
@@ -2123,27 +2139,11 @@
    "side": "over",
    "line": 156.5,
    "price": -126.0,
-   "edge": 1.3,
+   "edge": 1.2,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 15.5,
-   "tm": 157.8
-  },
-  {
-   "id": "401906814",
-   "sport": "cbb",
-   "kick": "2026-12-29T01:00:00Z",
-   "home": "Oklahoma",
-   "away": "UL Monroe",
-   "mk": "spread",
-   "side": "away",
-   "line": 27.5,
-   "price": -116.0,
-   "edge": 0.7,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": 26.8,
-   "tm": 144.2
+   "tm": 157.7
   },
   {
    "id": "401911388",
@@ -2154,12 +2154,12 @@
    "mk": "spread",
    "side": "away",
    "line": 12.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 0.8,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
    "m": 11.7,
-   "tm": 144.7
+   "tm": 144.6
   },
   {
    "id": "401909749",
@@ -2175,7 +2175,7 @@
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
    "m": 37.2,
-   "tm": 150.3
+   "tm": 150.2
   }
  ],
  "games": {
@@ -2196,7 +2196,7 @@
    "side": "over",
    "line": 153.5,
    "price": -116.0,
-   "edge": 2.2,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Mississippi State",
@@ -2228,10 +2228,10 @@
    "state": "under"
   },
   "401921041": {
-   "mk": "spread",
-   "side": "away",
-   "line": 35.5,
-   "price": -131.0,
+   "mk": "total",
+   "side": "under",
+   "line": 142.5,
+   "price": -121.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2242,9 +2242,9 @@
   "401921138": {
    "mk": "total",
    "side": "under",
-   "line": 135.5,
-   "price": -126.0,
-   "edge": 4.0,
+   "line": 133.5,
+   "price": -112.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Texas Tech",
@@ -2264,11 +2264,11 @@
    "state": "under"
   },
   "401906814": {
-   "mk": "spread",
-   "side": "away",
-   "line": 27.5,
+   "mk": "total",
+   "side": "over",
+   "line": 142.5,
    "price": -116.0,
-   "edge": 0.7,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "Oklahoma",
@@ -2280,7 +2280,7 @@
    "side": "over",
    "line": 156.5,
    "price": -126.0,
-   "edge": 1.3,
+   "edge": 1.2,
    "ev": null,
    "units": 0.0,
    "home": "Central Arkansas",
@@ -2291,7 +2291,7 @@
    "mk": "spread",
    "side": "away",
    "line": 12.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2303,8 +2303,8 @@
    "mk": "total",
    "side": "under",
    "line": 143.5,
-   "price": -131.0,
-   "edge": 3.2,
+   "price": -126.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Tarleton State",
@@ -2351,7 +2351,7 @@
    "mk": "total",
    "side": "under",
    "line": 158.5,
-   "price": -148.0,
+   "price": -142.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -2412,14 +2412,14 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50197,
+  "snapshots": 50206,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 1219,
-    "clvRet": 0.0904,
-    "clvT": 9.91,
-    "clv": 2.91,
+    "clvRet": 0.0905,
+    "clvT": 9.92,
+    "clv": 2.92,
     "beat": 0.508,
     "still": 0.192
    },
@@ -22285,7 +22285,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-28T02:06:10Z",
+ "checked": "2026-12-28T02:27:52Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
