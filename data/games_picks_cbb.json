@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-28T18:19:52Z",
+ "asof": "2026-12-28T18:24:21Z",
  "recenter": {
   "2026-12-28": 0.06,
   "2026-12-29": -0.01
@@ -2002,22 +2002,6 @@
    "tm": 137.7
   },
   {
-   "id": "401922258",
-   "sport": "cbb",
-   "kick": "2026-12-29T01:00:00Z",
-   "home": "Tarleton State",
-   "away": "West Florida",
-   "mk": "spread",
-   "side": "away",
-   "line": 8.5,
-   "price": -126.0,
-   "edge": 2.5,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": 6.0,
-   "tm": 140.2
-  },
-  {
    "id": "401909749",
    "sport": "cbb",
    "kick": "2026-12-29T02:00:00Z",
@@ -2080,6 +2064,22 @@
    "why": "edge under 4.5 (line: 9-15)",
    "m": 11.5,
    "tm": 148.9
+  },
+  {
+   "id": "401922258",
+   "sport": "cbb",
+   "kick": "2026-12-29T01:00:00Z",
+   "home": "Tarleton State",
+   "away": "West Florida",
+   "mk": "spread",
+   "side": "away",
+   "line": 7.5,
+   "price": -103.0,
+   "edge": 1.5,
+   "x": 3.5,
+   "why": "edge under 3.5 (inj: with)",
+   "m": 6.0,
+   "tm": 140.2
   },
   {
    "id": "401921138",
@@ -2302,9 +2302,9 @@
   "401922258": {
    "mk": "spread",
    "side": "away",
-   "line": 8.5,
-   "price": -126.0,
-   "edge": 2.5,
+   "line": 7.5,
+   "price": -103.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "Tarleton State",
@@ -2412,12 +2412,12 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50363,
+  "snapshots": 50367,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 1219,
-    "clvRet": 0.091,
+    "clvRet": 0.0909,
     "clvT": 9.95,
     "clv": 2.94,
     "beat": 0.508,
@@ -22285,7 +22285,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-28T18:19:52Z",
+ "checked": "2026-12-28T18:24:21Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
