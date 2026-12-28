@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-28T22:26:54Z",
+ "asof": "2026-12-28T23:22:25Z",
  "recenter": {
   "2026-12-28": 0.03,
   "2026-12-29": -0.02
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-28T18:16:04Z",
-  "ageH": 4.2,
+  "ageH": 5.1,
   "stale": false
  },
  "picks": [],
@@ -1946,7 +1946,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 1.9,
    "x": 2.0,
    "why": "edge under 2 (conf: ACC)",
@@ -1978,12 +1978,28 @@
    "mk": "total",
    "side": "under",
    "line": 139.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.8,
    "x": 2.5,
    "why": "edge under 2.5 (conf: ACC)",
    "m": -10.1,
    "tm": 137.7
+  },
+  {
+   "id": "401911400",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:00:00Z",
+   "home": "Kentucky",
+   "away": "Gardner-Webb",
+   "mk": "spread",
+   "side": "home",
+   "line": 29.5,
+   "price": -126.0,
+   "edge": 2.6,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 32.1,
+   "tm": 149.1
   },
   {
    "id": "401918094",
@@ -2066,22 +2082,6 @@
    "tm": 148.9
   },
   {
-   "id": "401911400",
-   "sport": "cbb",
-   "kick": "2026-12-29T00:00:00Z",
-   "home": "Kentucky",
-   "away": "Gardner-Webb",
-   "mk": "total",
-   "side": "over",
-   "line": 146.5,
-   "price": -112.0,
-   "edge": 2.6,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 32.1,
-   "tm": 149.1
-  },
-  {
    "id": "401922258",
    "sport": "cbb",
    "kick": "2026-12-29T01:00:00Z",
@@ -2090,7 +2090,7 @@
    "mk": "spread",
    "side": "away",
    "line": 7.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 1.5,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2106,7 +2106,7 @@
    "mk": "total",
    "side": "under",
    "line": 133.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.0,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
@@ -2227,7 +2227,7 @@
    "mk": "total",
    "side": "under",
    "line": 133.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2236,10 +2236,10 @@
    "state": "under"
   },
   "401911400": {
-   "mk": "total",
-   "side": "over",
-   "line": 146.5,
-   "price": -112.0,
+   "mk": "spread",
+   "side": "home",
+   "line": 29.5,
+   "price": -126.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2275,7 +2275,7 @@
    "mk": "spread",
    "side": "away",
    "line": 7.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -2311,7 +2311,7 @@
    "mk": "total",
    "side": "under",
    "line": 139.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.8,
    "ev": null,
    "units": 0.0,
@@ -2323,7 +2323,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -2384,7 +2384,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50439,
+  "snapshots": 50446,
   "buckets": [
    {
     "when": "24h+",
@@ -22257,7 +22257,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-28T22:26:54Z",
+ "checked": "2026-12-28T23:22:25Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
