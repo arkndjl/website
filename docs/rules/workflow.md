@@ -19,6 +19,11 @@
 - Never read a source around its paywall, bot check, Cloudflare challenge or robots.txt; where an API is barred, read the
   source's public pages instead (FotMob, Dec 7 2026). Licensed numbers (KenPom, Massey files, 538 archives) are never committed.
 - A source that falls back to a cached pull says so somewhere a person reads.
+- A fallback or retag that writes today's data (current clubs, a fresh pull) never touches a finished season's file; it
+  falls back to last season only when the current season has no file yet (Dec 27 2026).
+- One headline never moves a top player: a return, declaration or portal entry for a top prospect counts once a second
+  outlet or another day backs it, or a listed source or Noah's word does; rumour, pitch and landing-spot headlines are no
+  report (Noah, Dec 21 and Dec 23 2026).
 
 ## Posting schedule (mornings ET)
 
