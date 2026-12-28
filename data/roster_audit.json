@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-28T19:00Z",
+ "asof": "2026-12-28T19:06Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1301,7 +1301,7 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 19,
+     "flags": 18,
      "rows": 2223
     },
     "static/data/nfl-fantasy.json": {
@@ -1309,19 +1309,19 @@
      "rows": 636
     },
     "static/data/nfl-war.json": {
-     "flags": 107,
-     "rows": 1970
+     "flags": 108,
+     "rows": 1986
     },
     "static/data/pctl-nfl.json": {
-     "flags": 104,
-     "rows": 1894
+     "flags": 105,
+     "rows": 1910
     },
     "static/data/personnel/nfl.json": {
      "flags": 0,
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 44,
+     "flags": 45,
      "rows": 1650
     }
    },
@@ -1525,24 +1525,6 @@
      "site": "LA"
     },
     {
-     "d": "2026-12-28",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Cut loose by Miami",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-28",
-      "head": "Cut loose by Miami",
-      "kind": "waived"
-     },
-     "pid": "19276",
-     "player": "Justin Joly",
-     "pos": "TE",
-     "rotowire": "FA",
-     "site": "MIA"
-    },
-    {
      "d": "2026-11-16",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -1669,24 +1651,6 @@
      "site": "SEA"
     },
     {
-     "d": "2026-11-29",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "No obvious suitors for services",
-     "kind": null,
-     "move": {
-      "d": "2026-11-26",
-      "head": "Goes unclaimed on waivers",
-      "kind": "waived"
-     },
-     "pid": "4307",
-     "player": "Aaron Rodgers",
-     "pos": "QB",
-     "rotowire": "FA",
-     "site": "PIT"
-    },
-    {
      "d": "2026-11-24",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -1705,58 +1669,22 @@
      "site": "LAC"
     },
     {
-     "d": "2026-11-03",
+     "d": "2026-11-29",
      "field": "t",
      "file": "static/data/nfl-war.json",
      "flag": "released",
-     "head": "Let go by New England",
-     "kind": "waived",
+     "head": "No obvious suitors for services",
+     "kind": null,
      "move": {
-      "d": "2026-11-03",
-      "head": "Let go by New England",
+      "d": "2026-11-26",
+      "head": "Goes unclaimed on waivers",
       "kind": "waived"
      },
-     "pid": "14706",
-     "player": "Kindle Vildor",
-     "pos": "CB",
+     "pid": "4307",
+     "player": "Aaron Rodgers",
+     "pos": "QB",
      "rotowire": "FA",
-     "site": "NE"
-    },
-    {
-     "d": "2026-12-24",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Let go by Colts",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-24",
-      "head": "Let go by Colts",
-      "kind": "waived"
-     },
-     "pid": "13757",
-     "player": "Jerry Tillery",
-     "pos": "DL",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
-     "d": "2026-11-02",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-02",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "17271",
-     "player": "Ryan Miller",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "NE"
+     "site": "PIT"
     },
     {
      "d": "2026-12-15",
@@ -1777,6 +1705,42 @@
      "site": "NYG"
     },
     {
+     "d": "2026-11-03",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Let go by New England",
+     "kind": "waived",
+     "move": {
+      "d": "2026-11-03",
+      "head": "Let go by New England",
+      "kind": "waived"
+     },
+     "pid": "14706",
+     "player": "Kindle Vildor",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "NE"
+    },
+    {
+     "d": "2026-11-02",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-02",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "17271",
+     "player": "Ryan Miller",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "NE"
+    },
+    {
      "d": "2026-11-02",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -1793,6 +1757,24 @@
      "pos": "EDGE",
      "rotowire": "FA",
      "site": "ATL"
+    },
+    {
+     "d": "2026-12-24",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Let go by Colts",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-24",
+      "head": "Let go by Colts",
+      "kind": "waived"
+     },
+     "pid": "13757",
+     "player": "Jerry Tillery",
+     "pos": "DL",
+     "rotowire": "FA",
+     "site": "IND"
     },
     {
      "d": "2026-12-05",
@@ -2119,24 +2101,6 @@
      "site": "SF"
     },
     {
-     "d": "2026-11-23",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-23",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "20010",
-     "player": "Marlen Sewell",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "CHI"
-    },
-    {
      "d": "2026-12-14",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2152,7 +2116,7 @@
      "player": "Bud Dupree",
      "pos": "LB",
      "rotowire": "FA",
-     "site": "LAC"
+     "site": "CIN"
     },
     {
      "d": "2026-10-21",
@@ -2171,24 +2135,6 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "BAL"
-    },
-    {
-     "d": "2026-12-26",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-26",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "15189",
-     "player": "C.J. Gardner-Johnson",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "CHI"
     },
     {
      "d": "2026-11-18",
@@ -3109,6 +3055,24 @@
      "site": "DET"
     },
     {
+     "d": "2026-11-23",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-23",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "20010",
+     "player": "Marlen Sewell",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "CHI"
+    },
+    {
      "d": "2026-12-21",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -3145,6 +3109,24 @@
      "site": "PHI"
     },
     {
+     "d": "2026-09-03",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Joins Raiders' practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-09-03",
+      "head": "Joins Raiders' practice squad",
+      "kind": "practice"
+     },
+     "pid": "15355",
+     "player": "Azeez Ojulari",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "LV"
+    },
+    {
      "d": "2026-10-26",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -3179,6 +3161,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "HOU"
+    },
+    {
+     "d": "2026-12-26",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-26",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "15189",
+     "player": "C.J. Gardner-Johnson",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "CHI"
     },
     {
      "d": "2026-12-07",
@@ -3613,6 +3613,24 @@
      "site": "CHI"
     },
     {
+     "d": "2026-12-28",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Joins Washington's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-28",
+      "head": "Joins Washington's practice squad",
+      "kind": "practice"
+     },
+     "pid": "14376",
+     "player": "Jauan Jennings",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "MIN"
+    },
+    {
      "d": "2026-10-26",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3718,7 +3736,7 @@
      "player": "Azeez Ojulari",
      "pos": "EDGE",
      "rotowire": "FA",
-     "site": "PHI"
+     "site": "LV"
     },
     {
      "d": "2026-10-13",
@@ -4387,6 +4405,24 @@
      "site": "FA"
     },
     {
+     "d": "2026-11-24",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Let go by Seattle",
+     "kind": "waived",
+     "move": {
+      "d": "2026-11-24",
+      "head": "Let go by Seattle",
+      "kind": "waived"
+     },
+     "pid": "19593",
+     "player": "Avery Smith",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "LAC"
+    },
+    {
      "d": "2026-11-29",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4405,22 +4441,22 @@
      "site": "PIT"
     },
     {
-     "d": "2026-11-24",
+     "d": "2026-12-15",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "released",
-     "head": "Let go by Seattle",
+     "head": "Let go by Jets",
      "kind": "waived",
      "move": {
-      "d": "2026-11-24",
-      "head": "Let go by Seattle",
+      "d": "2026-12-15",
+      "head": "Let go by Jets",
       "kind": "waived"
      },
-     "pid": "19593",
-     "player": "Avery Smith",
+     "pid": "17994",
+     "player": "Jarvis Brownlee",
      "pos": "CB",
      "rotowire": "FA",
-     "site": "LAC"
+     "site": "NYG"
     },
     {
      "d": "2026-11-03",
@@ -4441,24 +4477,6 @@
      "site": "NE"
     },
     {
-     "d": "2026-12-24",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Let go by Colts",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-24",
-      "head": "Let go by Colts",
-      "kind": "waived"
-     },
-     "pid": "13757",
-     "player": "Jerry Tillery",
-     "pos": "DL",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
      "d": "2026-11-02",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4475,24 +4493,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "NE"
-    },
-    {
-     "d": "2026-12-15",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Let go by Jets",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-15",
-      "head": "Let go by Jets",
-      "kind": "waived"
-     },
-     "pid": "17994",
-     "player": "Jarvis Brownlee",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "NYG"
     },
     {
      "d": "2026-12-11",
@@ -4529,6 +4529,24 @@
      "pos": "EDGE",
      "rotowire": "FA",
      "site": "ATL"
+    },
+    {
+     "d": "2026-12-24",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Let go by Colts",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-24",
+      "head": "Let go by Colts",
+      "kind": "waived"
+     },
+     "pid": "13757",
+     "player": "Jerry Tillery",
+     "pos": "DL",
+     "rotowire": "FA",
+     "site": "IND"
     },
     {
      "d": "2026-12-05",
@@ -4873,24 +4891,6 @@
      "site": "SF"
     },
     {
-     "d": "2026-11-23",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-23",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "20010",
-     "player": "Marlen Sewell",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "CHI"
-    },
-    {
      "d": "2026-12-14",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4906,7 +4906,7 @@
      "player": "Bud Dupree",
      "pos": "LB",
      "rotowire": "FA",
-     "site": "LAC"
+     "site": "CIN"
     },
     {
      "d": "2026-10-21",
@@ -4925,24 +4925,6 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "BAL"
-    },
-    {
-     "d": "2026-12-26",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-26",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "15189",
-     "player": "C.J. Gardner-Johnson",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "CHI"
     },
     {
      "d": "2026-12-07",
@@ -5863,6 +5845,24 @@
      "site": "DET"
     },
     {
+     "d": "2026-11-23",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-23",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "20010",
+     "player": "Marlen Sewell",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "CHI"
+    },
+    {
      "d": "2026-12-21",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -5899,6 +5899,24 @@
      "site": "PHI"
     },
     {
+     "d": "2026-09-03",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Joins Raiders' practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-09-03",
+      "head": "Joins Raiders' practice squad",
+      "kind": "practice"
+     },
+     "pid": "15355",
+     "player": "Azeez Ojulari",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "LV"
+    },
+    {
      "d": "2026-12-22",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -5915,6 +5933,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "HOU"
+    },
+    {
+     "d": "2026-12-26",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-26",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "15189",
+     "player": "C.J. Gardner-Johnson",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "CHI"
     },
     {
      "d": "2026-11-30",
@@ -6349,6 +6385,24 @@
      "site": "DAL"
     },
     {
+     "d": "2026-10-26",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Sent back to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-10-26",
+      "head": "Sent back to practice squad",
+      "kind": "practice"
+     },
+     "pid": "16706",
+     "player": "Cedric Tillman",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "NO"
+    },
+    {
      "d": "2026-11-16",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6403,24 +6457,6 @@
      "site": "IND"
     },
     {
-     "d": "2026-10-26",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Sent back to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-10-26",
-      "head": "Sent back to practice squad",
-      "kind": "practice"
-     },
-     "pid": "16706",
-     "player": "Cedric Tillman",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "NO"
-    },
-    {
      "d": "2026-12-22",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6441,7 +6477,7 @@
    ],
    "joined": 0,
    "players": 2453,
-   "rows": 8437
+   "rows": 8469
   },
   "nhl": {
    "by_file": {

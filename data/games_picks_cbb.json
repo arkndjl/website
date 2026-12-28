@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-28T19:04:40Z",
+ "asof": "2026-12-28T19:07:56Z",
  "recenter": {
   "2026-12-28": 0.08,
   "2026-12-29": 0.0
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-28T18:16:04Z",
-  "ageH": 0.8,
+  "ageH": 0.9,
   "stale": false
  },
  "picks": [],
@@ -1962,7 +1962,7 @@
    "mk": "total",
    "side": "under",
    "line": 154.5,
-   "price": -137.0,
+   "price": -126.0,
    "edge": 2.4,
    "x": 2.5,
    "why": "edge under 2.5 (conf: ACC)",
@@ -2130,6 +2130,22 @@
    "tm": 144.6
   },
   {
+   "id": "401921041",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:00:00Z",
+   "home": "Ole Miss",
+   "away": "Jackson State",
+   "mk": "total",
+   "side": "over",
+   "line": 139.5,
+   "price": -121.0,
+   "edge": 1.7,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 34.2,
+   "tm": 141.2
+  },
+  {
    "id": "401906814",
    "sport": "cbb",
    "kick": "2026-12-29T01:00:00Z",
@@ -2144,22 +2160,6 @@
    "why": "edge under 6 (season: late)",
    "m": 26.8,
    "tm": 144.1
-  },
-  {
-   "id": "401921041",
-   "sport": "cbb",
-   "kick": "2026-12-29T00:00:00Z",
-   "home": "Ole Miss",
-   "away": "Jackson State",
-   "mk": "spread",
-   "side": "home",
-   "line": 33.5,
-   "price": -107.0,
-   "edge": 0.7,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 34.2,
-   "tm": 141.2
   },
   {
    "id": "401924726",
@@ -2228,11 +2228,11 @@
    "state": "under"
   },
   "401921041": {
-   "mk": "spread",
-   "side": "home",
-   "line": 33.5,
-   "price": -107.0,
-   "edge": 0.7,
+   "mk": "total",
+   "side": "over",
+   "line": 139.5,
+   "price": -121.0,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "Ole Miss",
@@ -2315,7 +2315,7 @@
    "mk": "total",
    "side": "under",
    "line": 154.5,
-   "price": -137.0,
+   "price": -126.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -2412,7 +2412,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50386,
+  "snapshots": 50391,
   "buckets": [
    {
     "when": "24h+",
@@ -22285,7 +22285,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-28T19:04:40Z",
+ "checked": "2026-12-28T19:07:56Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
