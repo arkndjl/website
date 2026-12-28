@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-28T19:23:02Z",
+ "asof": "2026-12-28T20:08:38Z",
  "recenter": {
   "2026-12-28": 0.07,
-  "2026-12-29": 0.0
+  "2026-12-29": 0.02
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-28T18:16:04Z",
-  "ageH": 1.1,
+  "ageH": 1.9,
   "stale": false
  },
  "picks": [],
@@ -1938,34 +1938,18 @@
  "withdrawn": [],
  "board": [
   {
-   "id": "401918094",
-   "sport": "cbb",
-   "kick": "2026-12-30T01:00:00Z",
-   "home": "Miami",
-   "away": "NC State",
-   "mk": "total",
-   "side": "under",
-   "line": 154.5,
-   "price": -137.0,
-   "edge": 2.4,
-   "x": 2.5,
-   "why": "edge under 2.5 (conf: ACC)",
-   "m": 11.6,
-   "tm": 152.1
-  },
-  {
    "id": "401918093",
    "sport": "cbb",
    "kick": "2026-12-29T23:00:00Z",
    "home": "Florida State",
    "away": "Syracuse",
    "mk": "spread",
-   "side": "home",
-   "line": -1.5,
+   "side": "away",
+   "line": 2.5,
    "price": -137.0,
-   "edge": 1.9,
+   "edge": 2.1,
    "x": 2.0,
-   "why": "edge under 2 (conf: ACC)",
+   "why": "no edge at -137",
    "m": 0.4,
    "tm": 155.9
   },
@@ -2009,13 +1993,29 @@
    "away": "Incarnate Word",
    "mk": "total",
    "side": "under",
-   "line": 153.5,
-   "price": -112.0,
-   "edge": 3.3,
+   "line": 154.5,
+   "price": -121.0,
+   "edge": 4.3,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 37.2,
    "tm": 150.2
+  },
+  {
+   "id": "401918094",
+   "sport": "cbb",
+   "kick": "2026-12-30T01:00:00Z",
+   "home": "Miami",
+   "away": "NC State",
+   "mk": "spread",
+   "side": "home",
+   "line": 10.5,
+   "price": -107.0,
+   "edge": 1.1,
+   "x": 2.0,
+   "why": "edge under 2 (conf: ACC)",
+   "m": 11.6,
+   "tm": 152.1
   },
   {
    "id": "401906799",
@@ -2042,7 +2042,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.0,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2058,7 +2058,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.0,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2114,22 +2114,6 @@
    "tm": 149.0
   },
   {
-   "id": "401911388",
-   "sport": "cbb",
-   "kick": "2026-12-28T22:00:00Z",
-   "home": "Old Dominion",
-   "away": "Charleston Southern",
-   "mk": "total",
-   "side": "under",
-   "line": 146.5,
-   "price": -121.0,
-   "edge": 1.9,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 11.7,
-   "tm": 144.6
-  },
-  {
    "id": "401924726",
    "sport": "cbb",
    "kick": "2026-12-29T03:00:00Z",
@@ -2138,7 +2122,7 @@
    "mk": "total",
    "side": "under",
    "line": 162.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.7,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2176,6 +2160,22 @@
    "why": "edge under 4.5 (season: late)",
    "m": 34.2,
    "tm": 141.2
+  },
+  {
+   "id": "401911388",
+   "sport": "cbb",
+   "kick": "2026-12-28T22:00:00Z",
+   "home": "Old Dominion",
+   "away": "Charleston Southern",
+   "mk": "total",
+   "side": "under",
+   "line": 145.5,
+   "price": -107.0,
+   "edge": 0.9,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 11.7,
+   "tm": 144.6
   }
  ],
  "games": {
@@ -2207,7 +2207,7 @@
    "mk": "total",
    "side": "under",
    "line": 162.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2218,9 +2218,9 @@
   "401909749": {
    "mk": "total",
    "side": "under",
-   "line": 153.5,
-   "price": -112.0,
-   "edge": 3.3,
+   "line": 154.5,
+   "price": -121.0,
+   "edge": 4.3,
    "ev": null,
    "units": 0.0,
    "home": "Arizona",
@@ -2279,7 +2279,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2290,9 +2290,9 @@
   "401911388": {
    "mk": "total",
    "side": "under",
-   "line": 146.5,
-   "price": -121.0,
-   "edge": 1.9,
+   "line": 145.5,
+   "price": -107.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "Old Dominion",
@@ -2312,11 +2312,11 @@
    "state": "under"
   },
   "401918094": {
-   "mk": "total",
-   "side": "under",
-   "line": 154.5,
-   "price": -137.0,
-   "edge": 2.4,
+   "mk": "spread",
+   "side": "home",
+   "line": 10.5,
+   "price": -107.0,
+   "edge": 1.1,
    "ev": null,
    "units": 0.0,
    "home": "Miami",
@@ -2327,7 +2327,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2349,10 +2349,10 @@
   },
   "401918093": {
    "mk": "spread",
-   "side": "home",
-   "line": -1.5,
+   "side": "away",
+   "line": 2.5,
    "price": -137.0,
-   "edge": 1.9,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Florida State",
@@ -2412,14 +2412,14 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50405,
+  "snapshots": 50414,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 1219,
-    "clvRet": 0.0909,
-    "clvT": 9.95,
-    "clv": 2.93,
+    "clvRet": 0.0914,
+    "clvT": 10.0,
+    "clv": 2.94,
     "beat": 0.508,
     "still": 0.192
    },
@@ -22285,7 +22285,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-28T19:23:02Z",
+ "checked": "2026-12-28T20:08:38Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
