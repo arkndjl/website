@@ -1,9 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-28T01:10:33Z",
+ "asof": "2026-12-28T01:59:10Z",
  "recenter": {
-  "2026-12-28": 0.01
+  "2026-12-28": 0.01,
+  "2026-12-29": -0.28
  },
  "monitor": {
   "clocks": {
@@ -1928,14 +1929,62 @@
   }
  },
  "model": {
-  "asof": "2026-12-27T21:33:50Z",
-  "ageH": 3.6,
+  "asof": "2026-12-28T01:55:14Z",
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
+  {
+   "id": "401926140",
+   "sport": "cbb",
+   "kick": "2026-12-30T03:00:00Z",
+   "home": "UCLA",
+   "away": "San Diego State",
+   "mk": "total",
+   "side": "under",
+   "line": 173.5,
+   "price": -3631.0,
+   "edge": 24.3,
+   "x": 6.0,
+   "why": "gap too big: a bad line",
+   "m": 11.5,
+   "tm": 149.2
+  },
+  {
+   "id": "401918094",
+   "sport": "cbb",
+   "kick": "2026-12-30T01:00:00Z",
+   "home": "Miami",
+   "away": "NC State",
+   "mk": "total",
+   "side": "under",
+   "line": 156.5,
+   "price": -168.0,
+   "edge": 4.1,
+   "x": 2.5,
+   "why": "no edge at -168",
+   "m": 11.6,
+   "tm": 152.4
+  },
+  {
+   "id": "401918093",
+   "sport": "cbb",
+   "kick": "2026-12-29T23:00:00Z",
+   "home": "Florida State",
+   "away": "Syracuse",
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -137.0,
+   "edge": 2.8,
+   "x": 2.0,
+   "why": "no edge at -137",
+   "m": 1.3,
+   "tm": 156.2
+  },
   {
    "id": "401921138",
    "sport": "cbb",
@@ -1953,6 +2002,22 @@
    "tm": 131.5
   },
   {
+   "id": "401918095",
+   "sport": "cbb",
+   "kick": "2026-12-29T17:00:00Z",
+   "home": "Clemson",
+   "away": "Virginia",
+   "mk": "total",
+   "side": "under",
+   "line": 139.5,
+   "price": -142.0,
+   "edge": 1.5,
+   "x": 2.5,
+   "why": "edge under 2.5 (conf: ACC)",
+   "m": -10.1,
+   "tm": 138.0
+  },
+  {
    "id": "401921814",
    "sport": "cbb",
    "kick": "2026-12-29T01:00:00Z",
@@ -1961,7 +2026,7 @@
    "mk": "spread",
    "side": "home",
    "line": 20.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 1.9,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2001,22 +2066,6 @@
    "tm": 160.9
   },
   {
-   "id": "401911400",
-   "sport": "cbb",
-   "kick": "2026-12-29T00:00:00Z",
-   "home": "Kentucky",
-   "away": "Gardner-Webb",
-   "mk": "spread",
-   "side": "home",
-   "line": 30.5,
-   "price": -126.0,
-   "edge": 1.7,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 32.2,
-   "tm": 149.2
-  },
-  {
    "id": "401906799",
    "sport": "cbb",
    "kick": "2026-12-29T00:30:00Z",
@@ -2033,6 +2082,22 @@
    "tm": 155.7
   },
   {
+   "id": "401911400",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:00:00Z",
+   "home": "Kentucky",
+   "away": "Gardner-Webb",
+   "mk": "spread",
+   "side": "home",
+   "line": 30.5,
+   "price": -121.0,
+   "edge": 1.6,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 32.1,
+   "tm": 149.1
+  },
+  {
    "id": "401917946",
    "sport": "cbb",
    "kick": "2026-12-29T00:30:00Z",
@@ -2041,12 +2106,28 @@
    "mk": "total",
    "side": "over",
    "line": 156.5,
-   "price": -131.0,
+   "price": -121.0,
    "edge": 1.3,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 15.5,
    "tm": 157.8
+  },
+  {
+   "id": "401921041",
+   "sport": "cbb",
+   "kick": "2026-12-29T00:00:00Z",
+   "home": "Ole Miss",
+   "away": "Jackson State",
+   "mk": "total",
+   "side": "under",
+   "line": 142.5,
+   "price": -126.0,
+   "edge": 1.2,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 34.2,
+   "tm": 141.3
   },
   {
    "id": "401906814",
@@ -2062,23 +2143,7 @@
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
    "m": 26.8,
-   "tm": 144.1
-  },
-  {
-   "id": "401921041",
-   "sport": "cbb",
-   "kick": "2026-12-29T00:00:00Z",
-   "home": "Ole Miss",
-   "away": "Jackson State",
-   "mk": "total",
-   "side": "under",
-   "line": 142.5,
-   "price": -126.0,
-   "edge": 1.1,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 34.2,
-   "tm": 141.4
+   "tm": 144.2
   },
   {
    "id": "401911388",
@@ -2094,7 +2159,7 @@
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
    "m": 11.7,
-   "tm": 144.6
+   "tm": 144.7
   },
   {
    "id": "401909749",
@@ -2118,7 +2183,7 @@
    "mk": "spread",
    "side": "home",
    "line": 20.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -2167,7 +2232,7 @@
    "side": "under",
    "line": 142.5,
    "price": -126.0,
-   "edge": 1.1,
+   "edge": 1.2,
    "ev": null,
    "units": 0.0,
    "home": "Ole Miss",
@@ -2190,8 +2255,8 @@
    "mk": "spread",
    "side": "home",
    "line": 30.5,
-   "price": -126.0,
-   "edge": 1.7,
+   "price": -121.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "Kentucky",
@@ -2214,7 +2279,7 @@
    "mk": "total",
    "side": "over",
    "line": 156.5,
-   "price": -131.0,
+   "price": -121.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2244,6 +2309,54 @@
    "units": 0.0,
    "home": "Tarleton State",
    "away": "West Florida",
+   "state": "under"
+  },
+  "401918094": {
+   "mk": "total",
+   "side": "under",
+   "line": 156.5,
+   "price": -168.0,
+   "edge": 4.1,
+   "ev": null,
+   "units": 0.0,
+   "home": "Miami",
+   "away": "NC State",
+   "state": "under"
+  },
+  "401926140": {
+   "mk": "total",
+   "side": "under",
+   "line": 173.5,
+   "price": -3631.0,
+   "edge": 24.3,
+   "ev": null,
+   "units": 0.0,
+   "home": "UCLA",
+   "away": "San Diego State",
+   "state": "under"
+  },
+  "401918095": {
+   "mk": "total",
+   "side": "under",
+   "line": 139.5,
+   "price": -142.0,
+   "edge": 1.5,
+   "ev": null,
+   "units": 0.0,
+   "home": "Clemson",
+   "away": "Virginia",
+   "state": "under"
+  },
+  "401918093": {
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -137.0,
+   "edge": 2.8,
+   "ev": null,
+   "units": 0.0,
+   "home": "Florida State",
+   "away": "Syracuse",
    "state": "under"
   }
  },
@@ -2299,7 +2412,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50178,
+  "snapshots": 50189,
   "buckets": [
    {
     "when": "24h+",
@@ -22172,7 +22285,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-28T01:10:33Z",
+ "checked": "2026-12-28T01:59:10Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
