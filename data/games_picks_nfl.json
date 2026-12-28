@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-28T21:39:48Z",
+ "asof": "2026-12-28T21:48:58Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-28T21:39:38Z",
-  "ageH": 0.0,
+  "ageH": 0.2,
   "stale": false
  },
  "picks": [],
@@ -65,24 +65,24 @@
    "kick": "2026-12-29T01:15:00Z",
    "home": "DET",
    "away": "NYG",
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
-   "price": -131.0,
-   "edge": 3.4,
+   "mk": "total",
+   "side": "over",
+   "line": 50.5,
+   "price": -114.0,
+   "edge": 2.5,
    "x": null,
-   "why": "spread market off",
+   "why": "total market off",
    "m": 9.9,
    "tm": 53.0
   }
  ],
  "games": {
   "2026_16_NYG_DET": {
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
-   "price": -131.0,
-   "edge": 3.4,
+   "mk": "total",
+   "side": "over",
+   "line": 50.5,
+   "price": -114.0,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "DET",
@@ -142,34 +142,34 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 12019,
+  "snapshots": 12020,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 4690,
-    "clvRet": -0.0377,
-    "clvT": -31.71,
-    "clv": 0.27,
-    "beat": 0.328,
-    "still": 0.531
+    "clvRet": -0.0364,
+    "clvT": -30.59,
+    "clv": 0.29,
+    "beat": 0.336,
+    "still": 0.524
    },
    {
     "when": "6-24h",
     "clvN": 808,
-    "clvRet": -0.0445,
-    "clvT": -17.25,
-    "clv": 0.15,
-    "beat": 0.225,
-    "still": 0.675
+    "clvRet": -0.0437,
+    "clvT": -17.05,
+    "clv": 0.16,
+    "beat": 0.238,
+    "still": 0.663
    },
    {
     "when": "1-6h",
-    "clvN": 294,
+    "clvN": 295,
     "clvRet": -0.0469,
-    "clvT": -12.1,
+    "clvT": -12.14,
     "clv": 0.07,
-    "beat": 0.136,
-    "still": 0.806
+    "beat": 0.139,
+    "still": 0.803
    },
    {
     "when": "<1h",
@@ -2558,7 +2558,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-28T21:39:48Z",
+ "checked": "2026-12-28T21:48:58Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
