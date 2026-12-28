@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-28T06:46:37Z",
+ "asof": "2026-12-28T07:08:21Z",
  "recenter": {
   "2026-12-28": 0.09,
-  "2026-12-29": 0.0
+  "2026-12-29": -0.01
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-28T01:55:14Z",
-  "ageH": 4.9,
+  "ageH": 5.2,
   "stale": false
  },
  "picks": [],
@@ -1960,14 +1960,30 @@
    "home": "Florida State",
    "away": "Syracuse",
    "mk": "spread",
-   "side": "away",
-   "line": 2.5,
-   "price": -161.0,
-   "edge": 2.1,
+   "side": "home",
+   "line": -1.5,
+   "price": -148.0,
+   "edge": 1.9,
    "x": 2.0,
-   "why": "no edge at -161",
+   "why": "edge under 2 (conf: ACC)",
    "m": 0.4,
    "tm": 155.9
+  },
+  {
+   "id": "401918095",
+   "sport": "cbb",
+   "kick": "2026-12-29T17:00:00Z",
+   "home": "Clemson",
+   "away": "Virginia",
+   "mk": "total",
+   "side": "under",
+   "line": 139.5,
+   "price": -137.0,
+   "edge": 1.8,
+   "x": 2.5,
+   "why": "edge under 2.5 (conf: ACC)",
+   "m": -10.1,
+   "tm": 137.7
   },
   {
    "id": "401921138",
@@ -1994,7 +2010,7 @@
    "mk": "spread",
    "side": "home",
    "line": 20.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.9,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2026,7 +2042,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.0,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2082,22 +2098,6 @@
    "tm": 155.6
   },
   {
-   "id": "401918095",
-   "sport": "cbb",
-   "kick": "2026-12-29T17:00:00Z",
-   "home": "Clemson",
-   "away": "Virginia",
-   "mk": "total",
-   "side": "under",
-   "line": 138.5,
-   "price": -121.0,
-   "edge": 0.8,
-   "x": 2.5,
-   "why": "edge under 2.5 (conf: ACC)",
-   "m": -10.1,
-   "tm": 137.7
-  },
-  {
    "id": "401906814",
    "sport": "cbb",
    "kick": "2026-12-29T01:00:00Z",
@@ -2138,7 +2138,7 @@
    "mk": "total",
    "side": "over",
    "line": 156.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 1.2,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2183,7 +2183,7 @@
    "mk": "spread",
    "side": "home",
    "line": 20.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -2279,7 +2279,7 @@
    "mk": "total",
    "side": "over",
    "line": 156.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -2327,7 +2327,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2338,9 +2338,9 @@
   "401918095": {
    "mk": "total",
    "side": "under",
-   "line": 138.5,
-   "price": -121.0,
-   "edge": 0.8,
+   "line": 139.5,
+   "price": -137.0,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "Clemson",
@@ -2349,10 +2349,10 @@
   },
   "401918093": {
    "mk": "spread",
-   "side": "away",
-   "line": 2.5,
-   "price": -161.0,
-   "edge": 2.1,
+   "side": "home",
+   "line": -1.5,
+   "price": -148.0,
+   "edge": 1.9,
    "ev": null,
    "units": 0.0,
    "home": "Florida State",
@@ -2412,7 +2412,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50269,
+  "snapshots": 50276,
   "buckets": [
    {
     "when": "24h+",
@@ -22285,7 +22285,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-28T06:46:37Z",
+ "checked": "2026-12-28T07:08:21Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
