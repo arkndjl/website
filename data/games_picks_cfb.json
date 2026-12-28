@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-28T21:48:54Z",
+ "asof": "2026-12-28T21:51:49Z",
  "recenter": {
   "week": 1.36
  },
@@ -269,29 +269,13 @@
  },
  "model": {
   "asof": "2026-12-28",
-  "ageH": -2.2,
+  "ageH": -2.1,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401874431",
-   "sport": "cfb",
-   "kick": "2027-01-01T00:30:00.000Z",
-   "home": "Missouri",
-   "away": "Baylor",
-   "mk": "total",
-   "side": "over",
-   "line": 41.5,
-   "price": -121.0,
-   "edge": 9.0,
-   "x": 7.5,
-   "why": "no edge at -121",
-   "m": 7.8,
-   "tm": 50.5
-  },
   {
    "id": "401874430",
    "sport": "cfb",
@@ -305,8 +289,24 @@
    "edge": 6.1,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
-   "m": 1,
+   "m": 0.9,
    "tm": 59.4
+  },
+  {
+   "id": "401874427",
+   "sport": "cfb",
+   "kick": "2026-12-30T16:30:00.000Z",
+   "home": "Auburn",
+   "away": "Louisville",
+   "mk": "total",
+   "side": "over",
+   "line": 49.5,
+   "price": -121.0,
+   "edge": 5.7,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 4.9,
+   "tm": 55.2
   },
   {
    "id": "401874321",
@@ -325,22 +325,6 @@
    "tm": 48.5
   },
   {
-   "id": "401874396",
-   "sport": "cfb",
-   "kick": "2026-12-31T19:00:00.000Z",
-   "home": "UCLA",
-   "away": "SMU",
-   "mk": "total",
-   "side": "over",
-   "line": 48.5,
-   "price": -116.0,
-   "edge": 3.0,
-   "x": 7.5,
-   "why": "edge under 7.5 (side: over)",
-   "m": 5.1,
-   "tm": 51.5
-  },
-  {
    "id": "401874429",
    "sport": "cfb",
    "kick": "2026-12-31T17:00:00.000Z",
@@ -355,6 +339,22 @@
    "why": "edge under 7.5 (side: over)",
    "m": -1,
    "tm": 49.8
+  },
+  {
+   "id": "401874431",
+   "sport": "cfb",
+   "kick": "2027-01-01T00:30:00.000Z",
+   "home": "Missouri",
+   "away": "Baylor",
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -129.0,
+   "edge": 12.5,
+   "x": null,
+   "why": "spread market off",
+   "m": 15,
+   "tm": 50.5
   },
   {
    "id": "401874425",
@@ -453,22 +453,6 @@
    "tm": 50.0
   },
   {
-   "id": "401874427",
-   "sport": "cfb",
-   "kick": "2026-12-30T16:30:00.000Z",
-   "home": "Auburn",
-   "away": "Louisville",
-   "mk": "spread",
-   "side": "away",
-   "line": 10.5,
-   "price": -103.0,
-   "edge": 6.5,
-   "x": null,
-   "why": "spread market off",
-   "m": 4,
-   "tm": 55.2
-  },
-  {
    "id": "401874342",
    "sport": "cfb",
    "kick": "2027-01-01T21:00:00.000Z",
@@ -501,6 +485,22 @@
    "tm": 45.5
   },
   {
+   "id": "401874396",
+   "sport": "cfb",
+   "kick": "2026-12-31T19:00:00.000Z",
+   "home": "UCLA",
+   "away": "SMU",
+   "mk": "spread",
+   "side": "away",
+   "line": 7.5,
+   "price": -119.0,
+   "edge": 3.4,
+   "x": null,
+   "why": "spread market off",
+   "m": 4.1,
+   "tm": 51.5
+  },
+  {
    "id": "401874299",
    "sport": "cfb",
    "kick": "2026-12-31T00:30:00.000Z",
@@ -525,7 +525,7 @@
    "mk": "spread",
    "side": "away",
    "line": 13.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.1,
    "x": null,
    "why": "spread market off",
@@ -639,16 +639,16 @@
    "state": "off"
   },
   "401874427": {
-   "mk": "spread",
-   "side": "away",
-   "line": 10.5,
-   "price": -103.0,
-   "edge": 6.5,
+   "mk": "total",
+   "side": "over",
+   "line": 49.5,
+   "price": -121.0,
+   "edge": 5.7,
    "ev": null,
    "units": 0.0,
    "home": "Auburn",
    "away": "Louisville",
-   "state": "off"
+   "state": "under"
   },
   "401874432": {
    "mk": "spread",
@@ -678,7 +678,7 @@
    "mk": "spread",
    "side": "away",
    "line": 13.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -699,28 +699,16 @@
    "state": "off"
   },
   "401874396": {
-   "mk": "total",
-   "side": "over",
-   "line": 48.5,
-   "price": -116.0,
-   "edge": 3.0,
+   "mk": "spread",
+   "side": "away",
+   "line": 7.5,
+   "price": -119.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "UCLA",
    "away": "SMU",
-   "state": "under"
-  },
-  "401874431": {
-   "mk": "total",
-   "side": "over",
-   "line": 41.5,
-   "price": -121.0,
-   "edge": 9.0,
-   "ev": null,
-   "units": 0.0,
-   "home": "Missouri",
-   "away": "Baylor",
-   "state": "under"
+   "state": "off"
   },
   "401874395": {
    "mk": "spread",
@@ -732,6 +720,18 @@
    "units": 0.0,
    "home": "LSU",
    "away": "Iowa State",
+   "state": "off"
+  },
+  "401874431": {
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -129.0,
+   "edge": 12.5,
+   "ev": null,
+   "units": 0.0,
+   "home": "Missouri",
+   "away": "Baylor",
    "state": "off"
   },
   "401874425": {
@@ -835,24 +835,24 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 38101,
+  "snapshots": 38119,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8589,
+    "clvN": 8598,
     "clvRet": -0.0336,
     "clvT": -22.77,
     "clv": 0.48,
-    "beat": 0.404,
-    "still": 0.271
+    "beat": 0.403,
+    "still": 0.272
    },
    {
     "when": "6-24h",
-    "clvN": 983,
+    "clvN": 984,
     "clvRet": -0.0616,
-    "clvT": -27.3,
+    "clvT": -27.32,
     "clv": 0.01,
-    "beat": 0.209,
+    "beat": 0.208,
     "still": 0.569
    },
    {
@@ -5618,7 +5618,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-28T21:48:54Z",
+ "checked": "2026-12-28T21:51:49Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
