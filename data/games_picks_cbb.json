@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-28T02:33:25Z",
+ "asof": "2026-12-28T02:38:10Z",
  "recenter": {
   "2026-12-28": 0.03,
-  "2026-12-29": -0.28
+  "2026-12-29": 0.2
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-28T01:55:14Z",
-  "ageH": 0.6,
+  "ageH": 0.7,
   "stale": false
  },
  "picks": [],
@@ -1944,14 +1944,14 @@
    "home": "UCLA",
    "away": "San Diego State",
    "mk": "total",
-   "side": "under",
-   "line": 173.5,
+   "side": "over",
+   "line": 123.5,
    "price": -3631.0,
-   "edge": 24.3,
-   "x": 6.0,
+   "edge": 25.2,
+   "x": 5.0,
    "why": "gap too big: a bad line",
    "m": 11.5,
-   "tm": 149.2
+   "tm": 148.7
   },
   {
    "id": "401918094",
@@ -1963,11 +1963,11 @@
    "side": "under",
    "line": 156.5,
    "price": -175.0,
-   "edge": 4.1,
+   "edge": 4.6,
    "x": 2.5,
    "why": "no edge at -175",
    "m": 11.6,
-   "tm": 152.4
+   "tm": 151.9
   },
   {
    "id": "401918093",
@@ -1979,11 +1979,11 @@
    "side": "under",
    "line": 158.5,
    "price": -142.0,
-   "edge": 2.3,
+   "edge": 2.8,
    "x": 2.5,
-   "why": "edge under 2.5 (conf: ACC)",
+   "why": "no edge at -142",
    "m": 0.4,
-   "tm": 156.2
+   "tm": 155.7
   },
   {
    "id": "401921138",
@@ -2011,11 +2011,11 @@
    "side": "under",
    "line": 139.5,
    "price": -142.0,
-   "edge": 1.5,
+   "edge": 2.0,
    "x": 2.5,
    "why": "edge under 2.5 (conf: ACC)",
    "m": -10.1,
-   "tm": 138.0
+   "tm": 137.5
   },
   {
    "id": "401921814",
@@ -2122,7 +2122,7 @@
    "mk": "total",
    "side": "over",
    "line": 156.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.3,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2138,7 +2138,7 @@
    "mk": "total",
    "side": "under",
    "line": 142.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.2,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2231,7 +2231,7 @@
    "mk": "total",
    "side": "under",
    "line": 142.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -2279,7 +2279,7 @@
    "mk": "total",
    "side": "over",
    "line": 156.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2316,7 +2316,7 @@
    "side": "under",
    "line": 156.5,
    "price": -175.0,
-   "edge": 4.1,
+   "edge": 4.6,
    "ev": null,
    "units": 0.0,
    "home": "Miami",
@@ -2325,10 +2325,10 @@
   },
   "401926140": {
    "mk": "total",
-   "side": "under",
-   "line": 173.5,
+   "side": "over",
+   "line": 123.5,
    "price": -3631.0,
-   "edge": 24.3,
+   "edge": 25.2,
    "ev": null,
    "units": 0.0,
    "home": "UCLA",
@@ -2340,7 +2340,7 @@
    "side": "under",
    "line": 139.5,
    "price": -142.0,
-   "edge": 1.5,
+   "edge": 2.0,
    "ev": null,
    "units": 0.0,
    "home": "Clemson",
@@ -2352,7 +2352,7 @@
    "side": "under",
    "line": 158.5,
    "price": -142.0,
-   "edge": 2.3,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "Florida State",
@@ -2412,7 +2412,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50218,
+  "snapshots": 50224,
   "buckets": [
    {
     "when": "24h+",
@@ -22285,7 +22285,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-28T02:33:25Z",
+ "checked": "2026-12-28T02:38:10Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
