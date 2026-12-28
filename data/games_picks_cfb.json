@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-28T05:54:20Z",
+ "asof": "2026-12-28T06:46:28Z",
  "recenter": {
   "week": 1.31
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-28",
-  "ageH": -18.1,
+  "ageH": -17.2,
   "stale": false
  },
  "picks": [],
@@ -291,6 +291,22 @@
    "why": "no edge at -116",
    "m": 7.8,
    "tm": 50.6
+  },
+  {
+   "id": "401874423",
+   "sport": "cfb",
+   "kick": "2026-12-28T19:00:00.000Z",
+   "home": "Virginia Tech",
+   "away": "Army",
+   "mk": "total",
+   "side": "over",
+   "line": 42.5,
+   "price": -116.0,
+   "edge": 7.2,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 1.9,
+   "tm": 49.7
   },
   {
    "id": "401874427",
@@ -381,7 +397,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 11.5,
    "x": null,
    "why": "spread market off",
@@ -435,22 +451,6 @@
    "why": "spread market off",
    "m": 13.5,
    "tm": 50.1
-  },
-  {
-   "id": "401874423",
-   "sport": "cfb",
-   "kick": "2026-12-28T19:00:00.000Z",
-   "home": "Virginia Tech",
-   "away": "Army",
-   "mk": "spread",
-   "side": "home",
-   "line": -4.5,
-   "price": -121.0,
-   "edge": 6.4,
-   "x": null,
-   "why": "spread market off",
-   "m": 1.9,
-   "tm": 49.7
   },
   {
    "id": "401874433",
@@ -508,9 +508,9 @@
    "away": "East Carolina",
    "mk": "spread",
    "side": "home",
-   "line": 14.5,
-   "price": -103.0,
-   "edge": 2.3,
+   "line": 13.5,
+   "price": -129.0,
+   "edge": 3.3,
    "x": null,
    "why": "spread market off",
    "m": 16.8,
@@ -754,7 +754,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 11.5,
    "ev": null,
    "units": 0.0,
@@ -777,9 +777,9 @@
   "401874424": {
    "mk": "spread",
    "side": "home",
-   "line": 14.5,
-   "price": -103.0,
-   "edge": 2.3,
+   "line": 13.5,
+   "price": -129.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "South Carolina",
@@ -799,16 +799,16 @@
    "state": "off"
   },
   "401874423": {
-   "mk": "spread",
-   "side": "home",
-   "line": -4.5,
-   "price": -121.0,
-   "edge": 6.4,
+   "mk": "total",
+   "side": "over",
+   "line": 42.5,
+   "price": -116.0,
+   "edge": 7.2,
    "ev": null,
    "units": 0.0,
    "home": "Virginia Tech",
    "away": "Army",
-   "state": "off"
+   "state": "under"
   }
  },
  "record": {
@@ -863,25 +863,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37962,
+  "snapshots": 37969,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8519,
-    "clvRet": -0.0308,
-    "clvT": -20.94,
-    "clv": 0.55,
+    "clvN": 8523,
+    "clvRet": -0.0315,
+    "clvT": -21.35,
+    "clv": 0.54,
     "beat": 0.402,
-    "still": 0.288
+    "still": 0.278
    },
    {
     "when": "6-24h",
-    "clvN": 978,
+    "clvN": 979,
     "clvRet": -0.0618,
-    "clvT": -27.29,
+    "clvT": -27.28,
     "clv": 0.01,
-    "beat": 0.21,
-    "still": 0.567
+    "beat": 0.209,
+    "still": 0.568
    },
    {
     "when": "1-6h",
@@ -5646,7 +5646,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-28T05:54:20Z",
+ "checked": "2026-12-28T06:46:28Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
