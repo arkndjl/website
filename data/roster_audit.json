@@ -1,11 +1,11 @@
 {
- "asof": "2026-12-29T22:25Z",
+ "asof": "2026-12-29T22:55Z",
  "sports": {
   "cbb": {
    "by_file": {
     "static/data/depth/cbb.json": {
      "flags": 1,
-     "rows": 5303
+     "rows": 5304
     }
    },
    "flags": [
@@ -30,7 +30,7 @@
    ],
    "joined": 0,
    "players": 1218,
-   "rows": 5303
+   "rows": 5304
   },
   "cfb": {
    "by_file": {
@@ -1409,7 +1409,7 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 16,
+     "flags": 15,
      "rows": 2213
     },
     "static/data/nfl-fantasy.json": {
@@ -1595,24 +1595,6 @@
      "pos": "P",
      "rotowire": "FA",
      "site": "LA"
-    },
-    {
-     "d": "2026-10-13",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Getting waived",
-     "kind": "waived",
-     "move": {
-      "d": "2026-10-13",
-      "head": "Getting waived",
-      "kind": "waived"
-     },
-     "pid": "18166",
-     "player": "Jayden Price",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "MIA"
     },
     {
      "d": "2026-11-16",
@@ -3055,16 +3037,16 @@
      "site": "HOU"
     },
     {
-     "d": "2026-12-07",
+     "d": "2026-12-29",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
+     "flag": "released",
+     "head": "Let go by Arizona",
+     "kind": "waived",
      "move": {
-      "d": "2026-12-07",
-      "head": "Back to practice squad",
-      "kind": "practice"
+      "d": "2026-12-29",
+      "head": "Let go by Arizona",
+      "kind": "waived"
      },
      "pid": "15989",
      "player": "Jerome Ford",
@@ -3433,16 +3415,16 @@
      "site": "IND"
     },
     {
-     "d": "2026-12-18",
+     "d": "2026-12-29",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Gets released by Falcons",
-     "kind": "waived",
+     "flag": "practice",
+     "head": "Joins Eagles' practice squad",
+     "kind": "practice",
      "move": {
-      "d": "2026-12-18",
-      "head": "Gets released by Falcons",
-      "kind": "waived"
+      "d": "2026-12-29",
+      "head": "Joins Eagles' practice squad",
+      "kind": "practice"
      },
      "pid": "18648",
      "player": "Beaux Collins",
@@ -3973,16 +3955,16 @@
      "site": "DET"
     },
     {
-     "d": "2026-12-07",
+     "d": "2026-12-29",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
+     "flag": "released",
+     "head": "Let go by Arizona",
+     "kind": "waived",
      "move": {
-      "d": "2026-12-07",
-      "head": "Back to practice squad",
-      "kind": "practice"
+      "d": "2026-12-29",
+      "head": "Let go by Arizona",
+      "kind": "waived"
      },
      "pid": "15989",
      "player": "Jerome Ford",
@@ -5845,16 +5827,16 @@
      "site": "HOU"
     },
     {
-     "d": "2026-12-07",
+     "d": "2026-12-29",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
+     "flag": "released",
+     "head": "Let go by Arizona",
+     "kind": "waived",
      "move": {
-      "d": "2026-12-07",
-      "head": "Back to practice squad",
-      "kind": "practice"
+      "d": "2026-12-29",
+      "head": "Let go by Arizona",
+      "kind": "waived"
      },
      "pid": "15989",
      "player": "Jerome Ford",
@@ -6187,16 +6169,16 @@
      "site": "IND"
     },
     {
-     "d": "2026-12-18",
+     "d": "2026-12-29",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Gets released by Falcons",
-     "kind": "waived",
+     "flag": "practice",
+     "head": "Joins Eagles' practice squad",
+     "kind": "practice",
      "move": {
-      "d": "2026-12-18",
-      "head": "Gets released by Falcons",
-      "kind": "waived"
+      "d": "2026-12-29",
+      "head": "Joins Eagles' practice squad",
+      "kind": "practice"
      },
      "pid": "18648",
      "player": "Beaux Collins",
