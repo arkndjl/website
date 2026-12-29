@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-28T23:20Z",
+ "asof": "2026-12-29T01:18Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -978,7 +978,7 @@
     }
    ],
    "joined": 0,
-   "players": 2804,
+   "players": 2805,
    "rows": 16746
   },
   "nba": {
@@ -1283,7 +1283,7 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 18,
+     "flags": 20,
      "rows": 2224
     },
     "static/data/nfl-fantasy.json": {
@@ -1291,11 +1291,11 @@
      "rows": 636
     },
     "static/data/nfl-war.json": {
-     "flags": 108,
+     "flags": 110,
      "rows": 1986
     },
     "static/data/pctl-nfl.json": {
-     "flags": 105,
+     "flags": 107,
      "rows": 1910
     },
     "static/data/personnel/nfl.json": {
@@ -1631,6 +1631,42 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "SEA"
+    },
+    {
+     "d": "2026-12-28",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Back to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-28",
+      "head": "Back to practice squad",
+      "kind": "practice"
+     },
+     "pid": "19602",
+     "player": "Tyren Montgomery",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "TEN"
+    },
+    {
+     "d": "2026-12-28",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-28",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "19677",
+     "player": "Nick DeGennaro",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "WAS"
     },
     {
      "d": "2026-11-24",
@@ -2605,6 +2641,24 @@
      "site": "BUF"
     },
     {
+     "d": "2026-12-28",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Back to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-28",
+      "head": "Back to practice squad",
+      "kind": "practice"
+     },
+     "pid": "18463",
+     "player": "Kalel Mullings",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "TEN"
+    },
+    {
      "d": "2026-10-26",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2981,6 +3035,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "ARI"
+    },
+    {
+     "d": "2026-12-28",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-28",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "19677",
+     "player": "Nick DeGennaro",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "WAS"
     },
     {
      "d": "2026-09-24",
@@ -5395,6 +5467,24 @@
      "site": "BUF"
     },
     {
+     "d": "2026-12-28",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Back to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-28",
+      "head": "Back to practice squad",
+      "kind": "practice"
+     },
+     "pid": "18463",
+     "player": "Kalel Mullings",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "TEN"
+    },
+    {
      "d": "2026-10-26",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -5753,6 +5843,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "ARI"
+    },
+    {
+     "d": "2026-12-28",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-28",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "19677",
+     "player": "Nick DeGennaro",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "WAS"
     },
     {
      "d": "2026-09-24",
@@ -6440,7 +6548,7 @@
     }
    ],
    "joined": 0,
-   "players": 2454,
+   "players": 2455,
    "rows": 8470
   },
   "nhl": {
