@@ -4,7 +4,7 @@
  "first": {
   "sims": 200,
   "orders": true,
-  "qb": 0.48,
+  "qb": 0.485,
   "teams": [
    {
     "t": "MIA",
@@ -16,31 +16,31 @@
     "name": "Jeremiah Smith",
     "school": "Ohio State",
     "pos": "WR",
-    "p": 0.375
-   },
-   {
-    "name": "CJ Carr",
-    "school": "Notre Dame",
-    "pos": "QB",
-    "p": 0.24
+    "p": 0.38
    },
    {
     "name": "Drew Mestemaker",
     "school": "Oklahoma State",
     "pos": "QB",
-    "p": 0.225
+    "p": 0.265
+   },
+   {
+    "name": "CJ Carr",
+    "school": "Notre Dame",
+    "pos": "QB",
+    "p": 0.18
    },
    {
     "name": "Colin Simmons",
     "school": "Texas",
     "pos": "EDGE",
-    "p": 0.09
+    "p": 0.06
    },
    {
     "name": "Leonard Moore",
     "school": "Notre Dame",
     "pos": "CB",
-    "p": 0.025
+    "p": 0.055
    }
   ]
  },
@@ -102,7 +102,7 @@
      ],
      [
       "Sims",
-      "#1 overall 9%; round 1 99%; picks 2-12 in 80% of 200 simulated drafts; likeliest team TEN (24%)."
+      "#1 overall 6%; round 1 >99%; picks 2-10 in 80% of 200 simulated drafts; likeliest team TEN (21%)."
      ],
      [
       "Grade",
@@ -128,12 +128,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.99,
-    "p1": 0.09,
+    "r1": 1,
+    "p1": 0.06,
     "lo": 2,
-    "hi": 12,
+    "hi": 10,
     "tm": "TEN",
-    "tp": 0.24
+    "tp": 0.21
    },
    "teamLogo": "/img/nfl/mia.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079689.png",
@@ -247,7 +247,7 @@
    "grades": [],
    "sim": {
     "r1": 1,
-    "p1": 0.375,
+    "p1": 0.38,
     "lo": 1,
     "hi": 5,
     "tm": "MIA",
@@ -314,7 +314,7 @@
      ],
      [
       "Sims",
-      "round 1 87%; picks 6-39 in 80% of 200 simulated drafts; likeliest team NYJ (20%)."
+      "round 1 84%; picks 6-42 in 80% of 200 simulated drafts; likeliest team NYJ (15%)."
      ],
      [
       "Grade",
@@ -341,12 +341,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.87,
+    "r1": 0.84,
     "p1": 0,
     "lo": 6,
-    "hi": 39,
+    "hi": 42,
     "tm": "NYJ",
-    "tp": 0.2
+    "tp": 0.15
    },
    "teamLogo": "/img/nfl/lac.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5146422.png",
@@ -414,7 +414,7 @@
      ],
      [
       "Sims",
-      "round 1 31%; picks 16-107 in 80% of 200 simulated drafts; likeliest team NYG (9%)."
+      "round 1 30%; picks 20-130 in 80% of 200 simulated drafts; likeliest team TEN (8%)."
      ],
      [
       "Reach",
@@ -448,12 +448,12 @@
     }
    ],
    "sim": {
-    "r1": 0.31,
+    "r1": 0.3,
     "p1": 0,
-    "lo": 16,
-    "hi": 107,
-    "tm": "NYG",
-    "tp": 0.09
+    "lo": 20,
+    "hi": 130,
+    "tm": "TEN",
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/nyj.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079711.png",
@@ -482,7 +482,7 @@
    "plus": false,
    "fcs": null,
    "cls": "RS-Sr",
-   "age": 23.14,
+   "age": 23.15,
    "ageEst": false,
    "ovr": 19,
    "need": null,
@@ -516,7 +516,7 @@
      ],
      [
       "Sims",
-      "round 1 62%; picks 10-69 in 80% of 200 simulated drafts; likeliest team TEN (10%)."
+      "round 1 66%; picks 10-56 in 80% of 200 simulated drafts; likeliest team TEN (11%)."
      ],
      [
       "Grade",
@@ -544,12 +544,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.62,
+    "r1": 0.66,
     "p1": 0,
     "lo": 10,
-    "hi": 69,
+    "hi": 56,
     "tm": "TEN",
-    "tp": 0.1
+    "tp": 0.11
    },
    "teamLogo": "/img/nfl/phi.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4702828.png",
@@ -612,7 +612,7 @@
      ],
      [
       "Sims",
-      "round 1 3%; picks 56-UDFA in 80% of 200 simulated drafts; likeliest team IND (3%)."
+      "round 1 5%; picks 49-UDFA in 80% of 200 simulated drafts; likeliest team LAC (3%)."
      ],
      [
       "Reach",
@@ -646,11 +646,11 @@
     }
    ],
    "sim": {
-    "r1": 0.03,
+    "r1": 0.05,
     "p1": 0,
-    "lo": 56,
+    "lo": 49,
     "hi": null,
-    "tm": "IND",
+    "tm": "LAC",
     "tp": 0.03
    },
    "teamLogo": "/img/nfl/ari.png",
@@ -726,7 +726,7 @@
      ],
      [
       "Sims",
-      "round 1 6%; picks 51-UDFA in 80% of 200 simulated drafts; likeliest team TEN (6%)."
+      "round 1 3%; picks 50-UDFA in 80% of 200 simulated drafts; likeliest team DET (5%)."
      ],
      [
       "Reach",
@@ -760,12 +760,12 @@
     }
    ],
    "sim": {
-    "r1": 0.06,
+    "r1": 0.03,
     "p1": 0,
-    "lo": 51,
+    "lo": 50,
     "hi": null,
-    "tm": "TEN",
-    "tp": 0.06
+    "tm": "DET",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/ten.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5224269.png",
@@ -862,7 +862,7 @@
      ],
      [
       "Sims",
-      "round 1 36%; picks 16-125 in 80% of 200 simulated drafts; likeliest team CLE (10%)."
+      "round 1 32%; picks 15-124 in 80% of 200 simulated drafts; likeliest team NE (8%)."
      ],
      [
       "Reach",
@@ -897,12 +897,12 @@
     }
    ],
    "sim": {
-    "r1": 0.36,
+    "r1": 0.32,
     "p1": 0,
-    "lo": 16,
-    "hi": 125,
-    "tm": "CLE",
-    "tp": 0.1
+    "lo": 15,
+    "hi": 124,
+    "tm": "NE",
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/cle.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5112647.png",
@@ -965,7 +965,7 @@
      ],
      [
       "Sims",
-      "round 1 93%; picks 5-27 in 80% of 200 simulated drafts; likeliest team NYJ (19%)."
+      "round 1 94%; picks 5-27 in 80% of 200 simulated drafts; likeliest team NYJ (22%)."
      ],
      [
       "Grade",
@@ -991,12 +991,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.93,
+    "r1": 0.94,
     "p1": 0,
     "lo": 5,
     "hi": 27,
     "tm": "NYJ",
-    "tp": 0.19
+    "tp": 0.22
    },
    "teamLogo": "/img/nfl/no.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5127738.png",
@@ -1059,7 +1059,7 @@
      ],
      [
       "Sims",
-      "round 1 22%; picks 25-144 in 80% of 200 simulated drafts; likeliest team TEN (7%)."
+      "round 1 20%; picks 27-156 in 80% of 200 simulated drafts; likeliest team TEN (7%)."
      ],
      [
       "Reach",
@@ -1097,10 +1097,10 @@
     }
    ],
    "sim": {
-    "r1": 0.22,
+    "r1": 0.2,
     "p1": 0,
-    "lo": 25,
-    "hi": 144,
+    "lo": 27,
+    "hi": 156,
     "tm": "TEN",
     "tp": 0.07
    },
@@ -1165,7 +1165,7 @@
      ],
      [
       "Sims",
-      "#1 overall 3%; round 1 >99%; picks 2-7 in 80% of 200 simulated drafts; likeliest team LAC (29%)."
+      "#1 overall 6%; round 1 >99%; picks 2-8 in 80% of 200 simulated drafts; likeliest team LAC (27%)."
      ],
      [
       "Grade",
@@ -1192,11 +1192,11 @@
    "grades": [],
    "sim": {
     "r1": 1,
-    "p1": 0.025,
+    "p1": 0.055,
     "lo": 2,
-    "hi": 7,
+    "hi": 8,
     "tm": "LAC",
-    "tp": 0.29
+    "tp": 0.27
    },
    "teamLogo": "/img/nfl/nyj.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079629.png",
@@ -1259,7 +1259,7 @@
      ],
      [
       "Sims",
-      "round 1 78%; picks 7-48 in 80% of 200 simulated drafts; likeliest team NYJ (17%)."
+      "round 1 73%; picks 8-65 in 80% of 200 simulated drafts; likeliest team NYJ (17%)."
      ],
      [
       "Grade",
@@ -1285,10 +1285,10 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.78,
+    "r1": 0.73,
     "p1": 0,
-    "lo": 7,
-    "hi": 48,
+    "lo": 8,
+    "hi": 65,
     "tm": "NYJ",
     "tp": 0.17
    },
@@ -1353,7 +1353,7 @@
      ],
      [
       "Sims",
-      "#1 overall 1%; round 1 98%; picks 3-16 in 80% of 200 simulated drafts; likeliest team ATL (16%)."
+      "#1 overall 1%; round 1 98%; picks 3-15 in 80% of 200 simulated drafts; likeliest team NYJ (16%)."
      ],
      [
       "Grade",
@@ -1384,8 +1384,8 @@
     "r1": 0.98,
     "p1": 0.01,
     "lo": 3,
-    "hi": 16,
-    "tm": "ATL",
+    "hi": 15,
+    "tm": "NYJ",
     "tp": 0.16
    },
    "teamLogo": "/img/nfl/lv.png",
@@ -1430,7 +1430,7 @@
    "plus": false,
    "fcs": null,
    "cls": "Sr",
-   "age": 21.87,
+   "age": 21.88,
    "ageEst": false,
    "ovr": 34,
    "need": null,
@@ -1470,7 +1470,7 @@
      ],
      [
       "Sims",
-      "round 1 24%; picks 22-UDFA in 80% of 200 simulated drafts; likeliest team CLE (7%)."
+      "round 1 21%; picks 21-UDFA in 80% of 200 simulated drafts; likeliest team NO (7%)."
      ],
      [
       "Reach",
@@ -1504,11 +1504,11 @@
     }
    ],
    "sim": {
-    "r1": 0.24,
+    "r1": 0.21,
     "p1": 0,
-    "lo": 22,
+    "lo": 21,
     "hi": null,
-    "tm": "CLE",
+    "tm": "NO",
     "tp": 0.07
    },
    "teamLogo": "/img/nfl/phi.png",
@@ -1572,7 +1572,7 @@
      ],
      [
       "Sims",
-      "round 1 6%; picks 40-UDFA in 80% of 200 simulated drafts; likeliest team IND (8%)."
+      "round 1 6%; picks 36-241 in 80% of 200 simulated drafts; likeliest team TEN (9%)."
      ],
      [
       "Reach",
@@ -1613,10 +1613,10 @@
    "sim": {
     "r1": 0.06,
     "p1": 0,
-    "lo": 40,
-    "hi": null,
-    "tm": "IND",
-    "tp": 0.08
+    "lo": 36,
+    "hi": 241,
+    "tm": "TEN",
+    "tp": 0.09
    },
    "teamLogo": "/img/nfl/wsh.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4698710.png",
@@ -1699,7 +1699,7 @@
      ],
      [
       "Sims",
-      "#1 overall 24%; round 1 94%; picks 1-27 in 80% of 200 simulated drafts; likeliest team NYJ (26%)."
+      "#1 overall 18%; round 1 92%; picks 1-28 in 80% of 200 simulated drafts; likeliest team NYJ (33%)."
      ],
      [
       "Grade",
@@ -1732,12 +1732,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.94,
-    "p1": 0.24,
+    "r1": 0.92,
+    "p1": 0.18,
     "lo": 1,
-    "hi": 27,
+    "hi": 28,
     "tm": "NYJ",
-    "tp": 0.26
+    "tp": 0.33
    },
    "teamLogo": "/img/nfl/min.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079369.png",
@@ -1817,7 +1817,7 @@
      ],
      [
       "Sims",
-      "#1 overall 1%; round 1 43%; picks 9-102 in 80% of 200 simulated drafts; likeliest team MIN (14%)."
+      "#1 overall 3%; round 1 47%; picks 7-103 in 80% of 200 simulated drafts; likeliest team MIN (14%)."
      ],
      [
       "Grade",
@@ -1851,10 +1851,10 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.43,
-    "p1": 0.01,
-    "lo": 9,
-    "hi": 102,
+    "r1": 0.47,
+    "p1": 0.03,
+    "lo": 7,
+    "hi": 103,
     "tm": "MIN",
     "tp": 0.14
    },
@@ -1924,7 +1924,7 @@
      ],
      [
       "Sims",
-      "round 1 89%; picks 6-37 in 80% of 200 simulated drafts; likeliest team NYJ (19%)."
+      "round 1 92%; picks 5-32 in 80% of 200 simulated drafts; likeliest team NYJ (21%)."
      ],
      [
       "Grade",
@@ -1949,12 +1949,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.89,
+    "r1": 0.92,
     "p1": 0,
-    "lo": 6,
-    "hi": 37,
+    "lo": 5,
+    "hi": 32,
     "tm": "NYJ",
-    "tp": 0.19
+    "tp": 0.21
    },
    "teamLogo": "/img/nfl/dal.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5145410.png",
@@ -2017,7 +2017,7 @@
      ],
      [
       "Sims",
-      "round 1 12%; picks 32-UDFA in 80% of 200 simulated drafts; likeliest team CLE (5%)."
+      "round 1 9%; picks 34-UDFA in 80% of 200 simulated drafts; likeliest team CLE (6%)."
      ],
      [
       "Reach",
@@ -2051,12 +2051,12 @@
     }
    ],
    "sim": {
-    "r1": 0.12,
+    "r1": 0.09,
     "p1": 0,
-    "lo": 32,
+    "lo": 34,
     "hi": null,
     "tm": "CLE",
-    "tp": 0.05
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/pit.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4871052.png",
@@ -2119,7 +2119,7 @@
      ],
      [
       "Sims",
-      "round 1 26%; picks 21-UDFA in 80% of 200 simulated drafts; likeliest team DAL (6%)."
+      "round 1 27%; picks 19-UDFA in 80% of 200 simulated drafts; likeliest team ATL (9%)."
      ],
      [
       "Grade",
@@ -2145,12 +2145,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.26,
+    "r1": 0.27,
     "p1": 0,
-    "lo": 21,
+    "lo": 19,
     "hi": null,
-    "tm": "DAL",
-    "tp": 0.06
+    "tm": "ATL",
+    "tp": 0.09
    },
    "teamLogo": "/img/nfl/ne.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4899483.png",
@@ -2237,7 +2237,7 @@
      ],
      [
       "Sims",
-      "round 1 37%; picks 16-122 in 80% of 200 simulated drafts; likeliest team TB (10%)."
+      "round 1 35%; picks 17-137 in 80% of 200 simulated drafts; likeliest team CIN (9%)."
      ],
      [
       "Grade",
@@ -2269,12 +2269,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.37,
+    "r1": 0.35,
     "p1": 0,
-    "lo": 16,
-    "hi": 122,
-    "tm": "TB",
-    "tp": 0.1
+    "lo": 17,
+    "hi": 137,
+    "tm": "CIN",
+    "tp": 0.09
    },
    "teamLogo": "/img/nfl/lac.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5139001.png",
@@ -2303,7 +2303,7 @@
    "plus": false,
    "fcs": null,
    "cls": "RS-Jr",
-   "age": 22.25,
+   "age": 22.26,
    "ageEst": false,
    "ovr": 25,
    "need": null,
@@ -2337,7 +2337,7 @@
      ],
      [
       "Sims",
-      "round 1 77%; picks 7-47 in 80% of 200 simulated drafts; likeliest team ATL (8%)."
+      "round 1 76%; picks 8-55 in 80% of 200 simulated drafts; likeliest team ATL (8%)."
      ],
      [
       "Grade",
@@ -2367,10 +2367,10 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.77,
+    "r1": 0.76,
     "p1": 0,
-    "lo": 7,
-    "hi": 47,
+    "lo": 8,
+    "hi": 55,
     "tm": "ATL",
     "tp": 0.08
    },
@@ -2435,7 +2435,7 @@
      ],
      [
       "Sims",
-      "#1 overall 2%; round 1 99%; picks 3-14 in 80% of 200 simulated drafts; likeliest team PHI (14%)."
+      "#1 overall 1%; round 1 99%; picks 3-14 in 80% of 200 simulated drafts; likeliest team PHI (14%)."
      ],
      [
       "Value",
@@ -2470,7 +2470,7 @@
    ],
    "sim": {
     "r1": 0.99,
-    "p1": 0.02,
+    "p1": 0.01,
     "lo": 3,
     "hi": 14,
     "tm": "PHI",
@@ -2556,7 +2556,7 @@
      ],
      [
       "Sims",
-      "round 1 17%; picks 23-188 in 80% of 200 simulated drafts; likeliest team NYJ (6%)."
+      "round 1 16%; picks 25-162 in 80% of 200 simulated drafts; likeliest team IND (8%)."
      ],
      [
       "Grade",
@@ -2583,12 +2583,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.17,
+    "r1": 0.16,
     "p1": 0,
-    "lo": 23,
-    "hi": 188,
-    "tm": "NYJ",
-    "tp": 0.06
+    "lo": 25,
+    "hi": 162,
+    "tm": "IND",
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/den.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4918098.png",
@@ -2651,7 +2651,7 @@
      ],
      [
       "Sims",
-      "round 1 36%; picks 17-UDFA in 80% of 200 simulated drafts; likeliest team PHI (6%)."
+      "round 1 35%; picks 15-UDFA in 80% of 200 simulated drafts; likeliest team TEN (7%)."
      ],
      [
       "Grade",
@@ -2677,12 +2677,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.36,
+    "r1": 0.35,
     "p1": 0,
-    "lo": 17,
+    "lo": 15,
     "hi": null,
-    "tm": "PHI",
-    "tp": 0.06
+    "tm": "TEN",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/kc.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4922989.png",
@@ -2757,7 +2757,7 @@
      ],
      [
       "Sims",
-      "round 1 50%; picks 13-113 in 80% of 200 simulated drafts; likeliest team NYJ (9%)."
+      "round 1 54%; picks 11-88 in 80% of 200 simulated drafts; likeliest team NYJ (9%)."
      ],
      [
       "Grade",
@@ -2783,10 +2783,10 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.5,
+    "r1": 0.54,
     "p1": 0,
-    "lo": 13,
-    "hi": 113,
+    "lo": 11,
+    "hi": 88,
     "tm": "NYJ",
     "tp": 0.09
    },
@@ -2851,7 +2851,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 91-UDFA in 80% of 200 simulated drafts; likeliest team NE (5%)."
+      "round 1 1%; picks 100-UDFA in 80% of 200 simulated drafts; likeliest team NE (3%)."
      ],
      [
       "Reach",
@@ -2890,10 +2890,10 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 91,
+    "lo": 100,
     "hi": null,
     "tm": "NE",
-    "tp": 0.05
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/det.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5294564.png",
@@ -2968,7 +2968,7 @@
      ],
      [
       "Sims",
-      "round 1 52%; picks 12-79 in 80% of 200 simulated drafts; likeliest team KC (11%)."
+      "round 1 64%; picks 11-87 in 80% of 200 simulated drafts; likeliest team CLE (10%)."
      ],
      [
       "Grade",
@@ -3001,12 +3001,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.52,
+    "r1": 0.64,
     "p1": 0,
-    "lo": 12,
-    "hi": 79,
-    "tm": "KC",
-    "tp": 0.11
+    "lo": 11,
+    "hi": 87,
+    "tm": "CLE",
+    "tp": 0.1
    },
    "teamLogo": "/img/nfl/cin.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079420.png",
@@ -3086,7 +3086,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 62-UDFA in 80% of 200 simulated drafts; likeliest team NE (6%)."
+      "round 1 1%; picks 68-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
      ],
      [
       "Reach",
@@ -3123,10 +3123,10 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 62,
+    "lo": 68,
     "hi": null,
-    "tm": "NE",
-    "tp": 0.06
+    "tm": "IND",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/hou.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5081328.png",
@@ -3194,7 +3194,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 110-UDFA in 80% of 200 simulated drafts; likeliest team CLE (3%)."
+      "round 1 <1%; picks 107-UDFA in 80% of 200 simulated drafts; likeliest team NYJ (3%)."
      ],
      [
       "Reach",
@@ -3228,11 +3228,11 @@
     }
    ],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 110,
+    "lo": 107,
     "hi": null,
-    "tm": "CLE",
+    "tm": "NYJ",
     "tp": 0.03
    },
    "teamLogo": "/img/nfl/ten.png",
@@ -3296,7 +3296,7 @@
      ],
      [
       "Sims",
-      "round 1 26%; picks 24-143 in 80% of 200 simulated drafts; likeliest team ATL (7%)."
+      "round 1 22%; picks 23-142 in 80% of 200 simulated drafts; likeliest team KC (7%)."
      ],
      [
       "Grade",
@@ -3328,11 +3328,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.26,
+    "r1": 0.22,
     "p1": 0,
-    "lo": 24,
-    "hi": 143,
-    "tm": "ATL",
+    "lo": 23,
+    "hi": 142,
+    "tm": "KC",
     "tp": 0.07
    },
    "teamLogo": "/img/nfl/sf.png",
@@ -3396,7 +3396,7 @@
      ],
      [
       "Sims",
-      "round 1 77%; picks 9-53 in 80% of 200 simulated drafts; likeliest team CLE (17%)."
+      "round 1 80%; picks 9-47 in 80% of 200 simulated drafts; likeliest team CLE (14%)."
      ],
      [
       "Value",
@@ -3428,12 +3428,12 @@
     }
    ],
    "sim": {
-    "r1": 0.77,
+    "r1": 0.8,
     "p1": 0,
     "lo": 9,
-    "hi": 53,
+    "hi": 47,
     "tm": "CLE",
-    "tp": 0.17
+    "tp": 0.14
    },
    "teamLogo": "/img/nfl/buf.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4871079.png",
@@ -3462,7 +3462,7 @@
    "plus": false,
    "fcs": null,
    "cls": "Jr",
-   "age": 20.95,
+   "age": 20.96,
    "ageEst": false,
    "ovr": 31,
    "need": "need #4",
@@ -3496,7 +3496,7 @@
      ],
      [
       "Sims",
-      "#1 overall 23%; round 1 93%; picks 1-26 in 80% of 200 simulated drafts; likeliest team NYJ (30%)."
+      "#1 overall 27%; round 1 94%; picks 1-28 in 80% of 200 simulated drafts; likeliest team NYJ (28%)."
      ],
      [
       "Value",
@@ -3532,12 +3532,12 @@
     }
    ],
    "sim": {
-    "r1": 0.93,
-    "p1": 0.225,
+    "r1": 0.94,
+    "p1": 0.265,
     "lo": 1,
-    "hi": 26,
+    "hi": 28,
     "tm": "NYJ",
-    "tp": 0.3
+    "tp": 0.28
    },
    "teamLogo": "/img/nfl/mia.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5219834.png",
@@ -3600,7 +3600,7 @@
      ],
      [
       "Sims",
-      "round 1 28%; picks 21-146 in 80% of 200 simulated drafts; likeliest team CLE (8%)."
+      "round 1 23%; picks 20-172 in 80% of 200 simulated drafts; likeliest team CLE (9%)."
      ],
      [
       "Grade",
@@ -3630,12 +3630,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.28,
+    "r1": 0.23,
     "p1": 0,
-    "lo": 21,
-    "hi": 146,
+    "lo": 20,
+    "hi": 172,
     "tm": "CLE",
-    "tp": 0.08
+    "tp": 0.09
    },
    "teamLogo": "/img/nfl/ten.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5138451.png",
@@ -3710,7 +3710,7 @@
      ],
      [
       "Sims",
-      "round 1 11%; picks 32-UDFA in 80% of 200 simulated drafts; likeliest team ARI (7%)."
+      "round 1 14%; picks 27-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
      ],
      [
       "Grade",
@@ -3738,12 +3738,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.11,
+    "r1": 0.14,
     "p1": 0,
-    "lo": 32,
+    "lo": 27,
     "hi": null,
-    "tm": "ARI",
-    "tp": 0.07
+    "tm": "IND",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/nyg.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5148787.png",
@@ -3806,11 +3806,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 128-UDFA in 80% of 200 simulated drafts; likeliest team CLE (4%)."
+      "round 1 <1%; picks 121-UDFA in 80% of 200 simulated drafts; likeliest team GB (3%)."
      ],
      [
       "Reach",
-      "Predictive mock #251, 215 picks later there."
+      "Predictive mock #242, 206 picks later there."
      ],
      [
       "Type",
@@ -3827,23 +3827,23 @@
     ]
    },
    "slots": {
-    "pred": 251,
+    "pred": 242,
     "blend": 101
    },
    "grades": [
     {
      "g": "reach",
      "by": "pred",
-     "o": 251
+     "o": 242
     }
    ],
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 128,
+    "lo": 121,
     "hi": null,
-    "tm": "CLE",
-    "tp": 0.04
+    "tm": "GB",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/ind.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5149301.png",
@@ -3918,7 +3918,7 @@
      ],
      [
       "Sims",
-      "round 1 6%; picks 37-UDFA in 80% of 200 simulated drafts; likeliest team TEN (8%)."
+      "round 1 9%; picks 37-UDFA in 80% of 200 simulated drafts; likeliest team MIN (8%)."
      ],
      [
       "Grade",
@@ -3947,11 +3947,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.06,
+    "r1": 0.09,
     "p1": 0,
     "lo": 37,
     "hi": null,
-    "tm": "TEN",
+    "tm": "MIN",
     "tp": 0.08
    },
    "teamLogo": "/img/nfl/hou.png",
@@ -4015,7 +4015,7 @@
      ],
      [
       "Sims",
-      "round 1 63%; picks 11-88 in 80% of 200 simulated drafts; likeliest team WSH (10%)."
+      "round 1 62%; picks 12-73 in 80% of 200 simulated drafts; likeliest team LV (8%)."
      ],
      [
       "Grade",
@@ -4043,12 +4043,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.63,
+    "r1": 0.62,
     "p1": 0,
-    "lo": 11,
-    "hi": 88,
-    "tm": "WSH",
-    "tp": 0.1
+    "lo": 12,
+    "hi": 73,
+    "tm": "LV",
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/ari.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079600.png",
@@ -4123,7 +4123,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 58-UDFA in 80% of 200 simulated drafts; likeliest team CIN (4%)."
+      "round 1 1%; picks 58-UDFA in 80% of 200 simulated drafts; likeliest team MIN (4%)."
      ],
      [
       "Reach",
@@ -4158,11 +4158,11 @@
     }
    ],
    "sim": {
-    "r1": 0.02,
+    "r1": 0.01,
     "p1": 0,
     "lo": 58,
     "hi": null,
-    "tm": "CIN",
+    "tm": "MIN",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/ten.png",
@@ -4226,7 +4226,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 52-UDFA in 80% of 200 simulated drafts; likeliest team SEA (7%)."
+      "round 1 5%; picks 55-UDFA in 80% of 200 simulated drafts; likeliest team KC (8%)."
      ],
      [
       "Reach",
@@ -4265,12 +4265,12 @@
     }
    ],
    "sim": {
-    "r1": 0.04,
+    "r1": 0.05,
     "p1": 0,
-    "lo": 52,
+    "lo": 55,
     "hi": null,
-    "tm": "SEA",
-    "tp": 0.07
+    "tm": "KC",
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/dal.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4907786.png",
@@ -4333,7 +4333,7 @@
      ],
      [
       "Sims",
-      "round 1 18%; picks 26-UDFA in 80% of 200 simulated drafts; likeliest team NO (6%)."
+      "round 1 19%; picks 26-252 in 80% of 200 simulated drafts; likeliest team TEN (9%)."
      ],
      [
       "Grade",
@@ -4359,12 +4359,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.18,
+    "r1": 0.19,
     "p1": 0,
     "lo": 26,
-    "hi": null,
-    "tm": "NO",
-    "tp": 0.06
+    "hi": 252,
+    "tm": "TEN",
+    "tp": 0.09
    },
    "teamLogo": "/img/nfl/no.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079518.png",
@@ -4427,7 +4427,7 @@
      ],
      [
       "Sims",
-      "round 1 8%; picks 34-UDFA in 80% of 200 simulated drafts; likeliest team CLE (6%)."
+      "round 1 5%; picks 39-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
      ],
      [
       "Grade",
@@ -4455,12 +4455,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.08,
+    "r1": 0.05,
     "p1": 0,
-    "lo": 34,
+    "lo": 39,
     "hi": null,
-    "tm": "CLE",
-    "tp": 0.06
+    "tm": "IND",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/bal.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5126999.png",
@@ -4523,7 +4523,7 @@
      ],
      [
       "Sims",
-      "round 1 18%; picks 26-209 in 80% of 200 simulated drafts; likeliest team TEN (8%)."
+      "round 1 22%; picks 24-218 in 80% of 200 simulated drafts; likeliest team LV (7%)."
      ],
      [
       "Grade",
@@ -4549,12 +4549,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.18,
+    "r1": 0.22,
     "p1": 0,
-    "lo": 26,
-    "hi": 209,
-    "tm": "TEN",
-    "tp": 0.08
+    "lo": 24,
+    "hi": 218,
+    "tm": "LV",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/nyj.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5087950.png",
@@ -4617,7 +4617,7 @@
      ],
      [
       "Sims",
-      "round 1 3%; picks 66-UDFA in 80% of 200 simulated drafts; likeliest team PHI (4%)."
+      "round 1 1%; picks 68-UDFA in 80% of 200 simulated drafts; likeliest team DEN (5%)."
      ],
      [
       "Reach",
@@ -4656,12 +4656,12 @@
     }
    ],
    "sim": {
-    "r1": 0.03,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 66,
+    "lo": 68,
     "hi": null,
-    "tm": "PHI",
-    "tp": 0.04
+    "tm": "DEN",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/tb.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4871039.png",
@@ -4743,7 +4743,7 @@
      ],
      [
       "Sims",
-      "round 1 5%; picks 55-UDFA in 80% of 200 simulated drafts; likeliest team KC (7%)."
+      "round 1 5%; picks 53-UDFA in 80% of 200 simulated drafts; likeliest team KC (10%)."
      ],
      [
       "Grade",
@@ -4777,10 +4777,10 @@
    "sim": {
     "r1": 0.05,
     "p1": 0,
-    "lo": 55,
+    "lo": 53,
     "hi": null,
     "tm": "KC",
-    "tp": 0.07
+    "tp": 0.1
    },
    "teamLogo": "/img/nfl/car.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5136838.png",
@@ -4848,7 +4848,7 @@
      ],
      [
       "Sims",
-      "round 1 24%; picks 23-UDFA in 80% of 200 simulated drafts; likeliest team KC (6%)."
+      "round 1 17%; picks 27-UDFA in 80% of 200 simulated drafts; likeliest team ATL (7%)."
      ],
      [
       "Grade",
@@ -4878,12 +4878,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.24,
+    "r1": 0.17,
     "p1": 0,
-    "lo": 23,
+    "lo": 27,
     "hi": null,
-    "tm": "KC",
-    "tp": 0.06
+    "tm": "ATL",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/ari.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870727.png",
@@ -4946,7 +4946,7 @@
      ],
      [
       "Sims",
-      "round 1 10%; picks 33-UDFA in 80% of 200 simulated drafts; likeliest team MIN (7%)."
+      "round 1 13%; picks 30-UDFA in 80% of 200 simulated drafts; likeliest team CIN (7%)."
      ],
      [
       "Grade",
@@ -4974,11 +4974,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.1,
+    "r1": 0.13,
     "p1": 0,
-    "lo": 33,
+    "lo": 30,
     "hi": null,
-    "tm": "MIN",
+    "tm": "CIN",
     "tp": 0.07
    },
    "teamLogo": "/img/nfl/wsh.png",
@@ -5042,7 +5042,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 102-UDFA in 80% of 200 simulated drafts; likeliest team KC (4%)."
+      "round 1 1%; picks 87-UDFA in 80% of 200 simulated drafts; likeliest team KC (5%)."
      ],
      [
       "Reach",
@@ -5080,12 +5080,12 @@
     }
    ],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 102,
+    "lo": 87,
     "hi": null,
     "tm": "KC",
-    "tp": 0.04
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/cle.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5121453.png",
@@ -5148,7 +5148,7 @@
      ],
      [
       "Sims",
-      "round 1 32%; picks 16-UDFA in 80% of 200 simulated drafts; likeliest team CLE (6%)."
+      "round 1 34%; picks 16-UDFA in 80% of 200 simulated drafts; likeliest team CLE (8%)."
      ],
      [
       "Grade",
@@ -5173,12 +5173,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.32,
+    "r1": 0.34,
     "p1": 0,
     "lo": 16,
     "hi": null,
     "tm": "CLE",
-    "tp": 0.06
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/lar.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5077977.png",
@@ -5241,7 +5241,7 @@
      ],
      [
       "Sims",
-      "round 1 84%; picks 7-42 in 80% of 200 simulated drafts; likeliest team NYJ (13%)."
+      "round 1 82%; picks 7-46 in 80% of 200 simulated drafts; likeliest team NYJ (19%)."
      ],
      [
       "Value",
@@ -5273,12 +5273,12 @@
     }
    ],
    "sim": {
-    "r1": 0.84,
+    "r1": 0.82,
     "p1": 0,
     "lo": 7,
-    "hi": 42,
+    "hi": 46,
     "tm": "NYJ",
-    "tp": 0.13
+    "tp": 0.19
    },
    "teamLogo": "/img/nfl/gb.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079698.png",
@@ -5341,7 +5341,7 @@
      ],
      [
       "Sims",
-      "round 1 60%; picks 11-68 in 80% of 200 simulated drafts; likeliest team BAL (12%)."
+      "round 1 64%; picks 11-78 in 80% of 200 simulated drafts; likeliest team TEN (10%)."
      ],
      [
       "Value",
@@ -5376,12 +5376,12 @@
     }
    ],
    "sim": {
-    "r1": 0.6,
+    "r1": 0.64,
     "p1": 0,
     "lo": 11,
-    "hi": 68,
-    "tm": "BAL",
-    "tp": 0.12
+    "hi": 78,
+    "tm": "TEN",
+    "tp": 0.1
    },
    "teamLogo": "/img/nfl/pit.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079322.png",
@@ -5444,7 +5444,7 @@
      ],
      [
       "Sims",
-      "round 1 47%; picks 14-112 in 80% of 200 simulated drafts; likeliest team CLE (9%)."
+      "round 1 46%; picks 15-90 in 80% of 200 simulated drafts; likeliest team CLE (11%)."
      ],
      [
       "Grade",
@@ -5470,12 +5470,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.47,
+    "r1": 0.46,
     "p1": 0,
-    "lo": 14,
-    "hi": 112,
+    "lo": 15,
+    "hi": 90,
     "tm": "CLE",
-    "tp": 0.09
+    "tp": 0.11
    },
    "teamLogo": "/img/nfl/ne.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870970.png",
@@ -5538,7 +5538,7 @@
      ],
      [
       "Sims",
-      "round 1 5%; picks 44-UDFA in 80% of 200 simulated drafts; likeliest team GB (7%)."
+      "round 1 9%; picks 36-UDFA in 80% of 200 simulated drafts; likeliest team CIN (6%)."
      ],
      [
       "Grade",
@@ -5564,12 +5564,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.05,
+    "r1": 0.09,
     "p1": 0,
-    "lo": 44,
+    "lo": 36,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.07
+    "tm": "CIN",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/nyg.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5146712.png",
@@ -5644,7 +5644,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 58-UDFA in 80% of 200 simulated drafts; likeliest team PHI (5%)."
+      "round 1 1%; picks 72-UDFA in 80% of 200 simulated drafts; likeliest team NE (5%)."
      ],
      [
       "Grade",
@@ -5673,9 +5673,9 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 58,
+    "lo": 72,
     "hi": null,
-    "tm": "PHI",
+    "tm": "NE",
     "tp": 0.05
    },
    "teamLogo": "/img/nfl/lv.png",
@@ -5739,7 +5739,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 121-UDFA in 80% of 200 simulated drafts; likeliest team ATL (3%)."
+      "round 1 <1%; picks 125-UDFA in 80% of 200 simulated drafts; likeliest team IND (3%)."
      ],
      [
       "Reach",
@@ -5776,11 +5776,11 @@
     }
    ],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 121,
+    "lo": 125,
     "hi": null,
-    "tm": "ATL",
+    "tm": "IND",
     "tp": 0.03
    },
    "teamLogo": "/img/nfl/sea.png",
@@ -5844,7 +5844,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 72-UDFA in 80% of 200 simulated drafts; likeliest team MIN (6%)."
+      "round 1 1%; picks 76-UDFA in 80% of 200 simulated drafts; likeliest team GB (7%)."
      ],
      [
       "Reach",
@@ -5876,12 +5876,12 @@
     }
    ],
    "sim": {
-    "r1": 0.02,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 72,
+    "lo": 76,
     "hi": null,
-    "tm": "MIN",
-    "tp": 0.06
+    "tm": "GB",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/cin.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5084047.png",
@@ -5944,7 +5944,7 @@
      ],
      [
       "Sims",
-      "round 1 15%; picks 28-178 in 80% of 200 simulated drafts; likeliest team NO (7%)."
+      "round 1 13%; picks 26-159 in 80% of 200 simulated drafts; likeliest team CLE (7%)."
      ],
      [
       "Grade",
@@ -5972,11 +5972,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.15,
+    "r1": 0.13,
     "p1": 0,
-    "lo": 28,
-    "hi": 178,
-    "tm": "NO",
+    "lo": 26,
+    "hi": 159,
+    "tm": "CLE",
     "tp": 0.07
    },
    "teamLogo": "/img/nfl/kc.png",
@@ -6048,7 +6048,7 @@
      ],
      [
       "Sims",
-      "round 1 3%; picks 53-UDFA in 80% of 200 simulated drafts; likeliest team MIN (5%)."
+      "round 1 2%; picks 61-UDFA in 80% of 200 simulated drafts; likeliest team CLE (6%)."
      ],
      [
       "Grade",
@@ -6074,12 +6074,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.03,
+    "r1": 0.02,
     "p1": 0,
-    "lo": 53,
+    "lo": 61,
     "hi": null,
-    "tm": "MIN",
-    "tp": 0.05
+    "tm": "CLE",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/cle.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4921108.png",
@@ -6142,7 +6142,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 50-UDFA in 80% of 200 simulated drafts; likeliest team CAR (4%)."
+      "round 1 4%; picks 52-UDFA in 80% of 200 simulated drafts; likeliest team LAC (7%)."
      ],
      [
       "Grade",
@@ -6169,10 +6169,10 @@
    "sim": {
     "r1": 0.04,
     "p1": 0,
-    "lo": 50,
+    "lo": 52,
     "hi": null,
-    "tm": "CAR",
-    "tp": 0.04
+    "tm": "LAC",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/det.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5075540.png",
@@ -6247,7 +6247,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 73-UDFA in 80% of 200 simulated drafts; likeliest team GB (6%)."
+      "round 1 1%; picks 81-UDFA in 80% of 200 simulated drafts; likeliest team LV (7%)."
      ],
      [
       "Grade",
@@ -6280,10 +6280,10 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 73,
+    "lo": 81,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.06
+    "tm": "LV",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/cin.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4916884.png",
@@ -6363,7 +6363,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 45-UDFA in 80% of 200 simulated drafts; likeliest team IND (8%)."
+      "round 1 6%; picks 42-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
      ],
      [
       "Grade",
@@ -6389,12 +6389,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.04,
+    "r1": 0.06,
     "p1": 0,
-    "lo": 45,
+    "lo": 42,
     "hi": null,
     "tm": "IND",
-    "tp": 0.08
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/ten.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5138455.png",
@@ -6457,7 +6457,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 188-UDFA in 80% of 200 simulated drafts; likeliest team NE (3%)."
+      "round 1 <1%; picks 167-UDFA in 80% of 200 simulated drafts; likeliest team GB (2%)."
      ],
      [
       "Reach",
@@ -6493,10 +6493,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 188,
+    "lo": 167,
     "hi": null,
-    "tm": "NE",
-    "tp": 0.03
+    "tm": "GB",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/chi.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5141370.png",
@@ -6579,7 +6579,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 85-UDFA in 80% of 200 simulated drafts; likeliest team MIN (5%)."
+      "round 1 1%; picks 61-UDFA in 80% of 200 simulated drafts; likeliest team WSH (5%)."
      ],
      [
       "Reach",
@@ -6616,9 +6616,9 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 85,
+    "lo": 61,
     "hi": null,
-    "tm": "MIN",
+    "tm": "WSH",
     "tp": 0.05
    },
    "teamLogo": "/img/nfl/tb.png",
@@ -6687,7 +6687,7 @@
      ],
      [
       "Sims",
-      "round 1 5%; picks 39-UDFA in 80% of 200 simulated drafts; likeliest team IND (8%)."
+      "round 1 7%; picks 40-UDFA in 80% of 200 simulated drafts; likeliest team NYJ (6%)."
      ],
      [
       "Grade",
@@ -6713,12 +6713,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.05,
+    "r1": 0.07,
     "p1": 0,
-    "lo": 39,
+    "lo": 40,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.08
+    "tm": "NYJ",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/ten.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079483.png",
@@ -6781,7 +6781,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 136-UDFA in 80% of 200 simulated drafts; likeliest team KC (4%)."
+      "round 1 <1%; picks 124-UDFA in 80% of 200 simulated drafts; likeliest team KC (4%)."
      ],
      [
       "Reach",
@@ -6813,9 +6813,9 @@
     }
    ],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 136,
+    "lo": 124,
     "hi": null,
     "tm": "KC",
     "tp": 0.04
@@ -6881,7 +6881,7 @@
      ],
      [
       "Sims",
-      "round 1 11%; picks 32-UDFA in 80% of 200 simulated drafts; likeliest team ARI (8%)."
+      "round 1 23%; picks 22-UDFA in 80% of 200 simulated drafts; likeliest team CLE (6%)."
      ],
      [
       "Grade",
@@ -6907,12 +6907,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.11,
+    "r1": 0.23,
     "p1": 0,
-    "lo": 32,
+    "lo": 22,
     "hi": null,
-    "tm": "ARI",
-    "tp": 0.08
+    "tm": "CLE",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/ten.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079551.png",
@@ -6975,7 +6975,7 @@
      ],
      [
       "Sims",
-      "round 1 28%; picks 19-120 in 80% of 200 simulated drafts; likeliest team KC (10%)."
+      "round 1 24%; picks 20-129 in 80% of 200 simulated drafts; likeliest team KC (13%)."
      ],
      [
       "Grade",
@@ -7007,12 +7007,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.28,
+    "r1": 0.24,
     "p1": 0,
-    "lo": 19,
-    "hi": 120,
+    "lo": 20,
+    "hi": 129,
     "tm": "KC",
-    "tp": 0.1
+    "tp": 0.13
    },
    "teamLogo": "/img/nfl/lac.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4922988.png",
@@ -7094,7 +7094,7 @@
      ],
      [
       "Sims",
-      "round 1 24%; picks 22-UDFA in 80% of 200 simulated drafts; likeliest team TEN (7%)."
+      "round 1 17%; picks 24-UDFA in 80% of 200 simulated drafts; likeliest team CLE (5%)."
      ],
      [
       "Grade",
@@ -7120,12 +7120,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.24,
+    "r1": 0.17,
     "p1": 0,
-    "lo": 22,
+    "lo": 24,
     "hi": null,
-    "tm": "TEN",
-    "tp": 0.07
+    "tm": "CLE",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/pit.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5117455.png",
@@ -7201,7 +7201,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 71-UDFA in 80% of 200 simulated drafts; likeliest team GB (5%)."
+      "round 1 2%; picks 82-UDFA in 80% of 200 simulated drafts; likeliest team DEN (4%)."
      ],
      [
       "Grade",
@@ -7229,10 +7229,10 @@
    "sim": {
     "r1": 0.02,
     "p1": 0,
-    "lo": 71,
+    "lo": 82,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.05
+    "tm": "DEN",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/cle.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5084891.png",
@@ -7295,7 +7295,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 111-UDFA in 80% of 200 simulated drafts; likeliest team PIT (5%)."
+      "round 1 <1%; picks 118-UDFA in 80% of 200 simulated drafts; likeliest team DET (5%)."
      ],
      [
       "Reach",
@@ -7337,9 +7337,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 111,
+    "lo": 118,
     "hi": null,
-    "tm": "PIT",
+    "tm": "DET",
     "tp": 0.05
    },
    "teamLogo": "/img/nfl/ari.png",
@@ -7415,7 +7415,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 122-UDFA in 80% of 200 simulated drafts; likeliest team PHI (4%)."
+      "round 1 <1%; picks 135-UDFA in 80% of 200 simulated drafts; likeliest team CAR (4%)."
      ],
      [
       "Reach",
@@ -7454,9 +7454,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 122,
+    "lo": 135,
     "hi": null,
-    "tm": "PHI",
+    "tm": "CAR",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/ten.png",
@@ -7537,7 +7537,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 57-UDFA in 80% of 200 simulated drafts; likeliest team IND (8%)."
+      "round 1 4%; picks 46-UDFA in 80% of 200 simulated drafts; likeliest team LAC (6%)."
      ],
      [
       "Grade",
@@ -7569,10 +7569,10 @@
    "sim": {
     "r1": 0.04,
     "p1": 0,
-    "lo": 57,
+    "lo": 46,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.08
+    "tm": "LAC",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/ind.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870946.png",
@@ -7635,7 +7635,7 @@
      ],
      [
       "Sims",
-      "round 1 24%; picks 20-153 in 80% of 200 simulated drafts; likeliest team CLE (11%)."
+      "round 1 23%; picks 20-129 in 80% of 200 simulated drafts; likeliest team CLE (9%)."
      ],
      [
       "Grade",
@@ -7662,12 +7662,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.24,
+    "r1": 0.23,
     "p1": 0,
     "lo": 20,
-    "hi": 153,
+    "hi": 129,
     "tm": "CLE",
-    "tp": 0.11
+    "tp": 0.09
    },
    "teamLogo": "/img/nfl/no.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5082149.png",
@@ -7730,7 +7730,7 @@
      ],
      [
       "Sims",
-      "round 1 9%; picks 33-233 in 80% of 200 simulated drafts; likeliest team CLE (7%)."
+      "round 1 9%; picks 34-UDFA in 80% of 200 simulated drafts; likeliest team TEN (7%)."
      ],
      [
       "Grade",
@@ -7758,9 +7758,9 @@
    "sim": {
     "r1": 0.09,
     "p1": 0,
-    "lo": 33,
-    "hi": 233,
-    "tm": "CLE",
+    "lo": 34,
+    "hi": null,
+    "tm": "TEN",
     "tp": 0.07
    },
    "teamLogo": "/img/nfl/bal.png",
@@ -7843,7 +7843,7 @@
      ],
      [
       "Sims",
-      "round 1 30%; picks 20-125 in 80% of 200 simulated drafts; likeliest team ATL (8%)."
+      "round 1 32%; picks 18-149 in 80% of 200 simulated drafts; likeliest team ATL (9%)."
      ],
      [
       "Grade",
@@ -7873,12 +7873,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.3,
+    "r1": 0.32,
     "p1": 0,
-    "lo": 20,
-    "hi": 125,
+    "lo": 18,
+    "hi": 149,
     "tm": "ATL",
-    "tp": 0.08
+    "tp": 0.09
    },
    "teamLogo": "/img/nfl/lv.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4918438.png",
@@ -7953,7 +7953,7 @@
      ],
      [
       "Sims",
-      "round 1 3%; picks 73-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
+      "round 1 6%; picks 60-UDFA in 80% of 200 simulated drafts; likeliest team IND (3%)."
      ],
      [
       "Grade",
@@ -7981,12 +7981,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.03,
+    "r1": 0.06,
     "p1": 0,
-    "lo": 73,
+    "lo": 60,
     "hi": null,
     "tm": "IND",
-    "tp": 0.04
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/sf.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5077060.png",
@@ -8061,7 +8061,7 @@
      ],
      [
       "Sims",
-      "round 1 24%; picks 19-UDFA in 80% of 200 simulated drafts; likeliest team TEN (6%)."
+      "round 1 22%; picks 21-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
      ],
      [
       "Grade",
@@ -8087,12 +8087,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.24,
+    "r1": 0.22,
     "p1": 0,
-    "lo": 19,
+    "lo": 21,
     "hi": null,
-    "tm": "TEN",
-    "tp": 0.06
+    "tm": "IND",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/nyj.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4899488.png",
@@ -8174,7 +8174,7 @@
      ],
      [
       "Sims",
-      "round 1 16%; picks 27-UDFA in 80% of 200 simulated drafts; likeliest team TB (6%)."
+      "round 1 19%; picks 22-UDFA in 80% of 200 simulated drafts; likeliest team CLE (7%)."
      ],
      [
       "Grade",
@@ -8202,12 +8202,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.16,
+    "r1": 0.19,
     "p1": 0,
-    "lo": 27,
+    "lo": 22,
     "hi": null,
-    "tm": "TB",
-    "tp": 0.06
+    "tm": "CLE",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/ind.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5141711.png",
@@ -8289,7 +8289,7 @@
      ],
      [
       "Sims",
-      "round 1 50%; picks 15-92 in 80% of 200 simulated drafts; likeliest team DET (9%)."
+      "round 1 43%; picks 17-106 in 80% of 200 simulated drafts; likeliest team DAL (10%)."
      ],
      [
       "Value",
@@ -8319,12 +8319,12 @@
     }
    ],
    "sim": {
-    "r1": 0.5,
+    "r1": 0.43,
     "p1": 0,
-    "lo": 15,
-    "hi": 92,
-    "tm": "DET",
-    "tp": 0.09
+    "lo": 17,
+    "hi": 106,
+    "tm": "DAL",
+    "tp": 0.1
    },
    "teamLogo": "/img/nfl/det.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079748.png",
@@ -8383,7 +8383,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 176-UDFA in 80% of 200 simulated drafts; likeliest team CHI (3%)."
+      "round 1 <1%; picks 170-UDFA in 80% of 200 simulated drafts; likeliest team BUF (3%)."
      ],
      [
       "Reach",
@@ -8418,9 +8418,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 176,
+    "lo": 170,
     "hi": null,
-    "tm": "CHI",
+    "tm": "BUF",
     "tp": 0.03
    },
    "teamLogo": "/img/nfl/cle.png",
@@ -8489,11 +8489,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 173-UDFA in 80% of 200 simulated drafts; likeliest team GB (2%)."
+      "round 1 <1%; picks 144-UDFA in 80% of 200 simulated drafts; likeliest team MIA (2%)."
      ],
      [
       "Reach",
-      "Predictive mock #212, 131 picks later there."
+      "Predictive mock #209, 128 picks later there."
      ],
      [
       "Type",
@@ -8517,22 +8517,22 @@
     ]
    },
    "slots": {
-    "pred": 212,
+    "pred": 209,
     "blend": 115
    },
    "grades": [
     {
      "g": "reach",
      "by": "pred",
-     "o": 212
+     "o": 209
     }
    ],
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 173,
+    "lo": 144,
     "hi": null,
-    "tm": "GB",
+    "tm": "MIA",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/kc.png",
@@ -8596,7 +8596,7 @@
      ],
      [
       "Sims",
-      "round 1 3%; picks 47-UDFA in 80% of 200 simulated drafts; likeliest team JAX (6%)."
+      "round 1 3%; picks 50-UDFA in 80% of 200 simulated drafts; likeliest team IND (8%)."
      ],
      [
       "Grade",
@@ -8623,10 +8623,10 @@
    "sim": {
     "r1": 0.03,
     "p1": 0,
-    "lo": 47,
+    "lo": 50,
     "hi": null,
-    "tm": "JAX",
-    "tp": 0.06
+    "tm": "IND",
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/gb.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5136784.png",
@@ -8709,7 +8709,7 @@
      ],
      [
       "Sims",
-      "round 1 11%; picks 32-208 in 80% of 200 simulated drafts; likeliest team IND (7%)."
+      "round 1 14%; picks 27-207 in 80% of 200 simulated drafts; likeliest team IND (7%)."
      ],
      [
       "Grade",
@@ -8737,10 +8737,10 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.11,
+    "r1": 0.14,
     "p1": 0,
-    "lo": 32,
-    "hi": 208,
+    "lo": 27,
+    "hi": 207,
     "tm": "IND",
     "tp": 0.07
    },
@@ -8824,7 +8824,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 254-UDFA in 80% of 200 simulated drafts; likeliest team ATL (2%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team BUF (2%)."
      ],
      [
       "Reach",
@@ -8857,9 +8857,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 254,
+    "lo": null,
     "hi": null,
-    "tm": "ATL",
+    "tm": "BUF",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/nyg.png",
@@ -8935,7 +8935,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 83-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
+      "round 1 <1%; picks 77-UDFA in 80% of 200 simulated drafts; likeliest team PIT (5%)."
      ],
      [
       "Grade",
@@ -8964,10 +8964,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 83,
+    "lo": 77,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.06
+    "tm": "PIT",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/ne.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5219993.png",
@@ -9042,7 +9042,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 58-UDFA in 80% of 200 simulated drafts; likeliest team CIN (3%)."
+      "round 1 3%; picks 59-UDFA in 80% of 200 simulated drafts; likeliest team GB (3%)."
      ],
      [
       "Grade",
@@ -9068,11 +9068,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0.03,
     "p1": 0,
-    "lo": 58,
+    "lo": 59,
     "hi": null,
-    "tm": "CIN",
+    "tm": "GB",
     "tp": 0.03
    },
    "teamLogo": "/img/nfl/lv.png",
@@ -9153,7 +9153,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 136-UDFA in 80% of 200 simulated drafts; likeliest team GB (3%)."
+      "round 1 <1%; picks 135-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
      ],
      [
       "Reach",
@@ -9188,10 +9188,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 136,
+    "lo": 135,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.03
+    "tm": "IND",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/hou.png",
    "photo": null,
@@ -9254,7 +9254,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 130-UDFA in 80% of 200 simulated drafts; likeliest team NE (4%)."
+      "round 1 <1%; picks 137-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
      ],
      [
       "Reach",
@@ -9289,9 +9289,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 130,
+    "lo": 137,
     "hi": null,
-    "tm": "NE",
+    "tm": "IND",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/cin.png",
@@ -9355,7 +9355,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 185-UDFA in 80% of 200 simulated drafts; likeliest team DEN (3%)."
+      "round 1 <1%; picks 177-UDFA in 80% of 200 simulated drafts; likeliest team JAX (2%)."
      ],
      [
       "Reach",
@@ -9397,10 +9397,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 185,
+    "lo": 177,
     "hi": null,
-    "tm": "DEN",
-    "tp": 0.03
+    "tm": "JAX",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/kc.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5221043.png",
@@ -9468,7 +9468,7 @@
      ],
      [
       "Sims",
-      "round 1 62%; picks 10-UDFA in 80% of 200 simulated drafts; likeliest team LV (9%)."
+      "round 1 56%; picks 11-UDFA in 80% of 200 simulated drafts; likeliest team NYG (6%)."
      ],
      [
       "Value",
@@ -9500,12 +9500,12 @@
     }
    ],
    "sim": {
-    "r1": 0.62,
+    "r1": 0.56,
     "p1": 0,
-    "lo": 10,
+    "lo": 11,
     "hi": null,
-    "tm": "LV",
-    "tp": 0.09
+    "tm": "NYG",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/lv.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5114311.png",
@@ -9580,7 +9580,7 @@
      ],
      [
       "Sims",
-      "round 1 61%; picks 13-UDFA in 80% of 200 simulated drafts; likeliest team CAR (8%)."
+      "round 1 59%; picks 13-UDFA in 80% of 200 simulated drafts; likeliest team SF (9%)."
      ],
      [
       "Value",
@@ -9616,12 +9616,12 @@
     }
    ],
    "sim": {
-    "r1": 0.61,
+    "r1": 0.59,
     "p1": 0,
     "lo": 13,
     "hi": null,
-    "tm": "CAR",
-    "tp": 0.08
+    "tm": "SF",
+    "tp": 0.09
    },
    "teamLogo": "/img/nfl/wsh.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5090565.png",
@@ -9650,7 +9650,7 @@
    "plus": false,
    "fcs": null,
    "cls": "Jr",
-   "age": 20.92,
+   "age": 20.93,
    "ageEst": false,
    "ovr": 224,
    "need": "need #3",
@@ -9684,7 +9684,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 92-UDFA in 80% of 200 simulated drafts; likeliest team PHI (6%)."
+      "round 1 1%; picks 83-UDFA in 80% of 200 simulated drafts; likeliest team MIN (5%)."
      ],
      [
       "Grade",
@@ -9712,12 +9712,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 92,
+    "lo": 83,
     "hi": null,
-    "tm": "PHI",
-    "tp": 0.06
+    "tm": "MIN",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/den.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5146724.png",
@@ -9780,11 +9780,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 123-UDFA in 80% of 200 simulated drafts; likeliest team CLE (4%)."
+      "round 1 <1%; picks 115-UDFA in 80% of 200 simulated drafts; likeliest team DEN (5%)."
      ],
      [
       "Grade",
-      "Predictive mock #219."
+      "Predictive mock #221."
      ],
      [
       "Type",
@@ -9802,17 +9802,17 @@
     ]
    },
    "slots": {
-    "pred": 219,
+    "pred": 221,
     "blend": 162
    },
    "grades": [],
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 123,
+    "lo": 115,
     "hi": null,
-    "tm": "CLE",
-    "tp": 0.04
+    "tm": "DEN",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/jax.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5209945.png",
@@ -9875,7 +9875,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 46-UDFA in 80% of 200 simulated drafts; likeliest team GB (6%)."
+      "round 1 6%; picks 40-UDFA in 80% of 200 simulated drafts; likeliest team KC (6%)."
      ],
      [
       "Grade",
@@ -9901,11 +9901,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.04,
+    "r1": 0.06,
     "p1": 0,
-    "lo": 46,
+    "lo": 40,
     "hi": null,
-    "tm": "GB",
+    "tm": "KC",
     "tp": 0.06
    },
    "teamLogo": "/img/nfl/chi.png",
@@ -9969,7 +9969,7 @@
      ],
      [
       "Sims",
-      "round 1 7%; picks 37-UDFA in 80% of 200 simulated drafts; likeliest team PIT (7%)."
+      "round 1 5%; picks 43-UDFA in 80% of 200 simulated drafts; likeliest team LV (5%)."
      ],
      [
       "Grade",
@@ -9995,12 +9995,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.07,
+    "r1": 0.05,
     "p1": 0,
-    "lo": 37,
+    "lo": 43,
     "hi": null,
-    "tm": "PIT",
-    "tp": 0.07
+    "tm": "LV",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/sf.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5077638.png",
@@ -10035,7 +10035,7 @@
    "plus": false,
    "fcs": null,
    "cls": "RS-Jr",
-   "age": 22.02,
+   "age": 22.03,
    "ageEst": false,
    "ovr": 242,
    "need": "need #4",
@@ -10075,7 +10075,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 120-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
+      "round 1 <1%; picks 136-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
      ],
      [
       "Grade",
@@ -10108,12 +10108,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 120,
+    "lo": 136,
     "hi": null,
     "tm": "IND",
-    "tp": 0.06
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/pit.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5078810.png",
@@ -10189,11 +10189,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 108-UDFA in 80% of 200 simulated drafts; likeliest team DET (5%)."
+      "round 1 <1%; picks 122-UDFA in 80% of 200 simulated drafts; likeliest team BUF (4%)."
      ],
      [
       "Reach",
-      "Predictive mock undrafted."
+      "Predictive mock #248, 151 picks later there."
      ],
      [
       "Type",
@@ -10211,23 +10211,23 @@
     ]
    },
    "slots": {
-    "pred": null,
+    "pred": 248,
     "blend": 151
    },
    "grades": [
     {
      "g": "reach",
      "by": "pred",
-     "o": null
+     "o": 248
     }
    ],
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 108,
+    "lo": 122,
     "hi": null,
-    "tm": "DET",
-    "tp": 0.05
+    "tm": "BUF",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/hou.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4819260.png",
@@ -10291,7 +10291,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 64-UDFA in 80% of 200 simulated drafts; likeliest team DEN (4%)."
+      "round 1 2%; picks 58-UDFA in 80% of 200 simulated drafts; likeliest team DET (6%)."
      ],
      [
       "Grade",
@@ -10319,10 +10319,10 @@
    "sim": {
     "r1": 0.02,
     "p1": 0,
-    "lo": 64,
+    "lo": 58,
     "hi": null,
-    "tm": "DEN",
-    "tp": 0.04
+    "tm": "DET",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/cin.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5219991.png",
@@ -10386,7 +10386,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 167-UDFA in 80% of 200 simulated drafts; likeliest team GB (2%)."
+      "round 1 <1%; picks 169-UDFA in 80% of 200 simulated drafts; likeliest team DET (3%)."
      ],
      [
       "Grade",
@@ -10415,10 +10415,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 167,
+    "lo": 169,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.02
+    "tm": "DET",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/lac.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4871034.png",
@@ -10481,7 +10481,7 @@
      ],
      [
       "Sims",
-      "round 1 5%; picks 44-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
+      "round 1 7%; picks 38-UDFA in 80% of 200 simulated drafts; likeliest team CAR (6%)."
      ],
      [
       "Grade",
@@ -10509,12 +10509,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.05,
+    "r1": 0.07,
     "p1": 0,
-    "lo": 44,
+    "lo": 38,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.07
+    "tm": "CAR",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/mia.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5218633.png",
@@ -10597,7 +10597,7 @@
      ],
      [
       "Sims",
-      "round 1 25%; picks 21-251 in 80% of 200 simulated drafts; likeliest team KC (7%)."
+      "round 1 24%; picks 20-184 in 80% of 200 simulated drafts; likeliest team WSH (8%)."
      ],
      [
       "Grade",
@@ -10625,12 +10625,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.25,
+    "r1": 0.24,
     "p1": 0,
-    "lo": 21,
-    "hi": 251,
-    "tm": "KC",
-    "tp": 0.07
+    "lo": 20,
+    "hi": 184,
+    "tm": "WSH",
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/lar.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079376.png",
@@ -10693,7 +10693,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 54-UDFA in 80% of 200 simulated drafts; likeliest team DEN (5%)."
+      "round 1 5%; picks 44-UDFA in 80% of 200 simulated drafts; likeliest team CLE (6%)."
      ],
      [
       "Grade",
@@ -10721,12 +10721,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.04,
+    "r1": 0.05,
     "p1": 0,
-    "lo": 54,
+    "lo": 44,
     "hi": null,
-    "tm": "DEN",
-    "tp": 0.05
+    "tm": "CLE",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/lac.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4857878.png",
@@ -10808,7 +10808,7 @@
      ],
      [
       "Sims",
-      "round 1 31%; picks 17-149 in 80% of 200 simulated drafts; likeliest team WSH (7%)."
+      "round 1 31%; picks 19-148 in 80% of 200 simulated drafts; likeliest team KC (6%)."
      ],
      [
       "Value",
@@ -10845,10 +10845,10 @@
    "sim": {
     "r1": 0.31,
     "p1": 0,
-    "lo": 17,
-    "hi": 149,
-    "tm": "WSH",
-    "tp": 0.07
+    "lo": 19,
+    "hi": 148,
+    "tm": "KC",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/wsh.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5084771.png",
@@ -10883,7 +10883,7 @@
    "plus": false,
    "fcs": null,
    "cls": "RS-Jr",
-   "age": 21.67,
+   "age": 21.68,
    "ageEst": false,
    "ovr": 160,
    "need": null,
@@ -10923,7 +10923,7 @@
      ],
      [
       "Sims",
-      "round 1 14%; picks 29-211 in 80% of 200 simulated drafts; likeliest team MIN (11%)."
+      "round 1 11%; picks 31-215 in 80% of 200 simulated drafts; likeliest team ARI (14%)."
      ],
      [
       "Grade",
@@ -10952,12 +10952,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.14,
+    "r1": 0.11,
     "p1": 0,
-    "lo": 29,
-    "hi": 211,
-    "tm": "MIN",
-    "tp": 0.11
+    "lo": 31,
+    "hi": 215,
+    "tm": "ARI",
+    "tp": 0.14
    },
    "teamLogo": "/img/nfl/hou.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870906.png",
@@ -11020,7 +11020,7 @@
      ],
      [
       "Sims",
-      "round 1 6%; picks 39-UDFA in 80% of 200 simulated drafts; likeliest team KC (6%)."
+      "round 1 5%; picks 45-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
      ],
      [
       "Grade",
@@ -11048,11 +11048,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.06,
+    "r1": 0.05,
     "p1": 0,
-    "lo": 39,
+    "lo": 45,
     "hi": null,
-    "tm": "KC",
+    "tm": "IND",
     "tp": 0.06
    },
    "teamLogo": "/img/nfl/ari.png",
@@ -11116,7 +11116,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 67-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
+      "round 1 2%; picks 55-UDFA in 80% of 200 simulated drafts; likeliest team IND (8%)."
      ],
      [
       "Grade",
@@ -11143,10 +11143,10 @@
    "sim": {
     "r1": 0.02,
     "p1": 0,
-    "lo": 67,
+    "lo": 55,
     "hi": null,
     "tm": "IND",
-    "tp": 0.06
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/atl.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5189756.png",
@@ -11214,7 +11214,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 130-UDFA in 80% of 200 simulated drafts; likeliest team GB (13%)."
+      "round 1 <1%; picks 132-UDFA in 80% of 200 simulated drafts; likeliest team GB (17%)."
      ],
      [
       "Grade",
@@ -11239,10 +11239,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 130,
+    "lo": 132,
     "hi": null,
     "tm": "GB",
-    "tp": 0.13
+    "tp": 0.17
    },
    "teamLogo": "/img/nfl/gb.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5092217.png",
@@ -11305,7 +11305,7 @@
      ],
      [
       "Sims",
-      "round 1 5%; picks 52-UDFA in 80% of 200 simulated drafts; likeliest team IND (9%)."
+      "round 1 2%; picks 64-251 in 80% of 200 simulated drafts; likeliest team IND (11%)."
      ],
      [
       "Grade",
@@ -11338,12 +11338,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.05,
+    "r1": 0.02,
     "p1": 0,
-    "lo": 52,
-    "hi": null,
+    "lo": 64,
+    "hi": 251,
     "tm": "IND",
-    "tp": 0.09
+    "tp": 0.11
    },
    "teamLogo": "/img/nfl/no.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4685454.png",
@@ -11411,7 +11411,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 55-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
+      "round 1 1%; picks 70-UDFA in 80% of 200 simulated drafts; likeliest team IND (8%)."
      ],
      [
       "Grade",
@@ -11441,10 +11441,10 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 55,
+    "lo": 70,
     "hi": null,
     "tm": "IND",
-    "tp": 0.06
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/ari.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5296021.png",
@@ -11507,11 +11507,11 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 96-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
+      "round 1 1%; picks 103-UDFA in 80% of 200 simulated drafts; likeliest team CAR (5%)."
      ],
      [
       "Grade",
-      "Predictive mock #215."
+      "Predictive mock #217."
      ],
      [
       "Type",
@@ -11534,17 +11534,17 @@
     ]
    },
    "slots": {
-    "pred": 215,
+    "pred": 217,
     "blend": 153
    },
    "grades": [],
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 96,
+    "lo": 103,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.04
+    "tm": "CAR",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/nyj.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4832033.png",
@@ -11619,7 +11619,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 59-UDFA in 80% of 200 simulated drafts; likeliest team GB (6%)."
+      "round 1 1%; picks 63-UDFA in 80% of 200 simulated drafts; likeliest team TEN (5%)."
      ],
      [
       "Grade",
@@ -11647,12 +11647,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.02,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 59,
+    "lo": 63,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.06
+    "tm": "TEN",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/sf.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079349.png",
@@ -11715,7 +11715,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 74-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
+      "round 1 1%; picks 80-UDFA in 80% of 200 simulated drafts; likeliest team BAL (4%)."
      ],
      [
       "Grade",
@@ -11743,11 +11743,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 74,
+    "lo": 80,
     "hi": null,
-    "tm": "IND",
+    "tm": "BAL",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/lv.png",
@@ -11811,7 +11811,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 81-UDFA in 80% of 200 simulated drafts; likeliest team PHI (5%)."
+      "round 1 <1%; picks 87-UDFA in 80% of 200 simulated drafts; likeliest team KC (5%)."
      ],
      [
       "Grade",
@@ -11837,11 +11837,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 81,
+    "lo": 87,
     "hi": null,
-    "tm": "PHI",
+    "tm": "KC",
     "tp": 0.05
    },
    "teamLogo": "/img/nfl/hou.png",
@@ -11917,7 +11917,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 228-UDFA in 80% of 200 simulated drafts; likeliest team ATL (2%)."
+      "round 1 <1%; picks 244-UDFA in 80% of 200 simulated drafts; likeliest team JAX (2%)."
      ],
      [
       "Reach",
@@ -11950,9 +11950,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 228,
+    "lo": 244,
     "hi": null,
-    "tm": "ATL",
+    "tm": "JAX",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/ind.png",
@@ -12012,7 +12012,7 @@
      ],
      [
       "Sims",
-      "round 1 3%; picks 43-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
+      "round 1 4%; picks 42-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
      ],
      [
       "Grade",
@@ -12038,12 +12038,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.03,
+    "r1": 0.04,
     "p1": 0,
-    "lo": 43,
+    "lo": 42,
     "hi": null,
     "tm": "IND",
-    "tp": 0.07
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/cle.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4923226.png",
@@ -12114,7 +12114,7 @@
      ],
      [
       "Sims",
-      "round 1 14%; picks 28-165 in 80% of 200 simulated drafts; likeliest team GB (7%)."
+      "round 1 17%; picks 28-164 in 80% of 200 simulated drafts; likeliest team NYG (5%)."
      ],
      [
       "Grade",
@@ -12139,12 +12139,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.14,
+    "r1": 0.17,
     "p1": 0,
     "lo": 28,
-    "hi": 165,
-    "tm": "GB",
-    "tp": 0.07
+    "hi": 164,
+    "tm": "NYG",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/ten.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4916996.png",
@@ -12203,11 +12203,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 98-UDFA in 80% of 200 simulated drafts; likeliest team WSH (5%)."
+      "round 1 1%; picks 112-UDFA in 80% of 200 simulated drafts; likeliest team TB (5%)."
      ],
      [
       "Grade",
-      "Predictive mock #196."
+      "Predictive mock #198."
      ],
      [
       "Type",
@@ -12226,16 +12226,16 @@
     ]
    },
    "slots": {
-    "pred": 196,
+    "pred": 198,
     "blend": 159
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 98,
+    "lo": 112,
     "hi": null,
-    "tm": "WSH",
+    "tm": "TB",
     "tp": 0.05
    },
    "teamLogo": "/img/nfl/gb.png",
@@ -12323,11 +12323,11 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 94-UDFA in 80% of 200 simulated drafts; likeliest team MIN (3%)."
+      "round 1 <1%; picks 112-UDFA in 80% of 200 simulated drafts; likeliest team MIN (5%)."
      ],
      [
       "Grade",
-      "Predictive mock #180."
+      "Predictive mock #176."
      ],
      [
       "Type",
@@ -12346,17 +12346,17 @@
     ]
    },
    "slots": {
-    "pred": 180,
+    "pred": 176,
     "blend": 143
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 94,
+    "lo": 112,
     "hi": null,
     "tm": "MIN",
-    "tp": 0.03
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/car.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870736.png",
@@ -12419,7 +12419,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 114-UDFA in 80% of 200 simulated drafts; likeliest team CLE (4%)."
+      "round 1 <1%; picks 82-UDFA in 80% of 200 simulated drafts; likeliest team KC (5%)."
      ],
      [
       "Grade",
@@ -12454,10 +12454,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 114,
+    "lo": 82,
     "hi": null,
-    "tm": "CLE",
-    "tp": 0.04
+    "tm": "KC",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/ne.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079503.png",
@@ -12521,7 +12521,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 68-UDFA in 80% of 200 simulated drafts; likeliest team CAR (6%)."
+      "round 1 2%; picks 62-UDFA in 80% of 200 simulated drafts; likeliest team MIN (8%)."
      ],
      [
       "Grade",
@@ -12553,10 +12553,10 @@
    "sim": {
     "r1": 0.02,
     "p1": 0,
-    "lo": 68,
+    "lo": 62,
     "hi": null,
-    "tm": "CAR",
-    "tp": 0.06
+    "tm": "MIN",
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/cle.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870845.png",
@@ -12638,11 +12638,11 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 93-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
+      "round 1 <1%; picks 100-UDFA in 80% of 200 simulated drafts; likeliest team LAC (4%)."
      ],
      [
       "Grade",
-      "Predictive mock #197."
+      "Predictive mock #199."
      ],
      [
       "Type",
@@ -12660,16 +12660,16 @@
     ]
    },
    "slots": {
-    "pred": 197,
+    "pred": 199,
     "blend": 140
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 93,
+    "lo": 100,
     "hi": null,
-    "tm": "IND",
+    "tm": "LAC",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/ind.png",
@@ -12734,7 +12734,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 83-UDFA in 80% of 200 simulated drafts; likeliest team CIN (2%)."
+      "round 1 2%; picks 57-UDFA in 80% of 200 simulated drafts; likeliest team GB (3%)."
      ],
      [
       "Grade",
@@ -12761,10 +12761,10 @@
    "sim": {
     "r1": 0.02,
     "p1": 0,
-    "lo": 83,
+    "lo": 57,
     "hi": null,
-    "tm": "CIN",
-    "tp": 0.02
+    "tm": "GB",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/cle.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5165110.png",
@@ -12827,7 +12827,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 60-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
+      "round 1 2%; picks 79-UDFA in 80% of 200 simulated drafts; likeliest team WSH (4%)."
      ],
      [
       "Grade",
@@ -12854,11 +12854,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.04,
+    "r1": 0.02,
     "p1": 0,
-    "lo": 60,
+    "lo": 79,
     "hi": null,
-    "tm": "IND",
+    "tm": "WSH",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/cin.png",
@@ -12939,7 +12939,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team DET (2%)."
+      "round 1 <1%; picks 183-UDFA in 80% of 200 simulated drafts; likeliest team NYJ (2%)."
      ],
      [
       "Grade",
@@ -12966,9 +12966,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": null,
+    "lo": 183,
     "hi": null,
-    "tm": "DET",
+    "tm": "NYJ",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/car.png",
@@ -13049,7 +13049,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 235-UDFA in 80% of 200 simulated drafts; likeliest team NE (2%)."
+      "round 1 <1%; picks 225-UDFA in 80% of 200 simulated drafts; likeliest team PIT (2%)."
      ],
      [
       "Grade",
@@ -13075,9 +13075,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 235,
+    "lo": 225,
     "hi": null,
-    "tm": "NE",
+    "tm": "PIT",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/dal.png",
@@ -13153,7 +13153,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 92-UDFA in 80% of 200 simulated drafts; likeliest team NYG (4%)."
+      "round 1 2%; picks 90-UDFA in 80% of 200 simulated drafts; likeliest team DET (3%)."
      ],
      [
       "Grade",
@@ -13179,12 +13179,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.02,
     "p1": 0,
-    "lo": 92,
+    "lo": 90,
     "hi": null,
-    "tm": "NYG",
-    "tp": 0.04
+    "tm": "DET",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/wsh.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5078250.png",
@@ -13247,7 +13247,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 162-UDFA in 80% of 200 simulated drafts; likeliest team DEN (3%)."
+      "round 1 <1%; picks 187-UDFA in 80% of 200 simulated drafts; likeliest team CLE (3%)."
      ],
      [
       "Grade",
@@ -13281,9 +13281,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 162,
+    "lo": 187,
     "hi": null,
-    "tm": "DEN",
+    "tm": "CLE",
     "tp": 0.03
    },
    "teamLogo": "/img/nfl/den.png",
@@ -13347,7 +13347,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 46-UDFA in 80% of 200 simulated drafts; likeliest team GB (7%)."
+      "round 1 5%; picks 42-UDFA in 80% of 200 simulated drafts; likeliest team TEN (7%)."
      ],
      [
       "Grade",
@@ -13372,11 +13372,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.04,
+    "r1": 0.05,
     "p1": 0,
-    "lo": 46,
+    "lo": 42,
     "hi": null,
-    "tm": "GB",
+    "tm": "TEN",
     "tp": 0.07
    },
    "teamLogo": "/img/nfl/jax.png",
@@ -13441,7 +13441,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 51-UDFA in 80% of 200 simulated drafts; likeliest team DEN (6%)."
+      "round 1 8%; picks 39-UDFA in 80% of 200 simulated drafts; likeliest team GB (6%)."
      ],
      [
       "Grade",
@@ -13469,11 +13469,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.04,
+    "r1": 0.08,
     "p1": 0,
-    "lo": 51,
+    "lo": 39,
     "hi": null,
-    "tm": "DEN",
+    "tm": "GB",
     "tp": 0.06
    },
    "teamLogo": "/img/nfl/ten.png",
@@ -13554,7 +13554,7 @@
      ],
      [
       "Sims",
-      "round 1 19%; picks 27-UDFA in 80% of 200 simulated drafts; likeliest team KC (6%)."
+      "round 1 18%; picks 26-UDFA in 80% of 200 simulated drafts; likeliest team DEN (5%)."
      ],
      [
       "Value",
@@ -13591,12 +13591,12 @@
     }
    ],
    "sim": {
-    "r1": 0.19,
+    "r1": 0.18,
     "p1": 0,
-    "lo": 27,
+    "lo": 26,
     "hi": null,
-    "tm": "KC",
-    "tp": 0.06
+    "tm": "DEN",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/hou.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4918430.png",
@@ -13671,7 +13671,7 @@
      ],
      [
       "Sims",
-      "round 1 13%; picks 30-UDFA in 80% of 200 simulated drafts; likeliest team TEN (6%)."
+      "round 1 17%; picks 28-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
      ],
      [
       "Grade",
@@ -13697,12 +13697,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.13,
+    "r1": 0.17,
     "p1": 0,
-    "lo": 30,
+    "lo": 28,
     "hi": null,
-    "tm": "TEN",
-    "tp": 0.06
+    "tm": "IND",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/pit.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079678.png",
@@ -13762,7 +13762,7 @@
      ],
      [
       "Sims",
-      "round 1 6%; picks 49-UDFA in 80% of 200 simulated drafts; likeliest team KC (7%)."
+      "round 1 4%; picks 53-UDFA in 80% of 200 simulated drafts; likeliest team TEN (7%)."
      ],
      [
       "Grade",
@@ -13794,11 +13794,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.06,
+    "r1": 0.04,
     "p1": 0,
-    "lo": 49,
+    "lo": 53,
     "hi": null,
-    "tm": "KC",
+    "tm": "TEN",
     "tp": 0.07
    },
    "teamLogo": "/img/nfl/gb.png",
@@ -13882,7 +13882,7 @@
      ],
      [
       "Sims",
-      "round 1 7%; picks 36-204 in 80% of 200 simulated drafts; likeliest team DEN (7%)."
+      "round 1 4%; picks 43-198 in 80% of 200 simulated drafts; likeliest team ATL (8%)."
      ],
      [
       "Grade",
@@ -13918,12 +13918,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.07,
+    "r1": 0.04,
     "p1": 0,
-    "lo": 36,
-    "hi": 204,
-    "tm": "DEN",
-    "tp": 0.07
+    "lo": 43,
+    "hi": 198,
+    "tm": "ATL",
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/kc.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4685360.png",
@@ -13987,7 +13987,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 153-UDFA in 80% of 200 simulated drafts; likeliest team GB (3%)."
+      "round 1 <1%; picks 176-UDFA in 80% of 200 simulated drafts; likeliest team MIN (3%)."
      ],
      [
       "Grade",
@@ -14015,9 +14015,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 153,
+    "lo": 176,
     "hi": null,
-    "tm": "GB",
+    "tm": "MIN",
     "tp": 0.03
    },
    "teamLogo": "/img/nfl/sea.png",
@@ -14094,7 +14094,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 128-UDFA in 80% of 200 simulated drafts; likeliest team JAX (4%)."
+      "round 1 <1%; picks 120-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
      ],
      [
       "Grade",
@@ -14124,9 +14124,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 128,
+    "lo": 120,
     "hi": null,
-    "tm": "JAX",
+    "tm": "IND",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/den.png",
@@ -14187,11 +14187,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 237-UDFA in 80% of 200 simulated drafts; likeliest team LV (2%)."
+      "round 1 <1%; picks 195-UDFA in 80% of 200 simulated drafts; likeliest team JAX (2%)."
      ],
      [
       "Grade",
-      "Predictive mock #204."
+      "Predictive mock #195."
      ],
      [
       "Type",
@@ -14208,16 +14208,16 @@
     "minus": []
    },
    "slots": {
-    "pred": 204,
+    "pred": 195,
     "blend": 165
    },
    "grades": [],
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 237,
+    "lo": 195,
     "hi": null,
-    "tm": "LV",
+    "tm": "JAX",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/gb.png",
@@ -14281,7 +14281,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team KC (2%)."
+      "round 1 <1%; picks 238-UDFA in 80% of 200 simulated drafts; likeliest team CIN (2%)."
      ],
      [
       "Grade",
@@ -14315,9 +14315,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": null,
+    "lo": 238,
     "hi": null,
-    "tm": "KC",
+    "tm": "CIN",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/mia.png",
@@ -14398,11 +14398,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 100-UDFA in 80% of 200 simulated drafts; likeliest team GB (5%)."
+      "round 1 <1%; picks 82-UDFA in 80% of 200 simulated drafts; likeliest team DET (6%)."
      ],
      [
       "Grade",
-      "Predictive mock #218."
+      "Predictive mock #214."
      ],
      [
       "Type",
@@ -14420,17 +14420,17 @@
     ]
    },
    "slots": {
-    "pred": 218,
+    "pred": 214,
     "blend": 178
    },
    "grades": [],
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 100,
+    "lo": 82,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.05
+    "tm": "DET",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/pit.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4831986.png",
@@ -14493,7 +14493,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 97-UDFA in 80% of 200 simulated drafts; likeliest team CLE (4%)."
+      "round 1 <1%; picks 104-UDFA in 80% of 200 simulated drafts; likeliest team BUF (5%)."
      ],
      [
       "Grade",
@@ -14519,12 +14519,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 97,
+    "lo": 104,
     "hi": null,
-    "tm": "CLE",
-    "tp": 0.04
+    "tm": "BUF",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/lac.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5218723.png",
@@ -14607,7 +14607,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 140-UDFA in 80% of 200 simulated drafts; likeliest team GB (4%)."
+      "round 1 <1%; picks 173-UDFA in 80% of 200 simulated drafts; likeliest team NE (3%)."
      ],
      [
       "Grade",
@@ -14640,10 +14640,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 140,
+    "lo": 173,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.04
+    "tm": "NE",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/det.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4685485.png",
@@ -14706,7 +14706,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 109-UDFA in 80% of 200 simulated drafts; likeliest team KC (4%)."
+      "round 1 <1%; picks 134-UDFA in 80% of 200 simulated drafts; likeliest team PHI (4%)."
      ],
      [
       "Grade",
@@ -14742,9 +14742,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 109,
+    "lo": 134,
     "hi": null,
-    "tm": "KC",
+    "tm": "PHI",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/phi.png",
@@ -14813,7 +14813,7 @@
      ],
      [
       "Sims",
-      "round 1 50%; picks 12-118 in 80% of 200 simulated drafts; likeliest team LV (8%)."
+      "round 1 45%; picks 13-96 in 80% of 200 simulated drafts; likeliest team NYG (8%)."
      ],
      [
       "Value",
@@ -14847,11 +14847,11 @@
     }
    ],
    "sim": {
-    "r1": 0.5,
+    "r1": 0.45,
     "p1": 0,
-    "lo": 12,
-    "hi": 118,
-    "tm": "LV",
+    "lo": 13,
+    "hi": 96,
+    "tm": "NYG",
     "tp": 0.08
    },
    "teamLogo": "/img/nfl/bal.png",
@@ -14920,7 +14920,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 51-UDFA in 80% of 200 simulated drafts; likeliest team PIT (6%)."
+      "round 1 2%; picks 50-UDFA in 80% of 200 simulated drafts; likeliest team MIN (6%)."
      ],
      [
       "Grade",
@@ -14950,9 +14950,9 @@
    "sim": {
     "r1": 0.02,
     "p1": 0,
-    "lo": 51,
+    "lo": 50,
     "hi": null,
-    "tm": "PIT",
+    "tm": "MIN",
     "tp": 0.06
    },
    "teamLogo": "/img/nfl/chi.png",
@@ -15033,7 +15033,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 162-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
+      "round 1 <1%; picks 158-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
      ],
      [
       "Grade",
@@ -15069,7 +15069,7 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 162,
+    "lo": 158,
     "hi": null,
     "tm": "IND",
     "tp": 0.04
@@ -15150,11 +15150,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 151-UDFA in 80% of 200 simulated drafts; likeliest team PIT (3%)."
+      "round 1 1%; picks 126-UDFA in 80% of 200 simulated drafts; likeliest team LAC (3%)."
      ],
      [
       "Grade",
-      "Predictive mock #233."
+      "Predictive mock #234."
      ],
      [
       "Type",
@@ -15173,16 +15173,16 @@
     ]
    },
    "slots": {
-    "pred": 233,
+    "pred": 234,
     "blend": 189
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 151,
+    "lo": 126,
     "hi": null,
-    "tm": "PIT",
+    "tm": "LAC",
     "tp": 0.03
    },
    "teamLogo": "/img/nfl/ne.png",
@@ -15212,7 +15212,7 @@
    "plus": false,
    "fcs": null,
    "cls": "RS-Jr",
-   "age": 21.24,
+   "age": 21.25,
    "ageEst": false,
    "ovr": 513,
    "need": "need #2",
@@ -15251,11 +15251,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 150-UDFA in 80% of 200 simulated drafts; likeliest team SEA (4%)."
+      "round 1 <1%; picks 135-UDFA in 80% of 200 simulated drafts; likeliest team TEN (3%)."
      ],
      [
       "Grade",
-      "Predictive mock #245."
+      "Predictive mock undrafted."
      ],
      [
       "Type",
@@ -15272,17 +15272,17 @@
     "minus": []
    },
    "slots": {
-    "pred": 245,
+    "pred": null,
     "blend": 199
    },
    "grades": [],
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 150,
+    "lo": 135,
     "hi": null,
-    "tm": "SEA",
-    "tp": 0.04
+    "tm": "TEN",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/phi.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4880937.png",
@@ -15345,11 +15345,11 @@
      ],
      [
       "Sims",
-      "round 1 1%; undrafted in 90%+ of 200 simulated drafts; likeliest team DAL (2%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team IND (1%)."
      ],
      [
       "Grade",
-      "Predictive mock undrafted."
+      "Predictive mock #255."
      ],
      [
       "Type",
@@ -15368,17 +15368,17 @@
     ]
    },
    "slots": {
-    "pred": null,
+    "pred": 255,
     "blend": 201
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
     "lo": null,
     "hi": null,
-    "tm": "DAL",
-    "tp": 0.02
+    "tm": "IND",
+    "tp": 0.01
    },
    "teamLogo": "/img/nfl/nyj.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4907671.png",
@@ -15453,7 +15453,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team WSH (2%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team GB (1%)."
      ],
      [
       "Grade",
@@ -15491,8 +15491,8 @@
     "p1": 0,
     "lo": null,
     "hi": null,
-    "tm": "WSH",
-    "tp": 0.02
+    "tm": "GB",
+    "tp": 0.01
    },
    "teamLogo": "/img/nfl/sf.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870954.png",
@@ -15555,7 +15555,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 86-UDFA in 80% of 200 simulated drafts; likeliest team CLE (5%)."
+      "round 1 <1%; picks 86-UDFA in 80% of 200 simulated drafts; likeliest team DEN (5%)."
      ],
      [
       "Grade",
@@ -15593,7 +15593,7 @@
     "p1": 0,
     "lo": 86,
     "hi": null,
-    "tm": "CLE",
+    "tm": "DEN",
     "tp": 0.05
    },
    "teamLogo": "/img/nfl/lv.png",
@@ -15654,7 +15654,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 119-UDFA in 80% of 200 simulated drafts; likeliest team KC (9%)."
+      "round 1 <1%; picks 125-246 in 80% of 200 simulated drafts; likeliest team IND (7%)."
      ],
      [
       "Grade",
@@ -15683,10 +15683,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 119,
-    "hi": null,
-    "tm": "KC",
-    "tp": 0.09
+    "lo": 125,
+    "hi": 246,
+    "tm": "IND",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/cle.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5027438.png",
@@ -15761,11 +15761,11 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 93-UDFA in 80% of 200 simulated drafts; likeliest team MIA (3%)."
+      "round 1 <1%; picks 78-UDFA in 80% of 200 simulated drafts; likeliest team GB (5%)."
      ],
      [
       "Grade",
-      "Predictive mock #191."
+      "Predictive mock #190."
      ],
      [
       "Type",
@@ -15784,17 +15784,17 @@
     ]
    },
    "slots": {
-    "pred": 191,
+    "pred": 190,
     "blend": 158
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 93,
+    "lo": 78,
     "hi": null,
-    "tm": "MIA",
-    "tp": 0.03
+    "tm": "GB",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/ind.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4717429.png",
@@ -15853,7 +15853,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 62-UDFA in 80% of 200 simulated drafts; likeliest team ARI (4%)."
+      "round 1 1%; picks 85-UDFA in 80% of 200 simulated drafts; likeliest team NE (4%)."
      ],
      [
       "Grade",
@@ -15883,9 +15883,9 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 62,
+    "lo": 85,
     "hi": null,
-    "tm": "ARI",
+    "tm": "NE",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/cle.png",
@@ -15957,7 +15957,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 202-UDFA in 80% of 200 simulated drafts; likeliest team IND (2%)."
+      "round 1 <1%; picks 212-UDFA in 80% of 200 simulated drafts; likeliest team JAX (2%)."
      ],
      [
       "Grade",
@@ -15987,9 +15987,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 202,
+    "lo": 212,
     "hi": null,
-    "tm": "IND",
+    "tm": "JAX",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/ten.png",
@@ -16049,7 +16049,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 158-UDFA in 80% of 200 simulated drafts; likeliest team MIN (3%)."
+      "round 1 1%; picks 175-UDFA in 80% of 200 simulated drafts; likeliest team BUF (2%)."
      ],
      [
       "Grade",
@@ -16075,12 +16075,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 158,
+    "lo": 175,
     "hi": null,
-    "tm": "MIN",
-    "tp": 0.03
+    "tm": "BUF",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/gb.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4918427.png",
@@ -16148,7 +16148,7 @@
      ],
      [
       "Sims",
-      "round 1 89%; picks 4-34 in 80% of 200 simulated drafts; likeliest team ATL (15%)."
+      "round 1 92%; picks 5-31 in 80% of 200 simulated drafts; likeliest team ATL (12%)."
      ],
      [
       "Value",
@@ -16186,12 +16186,12 @@
     }
    ],
    "sim": {
-    "r1": 0.89,
+    "r1": 0.92,
     "p1": 0,
-    "lo": 4,
-    "hi": 34,
+    "lo": 5,
+    "hi": 31,
     "tm": "ATL",
-    "tp": 0.15
+    "tp": 0.12
    },
    "teamLogo": "/img/nfl/mia.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079682.png",
@@ -16278,7 +16278,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 157-UDFA in 80% of 200 simulated drafts; likeliest team SEA (3%)."
+      "round 1 1%; picks 124-UDFA in 80% of 200 simulated drafts; likeliest team JAX (2%)."
      ],
      [
       "Grade",
@@ -16305,12 +16305,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 157,
+    "lo": 124,
     "hi": null,
-    "tm": "SEA",
-    "tp": 0.03
+    "tm": "JAX",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/jax.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4871074.png",
@@ -16378,11 +16378,11 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 109-UDFA in 80% of 200 simulated drafts; likeliest team GB (5%)."
+      "round 1 <1%; picks 106-UDFA in 80% of 200 simulated drafts; likeliest team WSH (5%)."
      ],
      [
       "Grade",
-      "Predictive mock #190."
+      "Predictive mock #182."
      ],
      [
       "Type",
@@ -16399,16 +16399,16 @@
     "minus": []
    },
    "slots": {
-    "pred": 190,
+    "pred": 182,
     "blend": 179
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 109,
+    "lo": 106,
     "hi": null,
-    "tm": "GB",
+    "tm": "WSH",
     "tp": 0.05
    },
    "teamLogo": "/img/nfl/min.png",
@@ -16477,7 +16477,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 115-UDFA in 80% of 200 simulated drafts; likeliest team DET (4%)."
+      "round 1 1%; picks 107-UDFA in 80% of 200 simulated drafts; likeliest team DET (5%)."
      ],
      [
       "Grade",
@@ -16505,12 +16505,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 115,
+    "lo": 107,
     "hi": null,
     "tm": "DET",
-    "tp": 0.04
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/min.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5081928.png",
@@ -16573,7 +16573,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 68-UDFA in 80% of 200 simulated drafts; likeliest team TEN (6%)."
+      "round 1 1%; picks 67-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
      ],
      [
       "Grade",
@@ -16607,12 +16607,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.02,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 68,
+    "lo": 67,
     "hi": null,
-    "tm": "TEN",
-    "tp": 0.06
+    "tm": "IND",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/sea.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4867887.png",
@@ -16675,7 +16675,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 53-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
+      "round 1 2%; picks 55-UDFA in 80% of 200 simulated drafts; likeliest team PIT (6%)."
      ],
      [
       "Grade",
@@ -16705,12 +16705,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.04,
+    "r1": 0.02,
     "p1": 0,
-    "lo": 53,
+    "lo": 55,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.07
+    "tm": "PIT",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/cin.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4910957.png",
@@ -16739,7 +16739,7 @@
    "plus": false,
    "fcs": null,
    "cls": "Sr",
-   "age": 22.36,
+   "age": 22.37,
    "ageEst": false,
    "ovr": 488,
    "need": null,
@@ -16778,7 +16778,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 76-UDFA in 80% of 200 simulated drafts; likeliest team MIN (4%)."
+      "round 1 1%; picks 72-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
      ],
      [
       "Grade",
@@ -16806,10 +16806,10 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 76,
+    "lo": 72,
     "hi": null,
-    "tm": "MIN",
-    "tp": 0.04
+    "tm": "IND",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/ind.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4966262.png",
@@ -16872,7 +16872,7 @@
      ],
      [
       "Sims",
-      "round 1 37%; picks 17-95 in 80% of 200 simulated drafts; likeliest team DET (6%)."
+      "round 1 45%; picks 16-124 in 80% of 200 simulated drafts; likeliest team DET (10%)."
      ],
      [
       "Value",
@@ -16904,12 +16904,12 @@
     }
    ],
    "sim": {
-    "r1": 0.37,
+    "r1": 0.45,
     "p1": 0,
-    "lo": 17,
-    "hi": 95,
+    "lo": 16,
+    "hi": 124,
     "tm": "DET",
-    "tp": 0.06
+    "tp": 0.1
    },
    "teamLogo": "/img/nfl/min.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5076950.png",
@@ -16944,7 +16944,7 @@
    "plus": false,
    "fcs": null,
    "cls": "Sr",
-   "age": 21.5,
+   "age": 21.51,
    "ageEst": false,
    "ovr": 595,
    "need": null,
@@ -16984,7 +16984,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team BAL (1%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team DET (1%)."
      ],
      [
       "Grade",
@@ -17017,7 +17017,7 @@
     "p1": 0,
     "lo": null,
     "hi": null,
-    "tm": "BAL",
+    "tm": "DET",
     "tp": 0.01
    },
    "teamLogo": "/img/nfl/ind.png",
@@ -17081,7 +17081,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 59-UDFA in 80% of 200 simulated drafts; likeliest team DET (5%)."
+      "round 1 2%; picks 53-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
      ],
      [
       "Grade",
@@ -17109,10 +17109,10 @@
    "sim": {
     "r1": 0.02,
     "p1": 0,
-    "lo": 59,
+    "lo": 53,
     "hi": null,
-    "tm": "DET",
-    "tp": 0.05
+    "tm": "IND",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/den.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5197086.png",
@@ -17175,7 +17175,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 64-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
+      "round 1 1%; picks 63-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
      ],
      [
       "Grade",
@@ -17209,7 +17209,7 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 64,
+    "lo": 63,
     "hi": null,
     "tm": "IND",
     "tp": 0.06
@@ -17292,7 +17292,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 90-UDFA in 80% of 200 simulated drafts; likeliest team NYJ (4%)."
+      "round 1 <1%; picks 84-UDFA in 80% of 200 simulated drafts; likeliest team MIN (6%)."
      ],
      [
       "Grade",
@@ -17321,12 +17321,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 90,
+    "lo": 84,
     "hi": null,
-    "tm": "NYJ",
-    "tp": 0.04
+    "tm": "MIN",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/no.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4868407.png",
@@ -17389,7 +17389,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 177-UDFA in 80% of 200 simulated drafts; likeliest team KC (9%)."
+      "round 1 <1%; picks 164-UDFA in 80% of 200 simulated drafts; likeliest team KC (12%)."
      ],
      [
       "Grade",
@@ -17414,10 +17414,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 177,
+    "lo": 164,
     "hi": null,
     "tm": "KC",
-    "tp": 0.09
+    "tp": 0.12
    },
    "teamLogo": "/img/nfl/sf.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5087247.png",
@@ -17480,7 +17480,7 @@
      ],
      [
       "Sims",
-      "round 1 5%; picks 42-UDFA in 80% of 200 simulated drafts; likeliest team GB (5%)."
+      "round 1 5%; picks 41-UDFA in 80% of 200 simulated drafts; likeliest team LV (4%)."
      ],
      [
       "Grade",
@@ -17512,10 +17512,10 @@
    "sim": {
     "r1": 0.05,
     "p1": 0,
-    "lo": 42,
+    "lo": 41,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.05
+    "tm": "LV",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/buf.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4917984.png",
@@ -17579,7 +17579,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 137-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
+      "round 1 <1%; picks 121-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
      ],
      [
       "Grade",
@@ -17607,10 +17607,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 137,
+    "lo": 121,
     "hi": null,
     "tm": "IND",
-    "tp": 0.04
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/ind.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5114314.png",
@@ -17674,7 +17674,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team PHI (1%)."
+      "round 1 <1%; picks 210-UDFA in 80% of 200 simulated drafts; likeliest team KC (2%)."
      ],
      [
       "Grade",
@@ -17700,10 +17700,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": null,
+    "lo": 210,
     "hi": null,
-    "tm": "PHI",
-    "tp": 0.01
+    "tm": "KC",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/buf.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5165145.png",
@@ -17739,7 +17739,7 @@
    "plus": false,
    "fcs": null,
    "cls": "RS-Sr",
-   "age": 22.76,
+   "age": 22.77,
    "ageEst": false,
    "ovr": 419,
    "need": "need #1",
@@ -17779,7 +17779,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 68-UDFA in 80% of 200 simulated drafts; likeliest team ATL (9%)."
+      "round 1 3%; picks 53-UDFA in 80% of 200 simulated drafts; likeliest team PHI (6%)."
      ],
      [
       "Grade",
@@ -17811,12 +17811,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0.03,
     "p1": 0,
-    "lo": 68,
+    "lo": 53,
     "hi": null,
-    "tm": "ATL",
-    "tp": 0.09
+    "tm": "PHI",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/phi.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4720942.png",
@@ -17880,7 +17880,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 151-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
+      "round 1 <1%; picks 139-UDFA in 80% of 200 simulated drafts; likeliest team DEN (4%)."
      ],
      [
       "Grade",
@@ -17916,9 +17916,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 151,
+    "lo": 139,
     "hi": null,
-    "tm": "IND",
+    "tm": "DEN",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/sea.png",
@@ -17979,7 +17979,7 @@
      ],
      [
       "Sims",
-      "round 1 3%; picks 59-UDFA in 80% of 200 simulated drafts; likeliest team KC (6%)."
+      "round 1 2%; picks 62-UDFA in 80% of 200 simulated drafts; likeliest team NE (7%)."
      ],
      [
       "Grade",
@@ -18005,12 +18005,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.03,
+    "r1": 0.02,
     "p1": 0,
-    "lo": 59,
+    "lo": 62,
     "hi": null,
-    "tm": "KC",
-    "tp": 0.06
+    "tm": "NE",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/gb.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5078914.png",
@@ -18094,7 +18094,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 86-UDFA in 80% of 200 simulated drafts; likeliest team BUF (5%)."
+      "round 1 1%; picks 71-UDFA in 80% of 200 simulated drafts; likeliest team BUF (6%)."
      ],
      [
       "Grade",
@@ -18128,10 +18128,10 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 86,
+    "lo": 71,
     "hi": null,
     "tm": "BUF",
-    "tp": 0.05
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/den.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4684933.png",
@@ -18195,7 +18195,7 @@
      ],
      [
       "Sims",
-      "round 1 3%; picks 55-UDFA in 80% of 200 simulated drafts; likeliest team KC (5%)."
+      "round 1 3%; picks 58-UDFA in 80% of 200 simulated drafts; likeliest team CLE (6%)."
      ],
      [
       "Grade",
@@ -18222,10 +18222,10 @@
    "sim": {
     "r1": 0.03,
     "p1": 0,
-    "lo": 55,
+    "lo": 58,
     "hi": null,
-    "tm": "KC",
-    "tp": 0.05
+    "tm": "CLE",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/bal.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079471.png",
@@ -18285,7 +18285,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 100-UDFA in 80% of 200 simulated drafts; likeliest team BUF (4%)."
+      "round 1 1%; picks 93-UDFA in 80% of 200 simulated drafts; likeliest team GB (6%)."
      ],
      [
       "Grade",
@@ -18312,12 +18312,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.02,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 100,
+    "lo": 93,
     "hi": null,
-    "tm": "BUF",
-    "tp": 0.04
+    "tm": "GB",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/bal.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4868356.png",
@@ -18380,7 +18380,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 83-UDFA in 80% of 200 simulated drafts; likeliest team GB (5%)."
+      "round 1 1%; picks 104-UDFA in 80% of 200 simulated drafts; likeliest team NE (6%)."
      ],
      [
       "Grade",
@@ -18410,10 +18410,10 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 83,
+    "lo": 104,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.05
+    "tm": "NE",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/mia.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4912358.png",
@@ -18472,7 +18472,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 154-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
+      "round 1 <1%; picks 183-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
      ],
      [
       "Grade",
@@ -18506,7 +18506,7 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 154,
+    "lo": 183,
     "hi": null,
     "tm": "IND",
     "tp": 0.04
@@ -18577,7 +18577,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 172-UDFA in 80% of 200 simulated drafts; likeliest team TEN (3%)."
+      "round 1 <1%; picks 179-UDFA in 80% of 200 simulated drafts; likeliest team DET (2%)."
      ],
      [
       "Grade",
@@ -18613,10 +18613,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 172,
+    "lo": 179,
     "hi": null,
-    "tm": "TEN",
-    "tp": 0.03
+    "tm": "DET",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/no.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5081107.png",
@@ -18684,7 +18684,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 147-UDFA in 80% of 200 simulated drafts; likeliest team DEN (3%)."
+      "round 1 <1%; picks 170-UDFA in 80% of 200 simulated drafts; likeliest team NE (2%)."
      ],
      [
       "Grade",
@@ -18710,10 +18710,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 147,
+    "lo": 170,
     "hi": null,
-    "tm": "DEN",
-    "tp": 0.03
+    "tm": "NE",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/buf.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5102910.png",
@@ -18781,7 +18781,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 78-UDFA in 80% of 200 simulated drafts; likeliest team TEN (4%)."
+      "round 1 1%; picks 62-UDFA in 80% of 200 simulated drafts; likeliest team PHI (5%)."
      ],
      [
       "Grade",
@@ -18808,12 +18808,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.02,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 78,
+    "lo": 62,
     "hi": null,
-    "tm": "TEN",
-    "tp": 0.04
+    "tm": "PHI",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/lv.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5121819.png",
@@ -18881,7 +18881,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 125-UDFA in 80% of 200 simulated drafts; likeliest team SEA (3%)."
+      "round 1 <1%; picks 176-UDFA in 80% of 200 simulated drafts; likeliest team DEN (4%)."
      ],
      [
       "Grade",
@@ -18915,10 +18915,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 125,
+    "lo": 176,
     "hi": null,
-    "tm": "SEA",
-    "tp": 0.03
+    "tm": "DEN",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/hou.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870608.png",
@@ -18986,7 +18986,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 111-UDFA in 80% of 200 simulated drafts; likeliest team JAX (4%)."
+      "round 1 <1%; picks 100-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
      ],
      [
       "Grade",
@@ -19015,9 +19015,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 111,
+    "lo": 100,
     "hi": null,
-    "tm": "JAX",
+    "tm": "IND",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/kc.png",
@@ -19086,7 +19086,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 190-UDFA in 80% of 200 simulated drafts; likeliest team CIN (2%)."
+      "round 1 <1%; picks 166-UDFA in 80% of 200 simulated drafts; likeliest team IND (3%)."
      ],
      [
       "Grade",
@@ -19120,10 +19120,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 190,
+    "lo": 166,
     "hi": null,
-    "tm": "CIN",
-    "tp": 0.02
+    "tm": "IND",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/pit.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5080701.png",
@@ -19203,7 +19203,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 158-UDFA in 80% of 200 simulated drafts; likeliest team MIN (5%)."
+      "round 1 <1%; picks 143-UDFA in 80% of 200 simulated drafts; likeliest team SEA (4%)."
      ],
      [
       "Grade",
@@ -19237,10 +19237,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 158,
+    "lo": 143,
     "hi": null,
-    "tm": "MIN",
-    "tp": 0.05
+    "tm": "SEA",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/no.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4702905.png",
@@ -19308,7 +19308,7 @@
      ],
      [
       "Sims",
-      "round 1 11%; picks 31-253 in 80% of 200 simulated drafts; likeliest team KC (6%)."
+      "round 1 8%; picks 33-175 in 80% of 200 simulated drafts; likeliest team IND (8%)."
      ],
      [
       "Value",
@@ -19341,12 +19341,12 @@
     }
    ],
    "sim": {
-    "r1": 0.11,
+    "r1": 0.08,
     "p1": 0,
-    "lo": 31,
-    "hi": 253,
-    "tm": "KC",
-    "tp": 0.06
+    "lo": 33,
+    "hi": 175,
+    "tm": "IND",
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/ind.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5152158.png",
@@ -19429,7 +19429,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 186-UDFA in 80% of 200 simulated drafts; likeliest team DEN (3%)."
+      "round 1 <1%; picks 201-UDFA in 80% of 200 simulated drafts; likeliest team CAR (2%)."
      ],
      [
       "Grade",
@@ -19461,12 +19461,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 186,
+    "lo": 201,
     "hi": null,
-    "tm": "DEN",
-    "tp": 0.03
+    "tm": "CAR",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/bal.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5301871.png",
@@ -19529,7 +19529,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 44-UDFA in 80% of 200 simulated drafts; likeliest team DEN (4%)."
+      "round 1 2%; picks 52-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
      ],
      [
       "Grade",
@@ -19559,12 +19559,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.04,
+    "r1": 0.02,
     "p1": 0,
-    "lo": 44,
+    "lo": 52,
     "hi": null,
-    "tm": "DEN",
-    "tp": 0.04
+    "tm": "IND",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/tb.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5078165.png",
@@ -19639,7 +19639,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team CHI (1%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team ARI (1%)."
      ],
      [
       "Grade",
@@ -19669,7 +19669,7 @@
     "p1": 0,
     "lo": null,
     "hi": null,
-    "tm": "CHI",
+    "tm": "ARI",
     "tp": 0.01
    },
    "teamLogo": "/img/nfl/nyj.png",
@@ -19734,11 +19734,11 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 82-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
+      "round 1 1%; picks 86-UDFA in 80% of 200 simulated drafts; likeliest team IND (8%)."
      ],
      [
       "Grade",
-      "Predictive mock #176."
+      "Predictive mock #174."
      ],
      [
       "Type",
@@ -19756,17 +19756,17 @@
     ]
    },
    "slots": {
-    "pred": 176,
+    "pred": 174,
     "blend": 196
    },
    "grades": [],
    "sim": {
-    "r1": 0.02,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 82,
+    "lo": 86,
     "hi": null,
     "tm": "IND",
-    "tp": 0.06
+    "tp": 0.08
    },
    "teamLogo": "/img/nfl/ne.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5294521.png",
@@ -19829,7 +19829,7 @@
      ],
      [
       "Sims",
-      "round 1 16%; picks 24-247 in 80% of 200 simulated drafts; likeliest team TEN (10%)."
+      "round 1 12%; picks 30-226 in 80% of 200 simulated drafts; likeliest team TEN (12%)."
      ],
      [
       "Value",
@@ -19862,12 +19862,12 @@
     }
    ],
    "sim": {
-    "r1": 0.16,
+    "r1": 0.12,
     "p1": 0,
-    "lo": 24,
-    "hi": 247,
+    "lo": 30,
+    "hi": 226,
     "tm": "TEN",
-    "tp": 0.1
+    "tp": 0.12
    },
    "teamLogo": "/img/nfl/wsh.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5218506.png",
@@ -19935,7 +19935,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 120-UDFA in 80% of 200 simulated drafts; likeliest team CLE (4%)."
+      "round 1 <1%; picks 125-UDFA in 80% of 200 simulated drafts; likeliest team DET (3%)."
      ],
      [
       "Grade",
@@ -19963,12 +19963,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 120,
+    "lo": 125,
     "hi": null,
-    "tm": "CLE",
-    "tp": 0.04
+    "tm": "DET",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/hou.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079337.png",
@@ -20035,7 +20035,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 165-UDFA in 80% of 200 simulated drafts; likeliest team GB (8%)."
+      "round 1 <1%; picks 174-UDFA in 80% of 200 simulated drafts; likeliest team DET (7%)."
      ],
      [
       "Grade",
@@ -20064,10 +20064,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 165,
+    "lo": 174,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.08
+    "tm": "DET",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/ten.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5150302.png",
@@ -20131,7 +20131,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 70-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
+      "round 1 2%; picks 55-UDFA in 80% of 200 simulated drafts; likeliest team DET (5%)."
      ],
      [
       "Grade",
@@ -20156,12 +20156,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.02,
     "p1": 0,
-    "lo": 70,
+    "lo": 55,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.07
+    "tm": "DET",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/gb.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4913037.png",
@@ -20229,7 +20229,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 146-UDFA in 80% of 200 simulated drafts; likeliest team GB (3%)."
+      "round 1 <1%; picks 143-UDFA in 80% of 200 simulated drafts; likeliest team LAC (3%)."
      ],
      [
       "Grade",
@@ -20256,9 +20256,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 146,
+    "lo": 143,
     "hi": null,
-    "tm": "GB",
+    "tm": "LAC",
     "tp": 0.03
    },
    "teamLogo": "/img/nfl/pit.png",
@@ -20327,7 +20327,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team DEN (1%)."
+      "round 1 <1%; picks 255-UDFA in 80% of 200 simulated drafts; likeliest team NE (2%)."
      ],
      [
       "Grade",
@@ -20354,10 +20354,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": null,
+    "lo": 255,
     "hi": null,
-    "tm": "DEN",
-    "tp": 0.01
+    "tm": "NE",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/min.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4921312.png",
@@ -20420,7 +20420,7 @@
      ],
      [
       "Sims",
-      "round 1 86%; picks 9-38 in 80% of 200 simulated drafts; likeliest team DAL (8%)."
+      "round 1 80%; picks 8-45 in 80% of 200 simulated drafts; likeliest team TEN (9%)."
      ],
      [
       "Value",
@@ -20458,12 +20458,12 @@
     }
    ],
    "sim": {
-    "r1": 0.86,
+    "r1": 0.8,
     "p1": 0,
-    "lo": 9,
-    "hi": 38,
-    "tm": "DAL",
-    "tp": 0.08
+    "lo": 8,
+    "hi": 45,
+    "tm": "TEN",
+    "tp": 0.09
    },
    "teamLogo": "/img/nfl/nyg.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4701308.png",
@@ -20538,7 +20538,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 134-UDFA in 80% of 200 simulated drafts; likeliest team JAX (3%)."
+      "round 1 <1%; picks 142-UDFA in 80% of 200 simulated drafts; likeliest team GB (4%)."
      ],
      [
       "Grade",
@@ -20567,10 +20567,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 134,
+    "lo": 142,
     "hi": null,
-    "tm": "JAX",
-    "tp": 0.03
+    "tm": "GB",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/dal.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4921116.png",
@@ -20638,7 +20638,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 198-UDFA in 80% of 200 simulated drafts; likeliest team GB (3%)."
+      "round 1 <1%; picks 189-UDFA in 80% of 200 simulated drafts; likeliest team DET (2%)."
      ],
      [
       "Grade",
@@ -20667,10 +20667,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 198,
+    "lo": 189,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.03
+    "tm": "DET",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/lac.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4816098.png",
@@ -20734,11 +20734,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 149-UDFA in 80% of 200 simulated drafts; likeliest team DEN (3%)."
+      "round 1 <1%; picks 154-UDFA in 80% of 200 simulated drafts; likeliest team NE (3%)."
      ],
      [
       "Grade",
-      "Predictive mock #199."
+      "Predictive mock #192."
      ],
      [
       "Type",
@@ -20754,16 +20754,16 @@
     "minus": []
    },
    "slots": {
-    "pred": 199,
+    "pred": 192,
     "blend": 182
    },
    "grades": [],
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 149,
+    "lo": 154,
     "hi": null,
-    "tm": "DEN",
+    "tm": "NE",
     "tp": 0.03
    },
    "teamLogo": "/img/nfl/phi.png",
@@ -20832,7 +20832,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 128-UDFA in 80% of 200 simulated drafts; likeliest team PIT (4%)."
+      "round 1 <1%; picks 130-UDFA in 80% of 200 simulated drafts; likeliest team KC (4%)."
      ],
      [
       "Grade",
@@ -20862,9 +20862,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 128,
+    "lo": 130,
     "hi": null,
-    "tm": "PIT",
+    "tm": "KC",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/nyj.png",
@@ -20929,7 +20929,7 @@
      ],
      [
       "Sims",
-      "round 1 4%; picks 43-246 in 80% of 200 simulated drafts; likeliest team TEN (7%)."
+      "round 1 6%; picks 40-243 in 80% of 200 simulated drafts; likeliest team NE (6%)."
      ],
      [
       "Grade",
@@ -20958,12 +20958,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.04,
+    "r1": 0.06,
     "p1": 0,
-    "lo": 43,
-    "hi": 246,
-    "tm": "TEN",
-    "tp": 0.07
+    "lo": 40,
+    "hi": 243,
+    "tm": "NE",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/ne.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5081821.png",
@@ -21038,7 +21038,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 174-UDFA in 80% of 200 simulated drafts; likeliest team KC (3%)."
+      "round 1 <1%; picks 189-UDFA in 80% of 200 simulated drafts; likeliest team DEN (2%)."
      ],
      [
       "Grade",
@@ -21072,12 +21072,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 174,
+    "lo": 189,
     "hi": null,
-    "tm": "KC",
-    "tp": 0.03
+    "tm": "DEN",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/ind.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4900351.png",
@@ -21152,11 +21152,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 108-UDFA in 80% of 200 simulated drafts; likeliest team GB (6%)."
+      "round 1 1%; picks 91-UDFA in 80% of 200 simulated drafts; likeliest team MIN (4%)."
      ],
      [
       "Grade",
-      "Predictive mock #217."
+      "Predictive mock #218."
      ],
      [
       "Type",
@@ -21175,17 +21175,17 @@
     ]
    },
    "slots": {
-    "pred": 217,
+    "pred": 218,
     "blend": 218
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 108,
+    "lo": 91,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.06
+    "tm": "MIN",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/sea.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4819232.png",
@@ -21261,7 +21261,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 88-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
+      "round 1 <1%; picks 92-UDFA in 80% of 200 simulated drafts; likeliest team JAX (6%)."
      ],
      [
       "Grade",
@@ -21292,12 +21292,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 88,
+    "lo": 92,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.05
+    "tm": "JAX",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/ne.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079606.png",
@@ -21360,7 +21360,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 90-UDFA in 80% of 200 simulated drafts; likeliest team GB (5%)."
+      "round 1 1%; picks 101-UDFA in 80% of 200 simulated drafts; likeliest team NE (4%)."
      ],
      [
       "Grade",
@@ -21388,12 +21388,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 90,
+    "lo": 101,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.05
+    "tm": "NE",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/chi.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079480.png",
@@ -21461,7 +21461,7 @@
      ],
      [
       "Sims",
-      "round 1 3%; picks 51-UDFA in 80% of 200 simulated drafts; likeliest team DET (7%)."
+      "round 1 5%; picks 45-UDFA in 80% of 200 simulated drafts; likeliest team CLE (5%)."
      ],
      [
       "Grade",
@@ -21486,12 +21486,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.03,
+    "r1": 0.05,
     "p1": 0,
-    "lo": 51,
+    "lo": 45,
     "hi": null,
-    "tm": "DET",
-    "tp": 0.07
+    "tm": "CLE",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/kc.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4881031.png",
@@ -21554,7 +21554,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 77-UDFA in 80% of 200 simulated drafts; likeliest team LV (4%)."
+      "round 1 1%; picks 103-UDFA in 80% of 200 simulated drafts; likeliest team DEN (3%)."
      ],
      [
       "Grade",
@@ -21581,10 +21581,10 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 77,
+    "lo": 103,
     "hi": null,
-    "tm": "LV",
-    "tp": 0.04
+    "tm": "DEN",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/buf.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4941011.png",
@@ -21648,7 +21648,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 121-UDFA in 80% of 200 simulated drafts; likeliest team KC (4%)."
+      "round 1 <1%; picks 135-UDFA in 80% of 200 simulated drafts; likeliest team DET (4%)."
      ],
      [
       "Grade",
@@ -21678,9 +21678,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 121,
+    "lo": 135,
     "hi": null,
-    "tm": "KC",
+    "tm": "DET",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/sea.png",
@@ -21753,7 +21753,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 140-UDFA in 80% of 200 simulated drafts; likeliest team MIA (3%)."
+      "round 1 <1%; picks 126-UDFA in 80% of 200 simulated drafts; likeliest team CLE (4%)."
      ],
      [
       "Grade",
@@ -21779,12 +21779,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 140,
+    "lo": 126,
     "hi": null,
-    "tm": "MIA",
-    "tp": 0.03
+    "tm": "CLE",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/phi.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5218753.png",
@@ -21848,11 +21848,11 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 97-UDFA in 80% of 200 simulated drafts; likeliest team DEN (4%)."
+      "round 1 <1%; picks 116-UDFA in 80% of 200 simulated drafts; likeliest team NE (4%)."
      ],
      [
       "Grade",
-      "Predictive mock #222."
+      "Predictive mock #225."
      ],
      [
       "Type",
@@ -21870,16 +21870,16 @@
     ]
    },
    "slots": {
-    "pred": 222,
+    "pred": 225,
     "blend": 223
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 97,
+    "lo": 116,
     "hi": null,
-    "tm": "DEN",
+    "tm": "NE",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/atl.png",
@@ -21940,11 +21940,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 102-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
+      "round 1 1%; picks 103-UDFA in 80% of 200 simulated drafts; likeliest team SEA (4%)."
      ],
      [
       "Grade",
-      "Predictive mock #202."
+      "Predictive mock #211."
      ],
      [
       "Type",
@@ -21961,17 +21961,17 @@
     ]
    },
    "slots": {
-    "pred": 202,
+    "pred": 211,
     "blend": 203
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 102,
+    "lo": 103,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.05
+    "tm": "SEA",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/gb.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5127935.png",
@@ -22003,7 +22003,7 @@
    "cls": "RS-Sr",
    "age": 22.9,
    "ageEst": true,
-   "ovr": 1186,
+   "ovr": 1187,
    "need": null,
    "cons": null,
    "xPick": 288,
@@ -22035,7 +22035,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 197-UDFA in 80% of 200 simulated drafts; likeliest team KC (2%)."
+      "round 1 <1%; picks 206-UDFA in 80% of 200 simulated drafts; likeliest team DET (2%)."
      ],
      [
       "Grade",
@@ -22069,9 +22069,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 197,
+    "lo": 206,
     "hi": null,
-    "tm": "KC",
+    "tm": "DET",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/jax.png",
@@ -22148,7 +22148,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 159-UDFA in 80% of 200 simulated drafts; likeliest team MIA (3%)."
+      "round 1 <1%; picks 149-UDFA in 80% of 200 simulated drafts; likeliest team LV (3%)."
      ],
      [
       "Grade",
@@ -22176,9 +22176,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 159,
+    "lo": 149,
     "hi": null,
-    "tm": "MIA",
+    "tm": "LV",
     "tp": 0.03
    },
    "teamLogo": "/img/nfl/min.png",
@@ -22255,7 +22255,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 253-UDFA in 80% of 200 simulated drafts; likeliest team GB (2%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team IND (2%)."
      ],
      [
       "Grade",
@@ -22281,9 +22281,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 253,
+    "lo": null,
     "hi": null,
-    "tm": "GB",
+    "tm": "IND",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/ind.png",
@@ -22348,7 +22348,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 53-UDFA in 80% of 200 simulated drafts; likeliest team GB (9%)."
+      "round 1 5%; picks 45-UDFA in 80% of 200 simulated drafts; likeliest team WSH (6%)."
      ],
      [
       "Grade",
@@ -22373,12 +22373,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.02,
+    "r1": 0.05,
     "p1": 0,
-    "lo": 53,
+    "lo": 45,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.09
+    "tm": "WSH",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/ind.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4707184.png",
@@ -22446,7 +22446,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 98-UDFA in 80% of 200 simulated drafts; likeliest team KC (5%)."
+      "round 1 <1%; picks 93-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
      ],
      [
       "Grade",
@@ -22479,12 +22479,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 98,
+    "lo": 93,
     "hi": null,
-    "tm": "KC",
-    "tp": 0.05
+    "tm": "IND",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/pit.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5220352.png",
@@ -22543,11 +22543,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 97-UDFA in 80% of 200 simulated drafts; likeliest team NE (6%)."
+      "round 1 1%; picks 89-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
      ],
      [
       "Grade",
-      "Predictive mock #220."
+      "Predictive mock #219."
      ],
      [
       "Type",
@@ -22566,17 +22566,17 @@
     ]
    },
    "slots": {
-    "pred": 220,
+    "pred": 219,
     "blend": 233
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 97,
+    "lo": 89,
     "hi": null,
-    "tm": "NE",
-    "tp": 0.06
+    "tm": "IND",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/ten.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4807124.png",
@@ -22644,7 +22644,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team KC (2%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team SEA (2%)."
      ],
      [
       "Grade",
@@ -22672,7 +22672,7 @@
     "p1": 0,
     "lo": null,
     "hi": null,
-    "tm": "KC",
+    "tm": "SEA",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/det.png",
@@ -22736,7 +22736,7 @@
      ],
      [
       "Sims",
-      "round 1 3%; picks 47-UDFA in 80% of 200 simulated drafts; likeliest team ATL (6%)."
+      "round 1 4%; picks 49-UDFA in 80% of 200 simulated drafts; likeliest team PIT (7%)."
      ],
      [
       "Grade",
@@ -22769,12 +22769,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.03,
+    "r1": 0.04,
     "p1": 0,
-    "lo": 47,
+    "lo": 49,
     "hi": null,
-    "tm": "ATL",
-    "tp": 0.06
+    "tm": "PIT",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/ind.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4911915.png",
@@ -22838,7 +22838,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 207-UDFA in 80% of 200 simulated drafts; likeliest team GB (2%)."
+      "round 1 <1%; picks 198-UDFA in 80% of 200 simulated drafts; likeliest team JAX (3%)."
      ],
      [
       "Grade",
@@ -22865,10 +22865,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 207,
+    "lo": 198,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.02
+    "tm": "JAX",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/ne.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5165071.png",
@@ -22931,7 +22931,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 76-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
+      "round 1 2%; picks 66-UDFA in 80% of 200 simulated drafts; likeliest team CLE (5%)."
      ],
      [
       "Grade",
@@ -22957,12 +22957,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0.02,
     "p1": 0,
-    "lo": 76,
+    "lo": 66,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.07
+    "tm": "CLE",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/ari.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4871026.png",
@@ -23030,7 +23030,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 143-UDFA in 80% of 200 simulated drafts; likeliest team CAR (3%)."
+      "round 1 <1%; picks 127-UDFA in 80% of 200 simulated drafts; likeliest team ATL (4%)."
      ],
      [
       "Grade",
@@ -23064,10 +23064,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 143,
+    "lo": 127,
     "hi": null,
-    "tm": "CAR",
-    "tp": 0.03
+    "tm": "ATL",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/sea.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4685384.png",
@@ -23147,7 +23147,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 114-UDFA in 80% of 200 simulated drafts; likeliest team GB (3%)."
+      "round 1 <1%; picks 137-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
      ],
      [
       "Grade",
@@ -23177,10 +23177,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 114,
+    "lo": 137,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.03
+    "tm": "IND",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/min.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5088438.png",
@@ -23260,7 +23260,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 115-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
+      "round 1 1%; picks 125-UDFA in 80% of 200 simulated drafts; likeliest team MIN (4%)."
      ],
      [
       "Grade",
@@ -23287,12 +23287,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 115,
+    "lo": 125,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.05
+    "tm": "MIN",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/sea.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4912558.png",
@@ -23360,7 +23360,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 80-UDFA in 80% of 200 simulated drafts; likeliest team BUF (6%)."
+      "round 1 1%; picks 74-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
      ],
      [
       "Grade",
@@ -23389,10 +23389,10 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 80,
+    "lo": 74,
     "hi": null,
-    "tm": "BUF",
-    "tp": 0.06
+    "tm": "IND",
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/car.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4908813.png",
@@ -23460,7 +23460,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 172-UDFA in 80% of 200 simulated drafts; likeliest team IND (4%)."
+      "round 1 1%; picks 153-UDFA in 80% of 200 simulated drafts; likeliest team DEN (5%)."
      ],
      [
       "Grade",
@@ -23492,12 +23492,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 172,
+    "lo": 153,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.04
+    "tm": "DEN",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/min.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4804882.png",
@@ -23560,7 +23560,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 78-UDFA in 80% of 200 simulated drafts; likeliest team BAL (5%)."
+      "round 1 1%; picks 86-UDFA in 80% of 200 simulated drafts; likeliest team DET (6%)."
      ],
      [
       "Grade",
@@ -23588,12 +23588,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 78,
+    "lo": 86,
     "hi": null,
-    "tm": "BAL",
-    "tp": 0.05
+    "tm": "DET",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/tb.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4683727.png",
@@ -23673,11 +23673,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 100-UDFA in 80% of 200 simulated drafts; likeliest team GB (4%)."
+      "round 1 1%; picks 115-UDFA in 80% of 200 simulated drafts; likeliest team CAR (4%)."
      ],
      [
       "Grade",
-      "Predictive mock #238."
+      "Predictive mock #235."
      ],
      [
       "Type",
@@ -23693,16 +23693,16 @@
     "minus": []
    },
    "slots": {
-    "pred": 238,
+    "pred": 235,
     "blend": 246
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 100,
+    "lo": 115,
     "hi": null,
-    "tm": "GB",
+    "tm": "CAR",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/car.png",
@@ -23767,7 +23767,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 122-UDFA in 80% of 200 simulated drafts; likeliest team NE (4%)."
+      "round 1 <1%; picks 115-UDFA in 80% of 200 simulated drafts; likeliest team LAC (3%)."
      ],
      [
       "Grade",
@@ -23796,10 +23796,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 122,
+    "lo": 115,
     "hi": null,
-    "tm": "NE",
-    "tp": 0.04
+    "tm": "LAC",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/cle.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4812383.png",
@@ -23862,7 +23862,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 101-UDFA in 80% of 200 simulated drafts; likeliest team CAR (5%)."
+      "round 1 1%; picks 97-UDFA in 80% of 200 simulated drafts; likeliest team DET (4%)."
      ],
      [
       "Grade",
@@ -23895,12 +23895,12 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 101,
+    "lo": 97,
     "hi": null,
-    "tm": "CAR",
-    "tp": 0.05
+    "tm": "DET",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/wsh.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870874.png",
@@ -23959,11 +23959,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 98-UDFA in 80% of 200 simulated drafts; likeliest team GB (5%)."
+      "round 1 <1%; picks 102-UDFA in 80% of 200 simulated drafts; likeliest team TB (4%)."
      ],
      [
       "Grade",
-      "Predictive mock #192."
+      "Predictive mock #196."
      ],
      [
       "Type",
@@ -23984,17 +23984,17 @@
     ]
    },
    "slots": {
-    "pred": 192,
+    "pred": 196,
     "blend": 206
    },
    "grades": [],
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 98,
+    "lo": 102,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.05
+    "tm": "TB",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/cle.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4912342.png",
@@ -24062,7 +24062,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 61-UDFA in 80% of 200 simulated drafts; likeliest team IND (8%)."
+      "round 1 2%; picks 59-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
      ],
      [
       "Grade",
@@ -24094,10 +24094,10 @@
    "sim": {
     "r1": 0.02,
     "p1": 0,
-    "lo": 61,
+    "lo": 59,
     "hi": null,
     "tm": "IND",
-    "tp": 0.08
+    "tp": 0.07
    },
    "teamLogo": "/img/nfl/lac.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4804878.png",
@@ -24156,7 +24156,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 169-UDFA in 80% of 200 simulated drafts; likeliest team IND (3%)."
+      "round 1 <1%; picks 221-UDFA in 80% of 200 simulated drafts; likeliest team DEN (2%)."
      ],
      [
       "Grade",
@@ -24188,10 +24188,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 169,
+    "lo": 221,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.03
+    "tm": "DEN",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/gb.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4923295.png",
@@ -24254,7 +24254,7 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 61-UDFA in 80% of 200 simulated drafts; likeliest team DET (8%)."
+      "round 1 1%; picks 63-UDFA in 80% of 200 simulated drafts; likeliest team PHI (6%)."
      ],
      [
       "Grade",
@@ -24285,10 +24285,10 @@
    "sim": {
     "r1": 0.01,
     "p1": 0,
-    "lo": 61,
+    "lo": 63,
     "hi": null,
-    "tm": "DET",
-    "tp": 0.08
+    "tm": "PHI",
+    "tp": 0.06
    },
    "teamLogo": "/img/nfl/pit.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870625.png",
@@ -24317,7 +24317,7 @@
    "plus": false,
    "fcs": null,
    "cls": "Jr",
-   "age": 20.89,
+   "age": 20.9,
    "ageEst": false,
    "ovr": 573,
    "need": null,
@@ -24356,7 +24356,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 64-UDFA in 80% of 200 simulated drafts; likeliest team CIN (6%)."
+      "round 1 2%; picks 64-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
      ],
      [
       "Grade",
@@ -24384,8 +24384,8 @@
     "p1": 0,
     "lo": 64,
     "hi": null,
-    "tm": "CIN",
-    "tp": 0.06
+    "tm": "IND",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/dal.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079636.png",
@@ -24453,7 +24453,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team NO (1%)."
+      "round 1 <1%; picks 211-UDFA in 80% of 200 simulated drafts; likeliest team PIT (2%)."
      ],
      [
       "Grade",
@@ -24482,10 +24482,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": null,
+    "lo": 211,
     "hi": null,
-    "tm": "NO",
-    "tp": 0.01
+    "tm": "PIT",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/mia.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870708.png",
@@ -24548,7 +24548,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 241-UDFA in 80% of 200 simulated drafts; likeliest team TB (2%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team MIA (1%)."
      ],
      [
       "Grade",
@@ -24576,10 +24576,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 241,
+    "lo": null,
     "hi": null,
-    "tm": "TB",
-    "tp": 0.02
+    "tm": "MIA",
+    "tp": 0.01
    },
    "teamLogo": "/img/nfl/car.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870768.png",
@@ -24642,7 +24642,7 @@
      ],
      [
       "Sims",
-      "round 1 2%; picks 78-UDFA in 80% of 200 simulated drafts; likeliest team NYG (4%)."
+      "round 1 1%; picks 81-UDFA in 80% of 200 simulated drafts; likeliest team KC (4%)."
      ],
      [
       "Grade",
@@ -24672,11 +24672,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.02,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 78,
+    "lo": 81,
     "hi": null,
-    "tm": "NYG",
+    "tm": "KC",
     "tp": 0.04
    },
    "teamLogo": "/img/nfl/sea.png",
@@ -24740,11 +24740,11 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 114-UDFA in 80% of 200 simulated drafts; likeliest team IND (6%)."
+      "round 1 <1%; picks 136-UDFA in 80% of 200 simulated drafts; likeliest team IND (5%)."
      ],
      [
       "Grade",
-      "Predictive mock #253."
+      "Predictive mock #254."
      ],
      [
       "Type",
@@ -24762,17 +24762,17 @@
     ]
    },
    "slots": {
-    "pred": 253,
+    "pred": 254,
     "blend": 248
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 114,
+    "lo": 136,
     "hi": null,
     "tm": "IND",
-    "tp": 0.06
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/cin.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4878232.png",
@@ -24840,7 +24840,7 @@
      ],
      [
       "Sims",
-      "round 1 6%; picks 42-UDFA in 80% of 200 simulated drafts; likeliest team DET (6%)."
+      "round 1 4%; picks 46-UDFA in 80% of 200 simulated drafts; likeliest team NO (6%)."
      ],
      [
       "Value",
@@ -24874,11 +24874,11 @@
     }
    ],
    "sim": {
-    "r1": 0.06,
+    "r1": 0.04,
     "p1": 0,
-    "lo": 42,
+    "lo": 46,
     "hi": null,
-    "tm": "DET",
+    "tm": "NO",
     "tp": 0.06
    },
    "teamLogo": "/img/nfl/sf.png",
@@ -24910,7 +24910,7 @@
    "cls": "Sr",
    "age": 21.92,
    "ageEst": false,
-   "ovr": 1288,
+   "ovr": 1289,
    "need": null,
    "cons": null,
    "xPick": 291,
@@ -24947,7 +24947,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team CLE (2%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team CAR (1%)."
      ],
      [
       "Grade",
@@ -24978,8 +24978,8 @@
     "p1": 0,
     "lo": null,
     "hi": null,
-    "tm": "CLE",
-    "tp": 0.02
+    "tm": "CAR",
+    "tp": 0.01
    },
    "teamLogo": "/img/nfl/nyj.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4917981.png",
@@ -25042,7 +25042,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 183-UDFA in 80% of 200 simulated drafts; likeliest team HOU (3%)."
+      "round 1 <1%; picks 192-UDFA in 80% of 200 simulated drafts; likeliest team BUF (2%)."
      ],
      [
       "Grade",
@@ -25072,10 +25072,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 183,
+    "lo": 192,
     "hi": null,
-    "tm": "HOU",
-    "tp": 0.03
+    "tm": "BUF",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/det.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4871053.png",
@@ -25150,7 +25150,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team JAX (1%)."
+      "round 1 <1%; picks 231-UDFA in 80% of 200 simulated drafts; likeliest team NE (2%)."
      ],
      [
       "Grade",
@@ -25178,10 +25178,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": null,
+    "lo": 231,
     "hi": null,
-    "tm": "JAX",
-    "tp": 0.01
+    "tm": "NE",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/sea.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5077248.png",
@@ -25244,7 +25244,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team NYJ (1%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team CAR (1%)."
      ],
      [
       "Grade",
@@ -25276,7 +25276,7 @@
     "p1": 0,
     "lo": null,
     "hi": null,
-    "tm": "NYJ",
+    "tm": "CAR",
     "tp": 0.01
    },
    "teamLogo": "/img/nfl/jax.png",
@@ -25308,7 +25308,7 @@
    "cls": "Gr",
    "age": 22.5,
    "ageEst": true,
-   "ovr": 3782,
+   "ovr": 3783,
    "need": null,
    "cons": null,
    "xPick": 338,
@@ -25340,7 +25340,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 173-UDFA in 80% of 200 simulated drafts; likeliest team LV (2%)."
+      "round 1 <1%; picks 167-UDFA in 80% of 200 simulated drafts; likeliest team ATL (3%)."
      ],
      [
       "Grade",
@@ -25372,10 +25372,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 173,
+    "lo": 167,
     "hi": null,
-    "tm": "LV",
-    "tp": 0.02
+    "tm": "ATL",
+    "tp": 0.03
    },
    "teamLogo": "/img/nfl/chi.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4896289.png",
@@ -25443,7 +25443,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 191-UDFA in 80% of 200 simulated drafts; likeliest team IND (3%)."
+      "round 1 <1%; picks 194-UDFA in 80% of 200 simulated drafts; likeliest team MIA (2%)."
      ],
      [
       "Grade",
@@ -25473,10 +25473,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 191,
+    "lo": 194,
     "hi": null,
-    "tm": "IND",
-    "tp": 0.03
+    "tm": "MIA",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/ari.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4870660.png",
@@ -25544,7 +25544,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team LAR (2%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team GB (1%)."
      ],
      [
       "Grade",
@@ -25572,8 +25572,8 @@
     "p1": 0,
     "lo": null,
     "hi": null,
-    "tm": "LAR",
-    "tp": 0.02
+    "tm": "GB",
+    "tp": 0.01
    },
    "teamLogo": "/img/nfl/kc.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4921269.png",
@@ -25637,11 +25637,11 @@
      ],
      [
       "Sims",
-      "round 1 1%; picks 95-UDFA in 80% of 200 simulated drafts; likeliest team GB (4%)."
+      "round 1 <1%; picks 101-UDFA in 80% of 200 simulated drafts; likeliest team NE (5%)."
      ],
      [
       "Grade",
-      "Predictive mock #198."
+      "Predictive mock #202."
      ],
      [
       "Type",
@@ -25662,17 +25662,17 @@
     "minus": []
    },
    "slots": {
-    "pred": 198,
+    "pred": 202,
     "blend": 220
    },
    "grades": [],
    "sim": {
-    "r1": 0.01,
+    "r1": 0,
     "p1": 0,
-    "lo": 95,
+    "lo": 101,
     "hi": null,
-    "tm": "GB",
-    "tp": 0.04
+    "tm": "NE",
+    "tp": 0.05
    },
    "teamLogo": "/img/nfl/atl.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5146771.png",
@@ -25704,7 +25704,7 @@
    "cls": "Sr",
    "age": 22.4,
    "ageEst": true,
-   "ovr": 1314,
+   "ovr": 1315,
    "need": null,
    "cons": null,
    "xPick": 305,
@@ -25736,7 +25736,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 230-UDFA in 80% of 200 simulated drafts; likeliest team BAL (2%)."
+      "round 1 <1%; picks 214-UDFA in 80% of 200 simulated drafts; likeliest team MIN (2%)."
      ],
      [
       "Grade",
@@ -25767,9 +25767,9 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 230,
+    "lo": 214,
     "hi": null,
-    "tm": "BAL",
+    "tm": "MIN",
     "tp": 0.02
    },
    "teamLogo": "/img/nfl/mia.png",
@@ -25839,7 +25839,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 131-UDFA in 80% of 200 simulated drafts; likeliest team NE (3%)."
+      "round 1 <1%; picks 123-UDFA in 80% of 200 simulated drafts; likeliest team TEN (4%)."
      ],
      [
       "Grade",
@@ -25869,10 +25869,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 131,
+    "lo": 123,
     "hi": null,
-    "tm": "NE",
-    "tp": 0.03
+    "tm": "TEN",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/atl.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/4685507.png",
@@ -25936,7 +25936,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 211-UDFA in 80% of 200 simulated drafts; likeliest team WSH (1%)."
+      "round 1 <1%; picks 236-UDFA in 80% of 200 simulated drafts; likeliest team DET (2%)."
      ],
      [
       "Grade",
@@ -25966,10 +25966,10 @@
    "sim": {
     "r1": 0,
     "p1": 0,
-    "lo": 211,
+    "lo": 236,
     "hi": null,
-    "tm": "WSH",
-    "tp": 0.01
+    "tm": "DET",
+    "tp": 0.02
    },
    "teamLogo": "/img/nfl/atl.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5150710.png",
@@ -26033,11 +26033,11 @@
      ],
      [
       "Sims",
-      "round 1 <1%; picks 119-UDFA in 80% of 200 simulated drafts; likeliest team TEN (5%)."
+      "round 1 1%; picks 93-UDFA in 80% of 200 simulated drafts; likeliest team LV (4%)."
      ],
      [
       "Grade",
-      "Predictive mock #207."
+      "Predictive mock #204."
      ],
      [
       "Type",
@@ -26055,17 +26055,17 @@
     ]
    },
    "slots": {
-    "pred": 207,
+    "pred": 204,
     "blend": 235
    },
    "grades": [],
    "sim": {
-    "r1": 0,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 119,
+    "lo": 93,
     "hi": null,
-    "tm": "TEN",
-    "tp": 0.05
+    "tm": "LV",
+    "tp": 0.04
    },
    "teamLogo": "/img/nfl/kc.png",
    "photo": "https://a.espncdn.com/i/headshots/college-football/players/full/5079400.png",
@@ -26141,7 +26141,7 @@
      ],
      [
       "Sims",
-      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team KC (1%)."
+      "round 1 <1%; undrafted in 90%+ of 200 simulated drafts; likeliest team PIT (1%)."
      ],
      [
       "Grade",
@@ -26171,7 +26171,7 @@
     "p1": 0,
     "lo": null,
     "hi": null,
-    "tm": "KC",
+    "tm": "PIT",
     "tp": 0.01
    },
    "teamLogo": "/img/nfl/den.png",
@@ -26236,7 +26236,7 @@
      ],
      [
       "Sims",
-      "round 1 5%; picks 51-UDFA in 80% of 200 simulated drafts; likeliest team IND (7%)."
+      "round 1 1%; picks 52-UDFA in 80% of 200 simulated drafts; likeliest team LV (7%)."
      ],
      [
       "Grade",
@@ -26263,11 +26263,11 @@
    },
    "grades": [],
    "sim": {
-    "r1": 0.05,
+    "r1": 0.01,
     "p1": 0,
-    "lo": 51,
+    "lo": 52,
     "hi": null,
-    "tm": "IND",
+    "tm": "LV",
     "tp": 0.07
    },
    "teamLogo": "/img/nfl/det.png",
@@ -26332,7 +26332,7 @@
      ],
      [
       "Sims",
-      "round 1 17%; picks 25-135 in 80% of 200 simulated drafts; likeliest team PIT (13%)."
+      "#1 overall 1%; round 1 31%; picks 19-128 in 80% of 200 simulated drafts; likeliest team SEA (13%)."
      ],
      [
       "Value",
@@ -26367,11 +26367,11 @@
     }
    ],
    "sim": {
-    "r1": 0.17,
-    "p1": 0,
-    "lo": 25,
-    "hi": 135,
-    "tm": "PIT",
+    "r1": 0.31,
+    "p1": 0.01,
+    "lo": 19,
+    "hi": 128,
+    "tm": "SEA",
     "tp": 0.13
    },
    "teamLogo": "/img/nfl/den.png",
