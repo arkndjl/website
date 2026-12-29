@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-29T04:33:43Z",
+ "asof": "2026-12-29T04:41:07Z",
  "recenter": {
   "2026-12-29": -0.02
  },
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-29T04:03:55Z",
-  "ageH": 0.5,
+  "ageH": 0.6,
   "stale": false
  },
  "picks": [],
@@ -1961,7 +1961,7 @@
    "flagged": "2026-12-29T04:29:42Z",
    "paper": true,
    "betTo": 137.5,
-   "close": 141.5,
+   "close": 140.5,
    "now": null
   },
   {
@@ -1997,7 +1997,7 @@
     "side": "over",
     "line": 141.5,
     "price": -107.0,
-    "ev": 0.102,
+    "ev": 0.103,
     "units": 0.25
    }
   }
@@ -2045,12 +2045,28 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -126.0,
+   "price": -107.0,
    "edge": 2.6,
    "x": 1.5,
-   "why": "no edge at -126",
+   "why": "no edge at -107",
    "m": 9.1,
    "tm": 139.5
+  },
+  {
+   "id": "401924767",
+   "sport": "cbb",
+   "kick": "2026-12-30T00:00:00Z",
+   "home": "Fairfield",
+   "away": "Siena",
+   "mk": "total",
+   "side": "under",
+   "line": 167.5,
+   "price": -121.0,
+   "edge": 2.9,
+   "x": 2.0,
+   "why": "no edge at -121",
+   "m": -3.9,
+   "tm": 164.6
   },
   {
    "id": "401921196",
@@ -2085,6 +2101,22 @@
    "tm": 155.9
   },
   {
+   "id": "401918095",
+   "sport": "cbb",
+   "kick": "2026-12-29T17:00:00Z",
+   "home": "Clemson",
+   "away": "Virginia",
+   "mk": "total",
+   "side": "under",
+   "line": 140.5,
+   "price": -116.0,
+   "edge": 2.8,
+   "x": 2.5,
+   "why": "no edge at -116",
+   "m": -10.1,
+   "tm": 137.7
+  },
+  {
    "id": "401918094",
    "sport": "cbb",
    "kick": "2026-12-30T01:00:00Z",
@@ -2093,10 +2125,10 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.1,
    "x": 2.0,
-   "why": "no edge at -126",
+   "why": "no edge at -121",
    "m": 11.6,
    "tm": 152.1
   },
@@ -2125,7 +2157,7 @@
    "mk": "total",
    "side": "under",
    "line": 171.5,
-   "price": -142.0,
+   "price": -131.0,
    "edge": 4.6,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2293,22 +2325,6 @@
    "tm": 148.2
   },
   {
-   "id": "401924767",
-   "sport": "cbb",
-   "kick": "2026-12-30T00:00:00Z",
-   "home": "Fairfield",
-   "away": "Siena",
-   "mk": "total",
-   "side": "under",
-   "line": 165.5,
-   "price": -103.0,
-   "edge": 0.9,
-   "x": 2.0,
-   "why": "edge under 2 (conf: Metro)",
-   "m": -3.9,
-   "tm": 164.6
-  },
-  {
    "id": "401926140",
    "sport": "cbb",
    "kick": "2026-12-30T03:00:00Z",
@@ -2349,7 +2365,7 @@
    "mk": "total",
    "side": "over",
    "line": 133.5,
-   "price": -168.0,
+   "price": -161.0,
    "edge": 2.1,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
@@ -2387,22 +2403,6 @@
    "why": "edge under 6 (season: late)",
    "m": 36.8,
    "tm": 152.1
-  },
-  {
-   "id": "401909795",
-   "sport": "cbb",
-   "kick": "2026-12-30T01:00:00Z",
-   "home": "Kansas",
-   "away": "LSU New Orleans",
-   "mk": "total",
-   "side": "under",
-   "line": 157.5,
-   "price": -131.0,
-   "edge": 2.3,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 38.1,
-   "tm": 155.2
   }
  ],
  "games": {
@@ -2410,7 +2410,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2433,15 +2433,14 @@
   "401918095": {
    "mk": "total",
    "side": "under",
-   "line": 138.5,
-   "price": 124,
-   "ev": 0.023,
-   "edge": 3.8,
-   "units": 0.5,
-   "bk": "poly",
+   "line": 140.5,
+   "price": -116.0,
+   "edge": 2.8,
+   "ev": null,
+   "units": 0.0,
    "home": "Clemson",
    "away": "Virginia",
-   "state": "paper"
+   "state": "under"
   },
   "401913534": {
    "mk": "spread",
@@ -2603,7 +2602,7 @@
    "mk": "total",
    "side": "under",
    "line": 171.5,
-   "price": -142.0,
+   "price": -131.0,
    "edge": 4.6,
    "ev": null,
    "units": 0.0,
@@ -2783,7 +2782,7 @@
    "mk": "total",
    "side": "under",
    "line": 134.5,
-   "price": -148.0,
+   "price": -137.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -2818,9 +2817,9 @@
   "401924767": {
    "mk": "total",
    "side": "under",
-   "line": 165.5,
-   "price": -103.0,
-   "edge": 0.9,
+   "line": 167.5,
+   "price": -121.0,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "Fairfield",
@@ -2879,7 +2878,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -126.0,
+   "price": -107.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2891,7 +2890,7 @@
    "mk": "total",
    "side": "under",
    "line": 155.5,
-   "price": -154.0,
+   "price": -148.0,
    "edge": 1.4,
    "ev": null,
    "units": 0.0,
@@ -2987,7 +2986,7 @@
    "mk": "total",
    "side": "over",
    "line": 133.5,
-   "price": -168.0,
+   "price": -161.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -3035,7 +3034,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -3050,7 +3049,7 @@
    "price": 114,
    "ev": 0.03,
    "edge": 3.8,
-   "units": 0.5,
+   "units": 0.75,
    "bk": "poly",
    "home": "Rider",
    "away": "Quinnipiac",
@@ -3121,7 +3120,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 50721,
+  "snapshots": 50737,
   "buckets": [
    {
     "when": "24h+",
@@ -21008,7 +21007,7 @@
    "flagged": "2026-12-29T04:29:42Z",
    "paper": true,
    "betTo": 137.5,
-   "close": 141.5
+   "close": 140.5
   }
  ],
  "withdrawnLog": [
@@ -23052,7 +23051,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-29T04:33:43Z",
+ "checked": "2026-12-29T04:41:07Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
