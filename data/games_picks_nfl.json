@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-29T11:03:30Z",
+ "asof": "2026-12-29T11:07:24Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-29T10:52:18Z",
-  "ageH": 0.2,
+  "ageH": 0.3,
   "stale": false
  },
  "picks": [],
@@ -84,12 +84,28 @@
    "mk": "total",
    "side": "over",
    "line": 40.5,
-   "price": -119.0,
+   "price": -129.0,
    "edge": 5.4,
    "x": null,
    "why": "total market off",
    "m": 16.8,
    "tm": 45.9
+  },
+  {
+   "id": "2026_17_PIT_TEN",
+   "sport": "nfl",
+   "kick": "2027-01-03T18:00:00Z",
+   "home": "TEN",
+   "away": "PIT",
+   "mk": "total",
+   "side": "over",
+   "line": 37.5,
+   "price": -123.0,
+   "edge": 4.8,
+   "x": null,
+   "why": "total market off",
+   "m": -5.1,
+   "tm": 42.3
   },
   {
    "id": "2026_17_KC_LAC",
@@ -116,28 +132,12 @@
    "mk": "spread",
    "side": "away",
    "line": -2.5,
-   "price": -133.0,
+   "price": -127.0,
    "edge": 3.9,
    "x": null,
    "why": "spread market off",
    "m": -6.4,
    "tm": 41.9
-  },
-  {
-   "id": "2026_17_PIT_TEN",
-   "sport": "nfl",
-   "kick": "2027-01-03T18:00:00Z",
-   "home": "TEN",
-   "away": "PIT",
-   "mk": "total",
-   "side": "over",
-   "line": 38.5,
-   "price": -112.0,
-   "edge": 3.8,
-   "x": null,
-   "why": "total market off",
-   "m": -5.1,
-   "tm": 42.3
   },
   {
    "id": "2026_17_NO_ATL",
@@ -428,9 +428,9 @@
   "2026_17_PIT_TEN": {
    "mk": "total",
    "side": "over",
-   "line": 38.5,
-   "price": -112.0,
-   "edge": 3.8,
+   "line": 37.5,
+   "price": -123.0,
+   "edge": 4.8,
    "ev": null,
    "units": 0.0,
    "home": "TEN",
@@ -477,7 +477,7 @@
    "mk": "total",
    "side": "over",
    "line": 40.5,
-   "price": -119.0,
+   "price": -129.0,
    "edge": 5.4,
    "ev": null,
    "units": 0.0,
@@ -489,7 +489,7 @@
    "mk": "spread",
    "side": "away",
    "line": -2.5,
-   "price": -133.0,
+   "price": -127.0,
    "edge": 3.9,
    "ev": null,
    "units": 0.0,
@@ -562,11 +562,11 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 12128,
+  "snapshots": 12131,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 4737,
+    "clvN": 4739,
     "clvRet": -0.0366,
     "clvT": -30.98,
     "clv": 0.29,
@@ -2978,7 +2978,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-29T11:03:30Z",
+ "checked": "2026-12-29T11:07:24Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
