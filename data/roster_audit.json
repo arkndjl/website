@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-29T17:57Z",
+ "asof": "2026-12-29T18:02Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1284,19 +1284,19 @@
    "by_file": {
     "static/data/depth/nfl.json": {
      "flags": 15,
-     "rows": 2206
+     "rows": 2128
     },
     "static/data/nfl-fantasy.json": {
      "flags": 7,
-     "rows": 649
+     "rows": 650
     },
     "static/data/nfl-war.json": {
      "flags": 110,
-     "rows": 1986
+     "rows": 1988
     },
     "static/data/pctl-nfl.json": {
      "flags": 107,
-     "rows": 1910
+     "rows": 1912
     },
     "static/data/personnel/nfl.json": {
      "flags": 0,
@@ -3538,7 +3538,7 @@
      "player": "Jauan Jennings",
      "pos": "WR",
      "rotowire": "FA",
-     "site": "MIN"
+     "site": "WAS"
     },
     {
      "d": "2026-12-28",
@@ -3592,7 +3592,7 @@
      "player": "Jauan Jennings",
      "pos": "WR",
      "rotowire": "FA",
-     "site": "MIN"
+     "site": "WAS"
     },
     {
      "d": "2026-10-26",
@@ -6256,7 +6256,7 @@
      "player": "Jauan Jennings",
      "pos": "WR",
      "rotowire": "FA",
-     "site": "MIN"
+     "site": "WAS"
     },
     {
      "d": "2026-12-28",
@@ -6367,24 +6367,6 @@
      "site": "MIN"
     },
     {
-     "d": "2026-12-28",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-28",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "19677",
-     "player": "Nick DeGennaro",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "WAS"
-    },
-    {
      "d": "2026-12-14",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6401,11 +6383,29 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "IND"
+    },
+    {
+     "d": "2026-12-28",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-28",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "19677",
+     "player": "Nick DeGennaro",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "WAS"
     }
    ],
    "joined": 0,
    "players": 2460,
-   "rows": 8465
+   "rows": 8392
   },
   "nhl": {
    "by_file": {
