@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-29T20:44Z",
+ "asof": "2026-12-29T22:07Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -29,7 +29,7 @@
     }
    ],
    "joined": 0,
-   "players": 1217,
+   "players": 1218,
    "rows": 5303
   },
   "cfb": {
@@ -1409,8 +1409,8 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 15,
-     "rows": 2208
+     "flags": 16,
+     "rows": 2213
     },
     "static/data/nfl-fantasy.json": {
      "flags": 7,
@@ -1429,7 +1429,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 45,
+     "flags": 44,
      "rows": 1650
     }
    },
@@ -1595,6 +1595,24 @@
      "pos": "P",
      "rotowire": "FA",
      "site": "LA"
+    },
+    {
+     "d": "2026-10-13",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Getting waived",
+     "kind": "waived",
+     "move": {
+      "d": "2026-10-13",
+      "head": "Getting waived",
+      "kind": "waived"
+     },
+     "pid": "18166",
+     "player": "Jayden Price",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "MIA"
     },
     {
      "d": "2026-11-16",
@@ -2350,7 +2368,7 @@
      "player": "Mohamoud Diabate",
      "pos": "EDGE",
      "rotowire": "FA",
-     "site": "GB"
+     "site": "TEN"
     },
     {
      "d": "2026-11-23",
@@ -4081,24 +4099,6 @@
      "site": "DEN"
     },
     {
-     "d": "2026-12-29",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Signed to active roster",
-     "kind": "up",
-     "move": {
-      "d": "2026-12-29",
-      "head": "Signed to active roster",
-      "kind": "up"
-     },
-     "pid": "14572",
-     "player": "Krys Barnes",
-     "pos": "LB",
-     "rotowire": "CLE",
-     "site": "WAS"
-    },
-    {
      "d": "2026-11-17",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -5176,7 +5176,7 @@
      "player": "Mohamoud Diabate",
      "pos": "EDGE",
      "rotowire": "FA",
-     "site": "GB"
+     "site": "TEN"
     },
     {
      "d": "2026-11-23",
@@ -6513,7 +6513,7 @@
    ],
    "joined": 0,
    "players": 2461,
-   "rows": 8472
+   "rows": 8477
   },
   "nhl": {
    "by_file": {
