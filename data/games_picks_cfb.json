@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-29T04:11:50Z",
+ "asof": "2026-12-29T04:30:39Z",
  "recenter": {
   "week": 1.3
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-28",
-  "ageH": 4.2,
+  "ageH": 4.5,
   "stale": false
  },
  "picks": [],
@@ -291,6 +291,22 @@
    "why": "edge under 8 (game: non-conference)",
    "m": 0.9,
    "tm": 59.5
+  },
+  {
+   "id": "401874427",
+   "sport": "cfb",
+   "kick": "2026-12-30T16:30:00.000Z",
+   "home": "Auburn",
+   "away": "Louisville",
+   "mk": "total",
+   "side": "over",
+   "line": 49.5,
+   "price": -121.0,
+   "edge": 5.8,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 4.9,
+   "tm": 55.3
   },
   {
    "id": "401874321",
@@ -364,29 +380,13 @@
    "away": "Penn State",
    "mk": "spread",
    "side": "away",
-   "line": 5.5,
-   "price": -119.0,
-   "edge": 9.3,
+   "line": 4.5,
+   "price": -109.0,
+   "edge": 8.3,
    "x": null,
    "why": "spread market off",
    "m": -3.8,
    "tm": 47.6
-  },
-  {
-   "id": "401874427",
-   "sport": "cfb",
-   "kick": "2026-12-30T16:30:00.000Z",
-   "home": "Auburn",
-   "away": "Louisville",
-   "mk": "spread",
-   "side": "away",
-   "line": 13.5,
-   "price": -126.0,
-   "edge": 8.6,
-   "x": null,
-   "why": "spread market off",
-   "m": 4.9,
-   "tm": 55.3
   },
   {
    "id": "401874433",
@@ -421,22 +421,6 @@
    "tm": 53.7
   },
   {
-   "id": "401874424",
-   "sport": "cfb",
-   "kick": "2026-12-29T19:00:00.000Z",
-   "home": "South Carolina",
-   "away": "East Carolina",
-   "mk": "spread",
-   "side": "home",
-   "line": 13.5,
-   "price": -126.0,
-   "edge": 7.5,
-   "x": null,
-   "why": "spread market off",
-   "m": 21,
-   "tm": 48.6
-  },
-  {
    "id": "401874395",
    "sport": "cfb",
    "kick": "2027-01-03T00:30:00.000Z",
@@ -451,6 +435,22 @@
    "why": "spread market off",
    "m": 13.5,
    "tm": 50.1
+  },
+  {
+   "id": "401874424",
+   "sport": "cfb",
+   "kick": "2026-12-29T19:00:00.000Z",
+   "home": "South Carolina",
+   "away": "East Carolina",
+   "mk": "spread",
+   "side": "home",
+   "line": 14.5,
+   "price": -101.0,
+   "edge": 6.5,
+   "x": null,
+   "why": "spread market off",
+   "m": 21,
+   "tm": 48.6
   },
   {
    "id": "401874342",
@@ -623,16 +623,16 @@
    "state": "off"
   },
   "401874427": {
-   "mk": "spread",
-   "side": "away",
-   "line": 13.5,
-   "price": -126.0,
-   "edge": 8.6,
+   "mk": "total",
+   "side": "over",
+   "line": 49.5,
+   "price": -121.0,
+   "edge": 5.8,
    "ev": null,
    "units": 0.0,
    "home": "Auburn",
    "away": "Louisville",
-   "state": "off"
+   "state": "under"
   },
   "401874432": {
    "mk": "spread",
@@ -661,9 +661,9 @@
   "401874428": {
    "mk": "spread",
    "side": "away",
-   "line": 5.5,
-   "price": -119.0,
-   "edge": 9.3,
+   "line": 4.5,
+   "price": -109.0,
+   "edge": 8.3,
    "ev": null,
    "units": 0.0,
    "home": "Kentucky",
@@ -745,9 +745,9 @@
   "401874424": {
    "mk": "spread",
    "side": "home",
-   "line": 13.5,
-   "price": -126.0,
-   "edge": 7.5,
+   "line": 14.5,
+   "price": -101.0,
+   "edge": 6.5,
    "ev": null,
    "units": 0.0,
    "home": "South Carolina",
@@ -807,25 +807,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 38189,
+  "snapshots": 38193,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8638,
-    "clvRet": -0.0363,
-    "clvT": -24.37,
-    "clv": 0.42,
-    "beat": 0.396,
-    "still": 0.277
+    "clvN": 8640,
+    "clvRet": -0.033,
+    "clvT": -22.49,
+    "clv": 0.49,
+    "beat": 0.398,
+    "still": 0.289
    },
    {
     "when": "6-24h",
-    "clvN": 991,
-    "clvRet": -0.0614,
-    "clvT": -27.4,
+    "clvN": 992,
+    "clvRet": -0.061,
+    "clvT": -27.19,
     "clv": 0.01,
-    "beat": 0.207,
-    "still": 0.572
+    "beat": 0.214,
+    "still": 0.566
    },
    {
     "when": "1-6h",
@@ -5590,7 +5590,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-29T04:11:50Z",
+ "checked": "2026-12-29T04:30:39Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
