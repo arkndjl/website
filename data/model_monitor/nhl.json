@@ -1,17 +1,17 @@
 {
- "asof": "2026-12-29T03:41:39Z",
+ "asof": "2026-12-29T09:54:43Z",
  "sport": "nhl",
  "season": 2027,
  "loss": "win log loss",
- "n": 450,
- "logged": 468,
+ "n": 456,
+ "logged": 473,
  "expectFrom": "walk-forward 2022-2026, same calendar month",
- "model": 0.6612,
- "expected": 0.6654,
+ "model": 0.661,
+ "expected": 0.6653,
  "z": 0.016,
- "line": 0.6623,
- "lineN": 450,
- "modelAtLine": 0.6612,
+ "line": 0.661,
+ "lineN": 456,
+ "modelAtLine": 0.661,
  "byMonth": [
   {
    "month": "oct",
@@ -27,25 +27,25 @@
   },
   {
    "month": "dec",
-   "n": 188,
-   "model": 0.6596,
+   "n": 194,
+   "model": 0.6592,
    "expected": 0.6601
   }
  ],
  "test": {
-  "n": 450,
+  "n": 456,
   "window": 300,
-  "mean": -0.065,
-  "t": -1.17,
-  "p": 0.1243,
+  "mean": -0.0554,
+  "t": -1.02,
+  "p": 0.1579,
   "days": 40,
   "sd": 1.0,
-  "cusum": 4.45,
+  "cusum": 2.66,
   "cusumMax": 10.26,
   "h": 10.0,
   "stop": true,
-  "why": "last 300 worth t -1.17 at the close"
+  "why": "last 300 worth t -1.02 at the close"
  },
  "status": "alarm",
- "why": "last 300 worth t -1.17 at the close"
+ "why": "last 300 worth t -1.02 at the close"
 }
