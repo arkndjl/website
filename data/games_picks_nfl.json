@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-29T19:13:23Z",
+ "asof": "2026-12-29T19:17:01Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-29T19:01:11Z",
-  "ageH": 0.2,
+  "ageH": 0.3,
   "stale": false
  },
  "picks": [],
@@ -108,6 +108,22 @@
    "tm": 43.5
   },
   {
+   "id": "2026_17_DEN_NE",
+   "sport": "nfl",
+   "kick": "2027-01-04T01:20:00Z",
+   "home": "NE",
+   "away": "DEN",
+   "mk": "spread",
+   "side": "away",
+   "line": -2.5,
+   "price": -130.0,
+   "edge": 4.2,
+   "x": null,
+   "why": "spread market off",
+   "m": -6.7,
+   "tm": 41.8
+  },
+  {
    "id": "2026_17_PIT_TEN",
    "sport": "nfl",
    "kick": "2027-01-03T18:00:00Z",
@@ -122,22 +138,6 @@
    "why": "total market off",
    "m": -4.2,
    "tm": 42.3
-  },
-  {
-   "id": "2026_17_DEN_NE",
-   "sport": "nfl",
-   "kick": "2027-01-04T01:20:00Z",
-   "home": "NE",
-   "away": "DEN",
-   "mk": "total",
-   "side": "over",
-   "line": 38.5,
-   "price": -104.0,
-   "edge": 3.3,
-   "x": null,
-   "why": "total market off",
-   "m": -6.7,
-   "tm": 41.8
   },
   {
    "id": "2026_17_MIN_NYJ",
@@ -486,11 +486,11 @@
    "state": "off"
   },
   "2026_17_DEN_NE": {
-   "mk": "total",
-   "side": "over",
-   "line": 38.5,
-   "price": -104.0,
-   "edge": 3.3,
+   "mk": "spread",
+   "side": "away",
+   "line": -2.5,
+   "price": -130.0,
+   "edge": 4.2,
    "ev": null,
    "units": 0.0,
    "home": "NE",
@@ -562,16 +562,16 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 12237,
+  "snapshots": 12239,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 4788,
-    "clvRet": -0.0364,
-    "clvT": -31.08,
-    "clv": 0.3,
-    "beat": 0.335,
-    "still": 0.528
+    "clvN": 4789,
+    "clvRet": -0.0366,
+    "clvT": -31.26,
+    "clv": 0.29,
+    "beat": 0.333,
+    "still": 0.53
    },
    {
     "when": "6-24h",
@@ -2978,7 +2978,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-29T19:13:23Z",
+ "checked": "2026-12-29T19:17:01Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
