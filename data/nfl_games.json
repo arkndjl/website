@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 17,
- "asof": "2026-12-29T19:01:11Z",
+ "asof": "2026-12-29T22:03:44Z",
  "games": [
   {
    "id": "2026_17_BAL_CIN",
@@ -19,20 +19,20 @@
    "div": true,
    "hqb": "Joe Burrow",
    "aqb": "Jacoby Brissett",
-   "margin": 9.6,
-   "pHome": 0.773,
+   "margin": 9.7,
+   "pHome": 0.775,
    "total": 51.4,
    "hs": 30.5,
-   "as": 20.9,
+   "as": 20.8,
    "parts": {
     "elo": 2.8,
-    "qb": 1.2,
+    "qb": 1.0,
     "rest": 0.1,
     "home": 2.0,
-    "inj": 0.3,
+    "inj": 0.2,
     "mkt": 3.4,
     "ret": -0.1,
-    "ir": -0.2,
+    "ir": 0.1,
     "roster": 0.1,
     "trade": -0.0
    },
@@ -40,21 +40,14 @@
     "home": 1572,
     "away": 1445
    },
-   "line": 9.5,
+   "line": 10.5,
    "tline": 51.5,
    "ml": {
-    "home": "-437",
-    "away": "349"
+    "home": "-491",
+    "away": "391"
    },
    "inj": {
     "home": [
-     {
-      "name": "Cedric Johnson",
-      "pos": "DL",
-      "status": "Questionable",
-      "miss": 0.5,
-      "pts": 0.1
-     },
      {
       "name": "Dalton Risner",
       "pos": "G",
@@ -63,10 +56,24 @@
       "pts": 0.1
      },
      {
+      "name": "Cedric Johnson",
+      "pos": "DL",
+      "status": "Questionable",
+      "miss": 0.5,
+      "pts": 0.1
+     },
+     {
       "name": "Samaje Perine",
       "pos": "RB",
       "status": "Questionable (last week)",
       "miss": 0.16,
+      "pts": 0.1
+     },
+     {
+      "name": "Chase Brown",
+      "pos": "RB",
+      "status": "Probable",
+      "miss": 0.05,
       "pts": 0.1
      }
     ],
@@ -91,19 +98,17 @@
       "status": "Questionable (last week)",
       "miss": 0.16,
       "pts": 0.1
-     },
-     {
-      "name": "Jaylinn Hawkins",
-      "pos": "S",
-      "status": "Questionable (last week)",
-      "miss": 0.16,
-      "pts": 0.1
      }
     ]
    },
-   "edge": 0.1,
-   "cover": 0.501,
-   "side": "home",
+   "hqbP": {
+    "p": 0.95,
+    "status": "Probable",
+    "alt": "Joe Flacco"
+   },
+   "edge": -0.8,
+   "cover": 0.505,
+   "side": "away",
    "over": 0.5
   },
   {
@@ -122,20 +127,20 @@
    "div": false,
    "hqb": "Trevor Lawrence",
    "aqb": "Jayden Daniels",
-   "margin": 7.6,
-   "pHome": 0.723,
+   "margin": 7.8,
+   "pHome": 0.728,
    "total": 44.5,
-   "hs": 26.1,
-   "as": 18.4,
+   "hs": 26.2,
+   "as": 18.3,
    "parts": {
     "elo": 3.7,
     "qb": -0.9,
     "rest": -0.1,
     "home": 2.0,
-    "inj": -0.7,
+    "inj": -0.3,
     "mkt": 4.1,
     "ret": -0.0,
-    "ir": -0.4,
+    "ir": -0.6,
     "roster": -0.2,
     "trade": 0.1
    },
@@ -146,24 +151,24 @@
    "line": 6.5,
    "tline": 44.5,
    "ml": {
-    "home": "-277",
-    "away": "270"
+    "home": "-301",
+    "away": "240"
    },
    "inj": {
     "home": [
-     {
-      "name": "Dennis Gardeck",
-      "pos": "LB",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.4
-     },
      {
       "name": "Travis Hunter",
       "pos": "WR",
       "status": "Questionable (last week)",
       "miss": 0.16,
       "pts": 0.2
+     },
+     {
+      "name": "Josh Cameron",
+      "pos": "WR",
+      "status": "Questionable",
+      "miss": 0.25,
+      "pts": 0.1
      },
      {
       "name": "Brian Thomas Jr.",
@@ -173,17 +178,17 @@
       "pts": 0.1
      },
      {
-      "name": "Daniel Faalele",
-      "pos": "G",
+      "name": "Jessie Bates III",
+      "pos": "S",
       "status": "Questionable (last week)",
       "miss": 0.16,
       "pts": 0.1
      },
      {
-      "name": "Josh Cameron",
-      "pos": "WR",
-      "status": "Questionable",
-      "miss": 0.25,
+      "name": "Daniel Faalele",
+      "pos": "G",
+      "status": "Questionable (last week)",
+      "miss": 0.16,
       "pts": 0.1
      }
     ],
@@ -211,8 +216,8 @@
      }
     ]
    },
-   "edge": 1.1,
-   "cover": 0.506,
+   "edge": 1.3,
+   "cover": 0.507,
    "side": "home",
    "over": 0.5
   },
@@ -233,19 +238,19 @@
    "hqb": "Justin Herbert",
    "aqb": "Patrick Mahomes",
    "margin": -10.2,
-   "pHome": 0.213,
+   "pHome": 0.214,
    "total": 44.1,
-   "hs": 16.9,
-   "as": 27.2,
+   "hs": 17.0,
+   "as": 27.1,
    "parts": {
     "elo": -4.9,
     "qb": -1.0,
     "rest": 0.0,
     "home": 2.0,
-    "inj": -0.1,
+    "inj": 0.1,
     "mkt": -6.6,
     "ret": 0.5,
-    "ir": 0.0,
+    "ir": -0.1,
     "roster": -0.0,
     "trade": -0.1
    },
@@ -256,28 +261,21 @@
    "line": -7.5,
    "tline": 43.5,
    "ml": {
-    "home": "317",
-    "away": "-326"
+    "home": "303",
+    "away": "-400"
    },
    "inj": {
     "home": [
      {
-      "name": "Teair Tart",
-      "pos": "DL",
-      "status": "Questionable (in game)",
-      "miss": 0.52,
-      "pts": 0.1
-     },
-     {
-      "name": "Tre' Harris",
-      "pos": "WR",
+      "name": "Daiyan Henley",
+      "pos": "LB",
       "status": "Questionable (last week)",
       "miss": 0.16,
       "pts": 0.1
      },
      {
-      "name": "Daiyan Henley",
-      "pos": "LB",
+      "name": "Tre' Harris",
+      "pos": "WR",
       "status": "Questionable (last week)",
       "miss": 0.16,
       "pts": 0.1
@@ -345,8 +343,8 @@
    "line": -16.5,
    "tline": 43.5,
    "ml": {
-    "home": "1079",
-    "away": "-1365"
+    "home": "1094",
+    "away": "-1384"
    },
    "inj": {
     "home": [
@@ -495,8 +493,8 @@
    "line": -3.5,
    "tline": 40.5,
    "ml": {
-    "home": "186",
-    "away": "-190"
+    "home": "167",
+    "away": "-209"
    },
    "inj": {
     "home": [
@@ -538,15 +536,15 @@
       "pts": 0.2
      },
      {
-      "name": "Colby Parkinson",
-      "pos": "TE",
+      "name": "Emmanuel Forbes Jr.",
+      "pos": "CB",
       "status": "Questionable (last week)",
       "miss": 0.16,
       "pts": 0.1
      },
      {
-      "name": "Emmanuel Forbes Jr.",
-      "pos": "CB",
+      "name": "Colby Parkinson",
+      "pos": "TE",
       "status": "Questionable (last week)",
       "miss": 0.16,
       "pts": 0.1
@@ -599,16 +597,16 @@
    "tline": 37.5,
    "ml": {
     "home": "171",
-    "away": "-221"
+    "away": "-222"
    },
    "inj": {
     "home": [],
     "away": [
      {
-      "name": "Ryan Van Demark",
-      "pos": "OL",
-      "status": "Questionable (in game)",
-      "miss": 0.52,
+      "name": "Kyle Van Noy",
+      "pos": "LB",
+      "status": "Questionable (last week)",
+      "miss": 0.16,
       "pts": 0.1
      },
      {
@@ -619,10 +617,10 @@
       "pts": 0.1
      },
      {
-      "name": "Kyle Van Noy",
-      "pos": "LB",
-      "status": "Questionable (last week)",
-      "miss": 0.16,
+      "name": "Ryan Van Demark",
+      "pos": "OL",
+      "status": "Questionable (in game)",
+      "miss": 0.52,
       "pts": 0.1
      }
     ]
@@ -648,20 +646,20 @@
    "div": true,
    "hqb": "Daniel Jones",
    "aqb": "Spencer Rattler",
-   "margin": 2.2,
-   "pHome": 0.567,
+   "margin": 2.1,
+   "pHome": 0.564,
    "total": 43.5,
-   "hs": 22.9,
+   "hs": 22.8,
    "as": 20.7,
    "parts": {
     "elo": -1.2,
     "qb": 2.1,
     "rest": 0.0,
     "home": 2.0,
-    "inj": -0.8,
+    "inj": -0.7,
     "mkt": 0.0,
     "ret": 0.2,
-    "ir": -0.1,
+    "ir": -0.3,
     "roster": -0.1,
     "trade": -0.0
    },
@@ -669,7 +667,7 @@
     "home": 1362,
     "away": 1414
    },
-   "line": -2.5,
+   "line": -3.5,
    "tline": 44.5,
    "ml": {
     "home": "132",
@@ -692,13 +690,6 @@
       "pts": 0.7
      },
      {
-      "name": "C.J. Henderson",
-      "pos": "CB",
-      "status": "Questionable (last week)",
-      "miss": 0.16,
-      "pts": 0.1
-     },
-     {
       "name": "Jammie Robinson",
       "pos": "S",
       "status": "Questionable (last week)",
@@ -706,7 +697,7 @@
       "pts": 0.1
      },
      {
-      "name": "Billy Bowman Jr.",
+      "name": "C.J. Henderson",
       "pos": "CB",
       "status": "Questionable (last week)",
       "miss": 0.16,
@@ -730,8 +721,8 @@
      }
     ]
    },
-   "edge": 4.7,
-   "cover": 0.526,
+   "edge": 5.6,
+   "cover": 0.531,
    "side": "home",
    "over": 0.5
   },
@@ -775,8 +766,8 @@
    "line": 3.5,
    "tline": 53.5,
    "ml": {
-    "home": "-179",
-    "away": "143"
+    "home": "-185",
+    "away": "147"
    },
    "inj": {
     "home": [
@@ -833,20 +824,20 @@
    "div": false,
    "hqb": "Cam Ward",
    "aqb": "Drew Allar",
-   "margin": -4.2,
-   "pHome": 0.372,
+   "margin": -5.0,
+   "pHome": 0.348,
    "total": 42.3,
-   "hs": 19.0,
-   "as": 23.2,
+   "hs": 18.6,
+   "as": 23.6,
    "parts": {
     "elo": -4.7,
     "qb": -0.0,
     "rest": 0.0,
     "home": 2.0,
-    "inj": 0.4,
+    "inj": -0.2,
     "mkt": -3.1,
     "ret": 1.1,
-    "ir": 0.0,
+    "ir": -0.2,
     "roster": 0.2,
     "trade": -0.0
    },
@@ -886,23 +877,23 @@
     ],
     "away": [
      {
-      "name": "Pat Freiermuth",
-      "pos": "TE",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.7
-     },
-     {
       "name": "Jamel Dean",
       "pos": "CB",
       "status": "Questionable (last week)",
       "miss": 0.16,
       "pts": 0.2
+     },
+     {
+      "name": "Pat Freiermuth",
+      "pos": "TE",
+      "status": "Questionable (last week)",
+      "miss": 0.16,
+      "pts": 0.1
      }
     ]
    },
-   "edge": -2.7,
-   "cover": 0.515,
+   "edge": -3.5,
+   "cover": 0.52,
    "side": "away",
    "over": 0.5
   },
@@ -946,8 +937,8 @@
    "line": -3.5,
    "tline": 45.5,
    "ml": {
-    "home": "149",
-    "away": "-186"
+    "home": "156",
+    "away": "-197"
    },
    "inj": {
     "home": [
@@ -1021,8 +1012,8 @@
    "line": -5.5,
    "tline": 46.5,
    "ml": {
-    "home": "211",
-    "away": "-274"
+    "home": "212",
+    "away": "-281"
    },
    "inj": {
     "home": [],
@@ -1042,6 +1033,13 @@
       "pts": 0.2
      },
      {
+      "name": "Ian Thomas",
+      "pos": "TE",
+      "status": "Out",
+      "miss": 1.0,
+      "pts": 0.1
+     },
+     {
       "name": "Michael Mayer",
       "pos": "TE",
       "status": "Questionable (last week)",
@@ -1051,13 +1049,6 @@
      {
       "name": "Taron Johnson",
       "pos": "DB",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.1
-     },
-     {
-      "name": "Ian Thomas",
-      "pos": "TE",
       "status": "Out",
       "miss": 1.0,
       "pts": 0.1
@@ -1085,20 +1076,20 @@
    "div": true,
    "hqb": "Caleb Williams",
    "aqb": "Jared Goff",
-   "margin": 3.6,
-   "pHome": 0.611,
+   "margin": 3.1,
+   "pHome": 0.594,
    "total": 50.1,
-   "hs": 26.9,
-   "as": 23.2,
+   "hs": 26.6,
+   "as": 23.5,
    "parts": {
     "elo": 0.3,
     "qb": -0.4,
     "rest": 0.3,
     "home": 2.0,
-    "inj": -0.6,
+    "inj": -1.3,
     "mkt": 2.1,
     "ret": -0.0,
-    "ir": -0.1,
+    "ir": 0.0,
     "roster": 0.0,
     "trade": 0.1
    },
@@ -1106,11 +1097,11 @@
     "home": 1674,
     "away": 1658
    },
-   "line": 4.5,
+   "line": 5.5,
    "tline": 49.5,
    "ml": {
-    "home": "-215",
-    "away": "170"
+    "home": "-216",
+    "away": "173"
    },
    "inj": {
     "home": [
@@ -1145,13 +1136,6 @@
     ],
     "away": [
      {
-      "name": "Blake Miller",
-      "pos": "OT",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.8
-     },
-     {
       "name": "Brian Branch",
       "pos": "S",
       "status": "Questionable (last week)",
@@ -1166,23 +1150,23 @@
       "pts": 0.1
      },
      {
+      "name": "Blake Miller",
+      "pos": "OT",
+      "status": "Questionable (last week)",
+      "miss": 0.16,
+      "pts": 0.1
+     },
+     {
       "name": "Isaac TeSlaa",
       "pos": "WR",
       "status": "Out",
       "miss": 1.0,
       "pts": 0.1
-     },
-     {
-      "name": "Chris Hubbard",
-      "pos": "G",
-      "status": "Questionable (last week)",
-      "miss": 0.16,
-      "pts": 0.1
      }
     ]
    },
-   "edge": -0.9,
-   "cover": 0.505,
+   "edge": -2.4,
+   "cover": 0.514,
    "side": "away",
    "over": 0.5
   },
@@ -1226,8 +1210,8 @@
    "line": 16.5,
    "tline": 40.5,
    "ml": {
-    "home": "-1365",
-    "away": "1079"
+    "home": "-1384",
+    "away": "1094"
    },
    "inj": {
     "home": [
@@ -1297,11 +1281,11 @@
     "home": 1532,
     "away": 1617
    },
-   "line": -3.5,
+   "line": -2.5,
    "tline": 38.5,
    "ml": {
-    "home": "150",
-    "away": "-156"
+    "home": "135",
+    "away": "-175"
    },
    "inj": {
     "home": [
@@ -1337,8 +1321,8 @@
      }
     ]
    },
-   "edge": -3.2,
-   "cover": 0.518,
+   "edge": -4.2,
+   "cover": 0.523,
    "side": "away",
    "over": 0.5
   },
@@ -1382,7 +1366,7 @@
    "line": 3.5,
    "tline": 41.5,
    "ml": {
-    "home": "-199",
+    "home": "-194",
     "away": "155"
    },
    "inj": {
@@ -13825,8 +13809,8 @@
  },
  "injSrc": {
   "espn": 800,
-  "rotoballer": 26,
-  "rotowire": 690,
+  "rotoballer": 25,
+  "rotowire": 689,
   "rotowire long": 113,
   "league": 0
  },
@@ -13887,15 +13871,15 @@
    "playoff": 1.0,
    "div": 1.0,
    "seed1": 0.998,
-   "conf": 0.532,
-   "sb": 0.33,
-   "xSlot": 30.36,
+   "conf": 0.529,
+   "sb": 0.328,
+   "xSlot": 30.35,
    "pTop5": 0.0,
    "rk": 1,
    "rkLo": 1,
    "rkHi": 6,
-   "p1": 0.439,
-   "p4": 0.843,
+   "p1": 0.434,
+   "p4": 0.839,
    "rsd": 3.3,
    "prev": 1,
    "dR": -0.1
@@ -13926,17 +13910,17 @@
    },
    "wins": 11.7,
    "playoff": 1.0,
-   "div": 0.14,
+   "div": 0.139,
    "seed1": 0.0,
-   "conf": 0.118,
-   "sb": 0.064,
-   "xSlot": 25.55,
+   "conf": 0.116,
+   "sb": 0.063,
+   "xSlot": 25.51,
    "pTop5": 0.0,
    "rk": 2,
    "rkLo": 1,
    "rkHi": 9,
-   "p1": 0.163,
-   "p4": 0.594,
+   "p1": 0.161,
+   "p4": 0.588,
    "rsd": 3.3,
    "prev": 2,
    "dR": 0.3
@@ -13968,16 +13952,16 @@
    "wins": 14.9,
    "playoff": 1.0,
    "div": 1.0,
-   "seed1": 0.931,
-   "conf": 0.415,
-   "sb": 0.197,
-   "xSlot": 29.66,
+   "seed1": 0.93,
+   "conf": 0.414,
+   "sb": 0.196,
+   "xSlot": 29.65,
    "pTop5": 0.0,
    "rk": 3,
    "rkLo": 1,
    "rkHi": 10,
-   "p1": 0.117,
-   "p4": 0.526,
+   "p1": 0.115,
+   "p4": 0.518,
    "rsd": 3.3,
    "prev": 3,
    "dR": 1.0
@@ -14007,18 +13991,18 @@
     "RB": -0.3
    },
    "wins": 11.3,
-   "playoff": 0.972,
+   "playoff": 0.971,
    "div": 0.0,
    "seed1": 0.0,
-   "conf": 0.136,
+   "conf": 0.135,
    "sb": 0.061,
-   "xSlot": 25.77,
+   "xSlot": 25.75,
    "pTop5": 0.0,
    "rk": 4,
    "rkLo": 2,
    "rkHi": 11,
-   "p1": 0.075,
-   "p4": 0.394,
+   "p1": 0.073,
+   "p4": 0.389,
    "rsd": 3.3,
    "prev": 4,
    "dR": 0.6
@@ -14048,18 +14032,18 @@
     "K/P": 0.0
    },
    "wins": 11.2,
-   "playoff": 0.948,
+   "playoff": 0.95,
    "div": 0.0,
    "seed1": 0.0,
-   "conf": 0.102,
-   "sb": 0.047,
-   "xSlot": 24.88,
+   "conf": 0.104,
+   "sb": 0.049,
+   "xSlot": 24.92,
    "pTop5": 0.0,
    "rk": 5,
    "rkLo": 2,
-   "rkHi": 11,
-   "p1": 0.062,
-   "p4": 0.382,
+   "rkHi": 12,
+   "p1": 0.061,
+   "p4": 0.374,
    "rsd": 3.3,
    "prev": 5,
    "dR": 0.4
@@ -14067,13 +14051,13 @@
   {
    "t": "JAX",
    "dv": "AFC South",
-   "rating": 4.9,
+   "rating": 5.1,
    "elo": 1657,
    "off": 0.034,
    "dfn": -0.086,
    "qb": "Trevor Lawrence",
    "qbPts": 3.6,
-   "inj": 1.7,
+   "inj": 1.5,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "11-4",
@@ -14092,23 +14076,23 @@
    "playoff": 1.0,
    "div": 1.0,
    "seed1": 0.003,
-   "conf": 0.144,
-   "sb": 0.068,
-   "xSlot": 27.05,
+   "conf": 0.143,
+   "sb": 0.067,
+   "xSlot": 27.03,
    "pTop5": 0.0,
    "rk": 6,
    "rkLo": 3,
    "rkHi": 13,
-   "p1": 0.032,
-   "p4": 0.236,
+   "p1": 0.036,
+   "p4": 0.249,
    "rsd": 3.3,
    "prev": 6,
-   "dR": 0.5
+   "dR": 0.7
   },
   {
    "t": "CHI",
    "dv": "NFC North",
-   "rating": 4.6,
+   "rating": 4.7,
    "elo": 1674,
    "off": 0.039,
    "dfn": -0.018,
@@ -14131,33 +14115,33 @@
    },
    "wins": 13.0,
    "playoff": 1.0,
-   "div": 0.611,
-   "seed1": 0.039,
-   "conf": 0.177,
-   "sb": 0.079,
-   "xSlot": 27.17,
+   "div": 0.603,
+   "seed1": 0.038,
+   "conf": 0.18,
+   "sb": 0.081,
+   "xSlot": 27.2,
    "pTop5": 0.0,
    "rk": 7,
    "rkLo": 3,
    "rkHi": 14,
-   "p1": 0.032,
-   "p4": 0.233,
+   "p1": 0.034,
+   "p4": 0.236,
    "rsd": 3.3,
    "prev": 8,
-   "dR": 0.6
+   "dR": 0.7
   },
   {
    "t": "CIN",
    "dv": "AFC North",
-   "rating": 4.6,
+   "rating": 4.7,
    "elo": 1572,
    "off": 0.063,
    "dfn": 0.053,
    "qb": "Joe Burrow",
    "qbPts": 4.8,
-   "inj": 0.7,
+   "inj": 0.8,
    "qb1": null,
-   "qb1Status": "Active",
+   "qb1Status": "Probable",
    "rec": "10-5",
    "war": 6.9,
    "wars": {
@@ -14172,20 +14156,20 @@
    },
    "wins": 11.6,
    "playoff": 0.998,
-   "div": 0.966,
+   "div": 0.969,
    "seed1": 0.0,
-   "conf": 0.083,
-   "sb": 0.041,
-   "xSlot": 25.14,
+   "conf": 0.088,
+   "sb": 0.044,
+   "xSlot": 25.24,
    "pTop5": 0.0,
    "rk": 8,
    "rkLo": 3,
    "rkHi": 14,
-   "p1": 0.026,
-   "p4": 0.236,
+   "p1": 0.029,
+   "p4": 0.243,
    "rsd": 3.3,
    "prev": 7,
-   "dR": 0.4
+   "dR": 0.5
   },
   {
    "t": "LA",
@@ -14212,7 +14196,7 @@
     "K/P": -0.0
    },
    "wins": 9.2,
-   "playoff": 0.028,
+   "playoff": 0.029,
    "div": 0.0,
    "seed1": 0.0,
    "conf": 0.001,
@@ -14223,7 +14207,7 @@
    "rkLo": 3,
    "rkHi": 15,
    "p1": 0.021,
-   "p4": 0.17,
+   "p4": 0.166,
    "rsd": 3.3,
    "prev": 9,
    "dR": 0.1
@@ -14254,17 +14238,17 @@
    },
    "wins": 12.5,
    "playoff": 1.0,
-   "div": 0.86,
+   "div": 0.861,
    "seed1": 0.0,
-   "conf": 0.107,
+   "conf": 0.106,
    "sb": 0.049,
-   "xSlot": 26.55,
+   "xSlot": 26.53,
    "pTop5": 0.0,
    "rk": 10,
    "rkLo": 4,
    "rkHi": 15,
    "p1": 0.013,
-   "p4": 0.132,
+   "p4": 0.128,
    "rsd": 3.3,
    "prev": 11,
    "dR": 0.3
@@ -14272,13 +14256,13 @@
   {
    "t": "DET",
    "dv": "NFC North",
-   "rating": 3.3,
+   "rating": 3.7,
    "elo": 1658,
    "off": 0.07,
    "dfn": 0.003,
    "qb": "Jared Goff",
    "qbPts": 4.7,
-   "inj": 1.9,
+   "inj": 1.4,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "12-3",
@@ -14295,20 +14279,20 @@
    },
    "wins": 12.9,
    "playoff": 1.0,
-   "div": 0.39,
-   "seed1": 0.03,
-   "conf": 0.11,
-   "sb": 0.043,
-   "xSlot": 26.43,
+   "div": 0.397,
+   "seed1": 0.031,
+   "conf": 0.107,
+   "sb": 0.041,
+   "xSlot": 26.41,
    "pTop5": 0.0,
    "rk": 11,
    "rkLo": 4,
    "rkHi": 16,
-   "p1": 0.011,
-   "p4": 0.112,
+   "p1": 0.014,
+   "p4": 0.131,
    "rsd": 3.3,
    "prev": 10,
-   "dR": -0.2
+   "dR": 0.2
   },
   {
    "t": "GB",
@@ -14335,18 +14319,18 @@
     "RB": -0.2
    },
    "wins": 9.1,
-   "playoff": 0.052,
+   "playoff": 0.051,
    "div": 0.0,
    "seed1": 0.0,
-   "conf": 0.003,
+   "conf": 0.002,
    "sb": 0.001,
-   "xSlot": 17.38,
+   "xSlot": 17.37,
    "pTop5": 0.0,
    "rk": 12,
    "rkLo": 5,
    "rkHi": 18,
    "p1": 0.004,
-   "p4": 0.065,
+   "p4": 0.063,
    "rsd": 3.3,
    "prev": 12,
    "dR": 0.2
@@ -14381,13 +14365,13 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 12.38,
+   "xSlot": 12.4,
    "pTop5": 0.0,
    "rk": 13,
    "rkLo": 6,
    "rkHi": 19,
    "p1": 0.004,
-   "p4": 0.046,
+   "p4": 0.045,
    "rsd": 3.3,
    "prev": 13,
    "dR": 0.7
@@ -14417,18 +14401,18 @@
     "K/P": -0.0
    },
    "wins": 8.4,
-   "playoff": 0.201,
-   "div": 0.201,
+   "playoff": 0.199,
+   "div": 0.199,
    "seed1": 0.0,
    "conf": 0.007,
-   "sb": 0.003,
-   "xSlot": 16.75,
+   "sb": 0.002,
+   "xSlot": 16.73,
    "pTop5": 0.0,
    "rk": 14,
    "rkLo": 9,
    "rkHi": 22,
    "p1": 0.0,
-   "p4": 0.01,
+   "p4": 0.009,
    "rsd": 3.3,
    "prev": 14,
    "dR": 0.4
@@ -14463,13 +14447,13 @@
    "seed1": 0.0,
    "conf": 0.036,
    "sb": 0.01,
-   "xSlot": 22.99,
+   "xSlot": 22.96,
    "pTop5": 0.0,
    "rk": 15,
    "rkLo": 9,
    "rkHi": 23,
    "p1": 0.0,
-   "p4": 0.008,
+   "p4": 0.007,
    "rsd": 3.3,
    "prev": 15,
    "dR": 0.5
@@ -14504,7 +14488,7 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 8.59,
+   "xSlot": 8.6,
    "pTop5": 0.04,
    "rk": 16,
    "rkLo": 11,
@@ -14514,6 +14498,47 @@
    "rsd": 3.3,
    "prev": 16,
    "dR": 0.1
+  },
+  {
+   "t": "PIT",
+   "dv": "AFC North",
+   "rating": -2.4,
+   "elo": 1530,
+   "off": -0.058,
+   "dfn": -0.037,
+   "qb": "Drew Allar",
+   "qbPts": 0.5,
+   "inj": 0.7,
+   "qb1": null,
+   "qb1Status": "Active",
+   "rec": "8-6-1",
+   "war": 4.8,
+   "wars": {
+    "DB": 1.6,
+    "LB": 0.8,
+    "DL": 1.4,
+    "OL": 0.7,
+    "WR/TE": 0.2,
+    "QB": 0.2,
+    "RB": -0.2,
+    "K/P": 0.0
+   },
+   "wins": 9.6,
+   "playoff": 0.855,
+   "div": 0.011,
+   "seed1": 0.0,
+   "conf": 0.005,
+   "sb": 0.001,
+   "xSlot": 20.85,
+   "pTop5": 0.0,
+   "rk": 17,
+   "rkLo": 12,
+   "rkHi": 25,
+   "p1": 0.0,
+   "p4": 0.002,
+   "rsd": 3.3,
+   "prev": 18,
+   "dR": 0.6
   },
   {
    "t": "NYG",
@@ -14540,18 +14565,18 @@
     "K/P": -0.0
    },
    "wins": 9.7,
-   "playoff": 0.799,
-   "div": 0.799,
+   "playoff": 0.801,
+   "div": 0.801,
    "seed1": 0.0,
    "conf": 0.014,
    "sb": 0.003,
-   "xSlot": 21.05,
+   "xSlot": 21.04,
    "pTop5": 0.0,
-   "rk": 17,
+   "rk": 18,
    "rkLo": 12,
    "rkHi": 25,
    "p1": 0.0,
-   "p4": 0.002,
+   "p4": 0.001,
    "rsd": 3.3,
    "prev": 19,
    "dR": 0.9
@@ -14586,68 +14611,27 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 11.48,
+   "xSlot": 11.49,
    "pTop5": 0.0,
-   "rk": 18,
+   "rk": 19,
    "rkLo": 12,
    "rkHi": 25,
    "p1": 0.0,
-   "p4": 0.001,
+   "p4": 0.003,
    "rsd": 3.3,
    "prev": 17,
    "dR": 0.0
   },
   {
-   "t": "PIT",
-   "dv": "AFC North",
-   "rating": -3.0,
-   "elo": 1530,
-   "off": -0.058,
-   "dfn": -0.037,
-   "qb": "Drew Allar",
-   "qbPts": 0.5,
-   "inj": 1.3,
-   "qb1": null,
-   "qb1Status": "Active",
-   "rec": "8-6-1",
-   "war": 4.8,
-   "wars": {
-    "DB": 1.6,
-    "LB": 0.8,
-    "DL": 1.4,
-    "OL": 0.7,
-    "WR/TE": 0.2,
-    "QB": 0.2,
-    "RB": -0.2,
-    "K/P": 0.0
-   },
-   "wins": 9.6,
-   "playoff": 0.841,
-   "div": 0.012,
-   "seed1": 0.0,
-   "conf": 0.005,
-   "sb": 0.001,
-   "xSlot": 20.74,
-   "pTop5": 0.0,
-   "rk": 19,
-   "rkLo": 13,
-   "rkHi": 26,
-   "p1": 0.0,
-   "p4": 0.002,
-   "rsd": 3.3,
-   "prev": 18,
-   "dR": 0.0
-  },
-  {
    "t": "BAL",
    "dv": "AFC North",
-   "rating": -3.5,
+   "rating": -4.1,
    "elo": 1445,
    "off": 0.01,
    "dfn": 0.013,
    "qb": "Jacoby Brissett",
    "qbPts": 2.1,
-   "inj": 0.8,
+   "inj": 1.1,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "5-9-1",
@@ -14662,22 +14646,22 @@
     "DB": 0.1,
     "K/P": -0.0
    },
-   "wins": 6.3,
+   "wins": 6.2,
    "playoff": 0.0,
    "div": 0.0,
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 10.27,
+   "xSlot": 10.18,
    "pTop5": 0.0,
    "rk": 20,
-   "rkLo": 13,
-   "rkHi": 26,
+   "rkLo": 14,
+   "rkHi": 27,
    "p1": 0.0,
    "p4": 0.001,
    "rsd": 3.3,
    "prev": 20,
-   "dR": 0.3
+   "dR": -0.3
   },
   {
    "t": "CLE",
@@ -14704,12 +14688,12 @@
     "K/P": 0.0
    },
    "wins": 8.8,
-   "playoff": 0.283,
-   "div": 0.022,
+   "playoff": 0.268,
+   "div": 0.02,
    "seed1": 0.0,
    "conf": 0.001,
    "sb": 0.0,
-   "xSlot": 17.15,
+   "xSlot": 17.08,
    "pTop5": 0.0,
    "rk": 21,
    "rkLo": 14,
@@ -14750,7 +14734,7 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 11.74,
+   "xSlot": 11.75,
    "pTop5": 0.0,
    "rk": 22,
    "rkLo": 15,
@@ -14791,7 +14775,7 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 3.22,
+   "xSlot": 3.23,
    "pTop5": 0.96,
    "rk": 23,
    "rkLo": 15,
@@ -14827,10 +14811,10 @@
     "K/P": 0.0
    },
    "wins": 9.2,
-   "playoff": 0.878,
+   "playoff": 0.879,
    "div": 0.0,
    "seed1": 0.0,
-   "conf": 0.009,
+   "conf": 0.01,
    "sb": 0.003,
    "xSlot": 20.79,
    "pTop5": 0.0,
@@ -14873,7 +14857,7 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 11.97,
+   "xSlot": 11.98,
    "pTop5": 0.0,
    "rk": 25,
    "rkLo": 18,
@@ -14901,7 +14885,7 @@
    "wars": {
     "QB": 0.3,
     "DB": 0.1,
-    "DL": 0.6,
+    "DL": 0.5,
     "OL": 0.8,
     "RB": 0.1,
     "LB": 0.2,
@@ -14914,8 +14898,8 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 4.53,
-   "pTop5": 0.694,
+   "xSlot": 4.55,
+   "pTop5": 0.693,
    "rk": 26,
    "rkLo": 19,
    "rkHi": 30,
@@ -14955,7 +14939,7 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 9.47,
+   "xSlot": 9.5,
    "pTop5": 0.024,
    "rk": 27,
    "rkLo": 19,
@@ -14969,13 +14953,13 @@
   {
    "t": "ATL",
    "dv": "NFC South",
-   "rating": -8.4,
+   "rating": -8.5,
    "elo": 1362,
    "off": -0.06,
    "dfn": 0.028,
    "qb": "Daniel Jones",
    "qbPts": 1.6,
-   "inj": 2.3,
+   "inj": 2.4,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "4-11",
@@ -15005,18 +14989,18 @@
    "p4": 0.0,
    "rsd": 3.3,
    "prev": 28,
-   "dR": 0.4
+   "dR": 0.3
   },
   {
    "t": "TEN",
    "dv": "AFC South",
-   "rating": -8.8,
+   "rating": -9.1,
    "elo": 1319,
    "off": -0.044,
    "dfn": 0.075,
    "qb": "Cam Ward",
    "qbPts": 1.1,
-   "inj": 0.9,
+   "inj": 1.1,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "3-12",
@@ -15037,8 +15021,8 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 2.68,
-   "pTop5": 0.965,
+   "xSlot": 2.64,
+   "pTop5": 0.968,
    "rk": 29,
    "rkLo": 22,
    "rkHi": 31,
@@ -15046,7 +15030,7 @@
    "p4": 0.0,
    "rsd": 3.3,
    "prev": 29,
-   "dR": 0.9
+   "dR": 0.6
   },
   {
    "t": "PHI",
@@ -15078,7 +15062,7 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 4.81,
+   "xSlot": 4.82,
    "pTop5": 0.748,
    "rk": 30,
    "rkLo": 24,
@@ -15119,8 +15103,8 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 5.87,
-   "pTop5": 0.422,
+   "xSlot": 5.88,
+   "pTop5": 0.421,
    "rk": 31,
    "rkLo": 28,
    "rkHi": 32,
@@ -15254,7 +15238,7 @@
    "pts": 4.8,
    "starter": true,
    "role": "starter",
-   "status": null,
+   "status": "Probable",
    "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/gnnvcgui1cijybukk2w7"
   },
   {
@@ -15831,7 +15815,7 @@
   "MIA TEN IND LAC ATL PHI ARI DAL TB LV BAL NO HOU NYJ WAS CLE GB LA NE PIT NYG CAR MIN DEN JAX KC SEA DET CIN CHI SF BUF",
   "MIA LAC IND PHI ARI TEN ATL HOU NO NYJ BAL DAL TB LV WAS PIT LA GB NYG CLE NE CIN SEA DET CAR KC DEN MIN JAX SF CHI BUF",
   "MIA IND TEN PHI ATL LAC ARI LV NO NYJ BAL DAL HOU WAS TB LA PIT GB CLE NE NYG CAR DEN SEA MIN JAX CHI BUF KC SF CIN DET",
-  "MIA TEN LAC IND PHI ARI DAL ATL BAL NYJ TB LV NO HOU LA CLE GB WAS NE NYG PIT SEA KC MIN CAR CIN JAX SF CHI DEN DET BUF",
+  "MIA TEN LAC IND PHI ARI DAL ATL BAL NYJ TB LV NO HOU LA CLE GB WAS NE NYG PIT SEA KC CHI CAR CIN JAX SF MIN DEN DET BUF",
   "MIA TEN LAC ARI IND PHI ATL BAL NO TB NYJ DAL HOU LV CLE NYG LA GB WAS NE CAR CIN JAX SEA PIT MIN CHI DEN DET BUF SF KC",
   "MIA TEN IND ARI ATL PHI LAC BAL NO NYJ DAL HOU LV TB NYG CLE LA GB NE PIT KC SEA MIN CHI WAS CAR DEN CIN DET BUF JAX SF",
   "MIA LAC TEN IND PHI DAL ARI ATL BAL LV NO NYJ HOU TB WAS CLE GB LA NE NYG SEA KC DET JAX CAR PIT CIN SF MIN DEN CHI BUF",
@@ -15851,9 +15835,9 @@
   "MIA IND TEN PHI LAC NO ARI DAL LV NYJ ATL HOU BAL TB WAS PIT LA SEA CLE NYG CAR GB KC DEN NE CIN DET SF MIN JAX CHI BUF",
   "MIA TEN LAC IND ARI PHI NO ATL NYJ BAL DAL TB LV WAS HOU CLE GB LA PIT NE KC DET MIN CHI NYG SEA JAX BUF CAR DEN CIN SF",
   "MIA LAC TEN PHI ARI DAL ATL BAL IND TB NO HOU LV NYJ GB WAS CLE LA NE NYG PIT MIN KC DET CIN CAR SEA DEN JAX SF BUF CHI",
-  "MIA LAC TEN PHI ARI IND DAL TB NO LV NYJ ATL BAL CLE HOU GB WAS LA PIT NYG NE KC DET CHI CAR JAX DEN SF CIN SEA MIN BUF",
-  "MIA TEN LAC PHI ARI IND BAL DAL HOU NO ATL LV TB NYJ LA WAS CLE GB NE CAR CIN SEA MIN KC NYG PIT DEN SF DET BUF CHI JAX",
-  "MIA TEN LAC PHI ARI IND ATL DAL NO NYJ HOU TB LV BAL CLE WAS LA GB NE NYG PIT CIN SEA CHI CAR DEN SF BUF MIN KC DET JAX",
+  "MIA LAC TEN PHI ARI BAL DAL IND TB NO LV NYJ ATL CLE HOU GB WAS LA PIT NYG NE KC DET CHI CAR JAX DEN SF CIN SEA MIN BUF",
+  "MIA TEN LAC PHI ARI IND BAL DAL HOU NO ATL LV TB NYJ CLE LA WAS GB NE CAR SEA MIN CIN KC NYG PIT DEN SF DET BUF CHI JAX",
+  "MIA TEN LAC PHI ARI IND ATL DAL NO NYJ HOU TB LV BAL CLE WAS LA GB NE NYG PIT CIN MIN SEA DEN CHI SF BUF KC DET CAR JAX",
   "MIA TEN LAC IND ARI PHI NO ATL BAL DAL NYJ LV WAS HOU TB GB CLE LA NYG SEA NE CAR CIN DEN PIT KC MIN CHI DET BUF SF JAX",
   "MIA LAC IND TEN PHI ARI DAL ATL BAL TB NO NYJ HOU LV GB WAS PIT LA CLE SEA NE NYG KC CAR CIN MIN JAX CHI DET BUF SF DEN",
   "MIA TEN LAC PHI IND ARI ATL BAL LV DAL HOU TB NO NYJ WAS CLE LA GB NE PIT SEA MIN CIN DET CAR NYG JAX KC DEN SF CHI BUF",
@@ -15865,8 +15849,8 @@
   "MIA TEN LAC IND PHI ARI NO ATL BAL DAL HOU TB NYJ WAS LV CLE LA GB CAR NE KC CIN DET CHI PIT MIN SEA JAX NYG DEN SF BUF",
   "MIA TEN IND PHI LAC NO ARI BAL DAL LV ATL HOU TB NYJ WAS CLE LA GB CAR NYG PIT DEN JAX CHI NE CIN SEA DET KC MIN SF BUF",
   "MIA TEN LAC IND PHI ARI DAL NO ATL BAL TB LV NYJ HOU GB WAS PIT LA CLE CAR NYG SEA JAX KC NE DEN DET SF CHI BUF CIN MIN",
-  "MIA TEN PHI ARI IND LAC NO BAL HOU NYJ ATL DAL LV CLE TB LA WAS GB CAR NE NYG KC CIN SEA PIT DEN DET SF JAX MIN BUF CHI",
-  "MIA TEN LAC PHI ARI IND NO ATL NYJ BAL HOU DAL LV TB LA WAS CLE GB NYG PIT NE CIN DET MIN CAR DEN SEA BUF JAX CHI SF KC",
+  "MIA TEN PHI ARI IND LAC NO BAL NYJ ATL DAL HOU LV CLE TB LA WAS GB CAR NE NYG KC CIN SEA PIT DEN DET SF JAX MIN BUF CHI",
+  "MIA TEN LAC PHI ARI IND NO ATL NYJ BAL DAL HOU LV WAS TB LA CLE GB NYG PIT NE CIN DET MIN CAR SEA JAX BUF DEN CHI SF KC",
   "MIA TEN LAC IND PHI ARI ATL BAL NO LV HOU DAL TB NYJ WAS LA NE GB CAR CLE PIT CIN MIN DET NYG JAX KC SEA DEN SF BUF CHI",
   "MIA TEN LAC IND ARI PHI ATL BAL TB NO DAL HOU LV NYJ WAS CLE LA GB NYG CAR NE CIN DEN DET PIT SEA MIN JAX KC SF CHI BUF",
   "MIA TEN ARI ATL IND PHI LAC DAL TB BAL NO LV HOU CLE NYJ GB NYG LA PIT SEA NE CAR DEN DET WAS MIN JAX BUF KC CHI SF CIN",
@@ -15877,11 +15861,11 @@
   "MIA IND TEN LAC ATL PHI ARI BAL DAL LV NO NYJ HOU TB LA GB WAS CLE NYG CAR KC SEA JAX DEN NE CIN MIN DET PIT SF CHI BUF",
   "MIA TEN IND PHI LAC ARI ATL DAL NO NYJ BAL TB LV HOU WAS CLE GB LA NE CAR NYG CIN JAX CHI PIT MIN DEN SF KC SEA DET BUF",
   "MIA LAC PHI ARI IND TEN BAL DAL HOU TB NO ATL LV CLE NYJ WAS LA GB CAR NYG PIT KC DEN CHI NE MIN CIN DET JAX SF BUF SEA",
-  "MIA TEN LAC IND PHI ARI ATL TB NYJ BAL DAL NO LV WAS HOU CLE GB LA NYG CAR NE KC JAX CHI PIT SEA DET DEN MIN CIN SF BUF",
+  "MIA TEN IND PHI LAC ARI ATL TB NYJ BAL DAL NO LV WAS HOU CLE GB LA NYG CAR NE KC JAX CHI PIT SEA DET DEN MIN CIN SF BUF",
   "MIA LAC TEN IND PHI ATL ARI DAL LV NYJ BAL HOU TB NO LA WAS CLE GB NYG PIT MIN KC DET DEN SEA JAX CHI BUF NE CAR CIN SF",
   "MIA IND TEN LAC ARI PHI ATL DAL NO HOU TB LV NYJ BAL LA NYG PIT GB CIN NE KC MIN DET SEA WAS CLE DEN CHI CAR JAX SF BUF",
   "MIA LAC IND TEN PHI ARI ATL BAL DAL NYJ HOU TB NO LV WAS CLE LA GB NE NYG PIT CAR CIN DET MIN JAX SF BUF SEA KC CHI DEN",
-  "MIA LAC TEN PHI ARI IND NO ATL BAL HOU NYJ DAL LV TB WAS CLE LA GB NYG NE PIT MIN DEN CHI DET JAX SF BUF CAR CIN SEA KC",
+  "MIA TEN LAC PHI ARI IND NO ATL BAL NYJ DAL HOU LV TB WAS CLE LA GB NYG NE PIT MIN DEN CHI DET JAX SF BUF CAR CIN SEA KC",
   "MIA TEN LAC PHI ARI ATL IND NYJ NO BAL DAL LV WAS HOU CLE TB GB LA NE NYG PIT SEA CIN MIN CAR KC JAX DET DEN CHI SF BUF",
   "MIA LAC PHI ARI IND TEN ATL DAL NYJ NO BAL HOU TB LV WAS LA GB PIT CLE NE NYG CAR SEA KC DEN DET SF BUF MIN JAX CIN CHI",
   "MIA TEN LAC IND ARI PHI ATL DAL NYJ NO BAL LV TB WAS HOU GB CLE LA NE SEA NYG CAR CIN JAX PIT MIN DEN SF KC CHI DET BUF",
@@ -15892,17 +15876,17 @@
   "MIA TEN LAC IND ARI ATL PHI BAL NO DAL HOU TB LV NYJ WAS CLE GB MIN CAR LA NE PIT DEN DET NYG JAX SF BUF SEA CIN CHI KC",
   "MIA TEN LAC IND ARI DAL PHI NO ATL NYJ BAL HOU LV TB LA WAS CLE GB NE CAR PIT KC DET CHI NYG JAX SF BUF CIN SEA DEN MIN",
   "MIA LAC IND TEN PHI ARI DAL ATL HOU TB NO BAL LV NYJ CLE LA WAS GB NE PIT CAR MIN NYG CIN DET SEA DEN BUF JAX CHI KC SF",
-  "MIA TEN LAC IND PHI ARI ATL BAL DAL TB NYJ HOU LV NO WAS NE LA SEA CLE PIT CIN DET MIN CHI NYG KC DEN SF CAR JAX GB BUF",
+  "MIA TEN LAC IND PHI ARI ATL BAL DAL TB NYJ HOU LV NO WAS CLE LA SEA PIT CIN DET MIN DEN CHI NE NYG JAX SF CAR KC GB BUF",
   "MIA TEN LAC ARI IND PHI NO ATL BAL DAL LV TB NYJ WAS HOU CLE GB LA NE NYG PIT CAR SEA CIN KC MIN CHI JAX DEN DET SF BUF",
   "MIA LAC IND TEN PHI ARI ATL DAL NO BAL HOU TB LV NYJ LA NE WAS GB CLE PIT MIN CAR KC DET NYG CIN JAX SF DEN CHI BUF SEA",
   "MIA TEN LAC ARI IND PHI NO ATL HOU BAL DAL LV NYJ WAS CLE TB LA GB NYG CAR CIN KC JAX DET PIT MIN DEN SEA NE SF BUF CHI",
   "MIA LAC ARI IND TEN DAL PHI ATL HOU NO NYJ LV BAL TB WAS PIT LA SEA CLE NE CAR GB KC MIN CIN DEN DET SF NYG JAX CHI BUF",
   "MIA TEN LAC PHI IND DAL NO ARI BAL LV ATL TB NYJ HOU CLE WAS GB LA NYG PIT KC DET DEN CHI NE SEA MIN CIN CAR BUF JAX SF",
-  "MIA TEN LAC ARI ATL IND PHI DAL TB NYJ BAL HOU LV NO CLE WAS LA GB NE NYG PIT KC CAR SF CIN SEA MIN JAX DEN CHI DET BUF",
+  "MIA TEN LAC ARI ATL IND PHI DAL TB NYJ BAL HOU LV NO CLE WAS LA GB NE NYG PIT KC CAR SF SEA MIN JAX BUF CIN CHI DET DEN",
   "MIA LAC TEN IND PHI ARI DAL NO ATL NYJ BAL HOU TB LV PIT WAS GB LA CLE NE CAR NYG CIN CHI SEA JAX KC DET DEN SF MIN BUF",
   "MIA IND TEN PHI ATL LAC LV NO ARI DAL HOU TB NYJ WAS BAL PIT LA SEA CLE NE NYG CIN MIN CHI GB KC CAR JAX DEN SF DET BUF",
   "MIA TEN PHI LAC ARI ATL IND DAL TB BAL NO NYJ LV HOU CLE LA GB NYG NE WAS PIT CIN CAR SEA MIN KC DET BUF JAX SF CHI DEN",
-  "MIA TEN IND PHI LAC ARI ATL NYJ TB NO DAL LV WAS BAL HOU GB CLE LA NYG PIT CIN SEA MIN DEN NE CAR JAX CHI DET BUF SF KC",
+  "MIA TEN IND PHI LAC ARI ATL NYJ TB NO BAL DAL LV WAS HOU GB CLE LA NYG PIT SEA MIN CIN DEN NE CAR JAX CHI DET BUF SF KC",
   "MIA TEN PHI LAC ATL IND DAL ARI NO LV HOU TB NYJ BAL WAS GB NE LA PIT CIN CLE SEA MIN DET CAR NYG KC DEN CHI BUF JAX SF",
   "MIA LAC IND TEN PHI ARI ATL BAL DAL NO HOU TB LV NYJ LA WAS CLE GB NYG CAR MIN CIN DEN JAX PIT KC SEA CHI SF BUF NE DET",
   "MIA TEN PHI LAC IND NO ARI ATL DAL LV TB NYJ BAL HOU CLE WAS GB LA NYG PIT CIN CAR JAX DET NE SEA KC CHI MIN DEN SF BUF",
@@ -15916,7 +15900,7 @@
   "MIA TEN LAC PHI ARI BAL IND DAL TB NO ATL LV NYJ HOU CLE GB NYG LA NE WAS CAR SEA PIT CIN JAX KC MIN CHI DET DEN SF BUF",
   "MIA LAC TEN PHI ARI ATL IND BAL DAL NO HOU TB LV NYJ CLE WAS LA GB NYG CAR NE DEN JAX DET PIT MIN KC CHI CIN SEA BUF SF",
   "MIA LAC TEN PHI ARI ATL IND DAL TB BAL HOU NO LV NYJ CLE WAS LA GB PIT NE NYG CAR SEA CIN KC DET JAX SF MIN BUF CHI DEN",
-  "MIA IND TEN LAC ATL DAL PHI ARI NO BAL HOU LV NYJ TB WAS PIT LA GB CLE CAR NE MIN KC SEA NYG DET JAX BUF DEN CHI CIN SF",
+  "MIA TEN IND LAC ATL DAL PHI ARI NO BAL HOU LV NYJ TB WAS CLE LA GB PIT CAR NE MIN KC SEA NYG DET JAX BUF DEN CHI CIN SF",
   "MIA LAC TEN ARI IND PHI ATL DAL TB NO NYJ BAL HOU LV WAS PIT GB LA CLE NE SEA CAR KC DET NYG DEN CHI BUF JAX SF MIN CIN",
   "MIA LAC PHI ARI IND TEN ATL BAL HOU TB NYJ DAL NO WAS LV CLE SEA LA NE NYG CIN DEN CHI DET CAR GB JAX BUF PIT MIN SF KC",
   "MIA LAC IND TEN PHI ARI ATL DAL NO LV TB NYJ BAL HOU GB PIT LA NYG CLE CAR NE CIN SEA DET WAS KC DEN SF MIN JAX BUF CHI",
@@ -15948,8 +15932,8 @@
   "MIA TEN PHI LAC ARI ATL IND DAL TB HOU NO LV NYJ BAL CLE WAS GB LA NYG PIT NE KC SEA MIN CAR DEN SF BUF CIN DET JAX CHI",
   "MIA TEN LAC IND PHI ARI ATL NO NYJ BAL HOU DAL TB LV NE WAS GB LA MIN CIN JAX DET DEN CHI CLE PIT NYG SF CAR KC SEA BUF",
   "MIA TEN PHI LAC ARI ATL IND DAL TB NYJ BAL HOU NO LV CLE LA GB NYG NE WAS CAR KC JAX DET PIT SEA CHI DEN CIN MIN BUF SF",
-  "MIA TEN PHI ARI IND NO LAC ATL DAL TB LV NYJ BAL HOU WAS CLE GB LA NYG PIT CIN MIN SEA JAX NE CAR DEN CHI SF BUF DET KC",
-  "MIA LAC TEN PHI ARI ATL IND DAL NO NYJ BAL HOU TB LV CLE WAS LA GB CAR NE JAX KC MIN CHI PIT SEA DET DEN NYG CIN SF BUF",
+  "MIA TEN PHI ARI IND NO LAC ATL DAL TB LV NYJ BAL HOU WAS CLE GB LA NYG PIT CIN CAR MIN JAX NE DEN SEA DET SF BUF CHI KC",
+  "MIA TEN LAC PHI ARI ATL IND DAL NO NYJ BAL HOU TB LV CLE WAS LA GB CAR NE JAX KC MIN CHI PIT SEA DET DEN NYG CIN SF BUF",
   "MIA TEN LAC PHI ARI ATL IND DAL NYJ NO HOU LV TB BAL CLE WAS LA SEA NE NYG PIT GB CAR KC MIN DET JAX BUF CIN SF CHI DEN",
   "MIA TEN PHI LAC ARI ATL IND BAL DAL TB NO NYJ LV HOU LA NE WAS GB CLE NYG CIN DET JAX CHI MIN PIT KC SEA CAR DEN SF BUF",
   "MIA TEN LAC IND PHI ARI DAL ATL NO NYJ BAL TB LV HOU GB WAS CLE LA CAR NYG CIN KC JAX CHI PIT NE SEA DET DEN MIN SF BUF",
@@ -15974,9 +15958,9 @@
   "MIA TEN LAC ARI ATL PHI BAL IND DAL NO HOU NYJ WAS CLE LV TB LA SEA NE KC PIT CAR DET CHI NYG GB CIN DEN MIN JAX BUF SF",
   "MIA TEN IND PHI ARI LAC DAL NO ATL BAL HOU TB NYJ LV LA NE NYG GB CLE CAR SEA JAX DEN CHI WAS PIT CIN SF KC MIN DET BUF",
   "MIA TEN LAC IND PHI ARI ATL BAL DAL TB HOU LV NO NYJ WAS CLE LA GB NE PIT CAR KC DET CHI MIN SEA CIN DEN NYG JAX SF BUF",
-  "MIA IND TEN PHI LAC ARI ATL BAL DAL NO NYJ HOU LV TB WAS LA NE GB NYG PIT CIN SEA CHI JAX MIN DET DEN BUF CLE SF CAR KC",
+  "MIA IND TEN PHI LAC ARI ATL BAL DAL NO NYJ HOU LV TB WAS LA NE GB NYG PIT KC SEA CHI JAX MIN DET DEN BUF CLE SF CAR CIN",
   "MIA TEN PHI LAC ARI IND NO ATL BAL DAL NYJ HOU TB LV WAS GB LA NE PIT CLE DEN CHI MIN DET CAR CIN JAX SF SEA BUF NYG KC",
-  "MIA TEN LAC PHI IND ARI ATL DAL TB LV NO BAL HOU NYJ CLE WAS LA GB NE NYG CAR KC JAX CHI PIT SEA MIN DEN CIN DET SF BUF",
+  "MIA TEN LAC PHI IND ARI ATL BAL DAL TB LV NO HOU NYJ CLE WAS LA GB NE NYG CAR KC JAX CHI PIT SEA MIN DEN CIN DET SF BUF",
   "MIA TEN LAC ARI PHI NO IND ATL BAL HOU DAL LV NYJ TB NYG CLE LA GB WAS CAR PIT KC DEN DET NE MIN JAX SEA CIN CHI SF BUF",
   "MIA TEN LAC PHI IND ATL ARI DAL TB NO LV BAL NYJ HOU GB CLE LA NYG NE WAS PIT CAR MIN CIN JAX SEA CHI BUF KC SF DEN DET",
   "MIA LAC IND TEN PHI ARI DAL ATL NO HOU TB LV NYJ BAL WAS PIT GB LA CLE CAR NE MIN CIN SEA NYG KC DET DEN JAX SF CHI BUF",
@@ -15994,9 +15978,9 @@
   "MIA LAC ARI ATL IND TEN PHI NO NYJ BAL DAL HOU TB LV CLE NYG GB LA PIT WAS NE CAR DEN CHI JAX KC DET SF SEA BUF CIN MIN",
   "MIA TEN LAC PHI ARI IND NO NYJ ATL BAL DAL HOU LV WAS TB LA CLE GB PIT CAR NE SEA KC DET NYG CIN DEN MIN JAX CHI BUF SF",
   "MIA TEN LAC IND PHI ARI ATL TB NYJ NO BAL DAL HOU LV WAS CLE LA GB NYG NE PIT CAR CIN CHI SEA DET JAX BUF MIN DEN SF KC",
-  "MIA TEN IND PHI LAC ARI ATL DAL NO BAL LV NYJ HOU TB GB CLE LA NYG WAS CAR NE DEN JAX DET PIT SEA CIN CHI SF BUF KC MIN",
+  "MIA TEN LAC IND PHI ARI ATL DAL NO BAL LV NYJ HOU TB GB CLE LA NYG WAS CAR NE JAX DEN DET PIT SEA CIN CHI SF BUF KC MIN",
   "MIA TEN LAC IND NO PHI ARI ATL DAL LV NYJ TB BAL HOU GB NYG CLE LA WAS PIT CIN JAX MIN CHI CAR NE KC SEA DEN DET BUF SF",
-  "MIA LAC IND PHI TEN ARI ATL HOU DAL TB NO LV NYJ BAL CLE LA NYG GB NE PIT WAS CAR CIN MIN JAX DET SEA BUF DEN CHI KC SF",
+  "MIA LAC IND PHI TEN ARI ATL BAL HOU DAL TB NO LV NYJ CLE LA NYG GB NE PIT WAS CAR CIN MIN JAX DET SEA BUF DEN CHI KC SF",
   "MIA LAC IND PHI TEN ARI BAL DAL TB NO LV ATL HOU NYJ CLE GB NYG LA CAR PIT WAS NE DEN CHI MIN CIN KC SF SEA JAX BUF DET",
   "MIA TEN LAC IND PHI ATL ARI BAL DAL TB LV NO NYJ HOU LA CLE GB NYG NE PIT MIN KC SEA CHI WAS CAR CIN BUF JAX DET DEN SF",
   "MIA TEN LAC IND PHI ARI ATL DAL LV NYJ NO BAL TB WAS HOU CLE LA GB NE CAR SEA DEN JAX DET PIT NYG CIN CHI MIN KC SF BUF",
@@ -16005,7 +15989,7 @@
   "MIA IND TEN PHI LAC DAL ARI ATL NYJ NO BAL TB LV HOU GB LA WAS PIT CLE NE KC NYG SEA DET CIN MIN JAX CHI CAR DEN SF BUF",
   "MIA TEN LAC PHI IND NO ARI BAL NYJ ATL DAL HOU LV TB WAS CLE GB LA NE NYG CAR SEA PIT KC CIN CHI JAX SF DEN DET BUF MIN",
   "MIA LAC TEN IND PHI NO ATL HOU LV NYJ ARI BAL DAL TB WAS CLE GB LA CAR KC JAX DEN CHI SF NE PIT SEA MIN NYG BUF DET CIN",
-  "MIA IND TEN PHI LAC ATL ARI DAL TB LV BAL HOU NO NYJ WAS PIT LA GB CAR NE MIN NYG DEN JAX CLE CIN SEA DET KC CHI SF BUF",
+  "MIA IND TEN PHI LAC ATL ARI BAL DAL TB LV HOU NO NYJ WAS CLE LA GB PIT CAR MIN NE NYG DEN CIN KC SEA DET JAX CHI SF BUF",
   "MIA TEN PHI LAC ARI IND NO ATL HOU DAL LV TB NYJ BAL CLE WAS LA GB NYG NE DEN SEA MIN JAX PIT CAR CIN CHI KC DET SF BUF",
   "MIA TEN LAC IND PHI ARI ATL LV NYJ NO BAL DAL HOU WAS TB LA NE SEA NYG CLE CAR GB JAX DEN PIT CIN MIN CHI KC DET SF BUF",
   "MIA TEN LAC IND PHI ATL ARI DAL LV NO NYJ TB BAL HOU WAS CLE GB LA PIT NE CIN SEA MIN DET NYG JAX KC SF CAR DEN CHI BUF",
@@ -16014,7 +15998,7 @@
   "MIA LAC IND TEN ARI PHI ATL BAL DAL NO NYJ HOU TB LV NYG LA GB NE PIT CLE CAR CIN SEA MIN CHI DEN DET BUF WAS KC JAX SF",
   "MIA LAC IND TEN ARI PHI NO ATL DAL BAL HOU TB LV NYJ WAS PIT GB LA CLE NYG CAR NE MIN KC CIN SEA DET BUF DEN CHI SF JAX",
   "MIA IND TEN PHI LAC ARI ATL DAL BAL NO NYJ HOU TB LV GB PIT WAS LA NE NYG CIN JAX DET CHI CLE DEN SEA MIN CAR BUF KC SF",
-  "MIA LAC TEN ARI IND PHI ATL NO NYJ DAL LV TB WAS BAL CLE HOU GB LA NYG SEA NE CIN CHI JAX PIT KC MIN DET CAR BUF DEN SF",
+  "MIA TEN LAC ARI IND PHI ATL NO NYJ DAL LV TB WAS BAL HOU CLE GB LA NYG SEA NE CIN CHI JAX PIT KC MIN DET CAR BUF DEN SF",
   "MIA TEN IND PHI LAC NO ARI DAL LV NYJ ATL BAL HOU WAS TB LA CLE GB CAR NE PIT NYG DEN CHI MIN KC DET JAX SEA BUF CIN SF",
   "MIA TEN LAC IND ARI PHI NO ATL DAL NYJ BAL HOU LV TB NYG LA NE GB PIT CLE CAR KC MIN DET CIN SEA CHI DEN WAS BUF JAX SF",
   "MIA TEN LAC PHI ARI ATL IND DAL NYJ BAL TB LV NO HOU LA GB WAS CLE NYG CAR CIN JAX DEN CHI NE PIT MIN SEA KC DET SF BUF",
@@ -16027,8 +16011,8 @@
   "MIA TEN PHI LAC IND NO ATL ARI BAL DAL TB LV NYJ WAS HOU GB CLE LA NE CAR PIT SEA CHI JAX KC SF DET BUF MIN DEN NYG CIN",
   "MIA LAC TEN ARI NO PHI ATL IND NYJ BAL HOU DAL TB LV CLE NYG GB LA PIT WAS NE CAR KC DET JAX SEA CIN CHI DEN SF MIN BUF",
   "MIA TEN LAC PHI ARI ATL IND DAL NO BAL HOU TB LV NYJ CLE WAS LA GB CAR SEA KC JAX DET DEN NE NYG PIT SF MIN CIN CHI BUF",
-  "MIA IND PHI LAC TEN NO ARI DAL LV NYJ ATL BAL HOU TB GB LA WAS PIT NE NYG CLE KC DET CHI CIN SEA JAX SF MIN DEN CAR BUF",
-  "MIA TEN LAC IND PHI ATL ARI LV DAL TB NO NYJ WAS BAL HOU LA GB NE NYG CLE CAR SEA JAX DEN PIT CIN MIN DET KC SF CHI BUF",
+  "MIA IND PHI LAC TEN NO ARI DAL LV NYJ ATL BAL HOU TB GB LA WAS PIT NE NYG CLE KC DET CHI SEA JAX SF BUF MIN DEN CAR CIN",
+  "MIA TEN LAC IND PHI ATL ARI LV BAL DAL TB NO NYJ WAS HOU LA GB NE NYG CLE MIN CAR KC DEN PIT CIN SEA DET JAX SF CHI BUF",
   "MIA TEN PHI ARI ATL LAC IND DAL TB NYJ BAL HOU NO LV CLE WAS GB LA PIT NE NYG CAR DEN CHI SEA JAX DET BUF KC MIN CIN SF",
   "MIA TEN LAC PHI IND NO ARI ATL DAL LV NYJ BAL TB HOU CLE GB WAS LA NE NYG PIT CAR SEA KC CIN MIN DET DEN JAX SF CHI BUF",
   "MIA TEN IND PHI LAC ARI ATL NYJ DAL LV TB NO WAS BAL HOU LA GB CLE CAR NYG NE DEN MIN JAX CIN SEA DET BUF PIT CHI KC SF",
@@ -16045,7 +16029,7 @@
   "MIA TEN PHI LAC IND DAL NO ARI ATL BAL HOU LV TB NYJ CLE WAS GB LA KC CAR CIN DEN CHI DET MIN NYG PIT BUF NE SEA JAX SF",
   "MIA TEN LAC IND ARI DAL PHI ATL TB NO NYJ BAL HOU LV CLE GB NYG LA PIT CAR JAX DEN DET CHI NE WAS SEA KC SF BUF CIN MIN",
   "MIA TEN LAC IND PHI BAL DAL HOU LV TB NO ARI ATL NYJ WAS CLE LA GB CAR NE NYG PIT SEA DEN CIN KC MIN CHI JAX DET BUF SF",
-  "MIA TEN IND PHI LAC DAL ARI BAL TB NO LV NYJ ATL HOU WAS CLE GB LA NE PIT SEA DET DEN MIN CAR JAX CHI BUF KC SF CIN NYG",
+  "MIA TEN IND PHI LAC DAL ARI BAL TB NO LV NYJ ATL HOU WAS CLE GB LA NE PIT SEA DEN MIN CHI CAR JAX DET BUF KC SF CIN NYG",
   "MIA TEN LAC PHI IND ARI DAL TB NO LV ATL BAL HOU NYJ WAS CLE GB LA NE PIT MIN KC SEA CHI NYG CIN DEN SF DET BUF JAX CAR",
   "MIA TEN PHI LAC ARI IND NO ATL NYJ BAL DAL TB LV WAS HOU GB PIT LA CLE NE CAR KC DET CHI NYG SEA JAX BUF CIN MIN DEN SF",
   "MIA LAC IND TEN PHI DAL NO ARI ATL BAL LV HOU TB NYJ WAS CLE LA GB NE PIT CAR MIN NYG KC DET DEN CHI BUF CIN SF JAX SEA",
@@ -16062,13 +16046,13 @@
   "MIA TEN LAC IND PHI ATL ARI BAL DAL TB NYJ HOU LV NO NE WAS LA GB CLE PIT KC SEA MIN DET CAR CIN DEN SF CHI BUF NYG JAX",
   "MIA TEN ARI IND PHI LAC ATL DAL HOU NO NYJ BAL LV TB CLE LA NYG GB PIT CAR NE DEN SEA MIN WAS KC CIN DET JAX SF BUF CHI",
   "MIA IND TEN PHI LAC ARI NO ATL BAL DAL HOU TB LV NYJ WAS LA NE GB NYG CLE PIT DEN CHI DET CAR CIN KC SEA MIN JAX SF BUF",
-  "MIA TEN PHI LAC ARI ATL IND NYJ BAL DAL LV TB NO WAS HOU CLE LA GB NYG NE MIN KC DET JAX PIT CAR DEN SF CIN SEA CHI BUF",
+  "MIA TEN PHI LAC ARI ATL IND BAL NYJ DAL LV TB NO WAS HOU CLE LA GB NYG PIT MIN KC DET JAX CAR NE DEN SF CIN SEA CHI BUF",
   "MIA TEN LAC PHI ATL IND DAL LV NO ARI BAL HOU TB NYJ CLE WAS LA GB CAR NE PIT CIN SEA MIN NYG DEN CHI BUF JAX DET SF KC",
   "MIA LAC PHI TEN IND ARI ATL DAL TB LV NO NYJ BAL HOU CLE WAS GB LA SEA NYG CAR CIN JAX DEN PIT NE DET MIN KC CHI SF BUF",
   "MIA IND TEN PHI LAC ARI NO ATL BAL DAL HOU NYJ TB LV WAS CLE GB LA CAR NYG PIT SEA KC JAX NE DEN CHI DET CIN MIN SF BUF",
   "MIA IND TEN PHI LAC DAL NO ARI ATL LV BAL NYJ HOU TB PIT LA GB WAS CLE NE SEA NYG KC CAR CIN CHI MIN DEN JAX SF DET BUF",
   "MIA LAC IND TEN PHI DAL ARI ATL HOU TB LV NO NYJ BAL WAS CLE GB LA NYG KC DEN JAX DET CHI NE PIT SEA MIN SF BUF CAR CIN",
-  "MIA LAC IND TEN PHI ARI ATL DAL LV NO BAL HOU NYJ TB LA WAS CLE GB CAR NYG NE PIT CIN DET MIN DEN SEA BUF CHI JAX SF KC",
+  "MIA LAC IND TEN PHI ARI ATL BAL DAL LV NO HOU NYJ TB LA WAS CLE GB CAR NYG NE PIT DEN DET MIN CIN SEA BUF CHI JAX SF KC",
   "MIA TEN LAC IND ARI DAL PHI NO ATL BAL HOU TB LV NYJ NE WAS SEA LA CLE NYG PIT CAR CIN DET GB KC CHI DEN MIN JAX BUF SF",
   "MIA TEN LAC IND PHI ARI NO ATL BAL DAL NYJ HOU LV TB WAS CLE GB LA NYG PIT CAR CIN DEN CHI NE KC MIN SF JAX DET SEA BUF",
   "MIA TEN LAC PHI IND DAL ARI ATL TB LV BAL HOU NYJ NO WAS CLE LA SEA NE PIT CAR GB NYG CIN MIN JAX DET BUF KC CHI SF DEN",
@@ -16085,7 +16069,7 @@
   "MIA TEN LAC PHI ARI IND ATL DAL NO BAL HOU TB LV NYJ CLE LA GB NYG NE CAR CIN JAX CHI DET WAS PIT DEN SF MIN BUF KC SEA",
   "MIA IND TEN PHI ATL DAL LAC ARI NO LV BAL TB NYJ HOU GB WAS PIT LA CLE NE MIN NYG KC DET CIN DEN CHI SF SEA JAX CAR BUF",
   "MIA LAC TEN PHI ATL IND DAL ARI HOU LV NYJ BAL TB NO CLE WAS LA GB PIT SEA NE CAR KC DET NYG DEN MIN JAX CIN CHI SF BUF",
-  "MIA LAC IND TEN PHI ARI DAL TB NO ATL BAL HOU LV NYJ GB WAS PIT LA CLE CAR CIN JAX DET CHI NE NYG SEA KC BUF SF DEN MIN",
+  "MIA LAC IND TEN PHI ARI DAL TB NO ATL BAL HOU LV NYJ GB WAS PIT LA CLE CAR CIN JAX CHI DET NE NYG SEA KC BUF SF DEN MIN",
   "MIA PHI LAC IND TEN NO ARI ATL DAL LV NYJ BAL HOU TB PIT WAS GB LA NE CIN CAR SEA DET DEN CLE NYG JAX SF CHI BUF MIN KC",
   "MIA TEN PHI LAC IND DAL ARI LV NYJ NO ATL BAL HOU TB CLE WAS LA SEA NE CAR GB NYG CIN DEN PIT JAX DET SF CHI BUF MIN KC",
   "MIA LAC TEN PHI IND ARI ATL BAL DAL TB NYJ NO LV WAS HOU CLE GB LA CAR NE NYG SEA JAX KC PIT MIN CIN DET DEN SF CHI BUF",
@@ -16099,25 +16083,25 @@
   "MIA TEN LAC PHI ATL IND BAL DAL LV NYJ ARI HOU TB NO CLE WAS LA GB NYG SEA PIT CAR KC JAX DEN MIN CHI BUF NE DET CIN SF",
   "MIA TEN PHI LAC IND ARI ATL BAL DAL TB NO LV NYJ HOU WAS GB NE LA PIT CLE CAR SEA DEN MIN NYG CIN KC DET JAX CHI SF BUF",
   "MIA TEN LAC IND PHI ARI NO BAL DAL ATL HOU TB LV NYJ WAS CLE LA GB NYG CAR PIT SEA KC JAX NE MIN CIN DET DEN CHI SF BUF",
-  "MIA TEN PHI LAC ARI ATL IND DAL TB NYJ BAL NO LV HOU NE WAS LA GB CLE NYG CAR CIN JAX DET MIN DEN CHI BUF PIT SF KC SEA",
+  "MIA TEN PHI LAC ARI ATL IND BAL DAL TB NYJ NO LV HOU NE WAS LA GB CLE NYG CAR CIN JAX DET MIN DEN CHI BUF PIT SF KC SEA",
   "MIA LAC PHI TEN IND ARI HOU DAL LV NO NYJ ATL TB BAL LA PIT WAS GB CLE CAR NYG CIN DEN CHI NE SEA MIN JAX KC DET BUF SF",
   "MIA TEN IND LAC NO PHI ARI ATL LV NYJ BAL DAL TB HOU NE NYG GB LA WAS PIT CAR MIN JAX DEN CLE KC SEA SF DET BUF CIN CHI",
-  "MIA TEN PHI ARI ATL IND LAC BAL DAL HOU LV NYJ TB NO LA WAS CLE GB PIT NYG NE CAR DEN SEA CIN MIN CHI BUF KC DET JAX SF",
+  "MIA TEN PHI ARI ATL IND LAC BAL DAL HOU LV TB NO NYJ LA WAS CLE GB PIT NYG CAR NE DEN MIN CIN SEA CHI BUF KC DET JAX SF",
   "MIA TEN PHI LAC IND NO ARI ATL BAL DAL LV NYJ TB WAS HOU GB LA NE CLE CAR PIT KC MIN SEA NYG CIN JAX SF DET BUF DEN CHI",
   "MIA TEN IND LAC PHI NO ARI ATL LV NYJ BAL DAL HOU WAS TB LA CLE GB NYG CIN KC MIN JAX CHI NE PIT SEA DET CAR DEN BUF SF",
   "MIA TEN LAC ARI DAL PHI ATL BAL IND TB NYJ NO HOU CLE LV GB NYG LA CAR NE WAS PIT KC SEA MIN DEN CHI BUF JAX SF CIN DET",
   "MIA TEN IND PHI LAC ATL ARI BAL DAL NO TB NYJ HOU LV GB WAS LA NE CLE CAR MIN PIT NYG KC CIN DEN SEA SF DET BUF JAX CHI",
-  "MIA LAC PHI ARI ATL IND TEN DAL HOU NO NYJ BAL LV TB LA WAS PIT GB CLE NYG NE CAR SEA KC CIN DET JAX SF MIN DEN CHI BUF",
+  "MIA LAC PHI ARI ATL IND TEN DAL HOU NO NYJ BAL LV CLE TB LA WAS GB NYG NE CAR SEA KC JAX PIT CIN DET SF MIN DEN CHI BUF",
   "MIA TEN LAC IND PHI ARI ATL LV NO NYJ BAL DAL TB WAS HOU LA GB CLE NYG PIT MIN KC SEA DEN NE CAR CIN CHI JAX DET BUF SF",
   "MIA TEN LAC PHI ATL IND ARI DAL LV NYJ NO BAL HOU TB WAS CLE LA SEA PIT NYG CAR CIN DEN CHI NE GB DET JAX KC MIN BUF SF",
   "MIA TEN PHI LAC ARI IND ATL DAL TB BAL LV NO NYJ WAS HOU CLE GB LA PIT CAR SEA NE NYG DEN KC JAX CHI SF CIN DET BUF MIN",
   "MIA LAC TEN ATL IND PHI ARI BAL DAL NO LV NYJ HOU TB GB NYG CLE LA PIT SEA MIN KC DET DEN WAS NE CAR CIN JAX CHI SF BUF",
   "MIA TEN IND PHI LAC NO ARI DAL LV ATL BAL HOU TB NYJ WAS CLE LA GB NYG PIT CAR KC DEN CHI SEA JAX SF BUF MIN CIN DET NE",
   "MIA IND TEN LAC ARI ATL PHI BAL DAL TB NYJ NO LV HOU GB WAS CLE LA NE NYG PIT DEN MIN CHI SEA CIN KC DET CAR BUF JAX SF",
-  "MIA LAC IND TEN PHI ARI DAL NO ATL NYJ BAL TB LV HOU WAS PIT GB LA SEA NE NYG CAR DEN JAX CIN CHI SF BUF CLE DET MIN KC",
+  "MIA LAC IND TEN PHI ARI DAL NO ATL BAL NYJ TB LV HOU WAS CLE GB LA SEA NE NYG CAR DEN JAX CIN CHI SF BUF PIT DET MIN KC",
   "MIA LAC IND PHI ARI TEN ATL HOU NO BAL DAL TB LV NYJ WAS PIT LA SEA NE MIN KC DET JAX CHI NYG GB DEN BUF CLE CAR SF CIN",
   "MIA LAC TEN PHI ARI IND NO ATL DAL BAL TB LV NYJ HOU GB WAS PIT LA CLE NE NYG CIN MIN CHI CAR SEA DEN BUF JAX DET SF KC",
-  "MIA TEN PHI LAC ATL IND ARI DAL TB LV BAL NO NYJ HOU CLE GB LA NYG PIT NE WAS SEA MIN CIN CAR DEN SF BUF JAX DET CHI KC",
+  "MIA TEN PHI LAC ATL IND ARI DAL TB LV BAL NO NYJ HOU CLE GB LA NYG NE WAS PIT SEA MIN CIN CAR DEN SF BUF JAX DET CHI KC",
   "MIA PHI LAC ARI IND TEN ATL BAL HOU NO TB DAL LV NYJ WAS CLE LA GB NE NYG PIT CAR SEA DEN CIN KC DET SF MIN JAX CHI BUF",
   "MIA TEN LAC ATL PHI ARI IND DAL HOU NO NYJ BAL LV TB CLE NYG LA SEA WAS KC NE CAR JAX DET GB CIN MIN BUF DEN SF PIT CHI",
   "MIA TEN PHI LAC ARI DAL ATL BAL IND TB NO NYJ LV HOU CLE GB WAS LA NE CAR KC JAX SEA DET PIT CIN CHI SF NYG DEN MIN BUF",
@@ -16140,13 +16124,13 @@
   "MIA TEN IND PHI LAC ARI DAL ATL TB NO BAL HOU LV NYJ WAS CLE GB LA NE PIT NYG KC SEA CHI CAR DEN BUF SF CIN DET JAX MIN",
   "MIA IND TEN PHI LAC ATL DAL ARI LV NO NYJ BAL HOU TB WAS PIT LA GB NE NYG DEN MIN JAX CHI CLE SEA CIN DET CAR KC BUF SF",
   "MIA TEN IND LAC ARI ATL PHI NO BAL DAL LV NYJ WAS HOU TB LA CLE GB NE PIT DEN SEA DET CHI NYG CIN KC SF MIN JAX CAR BUF",
-  "MIA LAC TEN PHI IND NO ARI DAL LV NYJ ATL TB BAL WAS HOU PIT GB LA CLE CAR NE CIN MIN DET NYG SEA DEN BUF KC SF JAX CHI",
-  "MIA LAC IND TEN ARI PHI NO ATL DAL NYJ BAL HOU LV TB NYG PIT LA GB CLE WAS KC CIN CHI DET NE SEA DEN MIN CAR BUF JAX SF",
-  "MIA LAC TEN DAL IND PHI ARI BAL LV NO NYJ ATL HOU TB CLE GB WAS LA NE SEA MIN CIN DEN DET CAR PIT KC CHI NYG JAX BUF SF",
+  "MIA LAC TEN PHI IND NO ARI DAL LV NYJ ATL BAL TB WAS HOU CLE GB LA CAR NE PIT CIN MIN DET NYG SEA DEN BUF KC SF JAX CHI",
+  "MIA TEN LAC IND ARI PHI NO ATL DAL NYJ BAL HOU LV TB NYG CLE LA GB NE WAS KC CIN CHI DET PIT SEA DEN MIN CAR BUF JAX SF",
+  "MIA LAC TEN DAL IND PHI ARI BAL LV NO NYJ ATL HOU TB CLE GB WAS LA NE SEA MIN CIN DEN CHI CAR PIT KC DET NYG JAX BUF SF",
   "MIA IND TEN PHI LAC ARI NO DAL HOU ATL BAL LV NYJ TB WAS CLE LA SEA NYG PIT GB MIN KC JAX NE CAR CIN SF CHI BUF DET DEN",
   "MIA TEN LAC ARI ATL PHI DAL IND NO NYJ BAL HOU TB LV WAS CLE GB LA NYG CAR CIN JAX DEN CHI NE PIT SEA MIN KC SF DET BUF",
   "MIA IND TEN PHI LAC NO ARI ATL DAL NYJ BAL HOU LV TB WAS PIT LA SEA NYG CIN CLE KC GB MIN NE CAR DEN CHI JAX SF DET BUF",
-  "MIA TEN LAC PHI ARI ATL IND NYJ NO BAL DAL LV WAS HOU CLE TB GB LA NYG PIT SEA NE CAR KC DEN MIN JAX DET CIN CHI SF BUF",
+  "MIA TEN LAC PHI ARI ATL IND NYJ NO BAL DAL LV WAS HOU CLE TB GB LA NYG PIT SEA NE CAR KC DEN MIN JAX DET CHI BUF SF CIN",
   "MIA LAC IND TEN PHI ARI DAL ATL NO TB LV NYJ BAL HOU WAS PIT LA GB CIN CLE NYG DEN DET CHI CAR NE MIN JAX KC SEA SF BUF",
   "MIA LAC TEN ATL IND PHI ARI NO LV BAL DAL TB WAS HOU NYJ PIT GB LA NYG JAX KC DET DEN CHI CLE NE MIN SEA CAR CIN BUF SF",
   "MIA TEN PHI LAC ATL IND DAL ARI LV NYJ NO BAL HOU TB WAS CLE LA GB NE PIT NYG KC CAR CHI CIN SEA MIN JAX DEN SF DET BUF",
@@ -16169,23 +16153,23 @@
   "MIA TEN IND PHI LAC ATL ARI BAL TB DAL HOU NO LV NYJ WAS CLE LA GB CAR PIT KC MIN SEA JAX NYG NE CIN SF DEN CHI DET BUF",
   "MIA IND PHI LAC ARI TEN DAL HOU NO NYJ ATL BAL TB LV WAS PIT LA GB CLE CAR NE NYG DEN DET KC CHI JAX SF MIN BUF CIN SEA",
   "MIA TEN PHI LAC ARI IND NO ATL DAL NYJ HOU LV TB BAL CLE NYG LA SEA PIT NE WAS GB CAR DEN CIN MIN KC CHI JAX DET BUF SF",
-  "MIA TEN LAC IND PHI ARI DAL ATL BAL NYJ NO HOU TB LV WAS LA GB NE CLE CAR NYG PIT CIN SEA MIN JAX CHI BUF DEN SF DET KC",
+  "MIA TEN LAC IND PHI ARI DAL ATL BAL NYJ NO HOU TB LV WAS LA GB NE CLE CAR NYG PIT SEA KC MIN JAX CHI BUF DEN SF DET CIN",
   "MIA TEN LAC IND PHI ARI ATL NO NYJ BAL DAL HOU TB LV WAS CLE LA GB CAR NE KC DET JAX CHI NYG PIT SEA DEN SF BUF MIN CIN",
   "MIA TEN IND LAC DAL PHI ARI ATL BAL TB LV NO NYJ HOU WAS CLE GB LA NE CAR PIT DET DEN CHI NYG SEA KC JAX CIN MIN SF BUF",
   "MIA TEN PHI LAC ARI ATL IND DAL TB NO BAL HOU LV NYJ WAS CLE GB LA CAR CIN JAX DET DEN CHI NYG PIT SEA BUF NE SF KC MIN",
   "MIA TEN LAC IND PHI ARI ATL NYJ NO BAL DAL LV TB HOU WAS CLE LA GB NE NYG SEA CIN JAX MIN PIT CAR DET DEN SF BUF KC CHI",
-  "MIA TEN LAC IND PHI NO ARI ATL LV HOU DAL TB NYJ BAL WAS CLE GB LA NE NYG PIT CAR CIN CHI SEA DET DEN BUF MIN JAX SF KC",
+  "MIA TEN LAC IND PHI NO ARI ATL LV HOU DAL TB NYJ WAS BAL CLE GB LA NE NYG PIT CAR CIN CHI SEA DET DEN BUF MIN JAX SF KC",
   "MIA TEN LAC IND PHI ARI ATL BAL DAL TB NO NYJ HOU LV GB WAS CLE LA NE PIT MIN DEN SEA DET NYG KC JAX SF CAR CIN BUF CHI",
   "MIA LAC IND TEN PHI ARI ATL DAL BAL HOU TB LV NO NYJ WAS CLE LA GB NE MIN NYG JAX DEN CHI PIT SEA CAR CIN KC DET SF BUF",
-  "MIA IND TEN PHI LAC ARI ATL HOU NO BAL DAL TB LV NYJ WAS CLE GB MIN NYG PIT CAR KC JAX CHI NE SEA CIN SF LA DEN DET BUF",
+  "MIA IND TEN PHI LAC ARI ATL BAL HOU NO DAL TB LV NYJ WAS CLE GB MIN NYG CAR PIT KC JAX CHI NE SEA DEN SF LA CIN DET BUF",
   "MIA LAC IND TEN PHI NO ARI ATL DAL LV NYJ BAL HOU WAS TB LA NE GB PIT CAR NYG KC SEA JAX CLE CIN CHI DET DEN SF BUF MIN",
-  "MIA TEN LAC IND PHI ARI ATL DAL NO HOU TB LV BAL NYJ WAS CLE LA GB NYG CIN SEA MIN JAX DEN NE PIT CHI DET CAR KC BUF SF",
-  "MIA LAC TEN PHI ARI ATL IND DAL NO BAL HOU TB LV NYJ CLE LA WAS GB CAR NE MIN JAX KC DET PIT NYG DEN SEA CIN SF BUF CHI",
+  "MIA TEN LAC IND PHI ARI ATL DAL NO HOU TB LV BAL NYJ WAS CLE LA GB NYG CIN SEA MIN JAX DEN NE PIT DET SF CAR KC BUF CHI",
+  "MIA LAC TEN PHI ARI ATL IND DAL BAL HOU TB NO LV NYJ CLE LA WAS GB CAR NE MIN JAX KC DET PIT NYG DEN SEA CIN SF BUF CHI",
   "MIA TEN PHI LAC ARI IND NO ATL DAL HOU BAL LV NYJ CLE TB WAS LA GB NE NYG PIT SEA CIN CHI KC MIN JAX DET CAR DEN SF BUF",
-  "MIA TEN LAC IND PHI ARI ATL DAL TB LV NYJ NO BAL HOU WAS CLE GB LA CAR NYG PIT NE CIN SEA KC DET JAX SF CHI BUF DEN MIN",
+  "MIA TEN LAC IND PHI ARI ATL DAL TB LV NYJ BAL NO HOU WAS CLE GB LA CAR NYG PIT NE SEA DEN KC DET JAX SF CHI BUF CIN MIN",
   "MIA IND TEN PHI LAC ATL DAL ARI HOU LV NO NYJ BAL TB WAS CLE GB LA PIT NE NYG DEN DET CHI CAR KC SEA CIN MIN JAX SF BUF",
   "MIA IND TEN LAC ARI ATL DAL PHI BAL TB NYJ HOU NO LV CLE NYG LA SEA CAR CIN JAX DEN DET CHI NE PIT GB MIN WAS BUF KC SF",
-  "MIA LAC TEN IND PHI ARI NO BAL NYJ ATL DAL LV WAS HOU TB LA CLE GB CAR NE NYG PIT KC MIN CIN DET SEA DEN JAX CHI BUF SF",
+  "MIA TEN LAC IND PHI ARI NO BAL NYJ ATL DAL LV WAS HOU TB LA CLE GB CAR NE NYG PIT KC MIN CIN DET SEA DEN JAX CHI BUF SF",
   "MIA TEN LAC IND PHI ARI ATL DAL TB LV NO NYJ BAL HOU CLE GB NYG LA WAS PIT CAR SEA NE KC MIN CIN DEN DET CHI BUF SF JAX",
   "MIA TEN PHI LAC ATL ARI IND DAL NO BAL HOU LV NYJ TB LA CLE GB NYG PIT CAR CIN JAX MIN SF WAS NE DEN DET CHI BUF KC SEA",
   "MIA TEN PHI IND LAC ARI ATL LV NYJ NO BAL DAL TB WAS HOU CLE LA GB NE CIN DEN SEA DET CHI NYG PIT KC MIN CAR BUF SF JAX",
@@ -16193,9 +16177,9 @@
   "MIA TEN PHI LAC ARI IND ATL BAL NO NYJ DAL HOU TB LV WAS LA NE GB NYG PIT CAR CIN JAX CHI CLE MIN DEN SF KC DET BUF SEA",
   "MIA TEN LAC ARI ATL IND DAL PHI NO NYJ BAL HOU LV TB WAS CLE GB LA NYG PIT CAR NE KC SF SEA CIN DEN CHI MIN BUF DET JAX",
   "MIA TEN PHI LAC ATL DAL IND ARI BAL LV NO NYJ HOU CLE TB LA GB WAS CAR NE NYG DEN SEA JAX PIT KC MIN DET CIN SF BUF CHI",
-  "MIA LAC IND TEN PHI ARI ATL BAL TB NO NYJ DAL HOU LV WAS LA GB NE PIT CLE CIN CAR SEA MIN NYG KC CHI DEN DET BUF SF JAX",
-  "MIA TEN PHI LAC ARI IND NO BAL DAL HOU NYJ ATL LV TB LA WAS CLE GB NE NYG PIT SEA CIN CHI KC MIN DEN DET CAR JAX SF BUF",
-  "MIA TEN LAC IND PHI ARI ATL DAL NO LV HOU TB NYJ BAL NYG CLE GB LA WAS CAR NE PIT KC CHI SEA DET DEN BUF MIN JAX SF CIN",
+  "MIA LAC IND TEN PHI ARI ATL BAL TB NO NYJ DAL HOU LV WAS CLE LA GB NE PIT CAR SEA CIN MIN NYG KC CHI DEN DET BUF SF JAX",
+  "MIA TEN PHI LAC ARI IND NO BAL DAL HOU NYJ ATL LV TB LA WAS CLE GB NE NYG SEA CIN JAX CHI PIT MIN DEN DET CAR KC SF BUF",
+  "MIA TEN LAC IND PHI ARI ATL DAL NO LV HOU TB NYJ BAL NYG CLE GB LA WAS CAR NE PIT KC CHI MIN DET DEN BUF JAX SEA SF CIN",
   "MIA TEN LAC PHI ARI ATL BAL IND DAL TB NO LV NYJ HOU CLE GB NYG MIN WAS NE PIT SEA KC CHI LA JAX DEN DET CAR BUF SF CIN",
   "MIA TEN LAC IND PHI ARI ATL DAL TB NO NYJ HOU LV BAL WAS PIT LA SEA CIN CLE GB NE CAR MIN NYG KC CHI JAX DEN SF BUF DET",
   "MIA TEN PHI ATL IND LAC ARI BAL DAL NO LV TB NYJ HOU GB CLE LA NYG WAS CAR JAX DEN CIN CHI NE PIT SEA SF KC DET MIN BUF",
@@ -16207,7 +16191,7 @@
   "MIA TEN LAC PHI ARI IND NO DAL NYJ ATL BAL TB LV HOU NE GB LA NYG CLE CAR PIT JAX MIN SEA WAS KC DEN CHI CIN DET SF BUF",
   "MIA TEN IND PHI LAC ARI ATL DAL LV BAL TB NYJ NO WAS HOU GB CLE LA NE CAR SEA MIN PIT CIN NYG KC DEN CHI JAX DET BUF SF",
   "MIA LAC IND TEN PHI DAL ARI TB NO LV NYJ ATL BAL HOU GB WAS CLE LA NE PIT NYG CIN MIN DET CAR KC DEN SF SEA JAX BUF CHI",
-  "MIA TEN IND PHI LAC ARI ATL BAL DAL NO TB LV NYJ HOU GB LA NE NYG PIT CAR JAX DEN DET CHI CLE MIN CIN SEA WAS BUF KC SF",
+  "MIA TEN IND PHI LAC ARI ATL BAL DAL NO TB LV NYJ HOU GB WAS LA NE PIT CAR DEN JAX DET CHI CLE MIN CIN SEA NYG BUF KC SF",
   "MIA TEN LAC IND PHI ARI BAL DAL TB NO ATL LV NYJ HOU WAS CLE LA GB CAR CIN DET DEN JAX CHI NYG NE SEA KC MIN BUF PIT SF",
   "MIA TEN LAC IND PHI ARI DAL NYJ NO ATL BAL HOU LV TB WAS CLE LA GB NYG PIT SEA KC DET JAX CAR NE CIN SF MIN BUF CHI DEN",
   "MIA LAC TEN IND PHI ARI DAL TB LV NO NYJ ATL BAL CLE HOU GB NYG LA PIT WAS CAR NE DEN CHI SEA MIN KC JAX CIN DET SF BUF",
@@ -16380,15 +16364,15 @@
    ],
    "JAX": [
     6,
-    4.9
+    5.1
    ],
    "CHI": [
     7,
-    4.6
+    4.7
    ],
    "CIN": [
     8,
-    4.6
+    4.7
    ],
    "LA": [
     9,
@@ -16400,7 +16384,7 @@
    ],
    "DET": [
     11,
-    3.3
+    3.7
    ],
    "GB": [
     12,
@@ -16422,21 +16406,21 @@
     16,
     -1.7
    ],
-   "NYG": [
+   "PIT": [
     17,
-    -2.5
+    -2.4
    ],
-   "NYJ": [
+   "NYG": [
     18,
     -2.5
    ],
-   "PIT": [
+   "NYJ": [
     19,
-    -3.0
+    -2.5
    ],
    "BAL": [
     20,
-    -3.5
+    -4.1
    ],
    "CLE": [
     21,
@@ -16468,11 +16452,11 @@
    ],
    "ATL": [
     28,
-    -8.4
+    -8.5
    ],
    "TEN": [
     29,
-    -8.8
+    -9.1
    ],
    "PHI": [
     30,
