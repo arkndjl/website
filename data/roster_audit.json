@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-29T18:07Z",
+ "asof": "2026-12-29T19:03Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -984,19 +984,19 @@
   "nba": {
    "by_file": {
     "static/data/depth/nba.json": {
-     "flags": 0,
+     "flags": 2,
      "rows": 598
     },
     "static/data/nba-proj.json": {
-     "flags": 5,
+     "flags": 8,
      "rows": 529
     },
     "static/data/nba-xpm/2027.json": {
-     "flags": 5,
+     "flags": 7,
      "rows": 506
     },
     "static/data/pctl-nba.json": {
-     "flags": 5,
+     "flags": 7,
      "rows": 506
     },
     "static/data/xaav-nba.json": {
@@ -1006,21 +1006,75 @@
    },
    "flags": [
     {
-     "d": "2026-11-06",
+     "d": "2026-12-29",
+     "field": "depth",
+     "file": "static/data/depth/nba.json",
+     "flag": "moved",
+     "head": "Traded to Washington",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-29",
+      "head": "Traded to Washington",
+      "kind": "move"
+     },
+     "pid": "3299",
+     "player": "Draymond Green",
+     "pos": "PF",
+     "rotowire": "WAS",
+     "site": "GSW"
+    },
+    {
+     "d": "2026-12-29",
+     "field": "depth",
+     "file": "static/data/depth/nba.json",
+     "flag": "moved",
+     "head": "Headed to Golden State",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-29",
+      "head": "Headed to Golden State",
+      "kind": "move"
+     },
+     "pid": "3297",
+     "player": "Anthony Davis",
+     "pos": "PF",
+     "rotowire": "GSW",
+     "site": "WAS"
+    },
+    {
+     "d": "2026-12-29",
      "field": "tm",
      "file": "static/data/nba-proj.json",
-     "flag": "released",
-     "head": "Stepping away from basketball",
-     "kind": "exit",
+     "flag": "moved",
+     "head": "Headed to Golden State",
+     "kind": "move",
      "move": {
-      "d": "2026-11-06",
-      "head": "Stepping away from basketball",
-      "kind": "exit"
+      "d": "2026-12-29",
+      "head": "Headed to Golden State",
+      "kind": "move"
+     },
+     "pid": "3297",
+     "player": "Anthony Davis",
+     "pos": "PF",
+     "rotowire": "GSW",
+     "site": "WAS"
+    },
+    {
+     "d": "2026-12-29",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "moved",
+     "head": "Traded to Wizards",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-29",
+      "head": "Traded to Wizards",
+      "kind": "move"
      },
      "pid": "3669",
      "player": "Kristaps Porzi\u0146\u0123is",
      "pos": "C",
-     "rotowire": "GSW",
+     "rotowire": "WAS",
      "site": "FA"
     },
     {
@@ -1040,6 +1094,24 @@
      "pos": "SG",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-29",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "moved",
+     "head": "Shipped to Wizards",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-29",
+      "head": "Shipped to Wizards",
+      "kind": "move"
+     },
+     "pid": "5384",
+     "player": "Moses Moody",
+     "pos": "SG",
+     "rotowire": "WAS",
+     "site": "GSW"
     },
     {
      "d": "2026-09-30",
@@ -1078,6 +1150,24 @@
      "site": "FA"
     },
     {
+     "d": "2026-12-29",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "moved",
+     "head": "Traded to Washington",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-29",
+      "head": "Traded to Washington",
+      "kind": "move"
+     },
+     "pid": "3299",
+     "player": "Draymond Green",
+     "pos": "PF",
+     "rotowire": "WAS",
+     "site": "GSW"
+    },
+    {
      "d": "2026-09-14",
      "field": "tm",
      "file": "static/data/nba-proj.json",
@@ -1094,6 +1184,24 @@
      "pos": "C",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-29",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "moved",
+     "head": "Headed to Golden State",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-29",
+      "head": "Headed to Golden State",
+      "kind": "move"
+     },
+     "pid": "3297",
+     "player": "Anthony Davis",
+     "pos": "PF",
+     "rotowire": "GSW",
+     "site": "WAS"
     },
     {
      "d": "2026-11-08",
@@ -1168,6 +1276,24 @@
      "site": "CLE"
     },
     {
+     "d": "2026-12-29",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "moved",
+     "head": "Traded to Washington",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-29",
+      "head": "Traded to Washington",
+      "kind": "move"
+     },
+     "pid": "3299",
+     "player": "Draymond Green",
+     "pos": "PF",
+     "rotowire": "WAS",
+     "site": "GSW"
+    },
+    {
      "d": "2026-12-28",
      "field": "tm",
      "file": "static/data/nba-xpm/2027.json",
@@ -1184,6 +1310,24 @@
      "pos": "SF",
      "rotowire": "FA",
      "site": "DEN"
+    },
+    {
+     "d": "2026-12-29",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "moved",
+     "head": "Headed to Golden State",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-29",
+      "head": "Headed to Golden State",
+      "kind": "move"
+     },
+     "pid": "3297",
+     "player": "Anthony Davis",
+     "pos": "F",
+     "rotowire": "GSW",
+     "site": "WAS"
     },
     {
      "d": "2026-11-08",
@@ -1258,6 +1402,24 @@
      "site": "CLE"
     },
     {
+     "d": "2026-12-29",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "moved",
+     "head": "Traded to Washington",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-29",
+      "head": "Traded to Washington",
+      "kind": "move"
+     },
+     "pid": "3299",
+     "player": "Draymond Green",
+     "pos": "F",
+     "rotowire": "WAS",
+     "site": "GSW"
+    },
+    {
      "d": "2026-12-28",
      "field": "tm",
      "file": "static/data/pctl-nba.json",
@@ -1284,18 +1446,18 @@
    "by_file": {
     "static/data/depth/nfl.json": {
      "flags": 15,
-     "rows": 2128
+     "rows": 2208
     },
     "static/data/nfl-fantasy.json": {
      "flags": 7,
      "rows": 650
     },
     "static/data/nfl-war.json": {
-     "flags": 110,
+     "flags": 109,
      "rows": 1988
     },
     "static/data/pctl-nfl.json": {
-     "flags": 107,
+     "flags": 106,
      "rows": 1912
     },
     "static/data/personnel/nfl.json": {
@@ -1685,24 +1847,6 @@
      "pos": "EDGE",
      "rotowire": "FA",
      "site": "ATL"
-    },
-    {
-     "d": "2026-12-24",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Let go by Colts",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-24",
-      "head": "Let go by Colts",
-      "kind": "waived"
-     },
-     "pid": "13757",
-     "player": "Jerry Tillery",
-     "pos": "DL",
-     "rotowire": "FA",
-     "site": "IND"
     },
     {
      "d": "2026-12-05",
@@ -4477,24 +4621,6 @@
      "site": "ATL"
     },
     {
-     "d": "2026-12-24",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Let go by Colts",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-24",
-      "head": "Let go by Colts",
-      "kind": "waived"
-     },
-     "pid": "13757",
-     "player": "Jerry Tillery",
-     "pos": "DL",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
      "d": "2026-12-05",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -6404,8 +6530,8 @@
     }
    ],
    "joined": 0,
-   "players": 2460,
-   "rows": 8392
+   "players": 2461,
+   "rows": 8472
   },
   "nhl": {
    "by_file": {
