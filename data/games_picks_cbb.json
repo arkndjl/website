@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-30T19:38:15Z",
+ "asof": "2026-12-30T20:14:01Z",
  "recenter": {
-  "2026-12-30": -0.07
+  "2026-12-30": -0.06
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-30T15:39:53Z",
-  "ageH": 4.0,
+  "ageH": 4.6,
   "stale": false
  },
  "picks": [],
@@ -1991,7 +1991,7 @@
    "flagged": "2026-12-29T22:52:17Z",
    "paper": true,
    "betTo": 153.0,
-   "close": 153.5,
+   "close": 151.5,
    "now": null
   }
  ],
@@ -2014,6 +2014,38 @@
    "tm": 160.7
   },
   {
+   "id": "401919219",
+   "sport": "cbb",
+   "kick": "2026-12-31T00:00:00Z",
+   "home": "Purdue Fort Wayne",
+   "away": "Robert Morris",
+   "mk": "total",
+   "side": "under",
+   "line": 139.5,
+   "price": -131.0,
+   "edge": 4.6,
+   "x": 3.0,
+   "why": "no edge at -131",
+   "m": 4.3,
+   "tm": 134.9
+  },
+  {
+   "id": "401918098",
+   "sport": "cbb",
+   "kick": "2026-12-31T00:30:00Z",
+   "home": "Georgia Tech",
+   "away": "Duke",
+   "mk": "spread",
+   "side": "away",
+   "line": -20.5,
+   "price": -116.0,
+   "edge": 3.0,
+   "x": 2.0,
+   "why": "no edge at -116",
+   "m": -23.5,
+   "tm": 150.3
+  },
+  {
    "id": "401927337",
    "sport": "cbb",
    "kick": "2026-12-31T00:00:00Z",
@@ -2030,52 +2062,20 @@
    "tm": 144.4
   },
   {
-   "id": "401927338",
-   "sport": "cbb",
-   "kick": "2026-12-31T00:00:00Z",
-   "home": "George Mason",
-   "away": "Richmond",
-   "mk": "total",
-   "side": "over",
-   "line": 142.5,
-   "price": -121.0,
-   "edge": 2.6,
-   "x": 2.0,
-   "why": "no edge at -121",
-   "m": 8.5,
-   "tm": 145.1
-  },
-  {
-   "id": "401918098",
-   "sport": "cbb",
-   "kick": "2026-12-31T00:30:00Z",
-   "home": "Georgia Tech",
-   "away": "Duke",
-   "mk": "total",
-   "side": "under",
-   "line": 153.5,
-   "price": -131.0,
-   "edge": 3.2,
-   "x": 2.5,
-   "why": "no edge at -131",
-   "m": -23.5,
-   "tm": 150.3
-  },
-  {
-   "id": "401911838",
+   "id": "401921892",
    "sport": "cbb",
    "kick": "2026-12-30T23:00:00Z",
-   "home": "Wofford",
-   "away": "Tennessee Tech",
-   "mk": "spread",
-   "side": "home",
-   "line": -10.5,
-   "price": -126.0,
-   "edge": 4.1,
-   "x": 3.5,
-   "why": "no edge at -126",
-   "m": -6.4,
-   "tm": 172.6
+   "home": "Purdue",
+   "away": "USC",
+   "mk": "total",
+   "side": "over",
+   "line": 143.5,
+   "price": -121.0,
+   "edge": 2.8,
+   "x": 2.5,
+   "why": "no edge at -121",
+   "m": 1.5,
+   "tm": 146.3
   },
   {
    "id": "401927748",
@@ -2086,10 +2086,10 @@
    "mk": "total",
    "side": "over",
    "line": 149.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.8,
    "x": 2.5,
-   "why": "no edge at -121",
+   "why": "no edge at -116",
    "m": 5.8,
    "tm": 152.3
   },
@@ -2142,20 +2142,36 @@
    "tm": 149.6
   },
   {
-   "id": "401921892",
+   "id": "401911838",
    "sport": "cbb",
    "kick": "2026-12-30T23:00:00Z",
-   "home": "Purdue",
-   "away": "USC",
+   "home": "Wofford",
+   "away": "Tennessee Tech",
+   "mk": "spread",
+   "side": "home",
+   "line": -9.5,
+   "price": -107.0,
+   "edge": 3.1,
+   "x": 3.5,
+   "why": "edge under 3.5 (inj: with)",
+   "m": -6.4,
+   "tm": 172.6
+  },
+  {
+   "id": "401927338",
+   "sport": "cbb",
+   "kick": "2026-12-31T00:00:00Z",
+   "home": "George Mason",
+   "away": "Richmond",
    "mk": "total",
    "side": "over",
-   "line": 144.5,
+   "line": 143.5,
    "price": -107.0,
-   "edge": 1.8,
-   "x": 2.5,
-   "why": "edge under 2.5 (conf: B10)",
-   "m": 1.5,
-   "tm": 146.3
+   "edge": 1.6,
+   "x": 2.0,
+   "why": "edge under 2 (conf: A10)",
+   "m": 8.5,
+   "tm": 145.1
   },
   {
    "id": "401918096",
@@ -2172,38 +2188,6 @@
    "why": "edge under 2 (conf: ACC)",
    "m": 6.9,
    "tm": 154.2
-  },
-  {
-   "id": "401919219",
-   "sport": "cbb",
-   "kick": "2026-12-31T00:00:00Z",
-   "home": "Purdue Fort Wayne",
-   "away": "Robert Morris",
-   "mk": "spread",
-   "side": "home",
-   "line": 1.5,
-   "price": -116.0,
-   "edge": 2.8,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": 4.3,
-   "tm": 134.9
-  },
-  {
-   "id": "401919218",
-   "sport": "cbb",
-   "kick": "2026-12-31T00:00:00Z",
-   "home": "Cleveland State",
-   "away": "Wright State",
-   "mk": "total",
-   "side": "over",
-   "line": 149.5,
-   "price": -116.0,
-   "edge": 2.0,
-   "x": 3.0,
-   "why": "edge under 3 (conf: Horz)",
-   "m": -12.1,
-   "tm": 151.5
   },
   {
    "id": "401911577",
@@ -2246,7 +2230,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.2,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2262,7 +2246,7 @@
    "mk": "total",
    "side": "over",
    "line": 146.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.8,
    "x": 3.0,
    "why": "edge under 3 (conf: Horz)",
@@ -2396,6 +2380,22 @@
    "why": "edge under 3 (conf: Horz)",
    "m": -4.5,
    "tm": 153.1
+  },
+  {
+   "id": "401911563",
+   "sport": "cbb",
+   "kick": "2026-12-31T02:00:00Z",
+   "home": "SIU Edwardsville",
+   "away": "Lindenwood",
+   "mk": "total",
+   "side": "over",
+   "line": 138.5,
+   "price": -116.0,
+   "edge": 2.5,
+   "x": 5.5,
+   "why": "edge under 5.5 (game: conference)",
+   "m": 5.1,
+   "tm": 141.0
   }
  ],
  "games": {
@@ -2426,9 +2426,9 @@
   "401921892": {
    "mk": "total",
    "side": "over",
-   "line": 144.5,
-   "price": -107.0,
-   "edge": 1.8,
+   "line": 143.5,
+   "price": -121.0,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "Purdue",
@@ -2463,7 +2463,7 @@
    "mk": "total",
    "side": "under",
    "line": 129.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -2496,11 +2496,11 @@
    "state": "under"
   },
   "401918098": {
-   "mk": "total",
-   "side": "under",
-   "line": 153.5,
-   "price": -131.0,
-   "edge": 3.2,
+   "mk": "spread",
+   "side": "away",
+   "line": -20.5,
+   "price": -116.0,
+   "edge": 3.0,
    "ev": null,
    "units": 0.0,
    "home": "Georgia Tech",
@@ -2535,7 +2535,7 @@
    "mk": "total",
    "side": "over",
    "line": 157.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2558,9 +2558,9 @@
   "401927338": {
    "mk": "total",
    "side": "over",
-   "line": 142.5,
-   "price": -121.0,
-   "edge": 2.6,
+   "line": 143.5,
+   "price": -107.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "George Mason",
@@ -2606,9 +2606,9 @@
   "401911838": {
    "mk": "spread",
    "side": "home",
-   "line": -10.5,
-   "price": -126.0,
-   "edge": 4.1,
+   "line": -9.5,
+   "price": -107.0,
+   "edge": 3.1,
    "ev": null,
    "units": 0.0,
    "home": "Wofford",
@@ -2655,7 +2655,7 @@
    "mk": "total",
    "side": "over",
    "line": 146.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.8,
    "ev": null,
    "units": 0.0,
@@ -2667,7 +2667,7 @@
    "mk": "total",
    "side": "over",
    "line": 149.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -2690,9 +2690,9 @@
   "401919218": {
    "mk": "total",
    "side": "over",
-   "line": 149.5,
+   "line": 150.5,
    "price": -116.0,
-   "edge": 2.0,
+   "edge": 1.0,
    "ev": null,
    "units": 0.0,
    "home": "Cleveland State",
@@ -2751,7 +2751,7 @@
    "mk": "total",
    "side": "over",
    "line": 138.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -2775,7 +2775,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -2808,11 +2808,11 @@
    "state": "under"
   },
   "401919219": {
-   "mk": "spread",
-   "side": "home",
-   "line": 1.5,
-   "price": -116.0,
-   "edge": 2.8,
+   "mk": "total",
+   "side": "under",
+   "line": 139.5,
+   "price": -131.0,
+   "edge": 4.6,
    "ev": null,
    "units": 0.0,
    "home": "Purdue Fort Wayne",
@@ -2820,11 +2820,11 @@
    "state": "under"
   },
   "401921248": {
-   "mk": "total",
-   "side": "under",
-   "line": 134.5,
+   "mk": "spread",
+   "side": "away",
+   "line": 1.5,
    "price": -121.0,
-   "edge": 1.0,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "Navy",
@@ -2884,34 +2884,34 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 52643,
+  "snapshots": 52667,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 1237,
-    "clvRet": 0.095,
-    "clvT": 10.38,
+    "clvRet": 0.0951,
+    "clvT": 10.39,
     "clv": 3.02,
     "beat": 0.513,
-    "still": 0.19
+    "still": 0.191
    },
    {
     "when": "6-24h",
     "clvN": 9010,
-    "clvRet": -0.0054,
-    "clvT": -3.06,
+    "clvRet": -0.0052,
+    "clvT": -2.99,
     "clv": 0.68,
-    "beat": 0.389,
-    "still": 0.391
+    "beat": 0.39,
+    "still": 0.392
    },
    {
     "when": "1-6h",
-    "clvN": 3265,
-    "clvRet": -0.0418,
-    "clvT": -41.77,
+    "clvN": 3268,
+    "clvRet": -0.0417,
+    "clvT": -41.67,
     "clv": 0.06,
-    "beat": 0.172,
-    "still": 0.693
+    "beat": 0.173,
+    "still": 0.692
    },
    {
     "when": "<1h",
@@ -20936,7 +20936,7 @@
    "flagged": "2026-12-29T22:52:17Z",
    "paper": true,
    "betTo": 153.0,
-   "close": 153.5
+   "close": 151.5
   },
   {
    "id": "401927750",
@@ -23009,7 +23009,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-30T19:38:15Z",
+ "checked": "2026-12-30T20:14:01Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
