@@ -1203,7 +1203,7 @@
   that names a ledger player before "commits to" / "transfers to" and a board school after it (`commit_of()`); a return report dated
   after his entry reads as withdrew. The ledger (`scripts/data/cfb_portal_ledger.json`) is added to, never rebuilt.
 - The cycle is next season's year from July (`cycle()`): players entering in December 2026 are the 2027 class.
-- Status is the recruit boards' box (COM, filled once he commits), To beside it, and a COM filter (in the portal, committed, withdrew).
+- Status is the recruit boards' box (COM, filled once he commits), To beside it, and a COM filter (in the portal, committed). A player who withdrew leaves the list (Noah, Dec 30: he is back at his school); the status line keeps the count and the ledger keeps his row.
   Lean / 2nd / 3rd are the landing model run on the ledger's open players (`pick` in `transferWatch`, `entered` in data/cfb_watch.json),
   drawn once a board run has written them.
 - A transfer class is a plain sum, like a recruit class: expected college WAR a season by FV (`avOf` x `cwarPerAv`, the measure the
