@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-30T03:03Z",
+ "asof": "2026-12-30T03:09Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1373,8 +1373,8 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 16,
-     "rows": 2213
+     "flags": 15,
+     "rows": 2212
     },
     "static/data/nfl-fantasy.json": {
      "flags": 8,
@@ -1487,24 +1487,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "CLE"
-    },
-    {
-     "d": "2026-12-29",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-29",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "14419",
-     "player": "Lucky Jackson",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "DET"
     },
     {
      "d": "2026-09-22",
@@ -6457,24 +6439,6 @@
      "site": "MIN"
     },
     {
-     "d": "2026-12-14",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-14",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "14576",
-     "player": "Harrison Bryant",
-     "pos": "TE",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
      "d": "2026-12-28",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6491,11 +6455,29 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "WAS"
+    },
+    {
+     "d": "2026-12-14",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-14",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "14576",
+     "player": "Harrison Bryant",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "IND"
     }
    ],
    "joined": 0,
    "players": 2463,
-   "rows": 8477
+   "rows": 8476
   },
   "nhl": {
    "by_file": {

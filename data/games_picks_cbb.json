@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-30T03:08:06Z",
+ "asof": "2026-12-30T03:11:28Z",
  "recenter": {
-  "2026-12-30": 0.01
+  "2026-12-30": 0.03
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-30T02:13:55Z",
-  "ageH": 0.9,
+  "ageH": 1.0,
   "stale": false
  },
  "picks": [],
@@ -2028,6 +2028,22 @@
    "why": "no edge at -161",
    "m": -4.6,
    "tm": 153.5
+  },
+  {
+   "id": "401921891",
+   "sport": "cbb",
+   "kick": "2026-12-30T21:00:00Z",
+   "home": "Ohio State",
+   "away": "Oregon",
+   "mk": "total",
+   "side": "over",
+   "line": 158.5,
+   "price": -126.0,
+   "edge": 3.2,
+   "x": 2.5,
+   "why": "no edge at -126",
+   "m": 9.1,
+   "tm": 161.7
   },
   {
    "id": "401919216",
@@ -2156,22 +2172,6 @@
    "why": "edge under 3.5 (inj: with)",
    "m": -6.4,
    "tm": 172.3
-  },
-  {
-   "id": "401921891",
-   "sport": "cbb",
-   "kick": "2026-12-30T21:00:00Z",
-   "home": "Ohio State",
-   "away": "Oregon",
-   "mk": "total",
-   "side": "over",
-   "line": 159.5,
-   "price": -116.0,
-   "edge": 2.2,
-   "x": 2.5,
-   "why": "edge under 2.5 (conf: B10)",
-   "m": 9.1,
-   "tm": 161.7
   },
   {
    "id": "401927335",
@@ -2358,7 +2358,7 @@
    "mk": "total",
    "side": "over",
    "line": 137.5,
-   "price": -137.0,
+   "price": -131.0,
    "edge": 3.4,
    "x": 5.5,
    "why": "edge under 5.5 (game: conference)",
@@ -2438,9 +2438,9 @@
   "401921891": {
    "mk": "total",
    "side": "over",
-   "line": 159.5,
-   "price": -116.0,
-   "edge": 2.2,
+   "line": 158.5,
+   "price": -126.0,
+   "edge": 3.2,
    "ev": null,
    "units": 0.0,
    "home": "Ohio State",
@@ -2571,7 +2571,7 @@
    "mk": "total",
    "side": "under",
    "line": 167.5,
-   "price": -137.0,
+   "price": -131.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -2799,7 +2799,7 @@
    "mk": "total",
    "side": "over",
    "line": 139.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -2823,7 +2823,7 @@
    "mk": "total",
    "side": "over",
    "line": 137.5,
-   "price": -137.0,
+   "price": -131.0,
    "edge": 3.4,
    "ev": null,
    "units": 0.0,
@@ -2871,7 +2871,7 @@
    "mk": "spread",
    "side": "away",
    "line": 6.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -2968,7 +2968,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 52065,
+  "snapshots": 52082,
   "buckets": [
    {
     "when": "24h+",
@@ -23054,7 +23054,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-30T03:08:06Z",
+ "checked": "2026-12-30T03:11:28Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
