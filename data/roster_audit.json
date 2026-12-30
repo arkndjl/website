@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-30T18:40Z",
+ "asof": "2026-12-30T18:50Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -988,11 +988,11 @@
      "rows": 598
     },
     "static/data/nba-proj.json": {
-     "flags": 8,
+     "flags": 4,
      "rows": 529
     },
     "static/data/nba-xpm/2027.json": {
-     "flags": 7,
+     "flags": 5,
      "rows": 506
     },
     "static/data/pctl-nba.json": {
@@ -1005,42 +1005,6 @@
     }
    },
    "flags": [
-    {
-     "d": "2026-12-29",
-     "field": "tm",
-     "file": "static/data/nba-proj.json",
-     "flag": "moved",
-     "head": "Ruled out for Wednesday",
-     "kind": null,
-     "move": {
-      "d": "2026-12-29",
-      "head": "Headed to Golden State",
-      "kind": "move"
-     },
-     "pid": "3297",
-     "player": "Anthony Davis",
-     "pos": "PF",
-     "rotowire": "GSW",
-     "site": "WAS"
-    },
-    {
-     "d": "2026-12-29",
-     "field": "tm",
-     "file": "static/data/nba-proj.json",
-     "flag": "moved",
-     "head": "Traded to Wizards",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-29",
-      "head": "Traded to Wizards",
-      "kind": "move"
-     },
-     "pid": "3669",
-     "player": "Kristaps Porzi\u0146\u0123is",
-     "pos": "C",
-     "rotowire": "WAS",
-     "site": "FA"
-    },
     {
      "d": "2026-10-22",
      "field": "tm",
@@ -1058,24 +1022,6 @@
      "pos": "SG",
      "rotowire": "FA",
      "site": "FA"
-    },
-    {
-     "d": "2026-12-29",
-     "field": "tm",
-     "file": "static/data/nba-proj.json",
-     "flag": "moved",
-     "head": "Shipped to Wizards",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-29",
-      "head": "Shipped to Wizards",
-      "kind": "move"
-     },
-     "pid": "5384",
-     "player": "Moses Moody",
-     "pos": "SG",
-     "rotowire": "WAS",
-     "site": "GSW"
     },
     {
      "d": "2026-09-30",
@@ -1114,24 +1060,6 @@
      "site": "FA"
     },
     {
-     "d": "2026-12-29",
-     "field": "tm",
-     "file": "static/data/nba-proj.json",
-     "flag": "moved",
-     "head": "Traded to Washington",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-29",
-      "head": "Traded to Washington",
-      "kind": "move"
-     },
-     "pid": "3299",
-     "player": "Draymond Green",
-     "pos": "PF",
-     "rotowire": "WAS",
-     "site": "GSW"
-    },
-    {
      "d": "2026-09-14",
      "field": "tm",
      "file": "static/data/nba-proj.json",
@@ -1148,24 +1076,6 @@
      "pos": "C",
      "rotowire": "FA",
      "site": "FA"
-    },
-    {
-     "d": "2026-12-29",
-     "field": "tm",
-     "file": "static/data/nba-xpm/2027.json",
-     "flag": "moved",
-     "head": "Ruled out for Wednesday",
-     "kind": null,
-     "move": {
-      "d": "2026-12-29",
-      "head": "Headed to Golden State",
-      "kind": "move"
-     },
-     "pid": "3297",
-     "player": "Anthony Davis",
-     "pos": "PF",
-     "rotowire": "GSW",
-     "site": "WAS"
     },
     {
      "d": "2026-11-08",
@@ -1238,24 +1148,6 @@
      "pos": "SF",
      "rotowire": "FA",
      "site": "CLE"
-    },
-    {
-     "d": "2026-12-29",
-     "field": "tm",
-     "file": "static/data/nba-xpm/2027.json",
-     "flag": "moved",
-     "head": "Traded to Washington",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-29",
-      "head": "Traded to Washington",
-      "kind": "move"
-     },
-     "pid": "3299",
-     "player": "Draymond Green",
-     "pos": "PF",
-     "rotowire": "WAS",
-     "site": "GSW"
     },
     {
      "d": "2026-12-28",
@@ -1374,7 +1266,7 @@
    "by_file": {
     "static/data/depth/nfl.json": {
      "flags": 15,
-     "rows": 2212
+     "rows": 2214
     },
     "static/data/nfl-fantasy.json": {
      "flags": 8,
@@ -1759,24 +1651,6 @@
      "site": "NE"
     },
     {
-     "d": "2026-11-02",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Let go by Atlanta",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-02",
-      "head": "Let go by Atlanta",
-      "kind": "waived"
-     },
-     "pid": "18673",
-     "player": "Jared Ivey",
-     "pos": "EDGE",
-     "rotowire": "FA",
-     "site": "ATL"
-    },
-    {
      "d": "2026-12-05",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -1847,6 +1721,24 @@
      "pos": "EDGE",
      "rotowire": "FA",
      "site": "NYJ"
+    },
+    {
+     "d": "2026-11-02",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Let go by Atlanta",
+     "kind": "waived",
+     "move": {
+      "d": "2026-11-02",
+      "head": "Let go by Atlanta",
+      "kind": "waived"
+     },
+     "pid": "18673",
+     "player": "Jared Ivey",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "ATL"
     },
     {
      "d": "2026-11-17",
@@ -3412,7 +3304,7 @@
      "player": "Beaux Collins",
      "pos": "WR",
      "rotowire": "FA",
-     "site": "ATL"
+     "site": "PHI"
     },
     {
      "d": "2026-12-14",
@@ -3646,7 +3538,7 @@
      "player": "Justin Reid",
      "pos": "S",
      "rotowire": "FA",
-     "site": "NO"
+     "site": "KC"
     },
     {
      "d": "2026-12-26",
@@ -3935,24 +3827,6 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "DET"
-    },
-    {
-     "d": "2026-12-29",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go by Arizona",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-29",
-      "head": "Let go by Arizona",
-      "kind": "waived"
-     },
-     "pid": "15989",
-     "player": "Jerome Ford",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "ARI"
     },
     {
      "d": "2026-11-10",
@@ -4261,6 +4135,24 @@
      "site": "TEN"
     },
     {
+     "d": "2026-12-29",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Joins Eagles' practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-29",
+      "head": "Joins Eagles' practice squad",
+      "kind": "practice"
+     },
+     "pid": "18648",
+     "player": "Beaux Collins",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "PHI"
+    },
+    {
      "d": "2026-11-02",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -4549,24 +4441,6 @@
      "site": "NYG"
     },
     {
-     "d": "2026-11-02",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Let go by Atlanta",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-02",
-      "head": "Let go by Atlanta",
-      "kind": "waived"
-     },
-     "pid": "18673",
-     "player": "Jared Ivey",
-     "pos": "EDGE",
-     "rotowire": "FA",
-     "site": "ATL"
-    },
-    {
      "d": "2026-12-05",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4637,6 +4511,24 @@
      "pos": "EDGE",
      "rotowire": "FA",
      "site": "NYJ"
+    },
+    {
+     "d": "2026-11-02",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Let go by Atlanta",
+     "kind": "waived",
+     "move": {
+      "d": "2026-11-02",
+      "head": "Let go by Atlanta",
+      "kind": "waived"
+     },
+     "pid": "18673",
+     "player": "Jared Ivey",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "ATL"
     },
     {
      "d": "2026-11-17",
@@ -6184,7 +6076,7 @@
      "player": "Beaux Collins",
      "pos": "WR",
      "rotowire": "FA",
-     "site": "ATL"
+     "site": "PHI"
     },
     {
      "d": "2026-12-14",
@@ -6364,7 +6256,7 @@
      "player": "Justin Reid",
      "pos": "S",
      "rotowire": "FA",
-     "site": "NO"
+     "site": "KC"
     },
     {
      "d": "2026-12-25",
@@ -6513,12 +6405,12 @@
    ],
    "joined": 0,
    "players": 2464,
-   "rows": 8476
+   "rows": 8478
   },
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 1,
+     "flags": 0,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -6539,24 +6431,6 @@
     }
    },
    "flags": [
-    {
-     "d": "2026-12-30",
-     "field": "depth",
-     "file": "static/data/depth/nhl.json",
-     "flag": "minors",
-     "head": "Sent to AHL",
-     "kind": "down",
-     "move": {
-      "d": "2026-12-30",
-      "head": "Sent to AHL",
-      "kind": "down"
-     },
-     "pid": "4461",
-     "player": "Brandon Halverson",
-     "pos": "G",
-     "rotowire": "DAL",
-     "site": "DAL"
-    },
     {
      "d": "2026-12-07",
      "field": "tm",

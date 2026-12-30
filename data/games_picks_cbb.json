@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-30T18:41:29Z",
+ "asof": "2026-12-30T18:52:26Z",
  "recenter": {
-  "2026-12-30": -0.14
+  "2026-12-30": -0.12
  },
  "monitor": {
   "clocks": {
@@ -1929,11 +1929,48 @@
  },
  "model": {
   "asof": "2026-12-30T15:39:53Z",
-  "ageH": 3.0,
+  "ageH": 3.2,
   "stale": false
  },
  "picks": [],
  "paperPicks": [
+  {
+   "id": "401927750",
+   "espn": "401927750",
+   "sport": "cbb",
+   "kick": "2026-12-30T19:00:00Z",
+   "home": "Rice",
+   "away": "Temple",
+   "mk": "total",
+   "side": "over",
+   "line": 150.5,
+   "price": -100.0,
+   "p": 0.565,
+   "ev": 0.131,
+   "units": 1.25,
+   "edge": 3.7,
+   "x": 2.5,
+   "pDU": 0.5237,
+   "evDU": 0.0475,
+   "fair": 150.2,
+   "bk": "novig",
+   "seg": "conf: Amer",
+   "m": -2.1,
+   "tm": 154.2,
+   "tmRaw": 154.1,
+   "flagged": "2026-12-30T18:52:26Z",
+   "paper": true,
+   "betTo": 151.5,
+   "close": 150.5,
+   "now": {
+    "mk": "total",
+    "side": "over",
+    "line": 150.5,
+    "price": -100.0,
+    "ev": 0.131,
+    "units": 1.25
+   }
+  },
   {
    "id": "401918098",
    "espn": "401918098",
@@ -2000,6 +2037,22 @@
    "tm": 144.4
   },
   {
+   "id": "401927338",
+   "sport": "cbb",
+   "kick": "2026-12-31T00:00:00Z",
+   "home": "George Mason",
+   "away": "Richmond",
+   "mk": "total",
+   "side": "over",
+   "line": 142.5,
+   "price": -121.0,
+   "edge": 2.6,
+   "x": 2.0,
+   "why": "no edge at -121",
+   "m": 8.5,
+   "tm": 145.1
+  },
+  {
    "id": "401918098",
    "sport": "cbb",
    "kick": "2026-12-31T00:30:00Z",
@@ -2024,10 +2077,10 @@
    "mk": "spread",
    "side": "home",
    "line": -10.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 4.1,
    "x": 3.5,
-   "why": "no edge at -112",
+   "why": "no edge at -116",
    "m": -6.4,
    "tm": 172.6
   },
@@ -2040,28 +2093,12 @@
    "mk": "total",
    "side": "over",
    "line": 149.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.8,
    "x": 2.5,
-   "why": "no edge at -116",
+   "why": "no edge at -112",
    "m": 5.8,
    "tm": 152.3
-  },
-  {
-   "id": "401927750",
-   "sport": "cbb",
-   "kick": "2026-12-30T19:00:00Z",
-   "home": "Rice",
-   "away": "Temple",
-   "mk": "total",
-   "side": "over",
-   "line": 151.5,
-   "price": -106.0,
-   "edge": 2.7,
-   "x": 2.5,
-   "why": "no edge at -106",
-   "m": -2.1,
-   "tm": 154.2
   },
   {
    "id": "401927340",
@@ -2072,10 +2109,10 @@
    "mk": "spread",
    "side": "away",
    "line": -5.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 3.6,
    "x": 3.5,
-   "why": "no edge at -112",
+   "why": "no edge at -116",
    "m": -9.1,
    "tm": 144.2
   },
@@ -2088,7 +2125,7 @@
    "mk": "total",
    "side": "under",
    "line": 144.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.0,
    "x": 2.0,
    "why": "edge under 2 (conf: A10)",
@@ -2110,22 +2147,6 @@
    "why": "edge under 5.5 (game: conference)",
    "m": -6.8,
    "tm": 149.6
-  },
-  {
-   "id": "401927338",
-   "sport": "cbb",
-   "kick": "2026-12-31T00:00:00Z",
-   "home": "George Mason",
-   "away": "Richmond",
-   "mk": "total",
-   "side": "over",
-   "line": 143.5,
-   "price": -112.0,
-   "edge": 1.6,
-   "x": 2.0,
-   "why": "edge under 2 (conf: A10)",
-   "m": 8.5,
-   "tm": 145.1
   },
   {
    "id": "401921892",
@@ -2320,22 +2341,6 @@
    "tm": 137.6
   },
   {
-   "id": "401921291",
-   "sport": "cbb",
-   "kick": "2026-12-30T19:00:00Z",
-   "home": "Holy Cross",
-   "away": "Army",
-   "mk": "spread",
-   "side": "away",
-   "line": -1.5,
-   "price": -116.0,
-   "edge": 2.1,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": -3.6,
-   "tm": 140.8
-  },
-  {
    "id": "401920899",
    "sport": "cbb",
    "kick": "2026-12-31T01:00:00Z",
@@ -2366,6 +2371,38 @@
    "why": "edge under 2 (conf: MAC)",
    "m": -4.6,
    "tm": 153.5
+  },
+  {
+   "id": "401919215",
+   "sport": "cbb",
+   "kick": "2026-12-31T00:00:00Z",
+   "home": "Detroit Mercy",
+   "away": "Milwaukee",
+   "mk": "spread",
+   "side": "away",
+   "line": -2.5,
+   "price": -126.0,
+   "edge": 2.0,
+   "x": 4.0,
+   "why": "edge under 4 (game: conference)",
+   "m": -4.5,
+   "tm": 153.1
+  },
+  {
+   "id": "401921891",
+   "sport": "cbb",
+   "kick": "2026-12-30T21:00:00Z",
+   "home": "Ohio State",
+   "away": "Oregon",
+   "mk": "total",
+   "side": "over",
+   "line": 160.5,
+   "price": -112.0,
+   "edge": 1.2,
+   "x": 2.5,
+   "why": "edge under 2.5 (conf: B10)",
+   "m": 9.1,
+   "tm": 161.7
   }
  ],
  "games": {
@@ -2493,7 +2530,7 @@
    "mk": "spread",
    "side": "away",
    "line": -5.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 3.6,
    "ev": null,
    "units": 0.0,
@@ -2540,9 +2577,9 @@
   "401927338": {
    "mk": "total",
    "side": "over",
-   "line": 143.5,
-   "price": -112.0,
-   "edge": 1.6,
+   "line": 142.5,
+   "price": -121.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "George Mason",
@@ -2589,7 +2626,7 @@
    "mk": "spread",
    "side": "home",
    "line": -10.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 4.1,
    "ev": null,
    "units": 0.0,
@@ -2613,7 +2650,7 @@
    "mk": "total",
    "side": "under",
    "line": 144.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2624,14 +2661,15 @@
   "401927750": {
    "mk": "total",
    "side": "over",
-   "line": 151.5,
-   "price": -106.0,
-   "edge": 2.7,
-   "ev": null,
-   "units": 0.0,
+   "line": 150.5,
+   "price": -100.0,
+   "ev": 0.131,
+   "edge": 3.7,
+   "units": 1.25,
+   "bk": "novig",
    "home": "Rice",
    "away": "Temple",
-   "state": "under"
+   "state": "paper"
   },
   "401911835": {
    "mk": "spread",
@@ -2673,7 +2711,7 @@
    "mk": "total",
    "side": "over",
    "line": 149.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -2697,7 +2735,7 @@
    "mk": "total",
    "side": "over",
    "line": 150.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -2852,9 +2890,9 @@
   "401921291": {
    "mk": "spread",
    "side": "away",
-   "line": -1.5,
-   "price": -116.0,
-   "edge": 2.1,
+   "line": -2.5,
+   "price": -112.0,
+   "edge": 1.1,
    "ev": null,
    "units": 0.0,
    "home": "Holy Cross",
@@ -2914,7 +2952,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 52589,
+  "snapshots": 52602,
   "buckets": [
    {
     "when": "24h+",
@@ -2927,7 +2965,7 @@
    },
    {
     "when": "6-24h",
-    "clvN": 9007,
+    "clvN": 9008,
     "clvRet": -0.0054,
     "clvT": -3.05,
     "clv": 0.68,
@@ -2936,12 +2974,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 3260,
+    "clvN": 3262,
     "clvRet": -0.0418,
-    "clvT": -41.71,
+    "clvT": -41.73,
     "clv": 0.06,
     "beat": 0.172,
-    "still": 0.692
+    "still": 0.693
    },
    {
     "when": "<1h",
@@ -20967,6 +21005,35 @@
    "paper": true,
    "betTo": 153.0,
    "close": 153.5
+  },
+  {
+   "id": "401927750",
+   "espn": "401927750",
+   "sport": "cbb",
+   "kick": "2026-12-30T19:00:00Z",
+   "home": "Rice",
+   "away": "Temple",
+   "mk": "total",
+   "side": "over",
+   "line": 150.5,
+   "price": -100.0,
+   "p": 0.565,
+   "ev": 0.131,
+   "units": 1.25,
+   "edge": 3.7,
+   "x": 2.5,
+   "pDU": 0.5237,
+   "evDU": 0.0475,
+   "fair": 150.2,
+   "bk": "novig",
+   "seg": "conf: Amer",
+   "m": -2.1,
+   "tm": 154.2,
+   "tmRaw": 154.1,
+   "flagged": "2026-12-30T18:52:26Z",
+   "paper": true,
+   "betTo": 151.5,
+   "close": 150.5
   }
  ],
  "withdrawnLog": [
@@ -23010,7 +23077,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-30T18:41:29Z",
+ "checked": "2026-12-30T18:52:26Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
