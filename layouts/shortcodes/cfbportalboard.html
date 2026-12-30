@@ -42,15 +42,16 @@
 {{- with $d -}}
 {{- $date := lower ((time .asof).Format "Jan 2, 2006") -}}
 {{- $upd := printf "updated %s" (lower ((time .asof).Format "Jan 2")) -}}
-{{- if and (eq $view "players") .players -}}
-{{- $hasLean := false -}}{{- range .players }}{{ if .lean }}{{ $hasLean = true }}{{ end }}{{ end -}}
+{{- $in := where (.players | default slice) "st" "!=" "back" -}}{{- /* a player who withdrew is back at his school, so he leaves the portal list (Noah, Dec 30); the status line keeps the count */ -}}
+{{- if and (eq $view "players") $in -}}
+{{- $hasLean := false -}}{{- range $in }}{{ if .lean }}{{ $hasLean = true }}{{ end }}{{ end -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "transfer portal :: %v" .cycle)) "filter" "Pos,From,To,COM" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,FV,Pos,Cls,From,To,xNIL,Entered" "gfxDate" $date "gfxMax" "25" "gfxNoun" "players") -}}
 <table class="cfb__table ptb">
   <thead><tr><th>RK</th><th>Player</th>
     <th title="future value: projected peak on the 20-80 scale (50 = average regular)">FV</th>
     <th>Pos</th><th>Cls</th><th title="the school he left">From</th>
     <th title="committed to a new school: filled box once he commits">COM</th>
-    <th title="the school he committed to; his old school when he withdrew">To</th>
+    <th title="the school he committed to">To</th>
     {{- if $hasLean }}
     <th title="Lean = likeliest school, P(lands there), while he is uncommitted">Lean</th>
     <th title="2nd likeliest school, P(lands there)">2nd</th>
@@ -60,8 +61,8 @@
     <th title="xNIL = open-market NIL worth now">xNIL</th>
     <th title="the day the first report had him entering">Entered</th></tr></thead>
   <tbody>
-  {{- range $i, $p := .players }}
-  {{- $done := eq .st "done" -}}{{- $back := eq .st "back" -}}
+  {{- range $i, $p := $in }}
+  {{- $done := eq .st "done" -}}
   <tr>
     <td class="cfb__rk">{{ add $i 1 }}</td>
     <td class="cfb__name">{{ with .photo }}{{ partial "face.html" (dict "u" .) }}{{ end }}{{ .name }}{{ partial "arkstar.html" (dict "sport" "college-football" "name" .name "team" .from) }}{{ if .prov }} {{ partial "prov.html" (dict "why" "off the board when he entered; his position, high school 247 composite and the level he left, on what portal entrants like him became, shrunk toward the 20 floor") }}{{ end }}</td>
@@ -69,11 +70,9 @@
     <td>{{ replaceRE "^DL$" "DT" (.pos | default "—") }}</td>
     <td>{{ .cls | default "—" }}</td>
     <td data-v="{{ .from }}"><span class="cfb__team">{{ with .fromLogo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ .from }}</span></span></td>
-    <td class="rcbx" data-v="{{ cond $done 1 0 }}" data-filter="{{ cond $done "committed" (cond $back "withdrew" "in the portal") }}"><span class="rcst {{ cond $done "rcst--sg" "rcst--no" }}" role="img" aria-label="{{ cond $done "committed" (cond $back "withdrew" "not committed") }}" title="{{ cond $done "committed (filled box)" (cond $back "withdrew and stayed (empty box)" "in the portal (empty box)") }}"></span></td>
+    <td class="rcbx" data-v="{{ cond $done 1 0 }}" data-filter="{{ cond $done "committed" "in the portal" }}"><span class="rcst {{ cond $done "rcst--sg" "rcst--no" }}" role="img" aria-label="{{ cond $done "committed" "not committed" }}" title="{{ cond $done "committed (filled box)" "in the portal (empty box)" }}"></span></td>
     {{- if $done }}
     <td data-v="{{ .to }}"><span class="cfb__team">{{ with .toLogo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ .to }}</span></span></td>
-    {{- else if $back }}
-    <td data-v="{{ .from }}" title="withdrew and stayed"><span class="cfb__team cfb__dim">{{ with .fromLogo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ .from }}</span></span></td>
     {{- else }}<td class="cfb__dim" data-v="">—</td>{{ end }}
     {{- if $hasLean }}
     {{- range $k := slice 0 1 2 }}
@@ -89,7 +88,7 @@
   {{- end }}
   </tbody>
 </table>
-{{- partial "wintable-close.html" (dict "rows" (len .players) "fresh" "cfb_portal_track" "note" (printf "%v entered · %v committed · %v withdrew · %v re-signed · %s" .counts.entered .counts.committed .counts.back .counts.staying $upd) "about" "Google News, RotoWire and CollegeFootballData portal reports matched to the board; Lean from the landing model") -}}
+{{- partial "wintable-close.html" (dict "rows" (len $in) "fresh" "cfb_portal_track" "note" (printf "%v entered · %v committed · %v withdrew · %v re-signed · %s" .counts.entered .counts.committed .counts.back .counts.staying $upd) "about" "Google News, RotoWire and CollegeFootballData portal reports matched to the board; Lean from the landing model") -}}
 {{- else if and (eq $view "classes") .teams -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "transfer classes :: %v" .cycle)) "filter" "Conf" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Team,Class,In,Top transfer,Out,Net,Re-signed" "gfxDate" $date "gfxMax" "25" "gfxNoun" "classes") -}}
 {{ partial "pt-classes" (dict "teams" .teams "cur" true) }}
