@@ -1,7 +1,7 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-31T19:05:40Z",
+ "asof": "2026-12-31T19:09:47Z",
  "recenter": {
   "2026-12-31": 1.1
  },
@@ -353,7 +353,7 @@
  },
  "model": {
   "asof": "2026-12-31T18:58:46Z",
-  "ageH": 0.1,
+  "ageH": 0.2,
   "stale": false
  },
  "picks": [],
@@ -368,11 +368,11 @@
    "away": "LAL",
    "mk": "spread",
    "side": "home",
-   "line": -11.5,
+   "line": -10.5,
    "price": -107.0,
-   "edge": 4.3,
+   "edge": 3.3,
    "x": 3.5,
-   "why": "no edge at -107",
+   "why": "edge under 3.5 (line: 9-15)",
    "m": -7.2,
    "tm": 226.0
   },
@@ -449,7 +449,7 @@
    "mk": "total",
    "side": "over",
    "line": 225.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.5,
    "x": 6.5,
    "why": "edge under 6.5 (side: over)",
@@ -553,9 +553,9 @@
   "401910232": {
    "mk": "spread",
    "side": "home",
-   "line": -11.5,
+   "line": -10.5,
    "price": -107.0,
-   "edge": 4.3,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "NO",
@@ -566,7 +566,7 @@
    "mk": "total",
    "side": "over",
    "line": 225.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -639,7 +639,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 11213,
+  "snapshots": 11214,
   "buckets": [
    {
     "when": "24h+",
@@ -653,20 +653,20 @@
    {
     "when": "6-24h",
     "clvN": 2224,
-    "clvRet": -0.0082,
-    "clvT": -3.09,
-    "clv": 0.62,
-    "beat": 0.491,
-    "still": 0.337
+    "clvRet": -0.0077,
+    "clvT": -2.89,
+    "clv": 0.63,
+    "beat": 0.493,
+    "still": 0.336
    },
    {
     "when": "1-6h",
-    "clvN": 759,
-    "clvRet": -0.0375,
-    "clvT": -11.08,
-    "clv": 0.14,
-    "beat": 0.253,
-    "still": 0.574
+    "clvN": 760,
+    "clvRet": -0.0373,
+    "clvT": -11.04,
+    "clv": 0.15,
+    "beat": 0.255,
+    "still": 0.572
    },
    {
     "when": "<1h",
@@ -7314,7 +7314,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-31T19:05:40Z",
+ "checked": "2026-12-31T19:09:47Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
