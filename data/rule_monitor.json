@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-31T03:03:39Z",
+ "asof": "2026-12-31T03:14:01Z",
  "pre": {
   "registered": "2026-10-21",
   "window": 300,
@@ -2165,18 +2165,18 @@
    "status": "on",
    "stopped": null,
    "n": 1,
-   "clvN": 0,
-   "clvRet": null,
+   "clvN": 1,
+   "clvRet": -0.0325,
    "clvT": null,
-   "days": 0,
-   "beat": null,
-   "settled": 0,
-   "w": 0,
+   "days": 1,
+   "beat": 0.0,
+   "settled": 1,
+   "w": 1,
    "l": 0,
-   "roi": null,
+   "roi": 1.4,
    "week": {
-    "n": 0,
-    "clvRet": null,
+    "n": 1,
+    "clvRet": -0.0325,
     "clvT": null
    },
    "exp": {
@@ -2184,6 +2184,11 @@
     "beat": 0.833,
     "roi": 0.1988,
     "n": 30
+   },
+   "vsExp": {
+    "gap": -0.0918,
+    "z": -1.07,
+    "read": "in line"
    },
    "check": {
     "n": 0,
@@ -2222,19 +2227,25 @@
    },
    "drift": {
     "mu1": 0.0029,
-    "n": 0,
+    "n": 1,
     "sd": 0.0859,
     "rho": 0.092,
     "lo": -2.944,
     "hi": 2.944,
     "state": "watching",
     "at": null,
-    "llr": 0.0,
+    "llr": -0.092,
     "info": 0.0,
-    "real": null,
-    "realSe": null,
+    "real": -82.71,
+    "realSe": 29.999,
     "need": 5300,
-    "path": []
+    "path": [
+     [
+      "2026-12-30",
+      1,
+      -0.092
+     ]
+    ]
    }
   },
   {
@@ -4499,12 +4510,12 @@
    "sport": "cbb",
    "mk": "total",
    "label": "CBB total",
-   "n": 249,
-   "du": 161.5,
-   "clvRet": 0.007,
-   "clvT": 0.5,
-   "flat": 0.0037,
-   "adds": 0.0033,
+   "n": 250,
+   "du": 162.5,
+   "clvRet": 0.0068,
+   "clvT": 0.48,
+   "flat": 0.0036,
+   "adds": 0.0032,
    "expEdge": 0.0198,
    "basis": "backtest + live picks"
   },
