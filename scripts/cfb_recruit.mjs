@@ -382,6 +382,7 @@ function attach247(cl, comp) {
 // data/recruit_news.json, scripts/recruit_news.py) from the last NEWS_DAYS days moves the recruit's school. A
 // signing ESPN shows stays.
 const NEWS_DAYS = 21;
+const INKS = /\b(signs|signed|signee|inks|inked)\b/i;   // a signing story, or a signee's flip
 export function applyNews(cl, prog, news = readNews(), today = new Date()) {
   const cut = new Date(today.getTime() - NEWS_DAYS * 864e5).toISOString().slice(0, 10), tidOf = {};
   for (const [tid, p] of Object.entries(prog)) if (p.team) tidOf[teamKey(p.team)] ??= tid;
@@ -394,13 +395,17 @@ export function applyNews(cl, prog, news = readNews(), today = new Date()) {
   let moved = 0;
   for (const c of cl) {
     const n = last[key(c.name)];
-    if (!n || (n.cls && c.year && n.cls !== c.year) || c.year <= seasonAt('cfb', nyDate(today)) || c.status === 'Signed' || c.status === 'Enrolled') continue;
+    // a signed recruit moves only on a signing story elsewhere: he was let out of his letter (Jayce Brewer, signed with
+    // Michigan on Dec 2 2026, flipped to Purdue and signed there on Dec 31 while ESPN still showed Michigan)
+    const resign = c.status === 'Signed' && n && n.k !== 'decommit' && n.to && (n.k === 'sign' || INKS.test(n.t || ''))
+      && tidOf[teamKey(n.to)] && tidOf[teamKey(n.to)] !== c.tid;
+    if (!n || (n.cls && c.year && n.cls !== c.year) || c.year <= seasonAt('cfb', nyDate(today)) || (c.status === 'Signed' && !resign) || c.status === 'Enrolled') continue;
     if (n.k === 'decommit') {
       if (c.tid && (n.fr ? sameTeam(n.fr, prog[c.tid]?.team) : !toward[key(c.name)]?.has(teamKey(prog[c.tid]?.team || '')))) { console.error(`  ${c.name} (${c.year}): ${prog[c.tid]?.team} decommitted (${n.d})`); c.tid = null; c.status = null; c.news = n.d; moved++; }
     } else {
       // a signing story ESPN hasn't caught up to marks him signed (Easton Royal inked with Florida on Dec 2 2026, early
       // signing day, hours before ESPN's list showed it); a signing elsewhere moves him like a flip
-      const tid = tidOf[teamKey(n.to)], st = n.k === 'sign' ? 'Signed' : 'Verbal';
+      const tid = tidOf[teamKey(n.to)], st = n.k === 'sign' || resign ? 'Signed' : 'Verbal';
       if (tid && (tid !== c.tid || c.status !== st)) { console.error(`  ${c.name} (${c.year}): ${prog[c.tid]?.team || '-'} -> ${n.to} (${n.k} ${n.d})`); c.tid = tid; c.status = st; c.news = n.d; moved++; }
     }
   }
