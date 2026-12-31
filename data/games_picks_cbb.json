@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-31T06:21:51Z",
+ "asof": "2026-12-31T07:01:39Z",
  "recenter": {
-  "2026-12-31": -0.3
+  "2026-12-31": -0.31
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-31T02:01:44Z",
-  "ageH": 4.3,
+  "ageH": 5.0,
   "stale": false
  },
  "picks": [],
@@ -1960,7 +1960,7 @@
    "tmRaw": 156.2,
    "flagged": "2026-12-31T06:21:51Z",
    "paper": true,
-   "betTo": 155.0,
+   "betTo": 155.5,
    "close": 152.5,
    "now": null
   }
@@ -1984,6 +1984,22 @@
    "tm": 142.2
   },
   {
+   "id": "401913430",
+   "sport": "cbb",
+   "kick": "2026-12-31T21:00:00Z",
+   "home": "Weber State",
+   "away": "Northern Arizona",
+   "mk": "spread",
+   "side": "home",
+   "line": -4.5,
+   "price": -126.0,
+   "edge": 4.1,
+   "x": 4.0,
+   "why": "no edge at -126",
+   "m": -0.4,
+   "tm": 153.4
+  },
+  {
    "id": "401927753",
    "sport": "cbb",
    "kick": "2027-01-01T01:00:00Z",
@@ -1992,10 +2008,10 @@
    "mk": "total",
    "side": "over",
    "line": 146.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.5,
    "x": 2.5,
-   "why": "edge under 2.5 (conf: Amer)",
+   "why": "no edge at -112",
    "m": 8.7,
    "tm": 149.0
   },
@@ -2014,22 +2030,6 @@
    "why": "edge under 4 (game: conference)",
    "m": 1.9,
    "tm": 158.0
-  },
-  {
-   "id": "401913430",
-   "sport": "cbb",
-   "kick": "2026-12-31T21:00:00Z",
-   "home": "Weber State",
-   "away": "Northern Arizona",
-   "mk": "spread",
-   "side": "home",
-   "line": -3.5,
-   "price": -107.0,
-   "edge": 3.1,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": -0.4,
-   "tm": 153.4
   },
   {
    "id": "401905606",
@@ -2072,7 +2072,7 @@
    "mk": "total",
    "side": "under",
    "line": 165.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 4.4,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2224,6 +2224,22 @@
    "tm": 149.2
   },
   {
+   "id": "401911960",
+   "sport": "cbb",
+   "kick": "2026-12-31T18:00:00Z",
+   "home": "Georgia State",
+   "away": "Southern Miss",
+   "mk": "total",
+   "side": "under",
+   "line": 149.5,
+   "price": -121.0,
+   "edge": 2.6,
+   "x": 5.5,
+   "why": "edge under 5.5 (game: conference)",
+   "m": 7.1,
+   "tm": 146.9
+  },
+  {
    "id": "401917388",
    "sport": "cbb",
    "kick": "2026-12-31T23:00:00Z",
@@ -2296,7 +2312,7 @@
    "mk": "spread",
    "side": "away",
    "line": 32.5,
-   "price": -116.0,
+   "price": -126.0,
    "edge": 1.7,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2350,22 +2366,6 @@
    "why": "edge under 4 (game: conference)",
    "m": 7.9,
    "tm": 147.1
-  },
-  {
-   "id": "401911961",
-   "sport": "cbb",
-   "kick": "2026-12-31T19:00:00Z",
-   "home": "James Madison",
-   "away": "Arkansas State",
-   "mk": "total",
-   "side": "under",
-   "line": 163.5,
-   "price": -121.0,
-   "edge": 1.9,
-   "x": 5.5,
-   "why": "edge under 5.5 (game: conference)",
-   "m": 3.4,
-   "tm": 161.6
   }
  ],
  "games": {
@@ -2397,7 +2397,7 @@
    "mk": "total",
    "side": "over",
    "line": 146.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -2421,7 +2421,7 @@
    "mk": "spread",
    "side": "away",
    "line": 32.5,
-   "price": -116.0,
+   "price": -126.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2433,7 +2433,7 @@
    "mk": "total",
    "side": "under",
    "line": 163.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -2480,11 +2480,11 @@
   "401905603": {
    "mk": "total",
    "side": "over",
-   "line": 153.5,
-   "price": 101,
-   "ev": 0.018,
+   "line": 154.5,
+   "price": 110,
+   "ev": 0.013,
    "edge": 4.0,
-   "units": 0.5,
+   "units": 0.25,
    "bk": "poly",
    "home": "New Mexico State",
    "away": "Florida International",
@@ -2710,7 +2710,7 @@
    "mk": "spread",
    "side": "away",
    "line": 13.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 0.7,
    "ev": null,
    "units": 0.0,
@@ -2733,9 +2733,9 @@
   "401911960": {
    "mk": "total",
    "side": "under",
-   "line": 148.5,
-   "price": -107.0,
-   "edge": 1.6,
+   "line": 149.5,
+   "price": -121.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "Georgia State",
@@ -2770,7 +2770,7 @@
    "mk": "total",
    "side": "under",
    "line": 165.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 4.4,
    "ev": null,
    "units": 0.0,
@@ -2781,9 +2781,9 @@
   "401913430": {
    "mk": "spread",
    "side": "home",
-   "line": -3.5,
-   "price": -107.0,
-   "edge": 3.1,
+   "line": -4.5,
+   "price": -126.0,
+   "edge": 4.1,
    "ev": null,
    "units": 0.0,
    "home": "Weber State",
@@ -2855,7 +2855,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 53124,
+  "snapshots": 53142,
   "buckets": [
    {
     "when": "24h+",
@@ -2868,12 +2868,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 9048,
-    "clvRet": -0.0051,
-    "clvT": -2.92,
-    "clv": 0.69,
-    "beat": 0.39,
-    "still": 0.393
+    "clvN": 9051,
+    "clvRet": -0.0052,
+    "clvT": -2.96,
+    "clv": 0.68,
+    "beat": 0.389,
+    "still": 0.392
    },
    {
     "when": "1-6h",
@@ -21060,7 +21060,7 @@
    "tmRaw": 156.2,
    "flagged": "2026-12-31T06:21:51Z",
    "paper": true,
-   "betTo": 155.0,
+   "betTo": 155.5,
    "close": 152.5
   }
  ],
@@ -23105,7 +23105,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-31T06:21:51Z",
+ "checked": "2026-12-31T07:01:39Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
