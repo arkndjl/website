@@ -160,9 +160,10 @@ const FV_TEAM = 0.05;           // per SD of last season's SP+ for the player's 
 const FV_AGE = { pivot: 21.0, perYear: 0.25, curve: 0.06, curveYoung: 0, capYoung: 1.1, capOld: 0.9, oldScale: 0.5 };
 // class: development runway (years left before the draft, 5 minus years on campus, centred at 2.5) and a
 // first-year bonus for freshmen already playing (150+ snaps or above-average production), scaled by how
-// rare young contributors are at the position (below). With real birthdates, being young for the class
-// counts again (up to a year either way): the user-requested double count of the age driver
-const FV_CLASS = { perYear: 0.06, fr: 0.12, youngForClass: 0.1 };
+// rare young contributors are at the position (below). Young for the class by birthdate (up to a year either way) was a
+// double count of the age driver at .1; it read worse held out (age - estimate past the grade t -1.56, 0 of 4 classes;
+// retest `cfb_young_for_class`), so it is 0 (Dec 31 2026)
+const FV_CLASS = { perYear: 0.06, fr: 0.12, youngForClass: 0 };
 // youth rarity: how uncommon first-year contributors are at the position (share of 150+ snap players
 // in their first year, against all positions), as sqrt(pooled / position), clamped to [.75, 1.4]. Measured and
 // written to data/cfb.json, no longer a multiplier on the young-age and first-year terms: scored on the 2019-22
@@ -1470,7 +1471,11 @@ function build({ pfn, on3, espn, manual, dobStore = {}, recruits = {}, recByName
     }
   }
   for (const p of players) {
-    const am = FV_AGE_POS[p.g] ?? 1, d = p.ageEst == null ? 0 : FV_AGE.pivot - p.ageEst;
+    // the age term reads the age it was fit on (17.9 + years on campus, cfb_fv_refit.mjs), never the birthdate: what a real
+    // date adds past the class read worse held out on 522 drafted final seasons (`--eval --agecheck`, t -1.56, 0 of 4 classes;
+    // young side alone -0.24, old side -2.21; Dec 31 2026). The birthdate stays for the age shown
+    const ageFit = p.cls ? 17.9 + p.cls.years : p.ageEst;
+    const am = FV_AGE_POS[p.g] ?? 1, d = ageFit == null ? 0 : FV_AGE.pivot - ageFit;
     // youth is worth something when the player is already producing or graded as a top talent: the bonus
     // scales with the better of production and 0.6 x the talent grade; being old costs in full either way
     const gate = Math.min(1, Math.max(0, (Math.max(p.zPfn, 0.6 * (p.zOn3 ?? -1)) + 1) / 2.5));
@@ -1482,7 +1487,7 @@ function build({ pfn, on3, espn, manual, dobStore = {}, recruits = {}, recByName
       const runway = Math.max(0, Math.min(4, 5 - p.cls.years));
       c += FV_CLASS.perYear * (runway - 2.5) * (runway > 2.5 ? gate : 1);
       if (p.cls.elig === 1 && ((p.snaps ?? 0) >= FV_RARE.snaps || p.zPfn >= 0.3)) c += FV_CLASS.fr;
-      if (p.age != null) c += FV_CLASS.youngForClass * clamp(17.9 + p.cls.years - p.age, 1) * (p.age < 17.9 + p.cls.years ? gate : 1);
+      if (p.age != null && FV_CLASS.youngForClass) c += FV_CLASS.youngForClass * clamp(17.9 + p.cls.years - p.age, 1) * (p.age < 17.9 + p.cls.years ? gate : 1);
     }
     p.classZ = c;
     p.sizeZ ??= 0; p.sosZ ??= 0; p.statZ ??= 0; p.snapZ ??= 0; p.hsZ ??= 0; p.breakZ ??= 0;
