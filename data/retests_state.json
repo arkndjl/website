@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -588,6 +591,7 @@
 "gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
 "due":"2026-12-24",
 "est":0,
+"issue":1857,
 "state":"due"
 },
 {
@@ -6602,9 +6606,9 @@
 "ar":"fv",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 31 2026: not run. The 247 transfer rating failed on Dec 23 (t -.33, scripts/research/portal_fv_dec23 arm E); On3's consensus blends several services and is a different number, but its public list (api.on3.com/public/rdb/v2/transfers/best-available) returns 0 entrants for 2021, 162 of 2,277 for 2022 and at most 300 for 2023 and 2024, so the cycles with NFL outcomes off the lockbox have almost none rated. The 2025 and 2026 cycles are full (5,824 of 7,148 rated, /mnt/project-files/portal-on3-dec31/)",
-"trigger":"the 2025 cycle's entrants (moves before the 2025 season) have a draft and an NFL season outside the lockbox, or a full pull of the 2021-24 cycles past the 300-row cap",
-"gate":"scripts/research/portal_fv_dec23/prereg.md arm E with On3's consensus in place of 247's rating, z inside the cycle: held-out squared error gain at |t| >= bar.t in data/gate_bar_research.json, most classes, rows graded 30+ not worse",
+"was":"Dec 31 2026: arm E of scripts/research/portal_fv_dec23 with On3's ratings in place of 247's (scripts/research/portal_on3_dec31): the consensus read -3.98 a row, t -1.24, 0 of 3 classes, On3's own rating t -1.17; 209 rated entrants, as On3 lists none for 2021 and 162 for 2022. The 2023-26 cycles are full on On3 (1,890, 2,987, then 5,824 of 7,148 rated)",
+"trigger":"the 2024 and 2025 cycles' entrants have a draft and NFL seasons outside the lockbox, so the rated rows are several times 209",
+"gate":"scripts/research/portal_on3_dec31/README.md, the same arm: held-out squared error gain at |t| >= bar.t in data/gate_bar_research.json, most classes, rows graded 30+ not worse",
 "due":"2028-05-27",
 "est":1,
 "state":"waiting"
