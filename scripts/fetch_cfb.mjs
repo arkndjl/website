@@ -3236,6 +3236,26 @@ if (fs.existsSync(TFIT)) {
       }
     } catch (e) { console.log(`portal commitments: ${e.message.slice(0, 160)}`); }
     let dev = null; try { dev = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_dev_fit.json'), 'utf8')); } catch {}   // scripts/cfb_dev_fit.py
+    // On3's portal profiles (scripts/cfb_on3_portal.mjs --live, then cfb_on3_portal.py --pack): for each entrant the schools
+    // that offered him out of high school and the share of experts whose latest pick since he entered names each school,
+    // two landing terms (scripts/cfb_landing_fit.py) the team builder's targets and the leans read. A missing or stale file leaves both at zero.
+    try {
+      const pk = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_on3_portal.json'), 'utf8'));
+      const sn = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'school_slugs.json'), 'utf8')).cfb;
+      const tidOf = slug => slug && sn[slug] ? idxAll.resolve(sn[slug]) : null;
+      const by = new Map(); for (const r of all) if (r.tid) by.set(nameKey(r.name) + '|' + r.tid, r);
+      let n = 0, nh = 0, np = 0;
+      for (const q of pk.players || []) {
+        if (q.to && q.st !== 'None') continue;   // committed: the lean is settled
+        const r = by.get(nameKey(q.n) + '|' + tidOf(q.f)); if (!r) continue;
+        n++;
+        const hs = new Set(q.hs.map(tidOf).filter(t => t && t !== r.tid)); if (hs.size) { r._hsOff = hs; nh++; }
+        const last = {}; for (const [d, sch, ex] of q.pk.slice().sort((a, b) => a[0] < b[0] ? -1 : 1)) if (d >= q.e) last[ex] = tidOf(sch);
+        const v = Object.values(last).filter(Boolean);
+        if (v.length) { r._pk = {}; for (const t of v) r._pk[t] = (r._pk[t] || 0) + 1 / v.length; np++; }
+      }
+      console.log(`On3 portal profiles (${pk.asof}): ${n} entrants joined, ${nh} with high school offers, ${np} with expert picks`);
+    } catch (e) { if (e.code !== 'ENOENT') console.log(`On3 portal profiles: ${e.message.slice(0, 160)}`); }
     const tb = teamBuilder(all, teamList, { fit: tctx.fit, geo, price: nilMarket.price, season: SEASON, young, adds, dev, coachFlows: coachMkt?.flows || [],
       coachOpen: Object.fromEntries((coachMkt?.teams || []).map(t => [t.tid, t.open ?? 0])) });
     fs.writeFileSync(path.join(ROOT, 'static', 'data', 'cfb-builder.json'), JSON.stringify({ asof: out.asof, ...tb }, FVR));
@@ -3256,7 +3276,7 @@ if (fs.existsSync(TFIT)) {
     } catch (e) { console.log(`transfer watch: ${e.stack?.slice(0, 300)}`); }
     console.log(`team builder: ${tb.teams.length} plans, ${tb.teams.reduce((a, t) => a + t.plan.length, 0)} signings; development x${tb.dev.k} (league next/now: ${tb.dev.flat} flat, ${tb.dev.measured} measured, ${tb.dev.level} scaled)`);
   }
-  for (const r of all) { delete r._home; delete r._past; }
+  for (const r of all) { delete r._home; delete r._past; delete r._hsOff; delete r._pk; }
 }
 // availability for the projections tab (scripts/cfb_avail.mjs, fit by scripts/cfb_avail_backtest.mjs): ESPN box
 // scores of this season's games (each pulled once, cached) say who has been playing; with the statuses above, each

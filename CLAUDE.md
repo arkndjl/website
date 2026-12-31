@@ -1206,6 +1206,15 @@
 - Status is the recruit boards' box (COM, filled once he commits), To beside it, and a COM filter (in the portal, committed). A player who withdrew leaves the list (Noah, Dec 30: he is back at his school); the status line keeps the count and the ledger keeps his row.
   Lean / 2nd / 3rd are the landing model run on the ledger's open players (`pick` in `transferWatch`, `entered` in data/cfb_watch.json),
   drawn once a board run has written them.
+- On3 in the landing odds (Noah, Dec 31: more portal sources for landing spots; `scripts/research/portal_on3_dec31/`, `prereg.md` first): On3's
+  transfer portal is open to us (247, ESPN and TransferPortl are not), and its past cycles keep each transfer's high school offers and every dated
+  expert pick. Two landing terms passed held out by cycle at the ship bar: a school that offered him out of high school (`hsOffer`, t 3.97 beside
+  the picks) and the share of experts whose latest pick since he entered, before the day he committed, names it (`pick`, t 10.38; picks come a
+  median of two days ahead and cover about 2% of movers); median rank of the school he picked 44 to 42, top 10 21% to 23%. Official visits added
+  nothing past the offer (retest `cfb_landing_hs_visit`); CBB is retest `cbb_landing_on3_terms`. `scripts/cfb_on3_portal.mjs` pulls a cycle
+  (cfb-board.yml, `--live`: known entrants keep their high school list from `data/cfb_on3_portal.json`, picks re-pulled where On3 shows
+  predictions), `scripts/cfb_on3_portal.py` holds the join and the pack, fetch_cfb.mjs attaches `_hsOff` / `_pk` before the leans, and
+  cfb_landing_fit.py refits them when the On3 cache is there. On3's end-of-cycle RPM is read after the fact and is never an input.
 - A transfer class is a plain sum, like a recruit class: expected college WAR a season by FV (`avOf` x `cwarPerAv`, the measure the
   portal tab has always used) over the graded transfers in; Out WAR, Net, Open and Re-signed / Kept WAR sit beside it, so one row
   holds who a school lost, who it kept and who it added. No new metric, so no gate; the forecasts (Xfer%, Lean) are scored by
