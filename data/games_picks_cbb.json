@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-31T06:16:36Z",
+ "asof": "2026-12-31T06:21:51Z",
  "recenter": {
   "2026-12-31": -0.3
  },
@@ -1929,29 +1929,44 @@
  },
  "model": {
   "asof": "2026-12-31T02:01:44Z",
-  "ageH": 4.2,
+  "ageH": 4.3,
   "stale": false
  },
  "picks": [],
- "paperPicks": [],
- "withdrawn": [],
- "board": [
+ "paperPicks": [
   {
    "id": "401905603",
+   "espn": "401905603",
    "sport": "cbb",
    "kick": "2026-12-31T21:00:00Z",
    "home": "New Mexico State",
    "away": "Florida International",
    "mk": "total",
    "side": "over",
-   "line": 152.5,
-   "price": -126.0,
+   "line": 153.5,
+   "price": 101,
+   "p": 0.507,
+   "ev": 0.018,
+   "units": 0.5,
    "edge": 4.0,
    "x": 2.0,
-   "why": "no edge at -126",
+   "pDU": 0.5066,
+   "evDU": 0.0183,
+   "bk": "poly",
+   "lineM": 152.5,
+   "seg": "conf: CUSA",
    "m": 1.0,
-   "tm": 156.5
-  },
+   "tm": 156.5,
+   "tmRaw": 156.2,
+   "flagged": "2026-12-31T06:21:51Z",
+   "paper": true,
+   "betTo": 155.0,
+   "close": 152.5,
+   "now": null
+  }
+ ],
+ "withdrawn": [],
+ "board": [
   {
    "id": "401913428",
    "sport": "cbb",
@@ -2153,7 +2168,7 @@
    "mk": "spread",
    "side": "away",
    "line": 9.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.1,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2233,7 +2248,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 1.7,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2335,6 +2350,22 @@
    "why": "edge under 4 (game: conference)",
    "m": 7.9,
    "tm": 147.1
+  },
+  {
+   "id": "401911961",
+   "sport": "cbb",
+   "kick": "2026-12-31T19:00:00Z",
+   "home": "James Madison",
+   "away": "Arkansas State",
+   "mk": "total",
+   "side": "under",
+   "line": 163.5,
+   "price": -121.0,
+   "edge": 1.9,
+   "x": 5.5,
+   "why": "edge under 5.5 (game: conference)",
+   "m": 3.4,
+   "tm": 161.6
   }
  ],
  "games": {
@@ -2342,7 +2373,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2449,14 +2480,15 @@
   "401905603": {
    "mk": "total",
    "side": "over",
-   "line": 152.5,
-   "price": -126.0,
+   "line": 153.5,
+   "price": 101,
+   "ev": 0.018,
    "edge": 4.0,
-   "ev": null,
-   "units": 0.0,
+   "units": 0.5,
+   "bk": "poly",
    "home": "New Mexico State",
    "away": "Florida International",
-   "state": "under"
+   "state": "paper"
   },
   "401917947": {
    "mk": "spread",
@@ -2534,7 +2566,7 @@
    "mk": "spread",
    "side": "away",
    "line": 9.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2823,7 +2855,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 53118,
+  "snapshots": 53124,
   "buckets": [
    {
     "when": "24h+",
@@ -2836,9 +2868,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 9047,
+    "clvN": 9048,
     "clvRet": -0.0051,
-    "clvT": -2.91,
+    "clvT": -2.92,
     "clv": 0.69,
     "beat": 0.39,
     "still": 0.393
@@ -21001,6 +21033,35 @@
    "clvRet": -0.0325,
    "clv": -4.0,
    "beat": -1
+  },
+  {
+   "id": "401905603",
+   "espn": "401905603",
+   "sport": "cbb",
+   "kick": "2026-12-31T21:00:00Z",
+   "home": "New Mexico State",
+   "away": "Florida International",
+   "mk": "total",
+   "side": "over",
+   "line": 153.5,
+   "price": 101,
+   "p": 0.507,
+   "ev": 0.018,
+   "units": 0.5,
+   "edge": 4.0,
+   "x": 2.0,
+   "pDU": 0.5066,
+   "evDU": 0.0183,
+   "bk": "poly",
+   "lineM": 152.5,
+   "seg": "conf: CUSA",
+   "m": 1.0,
+   "tm": 156.5,
+   "tmRaw": 156.2,
+   "flagged": "2026-12-31T06:21:51Z",
+   "paper": true,
+   "betTo": 155.0,
+   "close": 152.5
   }
  ],
  "withdrawnLog": [
@@ -23044,7 +23105,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-31T06:16:36Z",
+ "checked": "2026-12-31T06:21:51Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
