@@ -31,3 +31,5 @@ A term that passes goes into the live landing odds (cfb_transfer.mjs, Lean / 2nd
 watch tabs). The live cycle reads the same fields from the same pull (`--live`). A term that fails goes in
 data/retests.json to read again on the 2027 cycle. On3's transfer rating is handed to the CFB FV thread, which tests
 FV inputs; nothing here touches FV or xNIL directly.
+
+The landing test is `landing.py` (writes results.json); `test.py` is the FV thread's arm on On3's transfer ratings (README.md).

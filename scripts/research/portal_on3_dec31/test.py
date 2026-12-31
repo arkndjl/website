@@ -1,222 +1,80 @@
-#!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""On3's portal data as landing terms (prereg.md first). Needs scripts/.cache/transfer/rows.json
-(scripts/cfb_transfer_fit.py) and scripts/.cache/on3_portal/cfb-2025.jsonl, cfb-2026.jsonl
-(scripts/cfb_on3_portal.mjs 2025 2026). Writes results.json beside this file.
-    python3 scripts/research/portal_on3_dec31/test.py
-"""
-import datetime as dt
-import json
-import math
-import os
-import sys
-from collections import Counter, defaultdict
-
+"""Portal entrants: On3 transfer ratings as arm E of scripts/research/portal_fv_dec23 (README.md). python3 scripts/research/portal_on3_dec31/test.py; RATINGS=on3_rating.json.gz TAG=on3 for On3's own rating"""
+import collections, gzip, json, math, os, sys
 import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'scripts')); sys.path.insert(0, os.path.join(ROOT, 'scripts/research/fv_audit_dec07/cfb_players'))
+import names
+from calib import fv_from_av
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-import cfb_landing_fit as LF   # noqa: E402
-import cfb_transfer_fit as T   # noqa: E402
-import names as NM             # noqa: E402
+rows = json.load(gzip.open(os.path.join(ROOT, 'scripts/data/cfb_alltime_rows.json.gz')))
+hz = {int(k): v for k, v in json.load(open(os.path.join(ROOT, 'data/cfb_horizon.json')))['h'].items()}
+P = json.load(gzip.open(os.path.join(ROOT, 'scripts/data/cfb_portal_hist.json.gz')))
+by = collections.defaultdict(list)
+for n, pos, fr, to, d, cy in P: by[cy, names.key(n)].append((n, fr))
+hit = set(); R = []
+for r in rows:
+    if not 2020 <= r['s'] <= 2023: continue
+    c = [x for x in by[r['s'] + 1, names.key(r['name'])] if x[1] and names.same_team(x[1], r['team'])]
+    r['e'] = bool(c); hit |= {(r['s'] + 1,) + x for x in c}
+    r['cls'] = r['draft'] or r['last'] + 1; R.append(r)
+print('rows', len(R), 'entrants', sum(r['e'] for r in R), collections.Counter(r['s'] for r in R if r['e']))
 
-ON3 = os.path.join(ROOT, 'scripts', '.cache', 'on3_portal')
-SLUGS = json.load(open(os.path.join(ROOT, 'data', 'school_slugs.json')))['cfb']
-BAR = json.load(open(os.path.join(ROOT, 'data', 'gate_bar_research.json')))['bar']['t']
-CYCLE = {2024: 2025, 2025: 2026}   # landing model season -> On3 cycle
-CAND = ['hsOffer', 'hsVisit', 'hsVisitAny', 'pick']
+# slot value: outcome FV on log pick, drafts 2015-22
+S = [(math.log(r['pick']), fv_from_av(r['av'] / hz[r['draft']])) for r in rows if r['pick'] and r['draft'] <= 2022 and r['final']]
+sb, sa = np.polyfit(*zip(*S), 1)
+A = [dict(r, out=fv_from_av(r['av'] / hz.get(r['draft'], 1) if r['av'] else 0)) for r in R if r['av'] is not None and r['cls'] <= 2024]
+D = [dict(r, out=max(20, sa + sb * math.log(r['pick'])) if r['pick'] else 20.0) for r in R if r['cls'] <= 2026 and r['av'] is not None]
 
+def cl(x, k):
+    """mean and t clustered by k"""
+    x = np.asarray(x, float); m = x.mean(); g = collections.defaultdict(float)
+    for v, i in zip(x, k): g[i] += v - m
+    se = math.sqrt(sum(v * v for v in g.values())) / len(x); return m, (m / se if se else 0.0)
 
-def head_coaches():
-    """the landing fit's head coaches 2023-26 without cfb_coach_va's 2005-25 game pull: the same Wikipedia infoboxes
-    (its wiki_hc and cache) for 2023-25 FBS seasons, and this season's start file"""
-    import cfb_coach_va as V
-    out = {}
-    titles = {}
-    for s in (2023, 2024, 2025):
-        for t in V.fbs_teams(s):
-            m = V.team_meta(s, t)
-            full = V.WIKI_NAME.get(t) or m.get('full')
-            if full: titles[(s, t)] = f'{s} {full} football team'
-    hc = V.wiki_hc(sorted(set(titles.values())))
-    for k, v in titles.items():
-        if hc.get(v): out[k] = [V.norm(n) for n in hc[v]]
-    hs = json.load(open(os.path.join(ROOT, 'scripts', 'data', 'cfb_hc_start.json')))
-    for t, v in hs['coaches'].items(): out[(int(hs['season']), t)] = [V.norm(n) for n in v]
-    print('head coaches', len(out))
-    return out
+def cell(Q):
+    if len(Q) < 5: return {'n': len(Q)}
+    m, t = cl([r['out'] - r['fvx'] for r in Q], [r['id'] for r in Q])
+    return {'n': len(Q), 'given': round(np.mean([r['fvx'] for r in Q]), 1), 'became': round(np.mean([r['out'] for r in Q]), 1), 'gap': round(m, 2), 't': round(t, 2)}
+cuts = {'all': lambda r: 1, '20-25': lambda r: r['fvx'] < 25, '25-30': lambda r: 25 <= r['fvx'] < 30, '30-40': lambda r: 30 <= r['fvx'] < 40, '40+': lambda r: r['fvx'] >= 40,
+        'years 1-2': lambda r: r['years'] <= 2, 'years 3': lambda r: r['years'] == 3, 'years 4+': lambda r: r['years'] >= 4, 'years 1-2, 25+': lambda r: r['years'] <= 2 and r['fvx'] >= 25,
+        '4-5 stars': lambda r: (r['stars'] or 0) >= 4, '4-5 stars, years 1-2': lambda r: (r['stars'] or 0) >= 4 and r['years'] <= 2,
+        **{g: (lambda r, g=g: r['g'] == g) for g in ('QB', 'RB', 'WR', 'TE', 'EDGE', 'DL', 'LB')}, 'QB 25+': lambda r: r['g'] == 'QB' and r['fvx'] >= 25}
+out = {'date': '2026-12-31', 'ratings': os.path.basename(os.path.join(HERE, os.environ.get('RATINGS', 'on3_consensus.json.gz'))), 'calib': {}}
+for lab, X in (('av', A), ('slot', D)):
+    out['calib'][lab] = {k: {'entrants': cell([r for r in X if r['e'] and f(r)]), 'others': cell([r for r in X if not r['e'] and f(r)])} for k, f in cuts.items()}
+    print('\n', lab)
+    for k, v in out['calib'][lab].items(): print(f'{k:22}', v['entrants'], '|', v['others'])
 
+# arm E: 247's transfer rating, z inside the cycle's rated entrants
+V = json.load(gzip.open(os.path.join(HERE, os.environ.get('RATINGS', 'on3_consensus.json.gz')))); vz = collections.defaultdict(list)
+mom = {y: (np.mean([v[5] for v in V if v[3] == y]), np.std([v[5] for v in V if v[3] == y])) for y in {v[3] for v in V}}
+for n, pos, fr, y, stars, x in V: vz[y, names.key(n)].append((fr, (x - mom[y][0]) / mom[y][1]))
+for r in A:
+    c = [z for fr, z in vz[r['s'] + 1, names.key(r['name'])] if names.same_team(fr, r['team'])] if r['e'] else []
+    r['z'] = float(c[0]) if c else None
+out['rated'] = {int(y): sum(v[3] == y for v in V) for y in sorted(mom)}
 
-def finances(names):
-    """donor money z by school as the shipped fit stored it (USA Today's finance pages answer 403 from here)"""
-    sch = json.load(open(os.path.join(ROOT, 'data', 'cfb_transfer_fit.json')))['landing']['schools']
-    return {j: v[2] for j, v in sch.items() if v[2] is not None}
-
-
-def on3_rows(rows):
-    """{(season, from tid): [On3 rows]} with each school slug turned into an ESPN team id"""
-    tid = {}
-    for r in rows: tid.setdefault((r['season'], T.norm(r['team'])), r['tid'])
-    names = {}
-    for (s, n), t in tid.items(): names.setdefault(n, t)
-    sid = lambda slug: names.get(T.norm(SLUGS.get(slug, ''))) if slug else None
-    out, miss = defaultdict(list), Counter()
-    for s, cyc in CYCLE.items():
-        f = os.path.join(ON3, f'cfb-{cyc}.jsonl')
-        for line in open(f):
-            o = json.loads(line)
-            fr = sid(o['from'])
-            if fr is None: miss['from'] += 1; continue
-            o['_from'], o['_to'] = fr, sid(o['to'])
-            o['_hs'] = {sid(x[0]): x for x in o['hs'] if sid(x[0])}
-            o['_vis'] = Counter(sid(v[0]) for v in o['hsVisits'] if v[1] == 'Official' and sid(v[0]))
-            o['_visAny'] = Counter(sid(v[0]) for v in o['hsVisits'] if sid(v[0]))
-            o['_picks'] = [(p[0], sid(p[1]), p[2]) for p in o['picks'] if p[0]]
-            out[(s, fr)].append(o)
-    print('On3 rows by school', sum(map(len, out.values())), 'unplaced', dict(miss))
-    return out
-
-
-def join(m, O):
-    """his On3 row: same school he left, the shared name matcher"""
-    best, bs = None, 1
-    for o in O.get((m['season'], m['tid']), []):
-        k = NM.strength(m['name'], o['name'])
-        if k > bs: best, bs = o, k
-    return best
-
-
-def pick_share(o, j):
-    """share of experts whose latest pick, dated at least a day before his commitment, names school j"""
-    if not o or not o.get('sdate') or not o['_picks']: return 0.0
-    cut = (dt.date.fromisoformat(o['sdate']) - dt.timedelta(days=1)).isoformat()
-    last = {}
-    for d, sch, ex in sorted(o['_picks']):
-        if d <= cut and d >= (o.get('entered') or '0000'): last[ex] = sch
-    if not last: return 0.0
-    return sum(v == j for v in last.values()) / len(last)
-
-
-def clogit(Xs, lam=LF.LAM, iters=100):
-    """LF.clogit with step halving: a term near separation (an expert pick names the school he took 94% of the time)
-    sends plain Newton past the optimum, and it stopped at a wrong sign"""
-    k = Xs[0].shape[1]; b = np.zeros(k)
-
-    def obj(b):
-        v = -0.5 * lam * b @ b
-        for X in Xs:
-            u = X @ b; mx = u.max(); v += u[0] - mx - math.log(np.exp(u - mx).sum())
-        return v
-    f = obj(b)
-    for _ in range(iters):
-        g = -lam * b; H = -lam * np.eye(k)
-        for X in Xs:
-            u = X @ b; u -= u.max(); p = np.exp(u); p /= p.sum()
-            xb = p @ X
-            g += X[0] - xb
-            H -= (X * p[:, None]).T @ X - np.outer(xb, xb)
-        step = np.linalg.solve(H, g); t = 1.0
-        while t > 1e-4:
-            nb = b - t * step; nf = obj(nb)
-            if nf >= f - 1e-12: break
-            t /= 2
-        b, f = nb, nf
-        if np.abs(t * step).max() < 1e-7: break
-    return b, np.sqrt(np.diag(np.linalg.inv(-H)))
-
-
-def cand_cols(m, j, o):
-    if not o: return [0.0, 0.0, 0.0, 0.0]
-    return [float(j in o['_hs']), float(o['_vis'].get(j, 0) > 0), float(o['_visAny'].get(j, 0) > 0), pick_share(o, j)]
-
-
-def main():
-    LF.head_coaches = head_coaches; LF.finances = finances
-    rows = json.load(open(LF.ROWS)); loc = json.load(open(LF.LOC))
-    S = LF.schools(rows)
-    C = LF.contexts(rows, S)
-    O = on3_rows(rows)
-    movers = [r for r in rows if r['y'] == 'transfer' and r['home'] and r['to'] and not r['abroad']]
-    shipped = json.load(open(os.path.join(ROOT, 'data', 'cfb_transfer_fit.json')))['landing']['names']
-    allnames = LF.NAMES + LF.EXTRA + CAND
-    base = [allnames.index(n) for n in shipped]
-    fi = allnames.index('follow')
-    D, cover = {}, Counter()
-    for s in CYCLE:
-        Xs = []
-        for m in (x for x in movers if x['season'] == s):
-            cand = [j for j in S[s] if j != m['tid'] and j in loc]
-            if m['to'] not in cand: continue
-            cand.remove(m['to']); cand.insert(0, m['to'])
-            tf = S[s].get(m['tid'], {}).get('tal', 0.0)
-            o = join(m, O)
-            cover['movers'] += 1; cover['joined'] += o is not None
-            if o:
-                cover['to agrees'] += o['_to'] == m['to']
-                cover['offer list'] += bool(o['_hs'])
-                cover['offered by his school'] += m['to'] in o['_hs']
-                cover['pick before the day'] += pick_share(o, m['to']) > 0 or any(pick_share(o, j) > 0 for j in o['_hs'])
-            Xs.append(np.array([LF.feats(m, j, S[s][j], loc, tf, C[s]) + cand_cols(m, j, o) for j in cand], float))
-        D[s] = Xs
-        print(s, 'movers', len(Xs))
-    lg = lambda Xs: [X for X in Xs if X[0, fi] == 0]
-    h_of = lambda Xs: float(np.mean([X[0, fi] > 0 for X in Xs if X[:, fi].max() > 0]))
-    folds = [('2024->2025', D[2024], D[2025]), ('2025->2024', D[2025], D[2024])]
-    res = {'bar': BAR, 'cover': dict(cover), 'terms': {}}
-    for n in CAND:
-        cols = base + [allnames.index(n)]
-        out = []
-        for f, A, B in folds:
-            hh = h_of(A)
-            b0, _ = clogit([X[:, base] for X in lg(A)]); b1, se1 = clogit([X[:, cols] for X in lg(A)])
-            d = LF.mixture_ll(B, b1, cols, fi, hh) - LF.mixture_ll(B, b0, base, fi, hh)
-            e0, e1 = LF.evaluate([X[:, base] for X in B], b0), LF.evaluate([X[:, cols] for X in B], b1)
-            out.append({'fold': f, 'll': round(float(d.mean()), 4), 't': round(float(d.mean() / (d.std(ddof=1) / math.sqrt(len(d)))), 2),
-                        'coef': round(float(b1[-1]), 3), 'se': round(float(se1[-1]), 3),
-                        'medianRank': [e0['medianRank'], e1['medianRank']], 'top10': [e0['top10'], e1['top10']], 'n': len(B)})
-        st = sum(x['t'] for x in out) / math.sqrt(2)
-        res['terms'][n] = {'folds': out, 'stouffer': round(st, 2), 'pass': all(x['ll'] > 0 for x in out) and st >= BAR}
-        print(n, res['terms'][n])
-    # what ships together: each passing term on top of the others that passed (a term that adds nothing past the
-    # rest stays out)
-    passed = [n for n in CAND if res['terms'][n]['pass']]
-    res['joint'] = {}
-    for n in passed:
-        rest = base + [allnames.index(x) for x in passed if x != n]
-        cols = rest + [allnames.index(n)]
-        out = []
-        for f, A, B in folds:
-            hh = h_of(A)
-            b0, _ = clogit([X[:, rest] for X in lg(A)]); b1, _ = clogit([X[:, cols] for X in lg(A)])
-            d = LF.mixture_ll(B, b1, cols, fi, hh) - LF.mixture_ll(B, b0, rest, fi, hh)
-            out.append({'fold': f, 'll': round(float(d.mean()), 4), 't': round(float(d.mean() / (d.std(ddof=1) / math.sqrt(len(d)))), 2)})
-        st = sum(x['t'] for x in out) / math.sqrt(2)
-        res['joint'][n] = {'folds': out, 'stouffer': round(st, 2), 'pass': all(x['ll'] > 0 for x in out) and st >= BAR}
-        print('joint', n, res['joint'][n])
-    ship = [n for n in passed if res['joint'][n]['pass']]
-    cols = base + [allnames.index(n) for n in ship]
-    allX = lg(D[2024] + D[2025])
-    b, se = clogit([X[:, cols] for X in allX])
-    out = []
-    for f, A, B in folds:
-        b1, _ = clogit([X[:, cols] for X in lg(A)]); b0, _ = clogit([X[:, base] for X in lg(A)])
-        out.append({'fold': f, 'before': LF.evaluate([X[:, base] for X in B], b0), 'after': LF.evaluate([X[:, cols] for X in B], b1)})
-    res['ship'] = {'terms': ship, 'names': shipped + ship, 'coef': [round(float(x), 4) for x in b], 'se': [round(float(x), 4) for x in se], 'held': out}
-    print('ship', ship, res['ship']['held'])
-    # how far ahead of the commitment the first pick came, for movers whose experts had picked by the day before
-    lead = []
-    for s in CYCLE:
-        for os_ in O.values():
-            for o in os_:
-                if CYCLE[s] and o.get('sdate') and o['_picks'] and o['_to']:
-                    ds = [p[0] for p in o['_picks'] if p[0] >= (o.get('entered') or '0000') and p[0] < o['sdate']]
-                    if ds: lead.append((dt.date.fromisoformat(o['sdate']) - dt.date.fromisoformat(min(ds))).days)
-        break
-    if lead: res['pickLeadDays'] = {'n': len(lead), 'median': float(np.median(lead)), 'p75': float(np.percentile(lead, 75))}
-    json.dump(res, open(os.path.join(HERE, 'results.json'), 'w'), indent=1)
-    print(json.dumps(res, indent=1))
-
-
-if __name__ == '__main__':
-    main()
+E = [r for r in A if r['e']]; classes = sorted({r['cls'] for r in E})
+arms = {'A': (lambda r: 1, 'shift'), 'B': (lambda r: 1, 'slope'), 'C': (lambda r: r['years'] <= 2, 'shift'), 'D': (lambda r: r['g'] == 'QB', 'shift'), 'E': (lambda r: r['z'] is not None, 'rating')}
+out['arms'] = {}
+for a, (f, kind) in arms.items():
+    Q = [r for r in E if f(r)]; g = []; fits = {}
+    for c in classes:
+        tr = [r for r in Q if r['cls'] != c]
+        if kind == 'shift': k = np.mean([r['out'] - r['fvx'] for r in tr]); h = lambda r: max(20, r['fvx'] + k)
+        elif kind == 'rating':
+            k, k0 = np.polyfit([r['z'] for r in tr], [r['out'] - r['fvx'] for r in tr], 1); h = lambda r: max(20, r['fvx'] + k0 + k * r['z'])
+        else: k = sum((r['out'] - 20) * (r['fvx'] - 20) for r in tr) / sum((r['fvx'] - 20) ** 2 for r in tr); h = lambda r: 20 + k * (r['fvx'] - 20)
+        fits[c] = round(float(k), 3)
+        g += [(r, (r['out'] - r['fvx']) ** 2 - (r['out'] - h(r)) ** 2) for r in Q if r['cls'] == c]
+    m, t = cl([x for _, x in g], [r['id'] for r, _ in g]); hi = [x for r, x in g if r['fvx'] >= 30]
+    cw = {c: round(float(np.mean([x for r, x in g if r['cls'] == c])), 2) for c in classes if any(r['cls'] == c for r, _ in g)}
+    out['arms'][a] = {'n': len(Q), 'fit': fits, 'mse': round(float(np.mean([(r['out'] - r['fvx']) ** 2 for r in Q])), 2), 'gain': round(float(m), 3), 't': round(float(t), 2), 'byClass': cw,
+                      'gain30': round(float(np.mean(hi)), 2) if hi else None, 'n30': len(hi)}
+run = 0
+for i, a in enumerate(sorted(out['arms'], key=lambda a: -out['arms'][a]['t'])):
+    o = out['arms'][a]; run = max(run, min(1, .5 * math.erfc(o['t'] / 2 ** .5) * (len(arms) - i))); o['holm'] = round(run, 4)
+    o['pass'] = bool(run < .0228 and o['t'] >= 2 and sum(v > 0 for v in o['byClass'].values()) >= 3 and (o['gain30'] or 0) >= 0)
+    print(a, o)
+json.dump(out, open(os.path.join(HERE, 'results_' + os.environ.get('TAG', 'cons') + '.json'), 'w'), indent=1)
