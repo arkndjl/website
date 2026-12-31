@@ -8,7 +8,7 @@
 {{- $icon := index (dict "nba" "basketball" "nhl" "hockey" "nfl" "football" "soccer" "soccer" "cfb" "football" "cbb" "basketball" "tennis" "tennis" "cs2" "cs") $sp -}}
 {{- $flt := index (dict "soccer" (slice (slice "pos" "pos") (slice "lg" "league") (slice "tm" "club")) "tennis" (slice (slice "pos" "tour")) "cs2" (slice (slice "tm" "team"))) $sp | default (slice (slice "pos" "pos") (slice "tm" "team")) -}}
 {{- $career := eq $view "career" -}}
-{{- partial "js.html" "gfx" -}}{{- partial "js.html" "charts" -}}
+{{- partial "js.html" "gfx" -}}{{- partial "js.html" "tablefilter" -}}{{- partial "js.html" "charts" -}}
 <div class="win cfb charts charts--{{ $view }}"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-charts="{{ $sp }}" data-view="{{ $view }}" data-src="{{ printf "data/charts/%s.json" $sp | relURL }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-{{ $icon }}"/></svg>{{ $name }} :: {{ cond $career "career chart" "scatter" }}<span class="win__cursor" aria-hidden="true">_</span></span>

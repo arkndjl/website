@@ -16,6 +16,25 @@
     var m = /-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/i.exec(s.replace(/,/g, '')); if (!m) return NaN;   // Hugo writes big floats as 2.2e+08
     return +m[0] + (/\d\+/.test(s) ? 0.5 : 0);
   }
+  // position dropdowns run in their sport's own order, not a-z (Noah, Dec 31). The sport is read off the values
+  // themselves, since LB, RB, C, G and D mean different things from one sport to the next.
+  var POS_ORDER = {
+    soccer: 'GK G D DEF CB FB LB RB DM M MID CM LM RM AM W LW RW F FOR FW A CF SS ST',
+    baseball: 'C 1B 2B 3B SS OF LF CF RF DH SP RP P',
+    football: 'QB RB FB WR TE OL OT T OG G C IOL EDGE DE DL DT NT LB OLB ILB CB S DB K P LS ATH',
+    hockey: 'C LW L RW R F D LD RD G',
+    basketball: 'PG SG G SF PF F C'
+  };
+  function posSort(list) {
+    function head(v) { return String(v).toUpperCase().split(/[\s·\/-]+/)[0]; }
+    var has = {}; list.forEach(function (v) { String(v).toUpperCase().split(/[\s·\/-]+/).forEach(function (t) { has[t] = 1; }); });
+    function any(s) { return s.split(' ').some(function (t) { return has[t]; }); }
+    var sport = any('GK MID M AM CM DM ST') ? 'soccer' : any('1B 2B 3B') ? 'baseball' : any('QB WR TE DT EDGE CB ATH DB LS OT OG K') ? 'football' : any('D LW RW L R LD RD') ? 'hockey' : 'basketball';
+    var order = POS_ORDER[sport].split(' ');
+    function at(v) { var i = order.indexOf(head(v)); return i < 0 ? order.length : i; }
+    return list.sort(function (a, b) { return at(a) - at(b) || String(a).localeCompare(String(b)); });
+  }
+  window.__arkPosSort = posSort;
   function init() {
     document.querySelectorAll('[data-tfilter]').forEach(function (w) {
       var bar = w.querySelector('[data-tf-bar]'), table = w.querySelector('table');
@@ -64,6 +83,7 @@
         var vals = {}; rows.forEach(function (r) { var cell = r.cells[c]; fvals(cell).forEach(function (v) { if (v && !(v in vals)) vals[v] = cell.hasAttribute('data-o') ? +cell.getAttribute('data-o') : null; }); });
         var list = Object.keys(vals), isNum = list.every(function (v) { return !isNaN(num(v)); }), ord = list.every(function (v) { return vals[v] != null; });
         list.sort(ord ? function (a, b) { return vals[a] - vals[b]; } : isNum ? function (a, b) { return num(b) - num(a); } : function (a, b) { return a.localeCompare(b); });
+        if (name === 'pos' && !ord) posSort(list);
         var lab = document.createElement('label'); lab.className = 'cfb__field';
         lab.innerHTML = '<span></span><select><option value="">any</option></select>';
         lab.firstChild.textContent = heads[c].toLowerCase();
