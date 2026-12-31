@@ -6783,9 +6783,25 @@
    "was": "Dec 31 2026: on 522 drafted final seasons 2019-22, age less the estimate past the grade read held-out squared error -.033 a row, t -1.56, 0 of 4 classes (young side t -.24, old side -2.21; with the slot -1.85), so the live board stopped reading birthdates in the FV and the .1 young-for-class double count went to 0",
    "after": "nfl:draft:2027",
    "lag": 30,
-   "trigger": "birthdates for undrafted players in the history rows (a by-season date file for 2019-23 FBS rosters), so the read is not on draftees alone, or the 2023 draftees' seasons as a fifth class",
+   "trigger": "birthdates for undrafted players in the history rows (a by-season date file for 2019-23 FBS rosters), so the read is not on draftees alone, or the 2023 draftees' seasons as a fifth class; On3's player records carry dateOfBirth (api.on3.com rdb, 28 of the first 50 2023 portal entrants), a possible source for those dates",
    "gate": "scripts/research/fv_age_dec31/README.md: held-out squared error gain past the grade at |t| >= bar.t in data/gate_bar_research.json, most classes, the top 32 a class not worse",
    "run_hint": "node scripts/cfb_statplus_backtest.mjs && node scripts/cfb_source_backtest.mjs, nflverse players.csv into scripts/.cache/statplus, then node scripts/cfb_fv_refit.mjs --eval --agecheck"
+  },
+  {
+   "key": "cfb_portal_on3_consensus",
+   "t": "CFB FV: On3's transfer rating and its industry consensus transfer rating for portal entrants, past the grade",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 31 2026: not run. The 247 transfer rating failed on Dec 23 (t -.33, scripts/research/portal_fv_dec23 arm E); On3's consensus blends several services and is a different number, but its public list (api.on3.com/public/rdb/v2/transfers/best-available) returns 0 entrants for 2021, 162 of 2,277 for 2022 and at most 300 for 2023 and 2024, so the cycles with NFL outcomes off the lockbox have almost none rated. The 2025 and 2026 cycles are full (5,824 of 7,148 rated, /mnt/project-files/portal-on3-dec31/)",
+   "due": "2028-05-27",
+   "est": 1,
+   "trigger": "the 2025 cycle's entrants (moves before the 2025 season) have a draft and an NFL season outside the lockbox, or a full pull of the 2021-24 cycles past the 300-row cap",
+   "gate": "scripts/research/portal_fv_dec23/prereg.md arm E with On3's consensus in place of 247's rating, z inside the cycle: held-out squared error gain at |t| >= bar.t in data/gate_bar_research.json, most classes, rows graded 30+ not worse",
+   "run_hint": "scripts/cfb_on3_portal.mjs for the cycles, then scripts/research/portal_fv_dec23/test.py with the ratings file swapped"
   },
   {
    "key": "cfb_landing_hs_visit",
