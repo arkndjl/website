@@ -1335,7 +1335,7 @@ if (BOX || process.argv.includes('--eval')) {
         return b.map((v, i) => v / A[i][i]); };
       const fe = d => G7.map(g => +(d.p.g === g));
       for (const [lab, ctl] of [['grade', d => [avOf(d.fv)]], ['grade + slot', d => [avOf(d.fv), Math.log(d.p.pick)]], ['slot', d => [Math.log(d.p.pick)]]]) {
-        for (const [an, af] of [['age', d => d.age], ['age - estimate', d => d.age - d.est]]) {
+        for (const [an, af] of [['age', d => d.age], ['age - estimate', d => d.age - d.est], ['young side', d => Math.min(0, d.age - d.est)], ['old side', d => Math.max(0, d.age - d.est)]]) {
           const X = D.map(d => [...fe(d), ...ctl(d), af(d)]), y = D.map(d => d.p.av), w = ols(X, y), res = y.map((v, i) => v - X[i].reduce((a, x, j) => a + x * w[j], 0));
           const X0 = D.map(d => [...fe(d), ...ctl(d)]), w0 = ols(X0, y), r0 = y.map((v, i) => v - X0[i].reduce((a, x, j) => a + x * w0[j], 0));
           // class-clustered t of the age coefficient via the gain in each class held out

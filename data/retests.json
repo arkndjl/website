@@ -6770,6 +6770,22 @@
    "trigger": "a season of the daily futures log",
    "gate": "log loss of the consensus against DraftKings alone on settled markets, clustered by team, |t| >= bar.t",
    "run_hint": "scripts/research/futures_blend_dec01/prereg.md"
+  },
+  {
+   "key": "cfb_young_for_class",
+   "t": "CFB FV: a real birthdate in the age term, past the class estimate (17.9 + years on campus), young or old for the class",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 31 2026: on 522 drafted final seasons 2019-22, age less the estimate past the grade read held-out squared error -.033 a row, t -1.56, 0 of 4 classes (young side t -.24, old side -2.21; with the slot -1.85), so the live board stopped reading birthdates in the FV and the .1 young-for-class double count went to 0",
+   "after": "nfl:draft:2027",
+   "lag": 30,
+   "trigger": "birthdates for undrafted players in the history rows (a by-season date file for 2019-23 FBS rosters), so the read is not on draftees alone, or the 2023 draftees' seasons as a fifth class",
+   "gate": "scripts/research/fv_age_dec31/README.md: held-out squared error gain past the grade at |t| >= bar.t in data/gate_bar_research.json, most classes, the top 32 a class not worse",
+   "run_hint": "node scripts/cfb_statplus_backtest.mjs && node scripts/cfb_source_backtest.mjs, nflverse players.csv into scripts/.cache/statplus, then node scripts/cfb_fv_refit.mjs --eval --agecheck"
   }
  ]
 }
