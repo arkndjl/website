@@ -51,7 +51,8 @@ DRAFT = re.compile(r'\b(nfl|nba) draft\b', re.I)
 COMMIT = re.compile(r"\b(?:commits? to|committed to|has committed to|transfers? to|transferring to|transferred to|signs? with|signed with|"
                     r"pledges? to|lands? (?:at|with)|heading to|headed to|picks|chooses|announces? (?:his )?(?:commitment|transfer) to)\s+(?:the\s+)?(.+)", re.I)
 MAYBE = re.compile(r"\?|\bcould\b|\bmight\b|\bmay\b|\bwould\b|\bif\b|\bvisit|\bpredict|\bfavou?rite|\bexpected\b|\blikely\b|\btarget|\binterest|"
-                   r"\boffer|\bcrystal ball|\bflip|\brumou?r|\bbest fits?\b|\blanding spots?\b|\bshould\b|\bde-?commit|\bformer\b.*\bcommit\b", re.I)
+                   r"\boffer|\bcrystal ball|\bflip|\brumou?r|\bbest fits?\b|\blanding spots?\b|\bshould\b|\bde-?commit|\bformer\b.*\bcommit\b|"
+                   r"\bbeliev|\bthinks?\b|\bspeculat|\blinked\b|\bprojects?\b|\bprojected\b|\bsources? say|\binsiders?\b|\breporters?\b", re.I)
 QUERIES = ['("transfer" OR "portal") ("commits to" OR "committed to" OR "transfers to" OR "transferring to") football',
            '("transfer portal") ("lands" OR "signs with" OR "picks" OR "pledges to") football']
 
@@ -430,6 +431,8 @@ def _test():
     assert C('Scotty Fox commits to West Virginia return', 'Scotty Fox Jr.', 'West Virginia') is None                # his own school
     assert C('Five-star commits to Michigan after Scotty Fox visit', 'Scotty Fox Jr.') is None
     assert C('Scotty Fox predicted to land at Missouri', 'Scotty Fox Jr.') is None
+    assert C('National College Football Reporter Believes Sam Leavitt Transfers to Tennessee', 'Sam Leavitt', 'LSU') is None   # Dec 31: a writer's guess
+    assert C('Insider thinks Sam Leavitt transfers to Tennessee', 'Sam Leavitt', 'LSU') is None
     feed = [{'name': 'Scotty Fox Jr.', 'team': 'West Virginia', 'pos': 'QB', 'kind': 'out', 'date': '2026-12-03T10:00Z', 'title': 'WVU quarterback Scotty Fox Jr. enters transfer portal', 'src': 'x', 'url': 'u'},
             {'name': 'Al Stay', 'team': 'Missouri', 'pos': 'LB', 'kind': 'out', 'date': '2026-12-03T10:00Z', 'title': 'Al Stay declares for the NFL draft', 'src': 'x', 'url': 'u'},
             {'name': 'Bo Back', 'team': 'Michigan State', 'pos': 'S', 'kind': 'out', 'date': '2026-12-01T10:00Z', 'title': 'Bo Back enters transfer portal', 'src': 'x', 'url': 'u'}]
