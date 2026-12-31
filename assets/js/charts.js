@@ -418,7 +418,7 @@
       function filters() {       // the choices a season holds, each filter listing what the others leave
         d.flt.forEach(function (f) {
           var k = f[0], seen = {}; d.rows.forEach(function (r) { if (r[1] !== st.season || (st.qual && !r[2])) return; for (var o2 in st.f) if (o2 !== k && st.f[o2] !== '' && d.dict[o2][r[K.ci[o2]]] !== st.f[o2]) return; var v = d.dict[k][r[K.ci[k]]]; if (v) seen[v] = 1; });
-          var vals = Object.keys(seen).sort(); if (st.f[k] && !seen[st.f[k]]) st.f[k] = '';
+          var vals = Object.keys(seen).sort(); if (k === 'pos' && window.__arkPosSort) window.__arkPosSort(vals); if (st.f[k] && !seen[st.f[k]]) st.f[k] = '';
           if (fsel[k]) { opts(fsel[k], [['', 'any']].concat(vals.map(function (v) { return [v, v]; })), st.f[k]); fsel[k].closest('label').hidden = vals.length < 2; }
         });
       }

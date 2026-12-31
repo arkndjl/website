@@ -22,6 +22,8 @@
   (`research/arkmetrics.json`, section below); a new board follows it and adds its row there.
 - Boards: no stat-toggle tables; every stat is a sortable column (header click ranks by it), phones scroll with the
   name pinned, filters only for row subsets; new boards follow this (Noah, Nov 28).
+- Position dropdowns run in their sport's position order, never a-z (Noah, Dec 31): `posSort` in assets/js/tablefilter.js
+  (the charts filter reads it too); a new position code goes in `POS_ORDER`.
 - Boards ([docs/rules/boards.md](docs/rules/boards.md)), metric definitions ([docs/rules/metrics.md](docs/rules/metrics.md)),
   sections ([docs/rules/sections.md](docs/rules/sections.md)), posting schedule and shipping
   ([docs/rules/workflow.md](docs/rules/workflow.md)): merge when done, then `python3 scripts/check_live.py`; retrigger
