@@ -179,7 +179,7 @@ def entries(cy, feed, tx, cfbd, manual=()):
             out.append({'name': n, 'team': frm, 'pos': pos, 'd': d, 'src': 'CFBD', 'url': None, 'to': to, 'stars': stars, 'cfbd': 1})
     for m in manual:     # Noah's word (data/cfb_portal_manual.json), until CFBD lists him
         if m.get('cycle') == cy:
-            out.append({'name': m['name'], 'team': m['team'], 'pos': m.get('pos'), 'd': m['d'], 'src': 'Noah', 'url': None})
+            out.append({'name': m['name'], 'team': m['team'], 'pos': m.get('pos'), 'd': m['d'], 'src': 'Noah', 'url': m.get('url')})
     return out
 
 
