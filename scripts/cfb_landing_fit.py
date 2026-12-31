@@ -106,7 +106,10 @@ def feats(m, j, sch, loc, tfrom=0.0, ctx=None):
 #         x his recruiting grade and x his production (a good player's offers rise most with money)
 # private  no public finances: private schools (Notre Dame, USC, Stanford, the Ivies...) and service academies,
 #         which admit fewer transfers (credits, admissions)
-EXTRA = ['newhc', 'follow', 'newhc_from', 'sameConf', 'don', 'private', 'don_gap_rec', 'don_gap_prod']
+# hsOffer  the school offered him out of high school (On3's high school recruitment; Dec 31 2026)
+# pick     the share of On3 experts whose latest pick, since he entered and before the day he committed, names it
+#          (scripts/cfb_on3_portal.py; 0 for a mover On3's pull does not hold or when the pull is missing)
+EXTRA = ['newhc', 'follow', 'newhc_from', 'sameConf', 'don', 'private', 'don_gap_rec', 'don_gap_prod', 'hsOffer', 'pick']
 
 
 def extra(m, j, sch, ctx, rz, prod):
@@ -116,9 +119,10 @@ def extra(m, j, sch, ctx, rz, prod):
     dzj = dj if dj is not None else ctx['donLevel'][lvj]
     dzo = do if do is not None else ctx['donLevel'][lvo]
     dn = float(RANK[lvj] < RANK[lvo])
+    import cfb_on3_portal as P
     return [ctx['newhc'].get(j, 0.0), ctx['follow'].get((m['tid'], j), 0.0), ctx['newhc'].get(m['tid'], 0.0) * dn,
             float(co is not None and co == cj and 'Independent' not in co), dzj, float(dj is None),
-            (dzj - dzo) * max(rz, -1.0), (dzj - dzo) * prod]
+            (dzj - dzo) * max(rz, -1.0), (dzj - dzo) * prod] + P.terms(ctx.get('on3', {}).get(m['id']), j)
 
 
 def design(movers, S, loc, C=None):
@@ -208,11 +212,29 @@ def contexts(rows, S):
         C[s0] = {'newhc': newhc, 'follow': follow, 'conf': conf, 'don': don, 'donLevel': {k: float(np.median(v)) if v else -1.0 for k, v in lv.items()} | {
             k: -1.0 for k in ('P4', 'G5', 'FCS') if k not in lv}}
         print(s0, 'new head coaches', int(sum(newhc.values())), 'of', len(newhc), 'follow pairs', len(follow), 'money', sum(j in don for j in S[s0]), 'of', len(S[s0]))
+    import cfb_on3_portal as P   # each mover's On3 row (high school offers, dated expert picks), when the pull is there
+    O = P.by_school(rows) if P.have() else {}
+    for s0 in C:
+        C[s0]['on3'] = {}
+        for r in rows:
+            if r['season'] == s0 and r['y'] == 'transfer':
+                o = P.join(r, O)
+                if o: C[s0]['on3'][r['id']] = o
+        print(s0, 'On3 portal rows joined', len(C[s0]['on3']))
     return C
 
 
-def clogit(Xs, lam=LAM, iters=50):
+def clogit(Xs, lam=LAM, iters=100):
+    """ridge conditional logit, Newton with step halving (a term near separation, an expert pick that names the school
+    he took 94% of the time, sends a full Newton step past the optimum)"""
     k = Xs[0].shape[1]; b = np.zeros(k)
+
+    def obj(b):
+        v = -0.5 * lam * b @ b
+        for X in Xs:
+            u = X @ b; mx = u.max(); v += u[0] - mx - math.log(np.exp(u - mx).sum())
+        return v
+    f = obj(b)
     for _ in range(iters):
         g = -lam * b; H = -lam * np.eye(k)
         for X in Xs:
@@ -220,8 +242,13 @@ def clogit(Xs, lam=LAM, iters=50):
             xb = p @ X
             g += X[0] - xb
             H -= (X * p[:, None]).T @ X - np.outer(xb, xb)
-        step = np.linalg.solve(H, g); b -= step
-        if np.abs(step).max() < 1e-7: break
+        step = np.linalg.solve(H, g); t = 1.0
+        while t > 1e-4:
+            nb = b - t * step; nf = obj(nb)
+            if nf >= f - 1e-12: break
+            t /= 2
+        b, f = nb, nf
+        if np.abs(t * step).max() < 1e-7: break
     return b, np.sqrt(np.diag(np.linalg.inv(-H)))
 
 
@@ -289,8 +316,9 @@ def main():
         cols = base + [nb + k] + ([nb + EXTRA.index('don')] if n.startswith('don_') else [])
         terms[n] = run(cols)
         print(n, terms[n])
-    # kept: gains held out in both directions, Stouffer t of the two folds >= 2
-    keep = [n for n, r in terms.items() if all(g > 0 for g, _ in r) and sum(t for _, t in r) / math.sqrt(2) >= 2]
+    # kept: gains held out in both directions, Stouffer t of the two folds at the ship bar (data/gate_bar_research.json)
+    bar = json.load(open(os.path.join(ROOT, 'data', 'gate_bar_research.json')))['bar']['t']
+    keep = [n for n, r in terms.items() if all(g > 0 for g, _ in r) and sum(t for _, t in r) / math.sqrt(2) >= bar]
     print('kept', keep)
     cols = base + [nb + EXTRA.index(n) for n in keep]
     names = NAMES + keep

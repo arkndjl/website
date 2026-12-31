@@ -181,6 +181,16 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         run: python3 scripts/college_returns.py
+      # On3's transfer portal (scripts/cfb_on3_portal.mjs -> data/cfb_on3_portal.json): each entrant's high school offers
+      # and the dated expert picks, two landing terms the board's leans read. A known entrant keeps his high school list
+      # from the file, so a run pulls the list, new entrants and the picks only. A failed pull keeps the file as it was.
+      - name: On3 transfer portal
+        if: env.REFRESH != 'true'
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          Y=$(python3 -c "import datetime as d; t=d.date.today(); print(t.year + (t.month >= 7))")
+          node scripts/cfb_on3_portal.mjs $Y --live && python3 scripts/cfb_on3_portal.py --pack $Y
       - name: Fetch and grade
         if: env.REFRESH != 'true'
         run: node scripts/fetch_cfb.mjs

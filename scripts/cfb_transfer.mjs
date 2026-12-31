@@ -331,7 +331,9 @@ function pullOf(fit, mi) {
 // playing time open at his position, miles from home and a home-state school, a new head coach there, a new head
 // coach at his own school x a step down, a private school). Each school's utility is computed against every FBS and
 // FCS school, so a share is his odds of landing there, given he moves. A new head coach is the coaching market's
-// chance the job opens (open: tid -> p, data/cfb_coach_market.json).
+// chance the job opens (open: tid -> p, data/cfb_coach_market.json). Since Dec 31 2026 two terms from On3's portal
+// profiles: the schools that offered him out of high school and the share of expert picks naming the school
+// (scripts/cfb_on3_portal.py; held out by cycle, t 3.97 and 10.38).
 const SPOT = { QB: 'quarterback', RB: 'running back', WR: 'receiver', TE: 'tight end', OL: 'line', EDGE: 'edge', DL: 'D-line', LB: 'linebacker', CB: 'corner', S: 'safety' };
 const LVL_RANK = { P4: 2, G5: 1, FCS: 0 };
 const LAND_GROUPS = [
@@ -342,8 +344,10 @@ const LAND_GROUPS = [
   [['logdist', 'inState'], (r, t, x) => x.inState ? `home-state school, ${x.mi} mi` : `${x.mi} mi from home`],
   [['winp'], () => 'lower win% program'],
   [['newhc', 'newhc_from'], () => 'new head coach there'],
+  [['hsOffer'], () => 'recruited him out of high school'],
+  [['pick'], () => 'On3 expert picks'],
 ];
-function landingModel(fit, geo, rows, teamList, open0 = {}) {
+export function landingModel(fit, geo, rows, teamList, open0 = {}) {
   const L = fit.landing; if (!L) return null;
   const ix = Object.fromEntries(L.names.map((n, i) => [n, i])), b = L.coef;
   const winp = {}; for (const t of teamList) { const g = (t.rec?.w ?? 0) + (t.rec?.l ?? 0); if (g) winp[t.tid] = t.rec.w / g; }
@@ -362,7 +366,10 @@ function landingModel(fit, geo, rows, teamList, open0 = {}) {
       // his role by direction: a blue-chip or a starter rarely drops a level; a producer moves up
       down_rec: dn * Math.max(r._rz ?? -1, -1), down_prod: dn * (r._prod ?? 0), down_st: dn * (r._st ?? 0), up_prod: up * (r._prod ?? 0),
       // coaching: the job's chance of a new head coach; his own school's, when the move is a step down
-      newhc: open0[s.tid] ?? 0, newhc_from: (open0[r.tid] ?? 0) * dn, private: +(L.schools[s.tid]?.[2] == null) };
+      newhc: open0[s.tid] ?? 0, newhc_from: (open0[r.tid] ?? 0) * dn, private: +(L.schools[s.tid]?.[2] == null),
+      // On3's portal profile (data/cfb_on3_portal.json, attached in fetch_cfb.mjs): a school that offered him out of
+      // high school, and the share of experts whose latest pick since he entered names it
+      hsOffer: +!!r._hsOff?.has(s.tid), pick: r._pk?.[s.tid] ?? 0 };
   };
   const u = x => L.names.reduce((a, n) => a + b[ix[n]] * (x[n] ?? 0), 0);
   const cache = new Map();

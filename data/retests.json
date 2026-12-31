@@ -6802,6 +6802,38 @@
    "trigger": "the 2024 and 2025 cycles' entrants have a draft and NFL seasons outside the lockbox, so the rated rows are several times 209",
    "gate": "scripts/research/portal_on3_dec31/README.md, the same arm: held-out squared error gain at |t| >= bar.t in data/gate_bar_research.json, most classes, rows graded 30+ not worse",
    "run_hint": "page the On3 list for the new cycles (scripts/cfb_on3_portal.mjs), rebuild the two files, python3 scripts/research/portal_on3_dec31/test.py"
+  },
+  {
+   "key": "cfb_landing_hs_visit",
+   "t": "High school official visits in the CFB landing odds, past the offer",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "t 2.68 alone, 1.73 beside the offer and the picks",
+   "due": "2027-05-15",
+   "est": 1,
+   "trigger": "the January 2027 window's moves are on ESPN's 2027 rosters (about May 2027), a third cycle",
+   "gate": "scripts/research/portal_on3_dec31/prereg.md: a gain in every held-out cycle and Stouffer t at the ship bar beside hsOffer and pick",
+   "run_hint": "node scripts/cfb_on3_portal.mjs 2025 2026 2027; python3 scripts/cfb_transfer_fit.py; python3 scripts/research/portal_on3_dec31/landing.py"
+  },
+  {
+   "key": "cbb_landing_on3_terms",
+   "t": "On3 high school offers and expert picks in the CBB transfer landing odds (cross-sport rule)",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "passed in CFB Dec 31 2026 (offer t 3.97, picks 10.38); CBB untested",
+   "due": "2027-06-05",
+   "est": 1,
+   "trigger": "the spring 2027 CBB portal window is complete",
+   "gate": "the CFB prereg (scripts/research/portal_on3_dec31/prereg.md) on the CBB landing model, held out by cycle at the ship bar",
+   "run_hint": "a CBB version of scripts/cfb_on3_portal.mjs (On3 sportKey 2)"
   }
  ]
 }
