@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-31",
-"n":396,
+"n":398,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":13,
 "shipped":13,
 "due":4,
-"waiting":355
+"waiting":357
 },
 "next":[
 "understat_return",
@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -588,6 +591,7 @@
 "gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
 "due":"2026-12-24",
 "est":0,
+"issue":1857,
 "state":"due"
 },
 {
@@ -2842,6 +2846,22 @@
 "state":"waiting"
 },
 {
+"key":"cfb_landing_hs_visit",
+"t":"High school official visits in the CFB landing odds, past the offer",
+"sp":[
+"CFB"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"t 2.68 alone, 1.73 beside the offer and the picks",
+"trigger":"the January 2027 window's moves are on ESPN's 2027 rosters (about May 2027), a third cycle",
+"gate":"scripts/research/portal_on3_dec31/prereg.md: a gain in every held-out cycle and Stouffer t at the ship bar beside hsOffer and pick",
+"due":"2027-05-15",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"xfer_watch_cfb",
 "t":"Transfer watch, CFB (Xfer% and the lean schools)",
 "sp":[
@@ -3509,6 +3529,22 @@
 "gate":"forward first season, same form as Nov 26",
 "ledger":"class_score_top_end",
 "due":"2027-06-04",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_landing_on3_terms",
+"t":"On3 high school offers and expert picks in the CBB transfer landing odds (cross-sport rule)",
+"sp":[
+"CBB"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"passed in CFB Dec 31 2026 (offer t 3.97, picks 10.38); CBB untested",
+"trigger":"the spring 2027 CBB portal window is complete",
+"gate":"the CFB prereg (scripts/research/portal_on3_dec31/prereg.md) on the CBB landing model, held out by cycle at the ship bar",
+"due":"2027-06-05",
 "est":1,
 "state":"waiting"
 },
