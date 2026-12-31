@@ -1,6 +1,6 @@
 {
-"asof":"2026-12-29",
-"n":394,
+"asof":"2026-12-31",
+"n":395,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":13,
 "shipped":13,
 "due":4,
-"waiting":353
+"waiting":354
 },
 "next":[
 "understat_return",
@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -588,6 +591,7 @@
 "gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
 "due":"2026-12-24",
 "est":0,
+"issue":1857,
 "state":"due"
 },
 {
@@ -3238,6 +3242,22 @@
 "was":"Dec 21 2026 (Bryce Underwood at FV 25 with his pedigree at the cap), PFN seasons 2019-22 by held-out class, fixed arms: cap .45 for years <= 2 gained on AV in all five classes but t 1.61 (Holm 0.2148), no cap for years <= 2 t 1.51, cap .45 for all t 0.64, no cap t 0.6; capital gains t 1.44 to 1.27. The 238 capped rows ran 0.185 AV a season over their grade at .30 and 0.154 at the thin-sample .45, so top recruits are graded a little low, but the gate (t >= 2 after Holm) was missed",
 "trigger":"one more NFL season of AV on the 2019-23 rows, and the 2014-18 classes once box_lines.json is rebuilt (--wide), for ten folds instead of five",
 "gate":"scripts/research/fv_hscap_dec21/prereg.md, the same four arms",
+"due":"2027-05-31",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_young_for_class",
+"t":"CFB FV: a real birthdate in the age term, past the class estimate (17.9 + years on campus), young or old for the class",
+"sp":[
+"CFB"
+],
+"ar":"fv",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 31 2026: on 522 drafted final seasons 2019-22, age less the estimate past the grade read held-out squared error -.033 a row, t -1.56, 0 of 4 classes (young side t -.24, old side -2.21; with the slot -1.85), so the live board stopped reading birthdates in the FV and the .1 young-for-class double count went to 0",
+"trigger":"birthdates for undrafted players in the history rows (a by-season date file for 2019-23 FBS rosters), so the read is not on draftees alone, or the 2023 draftees' seasons as a fifth class",
+"gate":"scripts/research/fv_age_dec31/README.md: held-out squared error gain past the grade at |t| >= bar.t in data/gate_bar_research.json, most classes, the top 32 a class not worse",
 "due":"2027-05-31",
 "est":0,
 "state":"waiting"
