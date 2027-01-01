@@ -357,11 +357,44 @@ def plus_index(h):
     }
 
 
+def college_ovr(h):
+    """College OVR (scripts/cfb_ovr.py): the test from data/cfb_ovr_fit.json, OVR counts by position and the top ten from the card file"""
+    F = h.J('data/cfb_ovr_fit.json'); T = F['test']; sv, a4 = T['served'], T['A4']
+    d = h.J('static/data/ovr/cfb.json')
+    rows, asof = _cfb_rows(h)
+    info = {(r['name'], r['team']): r for r in rows}
+    top, seen = [], set()
+    for p in d['p']:
+        r = info.get((p[0], p[1]))
+        if not r or (p[0], p[1]) in seen: continue
+        seen.add((p[0], p[1])); top.append([p[0], {'DL': 'DT'}.get(r['pos'], r['pos']), p[1], p[2], None, r.get('logo')])
+        if len(top) == 10: break
+    by = {}
+    for p in d['p']:
+        r = info.get((p[0], p[1]))
+        if r and p[2] >= 80: by[r['pos']] = by.get(r['pos'], 0) + 1
+    return {
+        'stands': 'ARK overall · 0-99 · college football',
+        'what': 'A grade of the college production we expect from a player next season.',
+        'use': 'The OVR column on the CFB board and the OVR tile on CFB player cards.',
+        'f': ['rate = next season college WAR at a full share', 'from his last three seasons, years in college, high school grade',
+              'OVR on the pro scale · 80 = 4th best on an average FBS team'],
+        'test': {'t': "next season's rate · squared error", 'lo': True, 'unit': '',
+                 'rows': [['OVR rate', sv['vsBase']['cand'], 1], ["this season's rate", sv['vsBase']['base'], 0],
+                          ['backups: OVR', a4['cand'], 0], ['backups: position mean', a4['base'], 0]],
+                 'n': f"pairs 2019-24 held out · t = {sv['vsBase']['t']} · backups t = {a4['t']}"},
+        'viz': {'kind': 'bars', 't': 'players at OVR 80+ by position', 'unit': '',
+                'rows': [[{'DL': 'DT'}.get(k, k), by.get(k, 0)] for k in POS]},
+        'top': {'t': f"FBS · OVR for {d['label']}", 'rows': top, 'dec': 0},
+        'foot': f"r with next season's rate {sv['base']['r']:.2f} to {sv['model']['r']:.2f} · backups = no graded season · FV is not an input".replace('0.', '.'),
+    }
+
+
 TERMS = (('College WAR', college_war), ('WAA', waa), ('ARKV', xv), ('xNIL / yNIL / zNIL', nil), ('NIL agencies', agencies),
          ('Season AV (college)', season_av), ('ARKSV (NFL QBs)', sv_nfl_qb), ('ARKSV (NFL skill players, defenders)', sv_nfl_skill),
          ('ARKSV (CFB QBs, skill players)', sv_cfb), ('ARKSVAR', svar), ('Yds+ / YOE (returners)', returners),
          ('Development (school / coach)', development), ('rXP/60 / pXP/60 (NFL)', rate), ('FG+ / KO+ (kickers and punters)', kickers),
-         ('ANY/A+ / TAY/P+ / AY+', plus_index))
+         ('ANY/A+ / TAY/P+ / AY+', plus_index), ('College OVR (CFB)', college_ovr))
 
 
 def cards(h):

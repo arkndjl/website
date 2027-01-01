@@ -7455,11 +7455,11 @@
        -4.33
       ],
       [
-       6.2,
+       4.1,
        -4.36
       ],
       [
-       4.1,
+       6.2,
        -4.36
       ],
       [
@@ -7475,19 +7475,19 @@
        -4.72
       ],
       [
-       12.8,
-       -4.73
-      ],
-      [
        -2.2,
        -4.73
       ],
       [
-       -6.9,
-       -4.74
+       12.8,
+       -4.73
       ],
       [
        -14.5,
+       -4.74
+      ],
+      [
+       -6.9,
        -4.74
       ],
       [
@@ -7623,11 +7623,11 @@
        -8.42
       ],
       [
-       -22.1,
+       -20.7,
        -8.62
       ],
       [
-       -20.7,
+       -22.1,
        -8.62
       ],
       [
@@ -11071,7 +11071,7 @@
    "tiles": [
     [
      "price rows",
-     "210,277",
+     "210,364",
      "a game a snapshot"
     ],
     [
@@ -11101,7 +11101,7 @@
     ],
     [
      "DraftKings",
-     1.2
+     1.1
     ]
    ]
   },
@@ -11112,14 +11112,14 @@
      "CBB",
      "Polymarket US",
      "",
-     76613,
+     76654,
      "70% of its rows"
     ],
     [
      "CBB",
      "Novig",
      "",
-     30840,
+     30852,
      "28% of its rows"
     ],
     [
@@ -11133,28 +11133,28 @@
      "CFB",
      "Polymarket US",
      "",
-     20693,
+     20695,
      "46% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     18355,
+     18364,
      "78% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     13715,
+     13717,
      "69% of its rows"
     ],
     [
      "NHL",
      "Polymarket US",
      "",
-     11830,
+     11851,
      "96% of its rows"
     ],
     [
@@ -11340,7 +11340,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Jan 1 2027 17:55 UTC",
+   "t": "every feed at the last build · Jan 1 2027 18:05 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -11354,7 +11354,7 @@
     ],
     [
      "median age",
-     "0.1 h",
+     "0.3 h",
      "since its stamp"
     ]
    ]
@@ -15392,13 +15392,13 @@
      "BOS at POR",
      "NBA",
      "Sat 10p",
-     69.2
+     68.9
     ],
     [
      "NY at DEN",
      "NBA",
      "Sat 5p",
-     68.8
+     67.8
     ],
     [
      "VAN at TENN",
@@ -15413,13 +15413,13 @@
      64.2
     ],
     [
-     "OTT at WSH",
+     "STL at MIN",
      "NHL",
      "Sat 7p",
-     62.6
+     63.7
     ],
     [
-     "STL at MIN",
+     "OTT at WSH",
      "NHL",
      "Sat 7p",
      62.4
@@ -38772,6 +38772,179 @@
    "dec": 0
   },
   "foot": "no opponent adjustment · display only, no model reads it",
+  "x": 1
+ },
+ "College OVR (CFB)": {
+  "stands": "ARK overall · 0-99 · college football",
+  "what": "A grade of the college production we expect from a player next season.",
+  "use": "The OVR column on the CFB board and the OVR tile on CFB player cards.",
+  "f": [
+   "rate = next season college WAR at a full share",
+   "from his last three seasons, years in college, high school grade",
+   "OVR on the pro scale · 80 = 4th best on an average FBS team"
+  ],
+  "test": {
+   "t": "next season's rate · squared error",
+   "lo": true,
+   "unit": "",
+   "rows": [
+    [
+     "OVR rate",
+     1.0022,
+     1
+    ],
+    [
+     "this season's rate",
+     1.2377,
+     0
+    ],
+    [
+     "backups: OVR",
+     1.0186,
+     0
+    ],
+    [
+     "backups: position mean",
+     1.1919,
+     0
+    ]
+   ],
+   "n": "pairs 2019-24 held out · t = -8.02 · backups t = -5.16"
+  },
+  "viz": {
+   "kind": "bars",
+   "t": "players at OVR 80+ by position",
+   "unit": "",
+   "rows": [
+    [
+     "QB",
+     120
+    ],
+    [
+     "RB",
+     64
+    ],
+    [
+     "WR",
+     104
+    ],
+    [
+     "TE",
+     20
+    ],
+    [
+     "OL",
+     95
+    ],
+    [
+     "EDGE",
+     108
+    ],
+    [
+     "DT",
+     42
+    ],
+    [
+     "LB",
+     31
+    ],
+    [
+     "CB",
+     74
+    ],
+    [
+     "S",
+     45
+    ]
+   ]
+  },
+  "top": {
+   "t": "FBS · OVR for 2027 (next season)",
+   "rows": [
+    [
+     "Darian Mensah",
+     "QB",
+     "Miami",
+     98,
+     null,
+     "/img/cfb/logos/2390.png"
+    ],
+    [
+     "Julian Sayin",
+     "QB",
+     "Ohio State",
+     98,
+     null,
+     "/img/cfb/logos/194.png"
+    ],
+    [
+     "Gunner Stockton",
+     "QB",
+     "Georgia",
+     97,
+     null,
+     "/img/cfb/logos/61.png"
+    ],
+    [
+     "CJ Carr",
+     "QB",
+     "Notre Dame",
+     97,
+     null,
+     "/img/cfb/logos/87.png"
+    ],
+    [
+     "Devon Dampier",
+     "QB",
+     "Utah",
+     96,
+     null,
+     "/img/cfb/logos/254.png"
+    ],
+    [
+     "Conner Weigman",
+     "QB",
+     "Houston",
+     96,
+     null,
+     "/img/cfb/logos/248.png"
+    ],
+    [
+     "Drew Mestemaker",
+     "QB",
+     "Oklahoma State",
+     96,
+     null,
+     "/img/cfb/logos/197.png"
+    ],
+    [
+     "Brad Jackson",
+     "QB",
+     "Texas State",
+     96,
+     null,
+     "/img/cfb/logos/326.png"
+    ],
+    [
+     "Maddux Madsen",
+     "QB",
+     "Boise State",
+     96,
+     null,
+     "/img/cfb/logos/68.png"
+    ],
+    [
+     "Tommy Castellanos",
+     "QB",
+     "Texas Tech",
+     96,
+     null,
+     "/img/cfb/logos/2641.png"
+    ]
+   ],
+   "dec": 0
+  },
+  "foot": "r with next season's rate .41 to .50 · backups = no graded season · FV is not an input",
   "x": 1
  },
  "NHLe+ (prospects)": {

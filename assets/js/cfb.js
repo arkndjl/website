@@ -145,7 +145,7 @@
   }
   // measured size (scripts/cfb_measure.mjs): r.mz = [ht, wt, BMI, group, ESPN ht, ESPN wt, 247 class, 247 ht, 247 wt, On3 ht,
   // On3 wt]; the hover names each source with its weight (MEASURE, from cfb-all.json) and the fit's error
-  var MEASURE = null;
+  var MEASURE = null, COVL = "";
   function ftq(h) { return h == null ? '—' : Math.floor(h / 12) + '-' + +(h % 12).toFixed(2); }
   function measCell(r) {
     var z = r.mz;
@@ -189,6 +189,7 @@
         (r.moveUp ? '<span class="cfb__upchip" title="FCS move-up candidate: FBS% ' + Math.round(r.up * 100) + '% (P on an FBS roster next season)">▲FBS</span>' : '') +
         (r.move ? '<span class="cfb__movechip" title="position change: could move to ' + esc(r.move) + (r.moveOdds != null ? ' (' + Math.round(r.moveOdds * 100) + '%)' : '') + '. ' + esc(r.moveWhy) + '">⇄' + esc(r.move) + '</span>' : '') +
         (multiOf(r).length ? '<span class="cfb__multichip" title="multi-position: ' + esc(multiLine(r)) + '">+' + esc(multiOf(r).map(function (m) { return m.pos; }).join('/')) + '</span>' : '')),
+      cov: td('cfb__num', r.cov == null ? dim : '<span title="' + esc('expected college production ' + COVL + ': ' + (r.covV >= 0 ? '+' : '') + f1(r.covV) + ' points a game over a replacement starter at a full share' + (r.covL ? ' · no graded season yet: from his high school grade and years in college' : '')) + '">' + r.cov + '</span>'),
       waa: td('cfb__num', waaCell(r)), war: td('cfb__num cfb__now', warCell(r)), waafs: td('cfb__num', fsCell(r)), xv: td('cfb__num', xvCell(r)),
       pos: yx ? td('cfb__pos-cell', yx[2] + (prk ? '<span title="rank at position in ' + opt.yr + ', players in view">' + prk + '</span>' : ''), ' title="' + opt.yr + ' position (graded on PFN\'s ' + yx[2] + ' board)' + (yx[2] !== r.pos ? ' · now ' + r.pos : '') + '"') :
         td('cfb__pos-cell', r.pos + (prk ? '<span title="rank at position, players in view, by ' + (opt.rankBy === 'war' ? 'ARKV' : opt.rankBy === 'nil' ? 'xNIL' : 'FV') + (prk !== r.posRank && r.posRank ? ' · ' + r.pos + r.posRank + ' overall' : '') + '">' + prk + '</span>' : '') + (r.spot ? '<span class="cfb__dim">·' + esc(r.pos === 'OL' && OL_SPOT[r.spot] && OL_SPOT[r.spot] !== 'IOL' ? OL_SPOT[r.spot] : r.spot) + '</span>' : '') + (ROLES[r.rbRole] ? '<span class="cfb__rbrole" title="' + esc(roleTitle(r)) + '">' + ROLES[r.rbRole][0] + '</span>' : '') + medals(r), r.arch ? ' title="' + esc(r.arch) + (ROLES[r.rbRole] ? ' · ' + ROLES[r.rbRole][1] : '') + '"' : ''),
@@ -300,7 +301,7 @@
     age: function (r) { return r.age != null ? r.age : r.ageEst; }, ht: function (r) { return inches(r.ht) || null; }, mht: function (r) { return r.mz ? r.mz[0] : null; },
     cons: function (r) { return r.cons; }, drk: function (r) { return r.dRk; }, stat: statOf, xnil: function (r) { return r.xnil; }, ynil: function (r) { return r.ynil; }, znil: function (r) { return r.znil; },
     up: function (r) { return r.up; }, draft: function (r) { return r.draftP; }, ret: function (r) { return r.retP; }, dst: function (r) { return r.dst === 'D' ? 4 : r.dst === 'R' ? 3 : r.dst === 'P' ? 2 : r.dst === 'U' ? 1 : null; }, decl: function (r) { return r.dst === 'D' ? 1 : 0; }, dect: function (r) { return r.dect; }, xfer: function (r) { return r.transferP; },
-    snaps: function (r) { return r.snapShare != null ? r.snapShare : null; }, war: function (r) { return r.war; }, waa: function (r) { return r.waa; }, waafs: waaFs, xv: function (r) { return r.xv; },
+    snaps: function (r) { return r.snapShare != null ? r.snapShare : null; }, war: function (r) { return r.war; }, cov: function (r) { return r.cov; }, waa: function (r) { return r.waa; }, waafs: waaFs, xv: function (r) { return r.xv; },
   };
 
   // filtering and sorting run on the records; only the 50 rows of the current page are ever in the
@@ -486,8 +487,8 @@
     var json = window.__arkJson;
     COMPS_URL = src.replace(/cfb-all\.json$/, 'cfb-comps.json');
     DETAIL_URL = src.replace(/cfb-all\.json$/, 'cfb-detail.json');
-    if (!DATA) DATA = Promise.all([json(src), json(src.replace(/cfb-all\.json$/, 'cfb-past.json')).catch(function () { return null; }), json(src.replace(/cfb-all\.json$/, 'cfb-declare.json')).catch(function () { return null; })]).then(function (res) {
-      var d = res[0], past = res[1], decl = res[2];
+    if (!DATA) DATA = Promise.all([json(src), json(src.replace(/cfb-all\.json$/, 'cfb-past.json')).catch(function () { return null; }), json(src.replace(/cfb-all\.json$/, 'cfb-declare.json')).catch(function () { return null; }), json(src.replace(/cfb-all\.json$/, 'ovr/cfb.json')).catch(function () { return null; })]).then(function (res) {
+      var d = res[0], past = res[1], decl = res[2], cov = res[3];
       DK = d.dk || null;
       MEASURE = d.measure || null;
       var recs = d.rows.map(function (a, i) { var r = { i: i }; d.cols.forEach(function (c, j) { r[c] = a[j]; }); return r; });
@@ -526,6 +527,10 @@
       // (shown Transfer), U still to decide (a choice, FV 40+)
       var by = decl && decl.by || {};
       recs.forEach(function (r) { var b = by[r.name + '|' + r.team]; r.dst = b ? b[0] : (r.draft27 && r.retP != null && r.retP > 0 && r.retP < 1 && (r.fv || 0) >= 40 ? 'U' : null); r.dstD = b ? b[1] : null; if (r.dst === 'R' || r.dst === 'P') r.draft27 = false; });
+      // college OVR (scripts/cfb_ovr.py): the 0-99 grade of next season's expected college production, by name and school
+      var ob = {}; ((cov && cov.p) || []).forEach(function (p) { var k = p[0] + '|' + p[1]; if (!ob[k]) ob[k] = p; });
+      recs.forEach(function (r) { var o = ob[r.name + '|' + r.team]; r.cov = o ? o[2] : null; r.covV = o ? o[3] : null; r.covL = o ? o[4] : 0; });
+      COVL = cov && cov.label || '';
       window.__arkCfbRecs = recs;      // for the player-card graphic (gfx.html)
       return recs;
     });

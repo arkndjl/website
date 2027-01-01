@@ -1510,7 +1510,7 @@
   var NBAX = null;
   // OVR (scripts/ovr.py -> static/data/ovr/<sport>.json): the 0-99 pro grade for cards, by page
   var OVRD = {};
-  function ovrSports() { var m = location.pathname.match(/\/arkboard\/(nba|nhl|nfl|soccer|tennis|counter-strike)\//); if (!m) return []; return m[1] === 'tennis' ? ['atp', 'wta'] : [m[1] === 'counter-strike' ? 'cs2' : m[1]]; }
+  function ovrSports() { var m = location.pathname.match(/\/arkboard\/(nba|nhl|nfl|soccer|tennis|counter-strike|college-football)\//); if (!m) return []; return m[1] === 'tennis' ? ['atp', 'wta'] : [m[1] === 'counter-strike' ? 'cs2' : m[1] === 'college-football' ? 'cfb' : m[1]]; }
   function ovrData(sp) { return OVRD[sp] || (OVRD[sp] = fetch('/data/ovr/' + sp + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })); }
   // a predictive card: the tab is a projection or OVR view, or the sorted header is a predictive number
   var PRED_TAB = /(projection|ovr|overall|prospect|next up|mock)/i, PRED_HEAD = /^(p[A-Z0-9]|x[A-Z]|Proj|3Y|1Y|OVR|Pos OVR|FV|Y1 FV|ARK|Elo|Rating|ARKRWA|BO%|EDGE|P\d\d)/;

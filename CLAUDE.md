@@ -84,6 +84,19 @@
   St OVR) and the predictive awards in every pro sport (not on coach races). The conviction awards get none: they rank this
   season's value alone, a descriptive board, and OVR is the forward read (predictive metric in predictive contexts only).
 
+## College OVR (CFB board OVR column; Noah, Jan 1 2027)
+
+- FV stays the 20-80 grade of NFL value; college OVR is the 0-99 grade of the college production we expect next season, and FV is
+  never an input. `scripts/cfb_ovr.py` (cfb-board.yml after the declare tracker, `--test` in the build gate) -> `static/data/ovr/cfb.json`
+  (the pro card shape: name, team, OVR, rate, 1 = no graded season), joined by name|team in cfb.js (`cov`, the OVR column after WAR)
+  and read by `pcOvr` on CFB cards. Rate = next season's college WAR at a full share (CWAR_V + SAV_W x z) from the fit in
+  `data/cfb_ovr_fit.json` (`scripts/research/college_ovr_jan01/cfb.py --ship`, `prereg.md` first): PFN seasons n, n-1, n-2 at 1 / .7 / .5
+  by games share, shrunk by K, + years in college + HS index (the ARK stars pack), pedigree counting most where he has played least;
+  no graded season = the group's first-season line on HS index and years. Held out 2019-24: rate error 1.238 to 1.002 (t -8.02, 6 of 6),
+  team SRS t -6.18, backups 1.192 to 1.019 (t -5.16); seasons alone failed the team guard (t 2.24). Scale: ovr.py's (80 at rank 4 x FBS
+  teams, 86 at .8 x teams) with the NFL half blend (OL .7). FBS only, no K / P. Rows: `node scripts/research/metric_audit_nov24/cfb/export.mjs`.
+  CBB college OVR waits on its own test (pARKPM plus a freshman prior).
+
 ## Applying ARKMETRICS and the metric audit of Dec 17 (Process > Applying ARKMETRICS, /process/#all-sports; Noah, Dec 17)
 
 - The page: which metric leads in which context, a sport at a time. `research/arkmetrics.json` is the registry, edited by hand: one row a
