@@ -38,13 +38,13 @@
         <th data-sort="cap" data-num class="cfb__g nbaxpm__ph" title="cap hit this season, $M (CapWages); ELC = entry-level">Cap hit</th>
         <th data-sort="xt" data-num class="nbaxpm__ph" title="xTerm: the contract length, in years, he would sign for as a free agent now, from the same inputs as xAAV">xTerm</th>
         <th data-sort="sv" data-num class="nbaxpm__ph" title="Surplus, $M: Gap x seasons left on his deal">Surplus</th>
-        <th data-sort="ovr" data-num class="nbaxpm__ph" title="OVR: overall 0-99 on {{ if $nhl }}pWAR a 60 at starter TOI by F / D / G{{ else }}pXP/60, one scale for every position{{ end }} (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season">OVR</th>
+        <th data-sort="ovr" data-num class="nbaxpm__ph" title="OVR: overall 0-99 on {{ if $nhl }}pWAR a 60 at starter TOI by F / D / G{{ else }}pXP/60 within his position{{ end }} (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season">OVR</th>
         <th data-sort="war" data-num class="cfb__g nbaxpm__ph" title="WAR, last full season">WAR</th>
         <th data-sort="pwar" data-num class="nbaxpm__ph" title="pWAR: projected WAR a season, at the end of the last full season">pWAR</th>
         <th data-sort="p3" data-num class="nbaxpm__ph" title="3Y: projected WAR over the next three seasons, at the end of the last full season">3Y</th>
         {{- else }}
         <th data-sort="apy" data-num class="cfb__g nbaxpm__ph" title="APY of his current contract, $M (OverTheCap via nflverse); year signed and years below">APY</th>
-        <th data-sort="ovr" data-num class="nbaxpm__ph" title="OVR: overall 0-99 on {{ if $nhl }}pWAR a 60 at starter TOI by F / D / G{{ else }}pXP/60, one scale for every position{{ end }} (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season">OVR</th>
+        <th data-sort="ovr" data-num class="nbaxpm__ph" title="OVR: overall 0-99 on {{ if $nhl }}pWAR a 60 at starter TOI by F / D / G{{ else }}pXP/60 within his position{{ end }} (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season">OVR</th>
         <th data-sort="war" data-num class="cfb__g nbaxpm__ph" title="WAR, last full season (special teams in)">WAR</th>
         <th data-sort="waa" data-num class="nbaxpm__ph" title="WAA: wins above an average regular at his position, last full season">WAA</th>
         {{- end }}

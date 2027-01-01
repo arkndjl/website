@@ -334,7 +334,7 @@ def ovr():
         'what': "A grade of a pro player's skill from his sport's most predictive rate, on one scale for every pro sport.",
         'use': 'It is on the OVR boards, in team OVR, and on the OVR tile of pro player and team cards.',
         'f': [f"OVR = {c('PMID'):g} + {c('ASTEP'):g} × (x − s) / (a − s)", f"s {c('PER_TEAM')}th best on an average team · a rank {c('ASTAR'):g} × teams",
-              f"soft cap above {c('KNEE'):g} · floor {fit['floor']} · NFL half within position"],
+              f"soft cap above {c('KNEE'):g} · floor {fit['floor']} · NFL within position"],
         'test': {'t': 'next-season value · r (NBA held out)', 'lo': False, 'unit': '',
                  'rows': [['shared (live)', sh['shared']['val'], 1], ['league line', sh['piece']['val'], 0],
                           ['plain line', sp_['live']['val'], 0], ['steeper', sp_['k27_knee90']['val'], 0]],

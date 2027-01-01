@@ -129,7 +129,7 @@
           "age" (slice "" "" "Age")
           "ht" (slice "" "height / weight, BMI; sorts by height" "Ht / Wt · BMI")
           "mht" (slice "" "measured: combine-equivalent height (in, quarter inch) / weight, BMI. Each listing (ESPN, 247) weighted by its error against NFL combine and pro day measurements (2013-25 classes), shrunk toward the position's combine mean; roster heights run +0.5 in. hover: sources and weights; sorts by height" "Meas · BMI")
-          "cov" (slice "" "OVR = expected college production next season, 0-99: his college WAR rate at a full share projected from his last three PFN seasons, years in college and high school grade (no graded season: high school grade and years alone). 80 = the 4th-best player on an average FBS team, 86 = rank .8 x teams, soft cap above 90; half the pooled rate, half within his position. FV is the NFL grade and is not an input. FBS only" "OVR")
+          "cov" (slice "" "OVR = expected college production next season, 0-99: his college WAR rate at a full share projected from his last three PFN seasons, years in college and high school grade (no graded season: high school grade and years alone). 80 = the 4th-best player on an average FBS team, 86 = rank .8 x teams, soft cap above 90; graded against his own position. FV is the NFL grade and is not an input. FBS only" "OVR")
           "snaps" (slice "cfb__now" "Snap% = share of the team's snaps this season (the snap share in WAR); hover: snaps" "Snap%")
         -}}
         {{- /* context after the key: pos team cls age ht mht snaps (spelled out in each $order: append of a slice does not flatten on Hugo 0.147) */ -}}

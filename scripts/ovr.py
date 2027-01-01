@@ -37,8 +37,8 @@ SPORTS = ('nba', 'nhl', 'nfl', 'soccer', 'atp', 'wta', 'cs2')
 LO, MID, HI, CAP, FLOOR = 60.0, 75.0, 97.0, 99, 20
 PER_TEAM = 4        # shared scale (Noah, Nov 28 2026): OVR 80 is the 4th-best player on an average team in every league, so the same rank reads
                     # about the same OVR across sports; the league's rank 4 x teams (NBA 120, NHL 128, big five 384, CS2 120, tennis 128 = a Slam draw)
-NFL_W = 0.5        # NFL: weight on the within-position z (Noah, Nov 28: half blend)
-NFL_WPOS = {'OL': 0.7}   # offensive line within-position weight (Noah, Nov 28: lift the line; r .387 to .382, nfl_ol_credit)
+NFL_W = 1.0        # NFL: weight on the within-position z (Noah, Jan 1 2027: fully positional; Nov 28 to Jan 1 a half blend)
+NFL_WPOS = {}      # per-position weights (the line .7 under the half blend, Nov 28); none once OVR is fully positional
 TEAMS = {'nba': 30, 'nhl': 32, 'soccer': 96, 'nfl': 32, 'cs2': 30, 'tennis': 32}   # tennis 4 x 32 = 128, a Slam draw
 PMID, PSLOPE, KNEE = 80.0, 22.0, 90.0   # players: 80 at the shared rank, soft cap above 90 (Noah, Nov 28 2026: spread the middle;
                                         # spread.py value r .802 to .792, t -8.8, team R2 t 2.88). PSLOPE (22 to the season's best)
@@ -440,11 +440,11 @@ def nfl_build(K=None):
         top = sorted((p['pxp'] for p in q), reverse=True)[:3]
         K = {'r': round(sum(p['pxp'] * p['sn'] for p in bk) / sum(p['sn'] for p in bk), 3), 's': round(sorted((p['pxp'] for p in q), reverse=True)[PER_TEAM * TEAMS['nfl'] - 1], 3), 'a': round(sorted((p['pxp'] for p in q), reverse=True)[round(ASTAR * TEAMS['nfl']) - 1], 3),
              't': round(st.mean(top), 3), 'from': [d.get('season'), d.get('season')], 'unit': 'pXP/60'}
-    # half blend (Noah, Nov 28 2026): half the pooled z and half the z within his position (qualified players), read back in pXP/60
-    # units and put on the shared scale by rank. Within position alone lost held out (next-season value r .395 to .324,
-    # scripts/research/nfl_poscredit_nov28/posscale.py); the half blend gives most of that back (r .387, t -1.46 against one scale,
-    # blend.py) and keeps linemen and defenders near the top. Positions with under six qualified (K, P, LS) stay pooled. Team OVR
-    # reads the raw rate (z, K)
+    # fully positional (Noah, Jan 1 2027): the z within his position (qualified players), read back in pXP/60 units and put on the
+    # shared scale by rank, so the best at every position can reach the top. His call on the held-out cost: within position alone
+    # read next-season value r .395 to .324 against one scale (scripts/research/nfl_poscredit_nov28/posscale.py), where the half
+    # blend of Nov 28 to Jan 1 read .387 (blend.py; retest nfl_ovr_posscale). Positions with under six qualified (K, P, LS) stay
+    # pooled. Team OVR reads the raw rate (z, K)
     m0, s0 = st.mean(p['pxp'] for p in q), st.pstdev([p['pxp'] for p in q]) or 1.0
     PS = {}
     for pos in {p.get('pos') for p in q}:

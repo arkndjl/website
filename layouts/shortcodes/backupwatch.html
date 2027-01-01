@@ -12,7 +12,7 @@
 {{- with $d -}}
 {{- $college := in (slice "cfb" "cbb") $sport -}}
 {{- $om := cond $college (dict) (partialCached "ovrmap.html" $sport $sport) -}}
-{{- $orate := index (dict "nba" "pARKPM" "nfl" "pXP/60, one scale for every position" "nhl" "pWAR a 60" "soccer" "p/90") $sport | default "" -}}
+{{- $orate := index (dict "nba" "pARKPM" "nfl" "pXP/60 within his position" "nhl" "pWAR a 60" "soccer" "p/90") $sport | default "" -}}
 {{- $fvg := false -}}
 {{- $g := cond (eq $sport "cfb") "WAA/FT" (cond (eq $sport "cbb") "pARKPM" (cond (eq $sport "nfl") "WAR/1k" (cond (eq $sport "nhl") "ARKHPM" (cond (eq $sport "soccer") "GAR/90" "pARKPM")))) -}}
 {{- $use := cond (eq $sport "nfl") "Snaps" (cond (eq $sport "nba") "MP" (cond (eq $sport "cbb") "Min" (cond (eq $sport "nhl") "TOI" (cond (eq $sport "soccer") "Min" "Use")))) -}}
