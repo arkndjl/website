@@ -14,7 +14,8 @@ cover = "/og/hockey-prospects.png"
 {{< wintabs groups="players:draft board,drafted prospects,peak seasons,ARKLIST|draft:mock draft|model:fv model,past boards,all-time FV" side="true" season="hockeyp" label="Hockey prospects views" >}}
 {{< hockeyboard view="board" tab="draft board" >}}
 {{< hockeyboard view="pipe" tab="drafted prospects" >}}
-{{< arklist sport="hockey-prospects" title="ARKLIST" tab="ARKLIST" >}}
+{{< arklist sport="hockey-prospects" draft="yes" title="ARKLIST :: draft prospects" tab="ARKLIST" >}}
+{{< arklist sport="hockey-prospects" draft="no" title="ARKLIST :: not draft eligible" tab="ARKLIST" >}}
 {{< lazytab tab="peak seasons" >}}
 {{< alltime sport="hkp" list="peak" title="peak seasons" tab="peak seasons" >}}
 {{< /lazytab >}}
