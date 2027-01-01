@@ -519,9 +519,35 @@ def peak(h):
     }}
 
 
+def college_ovr_cbb(h):
+    """College OVR (CBB, scripts/cbb_ovr.py): the rate test from res_cbb.json, OVR by board position and the top ten from the card file"""
+    R = h.J('scripts/research/college_ovr_jan01/res_cbb.json'); A, P = R['arms'], R['pairs']
+    d = h.J('static/data/ovr/cbb.json')
+    B = h.J('static/data/cbb-all.json'); c = B['cols']
+    info = {(r[c.index('name')], r[c.index('team')]): dict(zip(c, r)) for r in B['rows']}
+    top = []
+    for p in d['p'][:10]:
+        r = info.get((p[0], p[1]), {})
+        top.append([p[0], r.get('pos') or '', p[1], p[2], f"pARKPM {p[3]:+.1f}", r.get('logo')])
+    v = [p[2] for p in d['p']]
+    return {'College OVR (CBB)': {
+        'stands': 'ARK overall · 0-99 · college basketball',
+        'what': 'A grade of the college production we expect from a player next season.',
+        'use': 'The OVR column on the CBB board and the OVR tile on CBB player cards.',
+        'f': ["rate = pARKPM · a newcomer's xARKPM until he plays", 'one order for every position',
+              'OVR on the pro scale · 80 = 4th best on an average D-I team'],
+        'test': {'t': "next season's ARKPM · squared error", 'lo': True, 'unit': '',
+                 'rows': [["board pARKPM", round(A['px2']['mse'], 2), 1], ['core pARKPM', round(A['px']['mse'], 2), 0], ["this season's ARKPM", round(A['xpm']['mse'], 2), 0]],
+                 'n': f"seasons {R['seasons'][0] - 1}-{str(R['seasons'][-1])[2:]} held out · t = {P['px2_vs_px']['t']} · {P['px2_vs_px']['better']} of {P['px2_vs_px']['of']}"},
+        'viz': {'kind': 'dist', 't': f"OVR · {len(v)} D-I players", 'unit': '', 'bins': h.hist(v, 50, 100, 5), 'mark': 80, 'marks': [[80, '4th best on an average team']]},
+        'top': {'t': f"D-I · OVR for {d['label']}", 'rows': top, 'dec': 0},
+        'foot': f"r with next season's ARKPM {A['xpm']['r']:.2f} to {A['px2']['r']:.2f} · FV is not an input".replace('0.', '.'),
+    }}
+
+
 def cards(h):
     out = {}
-    for fn in (sides, axpm, proj3y, proj, matchups, contract, xaav, payroll, surplus, builder, xxpm, cbb_sides, rxpm, pxpm, vorx, statplus, gamescore, standouts, returning, peak):
+    for fn in (sides, axpm, proj3y, proj, matchups, contract, xaav, payroll, surplus, builder, xxpm, cbb_sides, rxpm, pxpm, vorx, statplus, gamescore, standouts, returning, peak, college_ovr_cbb):
         try:
             out.update(fn(h))
         except Exception as e:   # one odd file skips its card, not the run

@@ -36,3 +36,15 @@ OVR reads the predicted full-share rate on the pro OVR's shared scale (scripts/o
 at rank .8 x teams, soft cap above 90, floor 20, with the NFL OVR's half blend of the pooled rate and the rate within
 his position (OL .7 within). FV is never an input: the two are meant to disagree where NFL value and college
 production part.
+
+## Basketball (Jan 1 2027, written after a first look at the same columns, so the arms are read as a check)
+- Target: next season's rARKPM, players with 300+ minutes in it, weighted by those minutes; target seasons 2008-09
+  to 2025-26 from scripts/data/cbb_xpm_hist.json.gz, point in time. 2026-27 stays a lockbox.
+- Arms in order, each against the one before, a pair a season, t on the season means at the ship bar: this season's
+  rARKPM, core pARKPM (px), the board's pARKPM (px2, what the board's `pxn` carries for a returner).
+- Newcomers and freshmen have no row the season before. Their part of `pxn` is the preseason prior that passed in
+  scripts/research/ctx_nov27/cbb (r1b.json), which is cited and not rerun.
+- Scale: the shared scale of scripts/ovr.py pooled like NBA OVR, 80 at rank 4 x D-I teams, anchored on this season's
+  rotation players (5+ games, 10+ minutes a game). No team guard: the rate is the board's own and OVR only rescales it.
+- Result (res_cbb.json): pARKPM beat rARKPM 11.34 to 5.17 (t -20.46, 18 of 18), the board form beat the core form
+  5.17 to 5.04 (t -10.37, 18 of 18), r .669, .766, .773.
