@@ -1,6 +1,6 @@
 {
 "asof":"2027-01-01",
-"n":400,
+"n":401,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":13,
 "shipped":13,
 "due":4,
-"waiting":359
+"waiting":360
 },
 "next":[
 "understat_return",
@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -588,6 +591,7 @@
 "gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
 "due":"2026-12-24",
 "est":0,
+"issue":1857,
 "state":"due"
 },
 {
@@ -1545,6 +1549,22 @@
 "gate":"log error on the window's reported portal deals, position split from the poll against the shipped one, with CSC and On3 no worse",
 "due":"2027-02-22",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"cfb_ovr_competition",
+"t":"CFB college OVR and FV: schedule or conference strength beside the PFN seasons (level-neutral grade)",
+"sp":[
+"CFB"
+],
+"ar":"ovr",
+"kind":"failed",
+"how":"hand",
+"was":"Jan 1 2027 (scripts/research/competition_jan01): on the served college OVR form, season-n and next-season opponent SRS (arm S) and conference SRS (arm C) by position group. Team test (next SRS on summed level-neutral rates with last season's SRS beside it): S 42.22 to 42.40 (t 2.29), C 42.22 to 42.47 (t 3.19), both worse; player error S t -.47, C t -1.43; movers (1,194) S t .41, C t -.36. Summed PFN production already fits same-season SRS with no P4 / G5 gap (residuals within .5 points outside 2020, schedule adds R2 .000 to .002), so the scores carry the level; FV's Oct 14 schedule and Elo terms failed too (data/cfb_context_backtest.json)",
+"trigger":"2026 is out of the lockbox, a seventh pair and more movers from the 2026 portal",
+"gate":"scripts/research/competition_jan01/prereg.md, team test at the ship bar with 4 of 6 pairs, player guard t < 1",
+"due":"2027-02-24",
+"est":0,
 "state":"waiting"
 },
 {
