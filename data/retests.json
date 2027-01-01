@@ -6882,6 +6882,38 @@
    "trigger": "2026 is out of the lockbox, a seventh pair and more movers from the 2026 portal",
    "gate": "scripts/research/competition_jan01/prereg.md, team test at the ship bar with 4 of 6 pairs, player guard t < 1",
    "run_hint": "node scripts/research/metric_audit_nov24/cfb/export.mjs with 2026 in YEARS, then python3 scripts/research/competition_jan01/ovr.py; round 2: node scripts/research/competition_jan01/boxes.mjs, python3 scripts/research/competition_jan01/difficulty.py, then node scripts/cfb_fv_refit.mjs --context"
+  },
+  {
+   "key": "cbb_nbapos_frame_after_wt",
+   "t": "CBB projected NBA position: the combine frame layer on top of the line with listed weight",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "position",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Jan 1 2027 (scripts/research/nbapos_wt_jan01): with ESPN listed weight in the line, the frame layer (combine height, weight, BMI) on top of it read cross-entropy .8533 to .8509 on 573 testers, t -1.49, class held out; it stays on as shipped Nov 16 and is read again with the 2027 class.",
+   "after": "nba:draft:2027",
+   "lag": 30,
+   "trigger": "the 2027 class's combine and a seventh NBA season for the 2021 class",
+   "gate": "layer on the weight line at the ship bar (data/gate_bar_research.json), class held out; off if it fails",
+   "run_hint": "python3 scripts/cbb_careers_kit.py, then python3 scripts/research/nbapos_wt_jan01/pull.py and test.py"
+  },
+  {
+   "key": "cbb_nbapos_wt_footing",
+   "t": "CBB projected NBA position: listed weight fit on the last college listing, served on today's",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "position",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Jan 1 2027: ESPN's core API gives each college player's last listing only, so the fit reads the weight he left college at and the board reads this season's; a player still filling out reads light. Dated listings start with the board's own snapshots.",
+   "after": "nba:draft:2027",
+   "lag": 30,
+   "trigger": "a season of dated ESPN listings in the board snapshots",
+   "gate": "line on the listing of the season scored against the last listing, class held out at the ship bar",
+   "run_hint": "scripts/research/nbapos_wt_jan01/test.py with the dated listing in place of WT"
   }
  ]
 }

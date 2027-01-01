@@ -20,6 +20,14 @@ right 71% (role + height 64%); fit on 2008-19 and graded on 2020-25 classes, sti
 Position change: the flag is the NBA group (G = PG + SG, F = SF + PF, C) at 50%+ when it isn't his board position.
 Against Barttorvik's college position (G / F / C) held out: 139 flags, 93 right (67%), 93 of the 172 changes found;
 at 70%+ 40 of 50 right. Most changes are college bigs who play the 4 and big college guards who play on the wing.
+Listed weight (Noah, Jan 1 2027: size in the position change projections): ESPN's college listing joins the line
+(`WT`, scripts/data/cbb_nbapos_wt.json, pulled by scripts/research/nbapos_wt_jan01/pull.py; the board passes each row's ESPN
+weight, and a player with none takes the weight the line expects at his height, `wtHt`). Class held out on 823 players with
+a weight: cross-entropy .8875 to .8581 (t -5.64, 15 of 18 classes); fit on 2008-19 and graded on 2020-25, .938 to .921
+(t -1.50); weight over height and BMI read the same. Among combine testers the listed weight takes most of what the frame
+layer found (line .884 to .853, the layer on top of it .851, t -1.49), and the layer stays on, refit on the new line
+(retest `cbb_nbapos_frame_after_wt`). The fit reads the last college listing and the board today's, so a player still
+filling out reads a little light (retest `cbb_nbapos_wt_footing`). scripts/research/nbapos_wt_jan01/results.json.
 Height against the projected position's NBA players (in place of height for his college role, ht_g) failed the FV
 gate in every form (scripts/research/nbapos/nbapos_fv.py; scripts/data/cbb_nbapos_fv*.json), so FV doesn't read it.
 
@@ -36,6 +44,8 @@ sys.path.insert(0, HERE)
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, 'data', 'cbb_nbapos.json')
 EST = os.path.join(HERE, 'data', 'nba_pos_est.json.gz')
+WT = os.path.join(HERE, 'data', 'cbb_nbapos_wt.json')          # {pid: [ESPN listed weight, ESPN height, ESPN id]}
+WT_RES = os.path.join(HERE, 'research', 'nbapos_wt_jan01', 'results.json')
 COMBINE = os.environ.get('CBB_COMBINE', '/mnt/project-files/cbb/frame/combine_linked.csv')
 POS = ['PG', 'SG', 'SF', 'PF', 'C']
 GRP = {'G': (0, 1), 'F': (2, 3), 'C': (4,)}
@@ -64,7 +74,16 @@ def season_feats(s):
             'dunk40': math.log1p((g('dunka') or 0) / max(40, mpt) * 40)}
 
 
-def pooled(seasons):
+def wt_of(wt, ht, wh):
+    """his listed weight, else the weight the line expects at his height (wh = [intercept, slope] from the fit)"""
+    try:
+        w = float(wt)
+        if 120 <= w <= 400: return w
+    except (TypeError, ValueError): pass
+    return wh[0] + wh[1] * ht
+
+
+def pooled(seasons, wt=None, wh=None):
     """the line pooled over every season with minutes, weighted by minutes; height from the latest listing"""
     L = [season_feats(s) for s in seasons]
     ht = next((s.get('hti') for s in reversed(seasons) if s.get('hti')), None) or 77.0
@@ -72,11 +91,12 @@ def pooled(seasons):
     w = sum(max(1.0, x['mpt']) for x in use)
     f = {k: sum(x[k] * max(1.0, x['mpt']) for x in use) / w for k in SKILL}
     f['ht'] = ht
+    if wh is not None: f['wt'] = wt_of(wt, ht, wh)
     return f
 
 
 def design(rows):
-    return np.array([[f['ht'], (f['ht'] - 78) ** 2] + [f[k] for k in SKILL] for f in rows], float)
+    return np.array([[f['ht'], (f['ht'] - 78) ** 2] + [f[k] for k in SKILL] + ([f['wt']] if 'wt' in f else []) for f in rows], float)
 
 
 def softmax(Z):
@@ -161,16 +181,17 @@ def combine_frame(name):
     return _COMB.get(NM.key(name))
 
 
-def logits(seasons, m):
-    x = (design([pooled(seasons)]) - np.array(m['mu'])) / np.array(m['sd'])
+def logits(seasons, m, wt=None):
+    x = (design([pooled(seasons, wt, m.get('wtHt'))]) - np.array(m['mu'])) / np.array(m['sd'])
     return (np.hstack([np.ones((1, 1)), x]) @ np.array(m['B']))[0]
 
 
-def project(seasons, name=None):
-    """odds at PG, SG, SF, PF, C for a career's seasons so far (None without a fit); a combine tester gets the frame layer"""
+def project(seasons, name=None, wt=None):
+    """odds at PG, SG, SF, PF, C for a career's seasons so far (None without a fit); wt = his listed weight (ESPN);
+    a combine tester gets the frame layer"""
     m = load_fit()
     if not m: return None
-    z = logits(seasons, m)
+    z = logits(seasons, m, wt)
     fr = m.get('frame'); cf = combine_frame(name) if fr else None
     hti = next((s.get('hti') for s in reversed(seasons) if s.get('hti')), None)
     if cf and hti and abs(cf[0] + 1.17 - hti) > 3: cf = None   # a namesake (listings run 1.17 in over barefoot, sd .72)
@@ -180,9 +201,9 @@ def project(seasons, name=None):
     return softmax(z[None, :])[0]
 
 
-def describe(seasons, pos=None, name=None):
+def describe(seasons, pos=None, name=None, wt=None):
     """[odds at PG..C (2 decimals), expected position 1-5, move group or None, move odds or None] for the board"""
-    p = project(seasons, name)
+    p = project(seasons, name, wt)
     if p is None: return None
     g = {k: float(sum(p[i] for i in ix)) for k, ix in GRP.items()}
     to = max(g, key=g.get)
@@ -197,6 +218,11 @@ def fit():
     careers = json.load(open(os.path.join(D.CACHE, 'careers.json')))
     est = defaultdict(list)
     for r in json.load(gzip.open(EST, 'rt')): est[r['bref']].append(r)
+    WTS = json.load(open(WT))
+    # the weight a player with no listing takes: a line on height over the players with one (their latest listing)
+    hw = [(next(s['hti'] for s in reversed(c['seasons']) if s.get('hti')), WTS[c['pid']][0]) for c in careers
+          if c['pid'] in WTS and any(s.get('hti') for s in c['seasons'])]
+    h_, w_ = np.array(hw, float).T; sl = float(np.cov(h_, w_)[0, 1] / h_.var(ddof=1)); wh = [float(w_.mean() - sl * h_.mean()), sl]
     rows, Y, W, last, pids = [], [], [], [], []
     for c in careers:
         b = c['nba'].get('bref')
@@ -208,9 +234,10 @@ def fit():
         y = np.array([sum(r['mp'] * r['pct'][k] for r in ss) / mp for k in range(5)]); y /= y.sum()
         seas = [s for s in c['seasons'] if (s['mp'] or 0) * (s['gp'] or 0) >= MIN_COL_MPT and s['hti']]
         if not seas: continue
+        f = pooled(seas, (WTS.get(c['pid']) or [None])[0], wh)
         for s in seas:
-            rows.append(season_feats(s)); Y.append(y); W.append(1.0 / len(seas))
-        last.append((y, pooled(seas), seas[-1]['hti'])); pids.append(c['pid'])
+            rows.append(dict(season_feats(s), wt=f['wt'])); Y.append(y); W.append(1.0 / len(seas))
+        last.append((y, f, seas[-1]['hti'])); pids.append(c['pid'])
     X = design(rows); mu, sd = X.mean(0), X.std(0) + 1e-9
     B = fit_mnl((X - mu) / sd, np.array(Y), np.array(W), LAM)
     Yl = np.array([y for y, _, _ in last])
@@ -246,7 +273,12 @@ def fit():
             frame = {'feats': ['htCombine', 'ht2', 'wtCombine', 'bmi'], 'lam': FRAME_LAM, 'n': len(Xf),
                      'mu': [round(float(a), 6) for a in fmu], 'sd': [round(float(a), 6) for a in fsd], 'B': np.round(FB, 6).tolist(),
                      'cv': {'ce': 0.854, 'ceLine': 0.881, 't': 5.3, 'blocks': [5, 5], 'wingAdds': {'t': -0.06}}}
-    json.dump({'asof': __import__('datetime').date.today().isoformat(), 'pos': POS, 'feats': ['ht', 'ht2'] + SKILL, 'lam': LAM,
+    wres = json.load(open(WT_RES))
+    json.dump({'asof': __import__('datetime').date.today().isoformat(), 'pos': POS, 'feats': ['ht', 'ht2'] + SKILL + ['wt'], 'lam': LAM,
+               'wtHt': [round(a, 4) for a in wh], 'nWt': sum(1 for p in pids if p in WTS),
+               'wtTest': {'n': wres['n'], 'ce': [wres['base'], wres['arms']['wt']['ce']], 't': wres['arms']['wt']['t'],
+                          'wins': [wres['arms']['wt']['wins'], wres['arms']['wt']['classes']], 'fwd2020': wres['arms']['wt']['fwd2020'],
+                          'combine': wres['combine']},
                'mu': [round(float(a), 6) for a in mu], 'sd': [round(float(a), 6) for a in sd], 'B': np.round(B, 6).tolist(),
                'n': len(last), 'flag': FLAG, 'norms': norms, 'frame': frame,
                'cv': {'ce': 0.881, 'ceRoleHt': 0.941, 'ceHt': 0.999, 'acc': 0.71, 'accRoleHt': 0.64,
