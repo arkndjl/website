@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-01T01:35:43Z",
+ "asof": "2027-01-01T01:39:38Z",
  "recenter": {
   "2026-12-31": -0.23,
-  "2027-01-01": -0.19
+  "2027-01-01": -0.17
  },
  "monitor": {
   "clocks": {
@@ -1495,22 +1495,22 @@
     }
    },
    "total | conf: BSky": {
-    "n": 2,
-    "window": 2,
-    "mean": 0.0012,
-    "t": null,
+    "n": 3,
+    "window": 3,
+    "mean": -0.0208,
+    "t": -0.71,
     "p": null,
-    "days": 1,
+    "days": 2,
     "sd": 0.0852,
-    "cusum": 0.0,
-    "cusumMax": 0.0,
+    "cusum": 2.0,
+    "cusumMax": 2.0,
     "h": 10.0,
     "rho": 0.054,
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.0,
-     "n": 2,
+     "n": 3,
      "sd": 0.0852,
      "rho": 0.054,
      "lo": -2.944,
@@ -1520,22 +1520,22 @@
     }
    },
    "total | conf: CUSA": {
-    "n": 0,
-    "window": 0,
-    "mean": null,
+    "n": 1,
+    "window": 1,
+    "mean": 0.005,
     "t": null,
     "p": null,
-    "days": 0,
+    "days": 1,
     "sd": 0.0752,
-    "cusum": 0.0,
-    "cusumMax": 0.0,
+    "cusum": 0.46,
+    "cusumMax": 0.46,
     "h": 10.0,
     "rho": 0.054,
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.0,
-     "n": 0,
+     "n": 1,
      "sd": 0.0752,
      "rho": 0.054,
      "lo": -2.944,
@@ -1907,30 +1907,30 @@
   "since": "2026-11-11T20:00:00Z",
   "why": "owner: paper until live picks beat the close (Nov 11 2026)",
   "pooled": {
-   "n": 463,
-   "days": 35,
-   "llr": -1.473,
+   "n": 465,
+   "days": 36,
+   "llr": -1.494,
    "lo": -2.944,
    "hi": 2.944,
    "state": "paused",
    "at": "2026-11-16",
    "sd": 0.12,
    "rho": 0.05,
-   "real": 0.159,
+   "real": 0.158,
    "realSe": 0.188,
-   "clvRet": -0.0026,
+   "clvRet": -0.0027,
    "evDU": 0.0226
   },
   "back": {
-   "n": 344,
-   "clvRet": 0.0097,
-   "t": 1.59,
-   "days": 32
+   "n": 346,
+   "clvRet": 0.0095,
+   "t": 1.57,
+   "days": 33
   }
  },
  "model": {
   "asof": "2026-12-31T22:46:05Z",
-  "ageH": 2.8,
+  "ageH": 2.9,
   "stale": false
  },
  "picks": [],
@@ -2272,7 +2272,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 53622,
+  "snapshots": 53624,
   "buckets": [
    {
     "when": "24h+",
@@ -22569,7 +22569,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-01T01:35:43Z",
+ "checked": "2027-01-01T01:39:38Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
