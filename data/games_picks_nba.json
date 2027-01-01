@@ -1,9 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2027-01-01T04:12:51Z",
+ "asof": "2027-01-01T06:25:18Z",
  "recenter": {
-  "2027-01-01": 1.24
+  "2027-01-01": 1.23
  },
  "monitor": {
   "clocks": {
@@ -353,13 +353,29 @@
  },
  "model": {
   "asof": "2027-01-01T04:04:29Z",
-  "ageH": 0.1,
+  "ageH": 2.3,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
+  {
+   "id": "401910237",
+   "sport": "nba",
+   "kick": "2027-01-02T00:30:00Z",
+   "home": "TOR",
+   "away": "LAC",
+   "mk": "total",
+   "side": "over",
+   "line": 217.5,
+   "price": -112.0,
+   "edge": 3.3,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: over)",
+   "m": 7.4,
+   "tm": 220.8
+  },
   {
    "id": "401910240",
    "sport": "nba",
@@ -385,7 +401,7 @@
    "mk": "total",
    "side": "over",
    "line": 220.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.4,
    "x": 6.5,
    "why": "edge under 6.5 (side: over)",
@@ -393,20 +409,20 @@
    "tm": 222.9
   },
   {
-   "id": "401910237",
+   "id": "401910236",
    "sport": "nba",
    "kick": "2027-01-02T00:30:00Z",
-   "home": "TOR",
-   "away": "LAC",
-   "mk": "total",
-   "side": "over",
-   "line": 218.5,
-   "price": -107.0,
-   "edge": 2.3,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: over)",
-   "m": 7.4,
-   "tm": 220.8
+   "home": "DET",
+   "away": "ORL",
+   "mk": "spread",
+   "side": "away",
+   "line": 7.5,
+   "price": -126.0,
+   "edge": 1.4,
+   "x": 4.5,
+   "why": "edge under 4.5 (line: 4-9)",
+   "m": 6.1,
+   "tm": 209.0
   },
   {
    "id": "401910238",
@@ -414,13 +430,13 @@
    "kick": "2027-01-02T01:00:00Z",
    "home": "MIL",
    "away": "PHI",
-   "mk": "total",
-   "side": "over",
-   "line": 225.5,
-   "price": -126.0,
-   "edge": 2.2,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: over)",
+   "mk": "spread",
+   "side": "home",
+   "line": -11.5,
+   "price": -107.0,
+   "edge": 0.9,
+   "x": 3.5,
+   "why": "edge under 3.5 (line: 9-15)",
    "m": -10.6,
    "tm": 227.7
   },
@@ -433,28 +449,12 @@
    "mk": "total",
    "side": "over",
    "line": 217.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.5,
    "x": 6.5,
    "why": "edge under 6.5 (side: over)",
    "m": -13.1,
    "tm": 219.0
-  },
-  {
-   "id": "401910236",
-   "sport": "nba",
-   "kick": "2027-01-02T00:30:00Z",
-   "home": "DET",
-   "away": "ORL",
-   "mk": "total",
-   "side": "under",
-   "line": 209.5,
-   "price": -116.0,
-   "edge": 0.5,
-   "x": null,
-   "why": "total market off",
-   "m": 6.1,
-   "tm": 209.0
   }
  ],
  "games": {
@@ -462,7 +462,7 @@
    "mk": "total",
    "side": "over",
    "line": 217.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -471,23 +471,23 @@
    "state": "under"
   },
   "401910236": {
-   "mk": "total",
-   "side": "under",
-   "line": 209.5,
-   "price": -116.0,
-   "edge": 0.5,
+   "mk": "spread",
+   "side": "away",
+   "line": 7.5,
+   "price": -126.0,
+   "edge": 1.4,
    "ev": null,
    "units": 0.0,
    "home": "DET",
    "away": "ORL",
-   "state": "off"
+   "state": "under"
   },
   "401910237": {
    "mk": "total",
    "side": "over",
-   "line": 218.5,
-   "price": -107.0,
-   "edge": 2.3,
+   "line": 217.5,
+   "price": -112.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "TOR",
@@ -495,11 +495,11 @@
    "state": "under"
   },
   "401910238": {
-   "mk": "total",
-   "side": "over",
-   "line": 225.5,
-   "price": -126.0,
-   "edge": 2.2,
+   "mk": "spread",
+   "side": "home",
+   "line": -11.5,
+   "price": -107.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "MIL",
@@ -510,7 +510,7 @@
    "mk": "total",
    "side": "over",
    "line": 220.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -583,7 +583,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 11256,
+  "snapshots": 11262,
   "buckets": [
    {
     "when": "24h+",
@@ -7258,7 +7258,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-01T04:12:51Z",
+ "checked": "2027-01-01T06:25:18Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

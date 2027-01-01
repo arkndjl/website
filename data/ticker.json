@@ -1,168 +1,6 @@
 {
  "teams": [
   {
-   "key": "ravens",
-   "label": "Ravens",
-   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
-   "hours": 3.5,
-   "path": "football/nfl",
-   "sport": "nfl",
-   "games": [
-    {
-     "id": "401873156",
-     "at": "2027-01-01T01:15:00Z",
-     "day": "Thu 12/31",
-     "time": "8:15 PM",
-     "home": false,
-     "neutral": false,
-     "opp": "Bengals",
-     "oppAbbr": "CIN",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
-     "note": null,
-     "p": 21,
-     "live": {
-      "ph": 0.786,
-      "sd": 12.85
-     },
-     "lg": null
-    },
-    {
-     "id": "401873183",
-     "at": "2027-01-10T05:00:00Z",
-     "day": "Sun 1/10",
-     "time": null,
-     "home": true,
-     "neutral": false,
-     "opp": "Steelers",
-     "oppAbbr": "PIT",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
-     "note": null,
-     "p": null,
-     "live": null,
-     "lg": null
-    }
-   ],
-   "off": false
-  },
-  {
-   "key": "knicks",
-   "label": "Knicks",
-   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
-   "hours": 3,
-   "path": "basketball/nba",
-   "sport": "nba",
-   "games": [
-    {
-     "id": "401910234",
-     "at": "2027-01-01T02:00:00Z",
-     "day": "Thu 12/31",
-     "time": "9:00 PM",
-     "home": false,
-     "neutral": false,
-     "opp": "Suns",
-     "oppAbbr": "PHX",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
-     "note": null,
-     "p": 48,
-     "live": {
-      "ph": 0.518,
-      "sd": 12.25
-     },
-     "lg": null
-    },
-    {
-     "id": "401910242",
-     "at": "2027-01-02T22:00:00Z",
-     "day": "Sat 1/2",
-     "time": "5:00 PM",
-     "home": false,
-     "neutral": false,
-     "opp": "Nuggets",
-     "oppAbbr": "DEN",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
-     "note": null,
-     "p": null,
-     "live": null,
-     "lg": null
-    },
-    {
-     "id": "401910264",
-     "at": "2027-01-05T03:00:00Z",
-     "day": "Mon 1/4",
-     "time": "10:00 PM",
-     "home": false,
-     "neutral": false,
-     "opp": "Trail Blazers",
-     "oppAbbr": "POR",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
-     "note": null,
-     "p": null,
-     "live": null,
-     "lg": null
-    }
-   ],
-   "off": false
-  },
-  {
-   "key": "rangers",
-   "label": "Rangers",
-   "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/nyr.png",
-   "hours": 3,
-   "path": "hockey/nhl",
-   "sport": "nhl",
-   "games": [
-    {
-     "id": "401893041",
-     "at": "2027-01-01T02:00:00Z",
-     "day": "Thu 12/31",
-     "time": "9:00 PM",
-     "home": false,
-     "neutral": false,
-     "opp": "Stars",
-     "oppAbbr": "DAL",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/dal.png",
-     "note": null,
-     "p": 45,
-     "live": {
-      "ph": 0.548,
-      "t": 6.13
-     },
-     "lg": null
-    },
-    {
-     "id": "401893062",
-     "at": "2027-01-03T23:00:00Z",
-     "day": "Sun 1/3",
-     "time": "6:00 PM",
-     "home": true,
-     "neutral": false,
-     "opp": "Blue Jackets",
-     "oppAbbr": "CBJ",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/cbj.png",
-     "note": null,
-     "p": null,
-     "live": null,
-     "lg": null
-    },
-    {
-     "id": "401893074",
-     "at": "2027-01-06T00:00:00Z",
-     "day": "Tue 1/5",
-     "time": "7:00 PM",
-     "home": false,
-     "neutral": false,
-     "opp": "Blue Jackets",
-     "oppAbbr": "CBJ",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/cbj.png",
-     "note": null,
-     "p": null,
-     "live": null,
-     "lg": null
-    }
-   ],
-   "off": false
-  },
-  {
    "key": "barcelona",
    "label": "Barcelona",
    "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
@@ -219,6 +57,144 @@
      "p": null,
      "live": null,
      "lg": "esp.1"
+    }
+   ],
+   "off": false
+  },
+  {
+   "key": "knicks",
+   "label": "Knicks",
+   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
+   "hours": 3,
+   "path": "basketball/nba",
+   "sport": "nba",
+   "games": [
+    {
+     "id": "401910242",
+     "at": "2027-01-02T22:00:00Z",
+     "day": "Sat 1/2",
+     "time": "5:00 PM",
+     "home": false,
+     "neutral": false,
+     "opp": "Nuggets",
+     "oppAbbr": "DEN",
+     "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
+     "note": null,
+     "p": null,
+     "live": null,
+     "lg": null
+    },
+    {
+     "id": "401910264",
+     "at": "2027-01-05T03:00:00Z",
+     "day": "Mon 1/4",
+     "time": "10:00 PM",
+     "home": false,
+     "neutral": false,
+     "opp": "Trail Blazers",
+     "oppAbbr": "POR",
+     "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+     "note": null,
+     "p": null,
+     "live": null,
+     "lg": null
+    },
+    {
+     "id": "401910278",
+     "at": "2027-01-07T03:00:00Z",
+     "day": "Wed 1/6",
+     "time": "10:00 PM",
+     "home": false,
+     "neutral": false,
+     "opp": "Warriors",
+     "oppAbbr": "GS",
+     "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+     "note": null,
+     "p": null,
+     "live": null,
+     "lg": null
+    }
+   ],
+   "off": false
+  },
+  {
+   "key": "rangers",
+   "label": "Rangers",
+   "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/nyr.png",
+   "hours": 3,
+   "path": "hockey/nhl",
+   "sport": "nhl",
+   "games": [
+    {
+     "id": "401893062",
+     "at": "2027-01-03T23:00:00Z",
+     "day": "Sun 1/3",
+     "time": "6:00 PM",
+     "home": true,
+     "neutral": false,
+     "opp": "Blue Jackets",
+     "oppAbbr": "CBJ",
+     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/cbj.png",
+     "note": null,
+     "p": null,
+     "live": null,
+     "lg": null
+    },
+    {
+     "id": "401893074",
+     "at": "2027-01-06T00:00:00Z",
+     "day": "Tue 1/5",
+     "time": "7:00 PM",
+     "home": false,
+     "neutral": false,
+     "opp": "Blue Jackets",
+     "oppAbbr": "CBJ",
+     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/cbj.png",
+     "note": null,
+     "p": null,
+     "live": null,
+     "lg": null
+    },
+    {
+     "id": "401893088",
+     "at": "2027-01-08T00:00:00Z",
+     "day": "Thu 1/7",
+     "time": "7:00 PM",
+     "home": true,
+     "neutral": false,
+     "opp": "Blackhawks",
+     "oppAbbr": "CHI",
+     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/chi.png",
+     "note": null,
+     "p": null,
+     "live": null,
+     "lg": null
+    }
+   ],
+   "off": false
+  },
+  {
+   "key": "ravens",
+   "label": "Ravens",
+   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+   "hours": 3.5,
+   "path": "football/nfl",
+   "sport": "nfl",
+   "games": [
+    {
+     "id": "401873183",
+     "at": "2027-01-10T05:00:00Z",
+     "day": "Sun 1/10",
+     "time": null,
+     "home": true,
+     "neutral": false,
+     "opp": "Steelers",
+     "oppAbbr": "PIT",
+     "oppLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+     "note": null,
+     "p": null,
+     "live": null,
+     "lg": null
     }
    ],
    "off": false
@@ -285,5 +261,5 @@
   "hours": 1.5,
   "games": []
  },
- "asof": "2027-01-01T04:13:06Z"
+ "asof": "2027-01-01T06:25:29Z"
 }
