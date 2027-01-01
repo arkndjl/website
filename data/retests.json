@@ -6834,6 +6834,22 @@
    "trigger": "the spring 2027 CBB portal window is complete",
    "gate": "the CFB prereg (scripts/research/portal_on3_dec31/prereg.md) on the CBB landing model, held out by cycle at the ship bar",
    "run_hint": "a CBB version of scripts/cfb_on3_portal.mjs (On3 sportKey 2)"
+  },
+  {
+   "key": "cfb_xnil_portal_prices",
+   "t": "CBS Sports' 2027 portal position prices in the CFB xNIL / yNIL position split",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "value",
+   "kind": "retest",
+   "how": "hand",
+   "was": "failed Dec 31 2026 (CSC A4 .619 to .667, On3 .524 to .555)",
+   "due": "2027-02-22",
+   "est": 1,
+   "trigger": "the Jan 4 to Feb 8 2027 portal window is closed and its reported deals are in data/nil_deals.json",
+   "gate": "log error on the window's reported portal deals, position split from the poll against the shipped one, with CSC and On3 no worse",
+   "run_hint": "scripts/research/nil_portal_dec31/cbs.py"
   }
  ]
 }
