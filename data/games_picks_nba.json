@@ -1,9 +1,10 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2027-01-01T01:39:47Z",
+ "asof": "2027-01-01T01:58:34Z",
  "recenter": {
-  "2026-12-31": 1.11
+  "2026-12-31": 1.11,
+  "2027-01-01": 1.18
  },
  "monitor": {
   "clocks": {
@@ -352,8 +353,8 @@
   }
  },
  "model": {
-  "asof": "2026-12-31T18:58:46Z",
-  "ageH": 6.7,
+  "asof": "2027-01-01T01:54:42Z",
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [],
@@ -361,34 +362,90 @@
  "withdrawn": [],
  "board": [
   {
+   "id": "401910240",
+   "sport": "nba",
+   "kick": "2027-01-02T02:30:00Z",
+   "home": "UTAH",
+   "away": "BOS",
+   "mk": "total",
+   "side": "over",
+   "line": 224.5,
+   "price": -112.0,
+   "edge": 3.8,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: over)",
+   "m": -7.0,
+   "tm": 228.3
+  },
+  {
    "id": "401910234",
    "sport": "nba",
    "kick": "2027-01-01T02:00:00Z",
    "home": "PHX",
    "away": "NY",
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -116.0,
+   "edge": 2.1,
+   "x": 4.0,
+   "why": "edge under 4 (line: <4)",
+   "m": 0.6,
+   "tm": 214.2
+  },
+  {
+   "id": "401910239",
+   "sport": "nba",
+   "kick": "2027-01-02T01:30:00Z",
+   "home": "HOU",
+   "away": "DAL",
    "mk": "total",
-   "side": "under",
-   "line": 214.5,
-   "price": -112.0,
-   "edge": 0.5,
-   "x": null,
-   "why": "total market off",
-   "m": -1.9,
-   "tm": 214.0
+   "side": "over",
+   "line": 220.5,
+   "price": -116.0,
+   "edge": 2.7,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: over)",
+   "m": 13.1,
+   "tm": 223.2
   }
  ],
  "games": {
   "401910234": {
-   "mk": "total",
-   "side": "under",
-   "line": 214.5,
-   "price": -112.0,
-   "edge": 0.5,
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -116.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "PHX",
    "away": "NY",
-   "state": "off"
+   "state": "under"
+  },
+  "401910239": {
+   "mk": "total",
+   "side": "over",
+   "line": 220.5,
+   "price": -116.0,
+   "edge": 2.7,
+   "ev": null,
+   "units": 0.0,
+   "home": "HOU",
+   "away": "DAL",
+   "state": "under"
+  },
+  "401910240": {
+   "mk": "total",
+   "side": "over",
+   "line": 224.5,
+   "price": -112.0,
+   "edge": 3.8,
+   "ev": null,
+   "units": 0.0,
+   "home": "UTAH",
+   "away": "BOS",
+   "state": "under"
   }
  },
  "record": {
@@ -443,7 +500,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 11232,
+  "snapshots": 11236,
   "buckets": [
    {
     "when": "24h+",
@@ -7118,7 +7175,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-01T01:39:47Z",
+ "checked": "2027-01-01T01:58:34Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
