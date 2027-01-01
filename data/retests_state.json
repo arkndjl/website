@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -588,6 +591,7 @@
 "gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
 "due":"2026-12-24",
 "est":0,
+"issue":1857,
 "state":"due"
 },
 {
@@ -1662,14 +1666,14 @@
 },
 {
 "key":"nfl_ovr_posscale",
-"t":"NFL OVR: the half blend (within-position weight .5) against one scale on next season's value",
+"t":"NFL OVR: graded within position (weight 1, since Jan 1 2027) against one scale on next season's value",
 "sp":[
 "NFL"
 ],
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: grading within each position group lost on next-season value, r .395 to .324, t -5.65, 0 of 9 seasons; shipped anyway (Noah, Nov 28); Nov 28: Noah chose the half blend (weight .5 on the within-position z): r .387 against .395 on one scale, t -1.46; top 30 22 skill players",
+"was":"Nov 28: grading within each position group lost on next-season value, r .395 to .324, t -5.65, 0 of 9 seasons; shipped anyway (Noah, Nov 28); Nov 28: Noah chose the half blend (weight .5 on the within-position z): r .387 against .395 on one scale, t -1.46; top 30 22 skill players; Jan 1 2027: Noah made NFL and college football OVR fully positional (weight 1), the r .324 read",
 "trigger":"2026 season finished: one more target season",
 "gate":"half blend no worse than one scale on next-season value r, |t| < 1; else bring the weights back to Noah",
 "due":"2027-02-28",
