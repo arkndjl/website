@@ -1,17 +1,17 @@
 {
- "asof": "2027-01-01T03:20:09Z",
+ "asof": "2027-01-01T09:42:24Z",
  "sport": "nfl",
  "season": 2026,
  "loss": "abs margin error",
- "n": 240,
+ "n": 241,
  "logged": 256,
  "expectFrom": "walk-forward 2021-2025, same calendar month, lined games",
- "model": 9.4329,
- "expected": 9.934,
- "z": 0.062,
- "line": 9.206,
- "lineN": 240,
- "modelAtLine": 9.4329,
+ "model": 9.4087,
+ "expected": 9.9352,
+ "z": 0.065,
+ "line": 9.183,
+ "lineN": 241,
+ "modelAtLine": 9.4087,
  "byMonth": [
   {
    "month": "sep",
@@ -36,15 +36,21 @@
    "n": 62,
    "model": 9.5452,
    "expected": 9.9223
+  },
+  {
+   "month": "jan",
+   "n": 1,
+   "model": 3.6,
+   "expected": 10.2247
   }
  ],
  "test": {
-  "n": 240,
-  "window": 240,
-  "mean": 0.062,
-  "t": 1.0,
-  "p": 0.838,
-  "days": 54,
+  "n": 241,
+  "window": 241,
+  "mean": 0.0652,
+  "t": 1.05,
+  "p": 0.851,
+  "days": 55,
   "sd": 1.0,
   "cusum": 0.0,
   "cusumMax": 4.19,
