@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-01T23:04:12Z",
+ "asof": "2027-01-01T23:08:03Z",
  "recenter": {
   "2027-01-01": -0.04,
-  "2027-01-02": 0.36
+  "2027-01-02": 0.4
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2027-01-01T22:50:41Z",
-  "ageH": 0.2,
+  "ageH": 0.3,
   "stale": false
  },
  "picks": [],
@@ -1976,20 +1976,36 @@
  "withdrawn": [],
  "board": [
   {
-   "id": "401917961",
+   "id": "401922530",
    "sport": "cbb",
-   "kick": "2027-01-02T19:00:00Z",
-   "home": "West Florida",
-   "away": "Austin Peay",
+   "kick": "2027-01-02T20:00:00Z",
+   "home": "Valparaiso",
+   "away": "Southern Illinois",
    "mk": "total",
    "side": "over",
-   "line": 128.5,
-   "price": -1076.0,
-   "edge": 15.2,
-   "x": 5.0,
-   "why": "no edge at -1076",
-   "m": -0.1,
-   "tm": 143.7
+   "line": 137.5,
+   "price": -1438.0,
+   "edge": 19.4,
+   "x": 5.5,
+   "why": "gap too big: a bad line",
+   "m": 4.2,
+   "tm": 156.9
+  },
+  {
+   "id": "401927217",
+   "sport": "cbb",
+   "kick": "2027-01-02T17:30:00Z",
+   "home": "VCU",
+   "away": "Duquesne",
+   "mk": "total",
+   "side": "over",
+   "line": 142.5,
+   "price": -131.0,
+   "edge": 6.0,
+   "x": 2.0,
+   "why": "no edge at -131",
+   "m": 20.1,
+   "tm": 148.5
   },
   {
    "id": "401902307",
@@ -2006,22 +2022,6 @@
    "why": "no edge at -131",
    "m": 0.9,
    "tm": 167.6
-  },
-  {
-   "id": "401927217",
-   "sport": "cbb",
-   "kick": "2027-01-02T17:30:00Z",
-   "home": "VCU",
-   "away": "Duquesne",
-   "mk": "spread",
-   "side": "home",
-   "line": 13.5,
-   "price": -131.0,
-   "edge": 6.6,
-   "x": 3.5,
-   "why": "no edge at -131",
-   "m": 20.1,
-   "tm": 148.5
   },
   {
    "id": "401902310",
@@ -2208,10 +2208,10 @@
    "mk": "spread",
    "side": "away",
    "line": 14.5,
-   "price": -142.0,
+   "price": -137.0,
    "edge": 2.3,
    "x": 2.0,
-   "why": "no edge at -142",
+   "why": "no edge at -137",
    "m": 12.2,
    "tm": 147.3
   },
@@ -2240,7 +2240,7 @@
    "mk": "total",
    "side": "over",
    "line": 144.5,
-   "price": -153.0,
+   "price": -110,
    "edge": 1.7,
    "x": 2.0,
    "why": "edge under 2 (conf: BSky)",
@@ -2262,6 +2262,22 @@
    "why": "edge under 2.5 (conf: SEC)",
    "m": -1.1,
    "tm": 148.5
+  },
+  {
+   "id": "401917961",
+   "sport": "cbb",
+   "kick": "2027-01-02T19:00:00Z",
+   "home": "West Florida",
+   "away": "Austin Peay",
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -106.0,
+   "edge": 3.4,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": -0.1,
+   "tm": 144.1
   },
   {
    "id": "401920585",
@@ -2312,6 +2328,22 @@
    "tm": 157.3
   },
   {
+   "id": "401911968",
+   "sport": "cbb",
+   "kick": "2027-01-02T19:00:00Z",
+   "home": "James Madison",
+   "away": "Troy",
+   "mk": "spread",
+   "side": "home",
+   "line": 11.5,
+   "price": -126.0,
+   "edge": 2.4,
+   "x": 3.5,
+   "why": "edge under 3.5 (inj: with)",
+   "m": 13.9,
+   "tm": 146.6
+  },
+  {
    "id": "401918106",
    "sport": "cbb",
    "kick": "2027-01-02T20:30:00Z",
@@ -2342,38 +2374,6 @@
    "why": "edge under 2.5 (conf: B12)",
    "m": -1.5,
    "tm": 154.1
-  },
-  {
-   "id": "401917596",
-   "sport": "cbb",
-   "kick": "2027-01-03T03:00:00Z",
-   "home": "Seattle U",
-   "away": "Loyola Marymount",
-   "mk": "total",
-   "side": "under",
-   "line": 143.5,
-   "price": -126.0,
-   "edge": 1.2,
-   "x": 2.0,
-   "why": "edge under 2 (conf: WCC)",
-   "m": 11.9,
-   "tm": 142.3
-  },
-  {
-   "id": "401911842",
-   "sport": "cbb",
-   "kick": "2027-01-02T19:00:00Z",
-   "home": "UNC Greensboro",
-   "away": "Wofford",
-   "mk": "total",
-   "side": "under",
-   "line": 151.5,
-   "price": -141.0,
-   "edge": 3.2,
-   "x": 5.5,
-   "why": "edge under 5.5 (game: conference)",
-   "m": -1.3,
-   "tm": 148.3
   }
  ],
  "games": {
@@ -2537,7 +2537,7 @@
    "mk": "spread",
    "side": "away",
    "line": 14.5,
-   "price": -142.0,
+   "price": -137.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -2666,11 +2666,11 @@
    "state": "under"
   },
   "401902306": {
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -121.0,
-   "edge": 0.6,
+   "mk": "total",
+   "side": "over",
+   "line": 142.5,
+   "price": -131.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "Oklahoma",
@@ -2765,7 +2765,7 @@
    "mk": "spread",
    "side": "away",
    "line": 7.5,
-   "price": -111.0,
+   "price": -108.0,
    "edge": 0.2,
    "ev": null,
    "units": 0.0,
@@ -2849,7 +2849,7 @@
    "mk": "spread",
    "side": "home",
    "line": -6.5,
-   "price": -137.0,
+   "price": -126.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -2858,11 +2858,11 @@
    "state": "under"
   },
   "401927217": {
-   "mk": "spread",
-   "side": "home",
-   "line": 13.5,
+   "mk": "total",
+   "side": "over",
+   "line": 142.5,
    "price": -131.0,
-   "edge": 6.6,
+   "edge": 6.0,
    "ev": null,
    "units": 0.0,
    "home": "VCU",
@@ -2870,11 +2870,11 @@
    "state": "under"
   },
   "401922530": {
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": -147.0,
-   "edge": 0.7,
+   "mk": "total",
+   "side": "over",
+   "line": 137.5,
+   "price": -1438.0,
+   "edge": 19.4,
    "ev": null,
    "units": 0.0,
    "home": "Valparaiso",
@@ -2921,7 +2921,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -127.0,
+   "price": -126.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -2970,7 +2970,7 @@
    "mk": "total",
    "side": "over",
    "line": 144.5,
-   "price": -153.0,
+   "price": -110,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2982,7 +2982,7 @@
    "mk": "total",
    "side": "under",
    "line": 151.5,
-   "price": -110,
+   "price": -108.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -2991,11 +2991,11 @@
    "state": "under"
   },
   "401911968": {
-   "mk": "total",
-   "side": "over",
-   "line": 144.5,
-   "price": -130.0,
-   "edge": 2.1,
+   "mk": "spread",
+   "side": "home",
+   "line": 11.5,
+   "price": -126.0,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "James Madison",
@@ -3018,7 +3018,7 @@
    "mk": "total",
    "side": "under",
    "line": 147.5,
-   "price": -115.0,
+   "price": -117.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -3065,9 +3065,9 @@
   "401911839": {
    "mk": "spread",
    "side": "home",
-   "line": -7.5,
-   "price": -126.0,
-   "edge": 2.1,
+   "line": -6.5,
+   "price": -112.0,
+   "edge": 1.1,
    "ev": null,
    "units": 0.0,
    "home": "The Citadel",
@@ -3075,11 +3075,11 @@
    "state": "under"
   },
   "401917961": {
-   "mk": "total",
-   "side": "over",
-   "line": 128.5,
-   "price": -1076.0,
-   "edge": 15.2,
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -106.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "West Florida",
@@ -3163,7 +3163,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 54038,
+  "snapshots": 54059,
   "buckets": [
    {
     "when": "24h+",
@@ -3176,7 +3176,7 @@
    },
    {
     "when": "6-24h",
-    "clvN": 9076,
+    "clvN": 9078,
     "clvRet": -0.005,
     "clvT": -2.88,
     "clv": 0.69,
@@ -23529,7 +23529,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-01T23:04:12Z",
+ "checked": "2027-01-01T23:08:03Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01T23:01Z",
+ "asof": "2027-01-01T23:05Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1283,11 +1283,11 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 17,
-     "rows": 2216
+     "flags": 18,
+     "rows": 2217
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 9,
+     "flags": 8,
      "rows": 651
     },
     "static/data/nfl-war.json": {
@@ -1609,6 +1609,24 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "SEA"
+    },
+    {
+     "d": "2026-12-28",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Joins Washington's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-28",
+      "head": "Joins Washington's practice squad",
+      "kind": "practice"
+     },
+     "pid": "14376",
+     "player": "Jauan Jennings",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "WAS"
     },
     {
      "d": "2026-11-24",
@@ -6291,24 +6309,6 @@
      "site": "KC"
     },
     {
-     "d": "2027-01-01",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "moved",
-     "head": "Claimed by Giants",
-     "kind": "claim",
-     "move": {
-      "d": "2027-01-01",
-      "head": "Claimed by Giants",
-      "kind": "claim"
-     },
-     "pid": "10856",
-     "player": "Carson Wentz",
-     "pos": "QB",
-     "rotowire": "NYG",
-     "site": "MIN"
-    },
-    {
      "d": "2026-12-25",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6323,6 +6323,24 @@
      "pid": "15815",
      "player": "Erik Ezukanma",
      "pos": "WR",
+     "rotowire": "FA",
+     "site": "PHI"
+    },
+    {
+     "d": "2026-12-25",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-25",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "17909",
+     "player": "Carson Steele",
+     "pos": "RB",
      "rotowire": "FA",
      "site": "PHI"
     },
@@ -6343,24 +6361,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "TEN"
-    },
-    {
-     "d": "2026-12-25",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-25",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "17909",
-     "player": "Carson Steele",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "PHI"
     },
     {
      "d": "2026-10-26",
@@ -6455,7 +6455,7 @@
    ],
    "joined": 0,
    "players": 2472,
-   "rows": 8481
+   "rows": 8482
   },
   "nhl": {
    "by_file": {
