@@ -6868,6 +6868,22 @@
    "run_hint": "node scripts/cfb_statplus_backtest.mjs && node scripts/cfb_source_backtest.mjs (git checkout the two data files after), nflverse players.csv into scripts/.cache/statplus, then node scripts/cfb_fv_refit.mjs --eval --stage=cand --gates --cand=zHi,bHi,pHi,yHi,kLo,frameC,light and their |POS forms"
   },
   {
+   "key": "cfb_fv_honors",
+   "t": "CFB FV: accolades as drivers (all-conference teams, players of the week, preseason teams and watch lists, season awards, All-Americans, Heisman points, national awards), pooled and by position",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Jan 1 2027 (scripts/research/fv_honors_jan01): 128 candidate tests on the PFN classes 2019-23. All-conference for WRs passed there (acfB|WR fold t 3.55, 5 of 5, top 32 draft capital +.085, t 2.94) but the same term read 0.4 to 1.5 over the 2014-23 classes on Oct 31, so it did not ship; pooled acf 2.61 lowered the top 32 (AV -.146, t -1.96, 1 of 5); players of the week .26, preseason .89, awards -.49, All-Americans 1.87, Heisman 1.09, national awards 2.13, young honors -.76",
+   "after": "nfl:draft:2027",
+   "lag": 30,
+   "trigger": "the 2024 draft's class has three NFL seasons as a sixth fold; read acfB|WR on six classes, and add the FWAA freshman All-America lists (sportswriters.net) if they can be read",
+   "gate": "scripts/research/fv_honors_jan01/prereg.md: fold t at the ship bar with Spearman and top 32 not worse, on six classes and on the 2014-18 classes",
+   "run_hint": "node scripts/cfb_statplus_backtest.mjs && node scripts/cfb_source_backtest.mjs (git checkout the two data files after), nflverse players.csv into scripts/.cache/statplus, then node scripts/cfb_fv_refit.mjs --eval --stage=cand --gates --cand=zHi,bHi,pHi,yHi,kLo,frameC,light and their |POS forms"
+  },
+  {
    "key": "cfb_ovr_competition",
    "t": "CFB college OVR and FV: schedule, conference and game-by-game opponent strength beside the PFN seasons (level-neutral grade)",
    "sp": [

@@ -44,7 +44,7 @@ import { BADGES } from './cfb_badges.mjs';
 import { pastAtMean } from './fv_dist.mjs';
 import { fvOf } from './fv_scale.mjs';
 import { NFLPOS, famOf } from './cfb_nflpos.mjs';
-import { Matcher, teamKey } from './names.mjs';
+import { Matcher, teamKey, key as nameKey } from './names.mjs';
 import { heightFV } from './cfb_frame.mjs';
 import { measureOf } from './cfb_measure.mjs';
 import { horizon } from './cfb_horizon.mjs';
@@ -385,6 +385,42 @@ function xRaw(o, hist, tgOf) {
   const df = (h, k) => { if (!DPOS[h.row._g] || !XM[h.s]) return null; const x = xfind('def', h.s, h.row); if (!x) return null; const g = x.gamesPlayed || tgOf(h) || 12; return x[k] != null ? x[k] / g : null; };
   o.dPd = bl(h => h.s >= 2016 ? df(h, 'passesDefended') : null); o.dFF = bl(h => df(h, 'fumblesForced')); o.dInt = bl(h => df(h, 'interceptions'));
 }
+// Jan 1 2027 accolades (Noah: all-conference, PFN All-SEC and every other honor we can read; scripts/cfb_fv_honors.py ->
+// scripts/.cache/fvrefit/honors.json, Wikipedia conference season articles and the national season article, 2017-22).
+// Joined on the shared name key inside the conference-season; a conference-season with no entries of a kind is null.
+//   potw / potwB        conference player of the week mentions this season / blended 5/4/3
+//   pre / preB          preseason honors (preseason all-conference, preseason All-America, award watch lists), ln(1 + n)
+//   awd / aam           conference season awards and national award lines / All-Americans section mentions this season
+//   hon / honB / honY   potw + awd + aam this season, blended, and this season for years 1-2 only
+//   heis / natl         ln(1 + Heisman points) this season, national award wins this season
+// Result (scripts/research/fv_honors_jan01, 128 tests): nothing ships. Pooled best acf 2.61 (top 32 AV -.146), natl 2.13, aam 1.87;
+// acfB|WR 3.55 5/5 passes on these classes but read 0.4-1.5 over 2014-23 on Oct 31. Retest cfb_fv_honors.
+const H_KEYS = ['potw', 'potwB', 'pre', 'preB', 'awd', 'aam', 'hon', 'honB', 'honY', 'heis', 'natl'];
+const HM = {};
+{
+  let H = {}; try { H = JSON.parse(fs.readFileSync(path.join(C, 'honors.json'), 'utf8')); } catch { /* no honors: the H terms stay null */ }
+  for (const [S, d] of Object.entries(H)) {
+    const by = new Map(), cov = { potw: new Set(), pre: new Set(), awd: new Set(), aam: new Set() };
+    for (const m of d.ment) { by.set(m.key + '|' + m.conf, m); for (const k in cov) if (m[k]) cov[k].add(m.conf); }
+    const nat = new Map(); for (const x of d.heis) nat.set(nameKey(x.name) + '|' + teamKey(x.team), { heis: x.pts });
+    for (const x of d.natl) { const k = nameKey(x.name) + '|' + teamKey(x.team); nat.set(k, { ...(nat.get(k) || {}), natl: x.n }); }
+    HM[S] = { by, cov, nat, confOf: new Map(Object.entries(d.teamConf).map(([t, c]) => [teamKey(t), c])) };
+  }
+}
+function hRaw(o, hist, yrs) {
+  const one = (h, k) => { const X = HM[h.s]; if (!X) return null; const c = X.confOf.get(teamKey(h.row.team)); if (!c || !X.cov[k].has(c)) return null;
+    return X.by.get(nameKey(h.row.name) + '|' + c)?.[k] ?? 0; };
+  const bl = f => { let a = 0, w = 0; for (const h of hist) { const v = f(h); if (v != null && isFinite(v)) { a += CUR.W[h.k] * v; w += CUR.W[h.k]; } } return w ? a / w : null; };
+  const h0 = hist[0]?.k === 0 ? hist[0] : null;
+  const hon = h => { const v = ['potw', 'awd', 'aam'].map(k => one(h, k)); return v.every(x => x == null) ? null : v.reduce((a, x) => a + (x ?? 0), 0); };
+  o.potw = h0 ? one(h0, 'potw') : null; o.potwB = bl(h => one(h, 'potw'));
+  const pr = h => { const v = one(h, 'pre'); return v == null ? null : Math.log1p(v); };
+  o.pre = h0 ? pr(h0) : null; o.preB = bl(pr);
+  o.awd = h0 ? one(h0, 'awd') : null; o.aam = h0 ? one(h0, 'aam') : null;
+  o.hon = h0 ? hon(h0) : null; o.honB = bl(hon); o.honY = o.hon == null ? null : yrs <= 2 ? o.hon : 0;
+  const nat = h0 && HM[h0.s] ? HM[h0.s].nat.get(nameKey(h0.row.name) + '|' + teamKey(h0.row.team)) : null;
+  o.heis = h0 && HM[h0.s] ? Math.log1p(nat?.heis ?? 0) : null; o.natl = h0 && HM[h0.s] ? nat?.natl ?? 0 : null;
+}
 // Nov 1 2026 sweep (FV proxy drivers; /mnt/project-files/fv/sweep-nov01/cfb.md):
 //   sdS / sdC / sdP / sdH  rolling development effect (scripts/cfb_fv_schooldev.py -> scripts/.cache/fvrefit/schooldev.json):
 //                          draft capital over the recruiting rating's expectation, classes <= s - 5 only, shrunk; of the
@@ -419,7 +455,7 @@ const HI_KEYS = ['zHi', 'bHi', 'pHi', 'yHi'];
 // shrink, a standout season regressed less), frameC = the frame term's own FV points (a negative weight says the frame
 // costs too much), light = a listing under 212 lb (QB's step in data/cfb_frame_backtest.json)
 const FR_KEYS = ['kLo', 'frameC', 'light'];
-const CAND_KEYS = [...HI_KEYS, ...FR_KEYS, 'bttQ', 'bttV', 'avail', 'availMin', 'slope', 'peak', 'recent', 'nSeasons', 'transfer', 'transUp', 'wtGain', 'hsLrk', 'hsXprod', 'young1', 'zXage', 'zOld', ...RECV_KEYS, ...GAME_KEYS, ...X_KEYS, ...N1_KEYS];
+const CAND_KEYS = [...H_KEYS, ...HI_KEYS, ...FR_KEYS, 'bttQ', 'bttV', 'avail', 'availMin', 'slope', 'peak', 'recent', 'nSeasons', 'transfer', 'transUp', 'wtGain', 'hsLrk', 'hsXprod', 'young1', 'zXage', 'zOld', ...RECV_KEYS, ...GAME_KEYS, ...X_KEYS, ...N1_KEYS];
 let CANDW = {}, REC_TERMS = false;
 function candTerm(p, g) {
   let t = 0;
@@ -473,6 +509,7 @@ function candRaw(r, by, hist, rc, rl, n, sch, s, h0, tg) {
       a += CUR.W[h.k] * (x.btt + BTT_K * BTT_M) / (x.db + BTT_K); w += CUR.W[h.k]; const tg = games[h.s]?.[h.sch]; if (tg) { v += CUR.W[h.k] * x.btt / tg; wv += CUR.W[h.k]; } }
     o.bttQ = w ? a / w : null; o.bttV = wv ? v / wv : null; }
   xRaw(o, hist, h => games[h.s]?.[h.sch]);
+  hRaw(o, hist, rc ? s - rc.y + 1 : hist.length);
   // Nov 1 2026 terms (see N1_KEYS)
   const sd = SDV && (k => SDV[k]?.[s]);
   o.sdS = sd && rc?.sraw ? sd('school')?.[teamKey(rc.sraw)] ?? null : null;
