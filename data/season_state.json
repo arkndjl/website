@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-31T12:29:39Z",
+ "asof": "2027-01-01T12:57:04Z",
  "done": {
   "cfb-bracket-real": {
    "at": "2026-12-06",
@@ -25,6 +25,11 @@
    "at": "2026-12-31",
    "note": "2 files",
    "on": "2026-12-31"
+  },
+  "tennis-season-2027": {
+   "at": "2027-01-01",
+   "note": "calendar key",
+   "on": "2027-01-01"
   }
  },
  "log": [
@@ -57,9 +62,15 @@
    "on": "2026-12-31",
    "res": "done",
    "sport": "tennis"
+  },
+  {
+   "id": "tennis-season-2027",
+   "on": "2027-01-01",
+   "res": "done",
+   "sport": "tennis"
   }
  ],
- "on": "2026-12-31",
+ "on": "2027-01-01",
  "sports": {
   "cbb": {
    "class": 2027,
@@ -118,11 +129,6 @@
    "esea": 59,
    "next": [
     [
-     "2027-01-01",
-     "season",
-     2027
-    ],
-    [
      "2027-01-25",
      "esea",
      60
@@ -135,7 +141,7 @@
    ],
    "phase": "offseason",
    "post": "mon",
-   "season": 2026
+   "season": 2027
   },
   "nba": {
    "league_year": 2026,
@@ -208,13 +214,8 @@
   },
   "soccer": {
    "last": 2026,
-   "mls": 2026,
+   "mls": 2027,
    "next": [
-    [
-     "2027-01-01",
-     "mls",
-     2027
-    ],
     [
      "2027-05-31",
      "phase",
@@ -224,6 +225,11 @@
      "2027-07-01",
      "last",
      2027
+    ],
+    [
+     "2027-07-01",
+     "season",
+     2028
     ]
    ],
    "phase": "regular",
@@ -233,19 +239,14 @@
   "tennis": {
    "next": [
     [
-     "2027-01-01",
+     "2027-11-14",
      "phase",
-     "regular"
-    ],
-    [
-     "2027-01-01",
-     "season",
-     2027
+     "postseason"
     ]
    ],
-   "phase": "offseason",
+   "phase": "regular",
    "post": "mon",
-   "season": 2026
+   "season": 2027
   }
  }
 }
