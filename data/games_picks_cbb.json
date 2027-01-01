@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-01T19:10:47Z",
+ "asof": "2027-01-01T19:21:33Z",
  "recenter": {
-  "2027-01-01": -0.11,
-  "2027-01-02": 0.01
+  "2027-01-01": -0.12,
+  "2027-01-02": 0.02
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2027-01-01T16:07:59Z",
-  "ageH": 3.0,
+  "ageH": 3.2,
   "stale": false
  },
  "picks": [],
@@ -1985,6 +1985,22 @@
    "tm": 149.0
   },
   {
+   "id": "401902305",
+   "sport": "cbb",
+   "kick": "2027-01-02T23:00:00Z",
+   "home": "Mississippi State",
+   "away": "Alabama",
+   "mk": "total",
+   "side": "over",
+   "line": 164.5,
+   "price": -154.0,
+   "edge": 4.3,
+   "x": 2.5,
+   "why": "no edge at -154",
+   "m": -1.4,
+   "tm": 168.8
+  },
+  {
    "id": "401902310",
    "sport": "cbb",
    "kick": "2027-01-02T23:00:00Z",
@@ -2001,20 +2017,20 @@
    "tm": 155.1
   },
   {
-   "id": "401902305",
+   "id": "401921197",
    "sport": "cbb",
-   "kick": "2027-01-02T23:00:00Z",
-   "home": "Mississippi State",
-   "away": "Alabama",
+   "kick": "2027-01-01T20:00:00Z",
+   "home": "Siena",
+   "away": "Iona",
    "mk": "total",
-   "side": "over",
+   "side": "under",
    "line": 165.5,
-   "price": -148.0,
-   "edge": 3.3,
-   "x": 2.5,
-   "why": "no edge at -148",
-   "m": -1.4,
-   "tm": 168.8
+   "price": -121.0,
+   "edge": 3.1,
+   "x": 2.0,
+   "why": "no edge at -121",
+   "m": 9.6,
+   "tm": 162.4
   },
   {
    "id": "401922769",
@@ -2031,22 +2047,6 @@
    "why": "no edge at -131",
    "m": 0.7,
    "tm": 153.2
-  },
-  {
-   "id": "401921197",
-   "sport": "cbb",
-   "kick": "2027-01-01T20:00:00Z",
-   "home": "Siena",
-   "away": "Iona",
-   "mk": "total",
-   "side": "under",
-   "line": 164.5,
-   "price": -107.0,
-   "edge": 2.1,
-   "x": 2.0,
-   "why": "no edge at -107",
-   "m": 9.6,
-   "tm": 162.4
   },
   {
    "id": "401921896",
@@ -2153,7 +2153,7 @@
    "mk": "spread",
    "side": "home",
    "line": -9.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.2,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2221,9 +2221,9 @@
   "401921197": {
    "mk": "total",
    "side": "under",
-   "line": 164.5,
-   "price": -107.0,
-   "edge": 2.1,
+   "line": 165.5,
+   "price": -121.0,
+   "edge": 3.1,
    "ev": null,
    "units": 0.0,
    "home": "Siena",
@@ -2258,7 +2258,7 @@
    "mk": "spread",
    "side": "home",
    "line": -9.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -2353,9 +2353,9 @@
   "401902305": {
    "mk": "total",
    "side": "over",
-   "line": 165.5,
-   "price": -148.0,
-   "edge": 3.3,
+   "line": 164.5,
+   "price": -154.0,
+   "edge": 4.3,
    "ev": null,
    "units": 0.0,
    "home": "Mississippi State",
@@ -2415,7 +2415,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 53874,
+  "snapshots": 53882,
   "buckets": [
    {
     "when": "24h+",
@@ -22741,7 +22741,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-01T19:10:47Z",
+ "checked": "2027-01-01T19:21:33Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
