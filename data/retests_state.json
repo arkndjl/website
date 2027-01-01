@@ -1553,14 +1553,14 @@
 },
 {
 "key":"cfb_ovr_competition",
-"t":"CFB college OVR and FV: schedule or conference strength beside the PFN seasons (level-neutral grade)",
+"t":"CFB college OVR and FV: schedule, conference and game-by-game opponent strength beside the PFN seasons (level-neutral grade)",
 "sp":[
 "CFB"
 ],
 "ar":"ovr",
 "kind":"failed",
 "how":"hand",
-"was":"Jan 1 2027 (scripts/research/competition_jan01): on the served college OVR form, season-n and next-season opponent SRS (arm S) and conference SRS (arm C) by position group. Team test (next SRS on summed level-neutral rates with last season's SRS beside it): S 42.22 to 42.40 (t 2.29), C 42.22 to 42.47 (t 3.19), both worse; player error S t -.47, C t -1.43; movers (1,194) S t .41, C t -.36. Summed PFN production already fits same-season SRS with no P4 / G5 gap (residuals within .5 points outside 2020, schedule adds R2 .000 to .002), so the scores carry the level; FV's Oct 14 schedule and Elo terms failed too (data/cfb_context_backtest.json)",
+"was":"Jan 1 2027 (scripts/research/competition_jan01): on the served college OVR form, season-n and next-season opponent SRS (arm S) and conference SRS (arm C) by position group. Team test (next SRS on summed level-neutral rates with last season's SRS beside it): S 42.22 to 42.40 (t 2.29), C 42.22 to 42.47 (t 3.19), both worse; player error S t -.47, C t -1.43; movers (1,194) S t .41, C t -.36. Summed PFN production already fits same-season SRS with no P4 / G5 gap (residuals within .5 points outside 2020, schedule adds R2 .000 to .002), so the scores carry the level; FV's Oct 14 schedule and Elo terms failed too (data/cfb_context_backtest.json). Round 2 the same day (Noah: try game-by-game opponents): ESPN box scores 2017-25, what each opponent allowed or gained in his position's stat over its other games, weighted by his volume. OVR team test 42.22 to 42.14 (t -.63, 4 of 6), player t -1.18, movers t -.32; QB took the largest weight (.34 a z). FV through --context: pooled r with NFL AV -.001, draft capital -.002; LB +.013 AV at the grid's edge, capital 0",
 "trigger":"2026 is out of the lockbox, a seventh pair and more movers from the 2026 portal",
 "gate":"scripts/research/competition_jan01/prereg.md, team test at the ship bar with 4 of 6 pairs, player guard t < 1",
 "due":"2027-02-24",
