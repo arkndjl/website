@@ -26,10 +26,13 @@ cover = "/og/college-football.png"
 {{< rookies sport="cfb" src="data/next-up/cfb-tab.json" icon="football" title="next up" tab="next up" >}}
 {{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="portal" tabs="portal,transfer classes,transfer watch,re-signed,team builder" sub="true" label="portal views" >}}
+{{< wintabs tab="portal" tabs="portal,latest entries,transfer classes,transfer watch,re-signed,team builder" sub="true" label="portal views" >}}
 {{< cfbbuilder title="team builder" tab="team builder" >}}
 {{< lazytab tab="portal" >}}
 {{< cfbportalboard view="players" tab="portal" >}}
+{{< /lazytab >}}
+{{< lazytab tab="latest entries" >}}
+{{< cfbportalboard view="latest" tab="latest entries" >}}
 {{< /lazytab >}}
 {{< lazytab tab="transfer classes" >}}
 {{< cfbportalboard view="classes" tab="transfer classes" >}}
