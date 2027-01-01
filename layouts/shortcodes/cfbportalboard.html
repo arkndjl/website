@@ -3,11 +3,13 @@
        players: every player who has entered, by FV, with the COM box (filled once he commits; the recruit boards' box),
        the school he chose, the landing model's three likeliest schools while he is open, xNIL and the day he entered.
        classes: one row a school, the class in (a plain sum of expected college WAR a season by FV), the players out,
-       those still open and those re-signed. past: the same table for the last finished cycle (data/cfb_portal.json). */ -}}
+       those still open and those re-signed. latest: the same players newest entry first (ties by FV), Entered leading,
+       no landing columns (Noah, Jan 1). past: the same table for the last finished cycle (data/cfb_portal.json). */ -}}
 {{- $view := .Get "view" | default "players" -}}
 {{- $d := site.Data.cfb_portal_track -}}
 {{- $hs := (site.Data.arkstars_hs | default dict).cfb.by | default dict -}}
 {{- define "partials/pt-pct" -}}{{- if lt . 0.005 }}&lt;1{{ else if lt . 0.1 }}{{ partial "num.html" (slice "%.1f" (mul . 100)) }}{{ else }}{{ partial "num.html" (slice "%.0f" (mul . 100)) }}{{ end }}%{{- end -}}
+{{- define "partials/pt-entered" -}}<td class="cfb__dim" data-v="{{ .d }}">{{ with .url }}<a href="{{ . }}" rel="noopener nofollow" target="_blank" title="{{ $.src }}">{{ end }}{{ lower ((time .d).Format "Jan 2") }}{{ with .url }}</a>{{ end }}</td>{{- end -}}
 {{- define "partials/pt-classes" -}}
 <table class="cfb__table cfbt ptc">
   <thead><tr><th>RK</th><th>Team</th><th title="conference">Conf</th>
@@ -43,13 +45,16 @@
 {{- $date := lower ((time .asof).Format "Jan 2, 2006") -}}
 {{- $upd := printf "updated %s" (lower ((time .asof).Format "Jan 2")) -}}
 {{- $in := where (.players | default slice) "st" "!=" "back" -}}{{- /* a player who withdrew is back at his school, so he leaves the portal list (Noah, Dec 30); the status line keeps the count */ -}}
-{{- if and (eq $view "players") $in -}}
+{{- $latest := eq $view "latest" -}}
+{{- if and (or (eq $view "players") $latest) $in -}}
+{{- if $latest }}{{ $in = sort (sort $in "fv" "desc") "d" "desc" }}{{ end -}}
 {{- $om := dict -}}{{- $on := dict -}}{{- /* college OVR (static/data/ovr/cfb.json, scripts/cfb_ovr.py) by name|school he left, else by a name only one player holds; K / P and FCS get none */ -}}
 {{- with (os.ReadFile "static/data/ovr/cfb.json" | transform.Unmarshal) }}{{ range .p }}{{ $om = merge $om (dict (printf "%s|%s" (index . 0) (index . 1)) (index . 2)) }}{{ $on = merge $on (dict (index . 0) (cond (isset $on (index . 0)) -1 (index . 2))) }}{{ end }}{{ end -}}
-{{- $hasLean := false -}}{{- range $in }}{{ if .lean }}{{ $hasLean = true }}{{ end }}{{ end -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "transfer portal :: %v" .cycle)) "filter" "Pos,Cls,From,To,COM" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,FV,OVR,Pos,Cls,From,To,xNIL,Entered" "gfxDate" $date "gfxMax" "25" "gfxNoun" "players") -}}
+{{- $hasLean := false -}}{{- if not $latest }}{{ range $in }}{{ if .lean }}{{ $hasLean = true }}{{ end }}{{ end }}{{ end -}}
+{{- $entTh := `<th title="the day the first report had him entering">Entered</th>` -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf (cond $latest "latest entries :: %v" "transfer portal :: %v") .cycle)) "filter" (cond $latest "Entered,Pos,Cls,From,COM" "Pos,Cls,From,To,COM") "rerank" true "tab" ($.Get "tab") "gfxCols" (cond $latest "RK,Entered,Player,FV,OVR,Pos,Cls,From,To,xNIL" "RK,Player,FV,OVR,Pos,Cls,From,To,xNIL,Entered") "gfxDate" $date "gfxMax" "25" "gfxNoun" "players") -}}
 <table class="cfb__table ptb">
-  <thead><tr><th>RK</th><th>Player</th>
+  <thead><tr><th>RK</th>{{ if $latest }}{{ $entTh | safeHTML }}{{ end }}<th>Player</th>
     <th title="future value: projected peak on the 20-80 scale (50 = average regular)">FV</th>
     <th data-num title="OVR = expected college production next season, 0-99, graded against his own position; FV is not an input">OVR</th>
     <th>Pos</th><th>Cls</th><th title="the school he left">From</th>
@@ -62,12 +67,13 @@
     {{- end }}
     <th title="ARK stars as a high school recruit">HS</th>
     <th title="xNIL = open-market NIL worth now">xNIL</th>
-    <th title="the day the first report had him entering">Entered</th></tr></thead>
+    {{- if not $latest }}{{ $entTh | safeHTML }}{{ end }}</tr></thead>
   <tbody>
   {{- range $i, $p := $in }}
   {{- $done := eq .st "done" -}}
   <tr>
     <td class="cfb__rk">{{ add $i 1 }}</td>
+    {{- if $latest }}{{ partial "pt-entered" $p }}{{ end }}
     <td class="cfb__name">{{ with .photo }}{{ partial "face.html" (dict "u" .) }}{{ end }}{{ .name }}{{ partial "arkstar.html" (dict "sport" "college-football" "name" .name "team" .from) }}{{ if .prov }} {{ partial "prov.html" (dict "why" "off the board when he entered; his position, high school 247 composite and the level he left, on what portal entrants like him became, shrunk toward the 20 floor") }}{{ end }}</td>
     <td class="fv" data-v="{{ .fv | default 0 }}">{{ with .fv }}<span class="fv-chip" data-fv="{{ mul (div (int .) 5) 5 }}">{{ . }}</span>{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     {{- $ov := index $om (printf "%s|%s" .name .from) | default (index $on .name) -}}{{- if and $ov (lt (int $ov) 0) }}{{ $ov = false }}{{ end }}
@@ -90,7 +96,7 @@
     {{- end }}
     <td data-v="{{ index $hs (printf "%s|%s" .name .from) | default 0 }}">{{ partial "hsark.html" (dict "sport" "cfb" "name" .name "team" .from) }}</td>
     <td class="cfb__num" data-v="{{ .xnil | default 0 }}">{{ with .xnil }}{{ partial "nil.html" . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
-    <td class="cfb__dim" data-v="{{ .d }}">{{ with .url }}<a href="{{ . }}" rel="noopener nofollow" target="_blank" title="{{ $p.src }}">{{ end }}{{ lower ((time .d).Format "Jan 2") }}{{ with .url }}</a>{{ end }}</td>
+    {{- if not $latest }}{{ partial "pt-entered" $p }}{{ end }}
   </tr>
   {{- end }}
   </tbody>
