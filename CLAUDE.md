@@ -61,13 +61,12 @@
   off-ice 5v5 xG share (`sys`) NHL F + D (MoneyPuck; zone starts `dz` passed for F on the old pWAR only), packed in `scripts/data/nhl_ctx.json.gz`
   (`nhl_ctx()` in ovr.py refreshes the current season); PP / PK share failed (retest `ovr_round4_ideas`); OVR beats pWAR as NHL team input
   after it (t 2.19). Refit on pWAR round 2 (Nov 28): NHL F now this season's WAR by minutes (`holisticN`) + `role` + last season's
-  `trend` + `sys` (career shrink and `tmq` no longer pass, pWAR shrinks by parts); D `shrink` + `conv` + `sys`; soccer unchanged. NFL OL: its own team-margin slope failed (t 2.50, `ol.py`, retest `nfl_ol_credit`); the line's within-position weight is .7
-  (`NFL_WPOS` in ovr.py, Noah's call: r .387 to .382, Sewell 85 to 88, 18 linemen in the top 100). Injury tags draw on the OVR GFX. NFL stays one scale across positions (`scripts/research/nfl_poscredit_nov28/`, per-group slopes
+  `trend` + `sys` (career shrink and `tmq` no longer pass, pWAR shrinks by parts); D `shrink` + `conv` + `sys`; soccer unchanged. NFL OL: its own team-margin slope failed (t 2.50, `ol.py`, retest `nfl_ol_credit`); the line's within-position weight was .7
+  under the half blend (`NFL_WPOS`, now empty: every position is fully within since Jan 1 2027). Injury tags draw on the OVR GFX. NFL stays one scale across positions (`scripts/research/nfl_poscredit_nov28/`, per-group slopes
   t -.25; RB slope -1.68 vs 2.09 pooled, retest `nfl_rb_credit`).
-- NFL OVR is a half blend (Noah, Nov 28): half the pooled pXP/60 z, half the z within his position (`NFL_W` in ovr.py; K / P / LS pooled),
-  on the shared scale by rank. Within position alone lost held out (next-season value r .395 to .324, t -5.65, `posscale.py`); the half
-  blend gives most of it back (r .387, t -1.46 against one scale, `blend.py`) with linemen and defenders near the top (retest
-  `nfl_ovr_posscale`). Team OVR reads the raw rate.
+- NFL OVR is graded within position (Noah, Jan 1 2027; a half blend Nov 28 to Jan 1): the z of his pXP/60 against his position (`NFL_W` 1 in
+  ovr.py; K / P / LS pooled), on the shared scale by rank, so every position's best can reach the top. Within position lost held out (next-season
+  value r .395 to .324, t -5.65, `posscale.py`; the half blend read .387, `blend.py`); his call over the cost (retest `nfl_ovr_posscale`). Team OVR reads the raw rate.
 - First-year (Noah, Nov 28): the CHL / AHL first-year tab moved from hockey prospects to NHL > rookies (`MOVED` in wintabs.html sends
   the old hash there); NHL rookies and first-year show OVR (`scripts/rookies.py`). Among first-year NHL skaters OVR beat pWAR for D
   (value r .260 to .290, t 2.07) and tied for F (`firstyear.py`); draft FV on top passed for F (t 2.45) and shipped on Noah's call
@@ -94,7 +93,7 @@
   by games share, shrunk by K, + years in college + HS index (the ARK stars pack), pedigree counting most where he has played least;
   no graded season = the group's first-season line on HS index and years. Held out 2019-24: rate error 1.238 to 1.002 (t -8.02, 6 of 6),
   team SRS t -6.18, backups 1.192 to 1.019 (t -5.16); seasons alone failed the team guard (t 2.24). Scale: ovr.py's (80 at rank 4 x FBS
-  teams, 86 at .8 x teams) with the NFL half blend (OL .7). FBS only, no K / P. Rows: `node scripts/research/metric_audit_nov24/cfb/export.mjs`.
+  teams, 86 at .8 x teams) graded within position like NFL OVR (`W_POS` 1). FBS only, no K / P. Rows: `node scripts/research/metric_audit_nov24/cfb/export.mjs`.
 - CBB: `scripts/cbb_ovr.py` (cbb-board.yml after cbb_live.py, `--test` in the build gate) -> `static/data/ovr/cbb.json`, the board's `pxn`
   (board pARKPM for a returner, the preseason xARKPM prior for a newcomer, blended in season) on ovr.py's scale pooled like NBA OVR, anchored
   on this season's rotation players (5+ games, 10+ minutes a game), 80 at rank 4 x D-I teams; column OVR after ARKPM (`cov` in cbb.js,

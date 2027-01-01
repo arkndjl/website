@@ -159,8 +159,8 @@ def _ovr():
         if ps:
             bl = PC.get('blend')
             if bl:
-                out.append('NFL OVR is half the pooled grade and half the grade within his position, then put on the shared scale by rank. Graded within each position alone, the rate followed next season\'s value at r %s against %s on one scale (t = %.2f, %d of %d seasons), but one scale put only quarterbacks, receivers, backs and tight ends in the top 30. The half blend came out at r %s (t = %.2f against one scale) with %d of them in its top 30, and the best weight held out was .2 at r %s, which is the one scale for practical purposes. Next season\'s value itself rates skill players higher, so any weight that brings the linemen and defenders up pays for it.' % (
-                    ('%.3f' % ps['byPos'])[1:], ('%.3f' % ps['pooled'])[1:], ps['t'], ps['wins'], ps['of'], ('%.3f' % bl['r']['0.5'])[1:], bl['t_vs_pooled']['0.5'], bl['mix']['0.5']['skill30'], ('%.3f' % bl['r']['0.2'])[1:]))
+                out.append('NFL OVR is graded within his position, the rate against the other players at his position, then put on the shared scale by rank, so the best at every position can reach the top. That costs something held out: graded within each position, the rate followed next season\'s value at r %s against %s on one scale (t = %.2f, %d of %d seasons), and the half blend that ran from November 28 to January 1 came out at r %s (t = %.2f against one scale). One scale put only quarterbacks, receivers, backs and tight ends in the top 30 (the blend %d of them), since next season\'s value itself rates skill players higher, and on January 1 the call was to grade the best tackle and the best corner the way the best quarterback is graded and give up those points of correlation.' % (
+                    ('%.3f' % ps['byPos'])[1:], ('%.3f' % ps['pooled'])[1:], ps['t'], ps['wins'], ps['of'], ('%.3f' % bl['r']['0.5'])[1:], bl['t_vs_pooled']['0.5'], bl['mix']['0.5']['skill30']))
     FYR = (R.get('firstyear') or {})
     if FYR.get('nhlF') and FYR.get('nhlD'):
         a, d = FYR['nhlF']['fv_on_ovr'], FYR['nhlD']['fv_on_ovr']
@@ -176,7 +176,7 @@ def _ovr():
             PC['tSplit'], PC['wins'], PC['of'], sl['RB']['b'], sl['RB']['se'], PC['pooledSlope'], PC['tRB'], PC['winsRB'], PC['of']))
     OL = (PC or {}).get('ol')
     if OL:
-        out.append('Offensive linemen sit lower on the NFL scale because their rates are close together: the spread of XP/60 is %.3f for linemen against %.3f for receivers and %.3f for quarterbacks. Given a slope of their own on next season\'s team margin, the line came out at %.2f times everyone else (90%% range %.2f to %.2f) and the extra slope did worse held out (t = %.2f, better in %d of %d seasons), so the credit the line gets is about right on team results. Linemen are still graded at .7 within their position, which costs a little held out (r .387 to .382), because the half blend left only a dozen of them in the top 100.' % (
+        out.append('Offensive linemen sit lower on the NFL scale because their rates are close together: the spread of XP/60 is %.3f for linemen against %.3f for receivers and %.3f for quarterbacks. Given a slope of their own on next season\'s team margin, the line came out at %.2f times everyone else (90%% range %.2f to %.2f) and the extra slope did worse held out (t = %.2f, better in %d of %d seasons), so the credit the line gets is about right on team results.' % (
             OL['rateSd']['OL'], OL['rateSd']['WR'], OL['rateSd']['QB'], OL['olMult'], OL['olMult90'][0], OL['olMult90'][1], OL['t']['ol'], OL['wins']['ol'], OL['of']))
     return out
 _PE = ld('research/payroll_efficiency.json')                 # payroll efficiency held out (scripts/research/payrolls_nov28/test.py)

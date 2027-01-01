@@ -9,7 +9,7 @@ the fit in data/cfb_ovr_fit.json (scripts/research/college_ovr_jan01/cfb.py --sh
   no grade (backups, redshirts, newcomers): the position group's first-season line on HS index and years
 Held out on 2019-24 pairs: next-season rate squared error 1.238 to 1.002 (t -8.02, 6 of 6), team SRS t -6.18; players with
 no graded season 1.192 to 1.019 (t -5.16, 6 of 6).
-Scale: the NFL OVR's half blend (half the pooled rate z, half within position, OL .7 within), 80 at rank 4 x FBS teams, 86 at
+Scale: fully positional like NFL OVR (Noah, Jan 1 2027: the rate's z within his position; a half blend until then), 80 at rank 4 x FBS teams, 86 at
 rank .8 x teams, soft cap above 90, among players with a graded season at .4+ of games; everyone else is graded on the
 same line. FBS only (PFN FCS lines start in 2026); K and P get none. FV is never an input.
     python3 scripts/cfb_ovr.py [--cache] [--test]     -> static/data/ovr/cfb.json (board column, player cards)"""
@@ -36,7 +36,7 @@ STARTERS = {'QB': 1, 'RB': 1, 'WR': 3, 'TE': 1, 'OL': 5, 'EDGE': 2, 'DL': 2, 'LB
 PACK_POS = {'QB': {'QB'}, 'RB': {'RB', 'APB', 'ATH'}, 'WR': {'WR', 'ATH'}, 'TE': {'TE'}, 'OL': {'OT', 'IOL', 'OG', 'OC', 'OL'},
             'EDGE': {'EDGE', 'DE', 'OLB', 'WDE', 'SDE'}, 'DL': {'DL', 'DT', 'DE', 'SDE'}, 'LB': {'LB', 'ILB', 'OLB'},
             'CB': {'CB', 'DB', 'ATH'}, 'S': {'S', 'DB', 'ATH'}}
-W_POS, W_OL = 0.5, 0.7      # the NFL OVR's half blend (ovr.py NFL_W, NFL_WPOS)
+W_POS, W_OL = 1.0, 1.0      # fully positional like NFL OVR (Noah, Jan 1 2027; ovr.py NFL_W)
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'
 
 
@@ -146,7 +146,7 @@ def build(cache=False):
         zh = predict(F, g, S, Z, yrs, ind)
         cr = R[n].get(pid) if pid else None
         out.append(dict(n=b['name'], tm=b['team'], pos=g, v=F['CWAR_V'][g] + F['SAV_W'][g] * zh, q=bool(cr and cr['e'] >= .4), low=S <= 0))
-    # the shared scale: half blend, anchors on the players graded this season at .4+ of games
+    # the shared scale: the z within position, anchors on the players graded this season at .4+ of games
     q = [o for o in out if o['q']]
     m0 = sum(o['v'] for o in q) / len(q); s0 = (sum((o['v'] - m0) ** 2 for o in q) / len(q)) ** .5 or 1.0
     PS = {}

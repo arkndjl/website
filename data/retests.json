@@ -1877,14 +1877,14 @@
   },
   {
    "key": "nfl_ovr_posscale",
-   "t": "NFL OVR: the half blend (within-position weight .5) against one scale on next season's value",
+   "t": "NFL OVR: graded within position (weight 1, since Jan 1 2027) against one scale on next season's value",
    "sp": [
     "NFL"
    ],
    "ar": "players",
    "kind": "retest",
    "how": "hand",
-   "was": "Nov 28: grading within each position group lost on next-season value, r .395 to .324, t -5.65, 0 of 9 seasons; shipped anyway (Noah, Nov 28); Nov 28: Noah chose the half blend (weight .5 on the within-position z): r .387 against .395 on one scale, t -1.46; top 30 22 skill players",
+   "was": "Nov 28: grading within each position group lost on next-season value, r .395 to .324, t -5.65, 0 of 9 seasons; shipped anyway (Noah, Nov 28); Nov 28: Noah chose the half blend (weight .5 on the within-position z): r .387 against .395 on one scale, t -1.46; top 30 22 skill players; Jan 1 2027: Noah made NFL and college football OVR fully positional (weight 1), the r .324 read",
    "after": "nfl:champ:2027",
    "lag": 14,
    "est": 1,
