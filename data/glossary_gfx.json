@@ -11078,7 +11078,7 @@
    "tiles": [
     [
      "price rows",
-     "210,675",
+     "210,725",
      "a game a snapshot"
     ],
     [
@@ -11119,14 +11119,14 @@
      "CBB",
      "Polymarket US",
      "",
-     76802,
+     76823,
      "70% of its rows"
     ],
     [
      "CBB",
      "Novig",
      "",
-     30906,
+     30916,
      "28% of its rows"
     ],
     [
@@ -11140,28 +11140,28 @@
      "CFB",
      "Polymarket US",
      "",
-     20708,
+     20709,
      "46% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     18408,
+     18415,
      "78% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     13727,
+     13728,
      "69% of its rows"
     ],
     [
      "NHL",
      "Polymarket US",
      "",
-     11892,
+     11902,
      "96% of its rows"
     ],
     [
@@ -11347,7 +11347,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Jan 1 2027 19:28 UTC",
+   "t": "every feed at the last build · Jan 1 2027 19:32 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -11438,28 +11438,28 @@
      "board",
      "college basketball",
      "",
-     1603,
+     1604,
      "limit 8760 h"
     ],
     [
      "event fit",
      "Counter-Strike",
      "",
-     260,
+     261,
      "limit 768 h"
     ],
     [
      "pick'em fit",
      "Counter-Strike",
      "",
-     260,
+     261,
      "limit 768 h"
     ],
     [
      "rankings",
      "college football",
      "",
-     211,
+     212,
      "limit 36 h"
     ],
     [
@@ -11480,7 +11480,7 @@
      "world rank",
      "ESEA 1NT",
      "",
-     91,
+     92,
      "limit 216 h"
     ],
     [
@@ -15487,11 +15487,11 @@
     ],
     [
      60,
-     36
+     35
     ],
     [
      70,
-     26
+     27
     ],
     [
      80,
@@ -35528,6 +35528,181 @@
    "dec": 1
   },
   "foot": "returning teammates' VORA and teammates' recruiting pass for xARKPM and fail for FV",
+  "x": 1
+ },
+ "College OVR (CBB)": {
+  "stands": "ARK overall · 0-99 · college basketball",
+  "what": "A grade of the college production we expect from a player next season.",
+  "use": "The OVR column on the CBB board and the OVR tile on CBB player cards.",
+  "f": [
+   "rate = pARKPM · a newcomer's xARKPM until he plays",
+   "one order for every position",
+   "OVR on the pro scale · 80 = 4th best on an average D-I team"
+  ],
+  "test": {
+   "t": "next season's ARKPM · squared error",
+   "lo": true,
+   "unit": "",
+   "rows": [
+    [
+     "board pARKPM",
+     5.04,
+     1
+    ],
+    [
+     "core pARKPM",
+     5.17,
+     0
+    ],
+    [
+     "this season's ARKPM",
+     11.34,
+     0
+    ]
+   ],
+   "n": "seasons 2008-26 held out · t = -10.37 · 18 of 18"
+  },
+  "viz": {
+   "kind": "dist",
+   "t": "OVR · 5577 D-I players",
+   "unit": "",
+   "bins": [
+    [
+     50,
+     0
+    ],
+    [
+     55,
+     0
+    ],
+    [
+     60,
+     0
+    ],
+    [
+     65,
+     13
+    ],
+    [
+     70,
+     1211
+    ],
+    [
+     75,
+     2481
+    ],
+    [
+     80,
+     1364
+    ],
+    [
+     85,
+     425
+    ],
+    [
+     90,
+     80
+    ],
+    [
+     95,
+     3
+    ]
+   ],
+   "mark": 80,
+   "marks": [
+    [
+     80,
+     "4th best on an average team"
+    ]
+   ]
+  },
+  "top": {
+   "t": "D-I · OVR for next season",
+   "rows": [
+    [
+     "Motiejus Krivas",
+     "C",
+     "Arizona",
+     96,
+     "pARKPM +12.3",
+     "/img/cfb/logos/12.png"
+    ],
+    [
+     "Joseph Tugler",
+     "F",
+     "Houston",
+     95,
+     "pARKPM +11.3",
+     "/img/cfb/logos/248.png"
+    ],
+    [
+     "Patrick Ngongba II",
+     "C",
+     "Duke",
+     95,
+     "pARKPM +10.7",
+     "/img/cfb/logos/150.png"
+    ],
+    [
+     "Malachi Moreno",
+     "C",
+     "Kentucky",
+     94,
+     "pARKPM +10.4",
+     "/img/cfb/logos/96.png"
+    ],
+    [
+     "Alex Condon",
+     "F",
+     "Florida",
+     94,
+     "pARKPM +10.4",
+     "/img/cfb/logos/57.png"
+    ],
+    [
+     "JT Toppin",
+     "F",
+     "Texas Tech",
+     94,
+     "pARKPM +9.9",
+     "/img/cfb/logos/2641.png"
+    ],
+    [
+     "Flory Bidunga",
+     "F",
+     "Louisville",
+     94,
+     "pARKPM +9.5",
+     "/img/cfb/logos/97.png"
+    ],
+    [
+     "Kashie Natt",
+     "G",
+     "Oklahoma State",
+     93,
+     "pARKPM +9.3",
+     "/img/cfb/logos/197.png"
+    ],
+    [
+     "Na'jai Hines",
+     "C",
+     "UConn",
+     93,
+     "pARKPM +9.1",
+     "/img/cfb/logos/41.png"
+    ],
+    [
+     "Johann Grunloh",
+     "C",
+     "Virginia",
+     93,
+     "pARKPM +9.1",
+     "/img/cfb/logos/258.png"
+    ]
+   ],
+   "dec": 0
+  },
+  "foot": "r with next season's ARKPM .67 to .77 · FV is not an input",
   "x": 1
  },
  "NIL agencies": {

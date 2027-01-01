@@ -65,6 +65,10 @@
     var t = (n ? m + ' min this season' : 'no D-I minutes this season') + (r.pxpm != null ? '; pARKPM ' + sgn(r.pxpm) : '') + (r.xbpm != null ? '; xARKPM ' + sgn(r.xbpm) : '');
     return '<td class="cfb__num" title="' + esc(t) + '">' + (b == null ? dim : '<span class="' + (b >= 0 ? '' : 'cfb__down') + '">' + sgn(b) + '</span>') + '</td>';
   }
+  // college OVR (static/data/ovr/cbb.json, scripts/cbb_ovr.py): the 0-99 grade of next season's college production, read from pxn
+  function covCell(r) {
+    return '<td class="cfb__num"' + (r.covV != null ? ' title="pARKPM ' + esc(sgn(r.covV)) + '"' : '') + '>' + (r.cov == null ? dim : r.cov) + '</td>';
+  }
   var LOWTAG = { 'D-II': 'NCAA Division II', 'D-III': 'NCAA Division III' };
   function rowHtml(r, rk, prk, past, up) {
     var fv = r.fv, tier = tierOf(r.fv);
@@ -83,7 +87,7 @@
       (past ? '' : '<td class="cfb__num">' + (r.age != null ? (+r.age).toFixed(1) : r.ageEst != null ? '<span class="cfb__dim" title="estimated from class year (no birth date yet)">~' + f1(r.ageEst) + '</span>' : '—') + '</td>') +
       '<td class="cfb__num">' + size(r, past) + '</td>' +
       '<td class="cfb__num cfb__g">' + (r.nbaP == null ? dim : pct(r.nbaP)) + '</td>' +
-      (past ? '<td>' + outcome(r) + '</td>' : up ? '<td class="cfb__num">' + (r.d1P == null ? dim : pct(r.d1P)) + '</td>' : bpmCell(r)) + '</tr>';
+      (past ? '<td>' + outcome(r) + '</td>' : up ? '<td class="cfb__num">' + (r.d1P == null ? dim : pct(r.d1P)) + '</td>' : bpmCell(r) + covCell(r)) + '</tr>';
   }
 
   // historical comps (static/data/cbb-comps.json, scripts/cbb_comps.py): his nearest preseason profiles on the 2009-19
@@ -230,7 +234,7 @@
     rk: function (r) { return r.ovr; }, name: function (r) { return r.name; }, team: function (r) { return r.team; },
     fv: function (r) { return r.fvx; }, wk: function (r) { return r.wkm && r.wk != null ? r.wk : null; }, pos: function (r) { return r.pos + String(r.ovr).padStart(6, '0'); },
     cls: function (r) { return r.elig; }, age: function (r) { return r.age != null ? r.age : r.ageEst; }, ht: function (r) { return r.mht != null ? r.mht + 1.17 : inches(r.ht) || null; },
-    nbaP: function (r) { return r.nbaP; }, xbpm: function (r) { return r.xbpm; }, bpm: function (r) { return bpmNow(r); }, d1P: function (r) { return r.d1P; }, out: function (r) { return r.outcome == null ? (r.draft ? 25 : -1) : r.outcome + (r.pick ? (61 - r.pick) / 100 : 0); }
+    nbaP: function (r) { return r.nbaP; }, xbpm: function (r) { return r.xbpm; }, bpm: function (r) { return bpmNow(r); }, cov: function (r) { return r.cov; }, d1P: function (r) { return r.d1P; }, out: function (r) { return r.outcome == null ? (r.draft ? 25 : -1) : r.outcome + (r.pick ? (61 - r.pick) / 100 : 0); }
   };
 
   function setup(w) {
@@ -398,8 +402,10 @@
     COMPS_URL = src.replace(/cbb-all\.json$/, 'cbb-comps.json');
     if (!NOW) NOW = Promise.all([window.__arkJson(src),
                                  intl ? window.__arkJson(intl).catch(function () { return null; }) : null,
-                                 low ? window.__arkJson(low).catch(function () { return null; }) : null]).then(function (ds) {
+                                 low ? window.__arkJson(low).catch(function () { return null; }) : null,
+                                 window.__arkJson(src.replace(/cbb-all\.json$/, 'ovr/cbb.json')).catch(function () { return null; })]).then(function (ds) {
       var rs = rows(ds[0]);
+      if (ds[3]) { var OV = {}; ds[3].p.forEach(function (p) { OV[p[0] + '|' + p[1]] = p; }); rs.forEach(function (r) { var p = OV[r.name + '|' + r.team]; if (p) { r.cov = p[2]; r.covV = p[3]; } }); }
       // weekly FV change (scripts/board_moves.py): the D-I rows carry w0, the extra files don't
       WKFROM = ds[0].wkFrom || null; rs.forEach(function (r) { r.wkm = 1; });
       if (ds[1]) {
