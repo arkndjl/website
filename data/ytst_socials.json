@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01T02:22:58.831Z",
+ "asof": "2027-01-01T03:18:46.693Z",
  "status": {
   "youtube": true
  },
@@ -7,16 +7,16 @@
   "youtube": {
    "rate": 0.4,
    "prior": 0.9,
-   "tracked": 33.1,
+   "tracked": 34.1,
    "d30": {
     "goal": 10,
     "base": 9,
     "set": 1798507363761,
     "due": 1801099363761,
     "p0": 29,
-    "p": 27,
+    "p": 26,
     "f": 0,
-    "m": 0.069
+    "m": 0.103
    },
    "d90": {
     "goal": 10,
@@ -24,20 +24,20 @@
     "set": 1795829502357,
     "due": 1803605502357,
     "p0": 69,
-    "p": 42,
+    "p": 41,
     "f": 0,
-    "m": 0.367
+    "m": 0.379
    },
    "next": {
     "goal": 25,
-    "eta": "2031-11-21",
+    "eta": "2031-12-20",
     "p90": 0,
     "from": 0,
     "base": 9,
     "set": 1795829502357,
     "eta0": "2029-03-27",
     "f": 0.36,
-    "m": 0.385
+    "m": 0.386
    },
    "opened": "2026-01-16"
   }
@@ -280,6 +280,12 @@
    "x": null,
    "youtube": 9,
    "xn": null
+  },
+  {
+   "t": 1798773526693,
+   "x": null,
+   "youtube": 9,
+   "xn": null
   }
  ],
  "xp": {},
@@ -480,7 +486,7 @@
  "plan": {
   "src": {
    "x": null,
-   "yt": "rss"
+   "yt": null
   },
   "ideas": [
    {
@@ -492,9 +498,9 @@
    },
    {
     "k": "YouTube pace",
-    "v": "-1/mo vs lifetime",
-    "d": "-0.1/mo tracked · 0.9/mo lifetime",
-    "n": 33
+    "v": "-0.9/mo vs lifetime",
+    "d": "0/mo tracked · 0.9/mo lifetime",
+    "n": 34
    },
    {
     "k": "Goal calibration",
@@ -766,7 +772,7 @@
      "views": 187,
      "likes": 8,
      "comments": null,
-     "age": 340.2,
+     "age": 340.3,
      "et": {
       "d": 0,
       "h": 15,
