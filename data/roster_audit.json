@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01T01:54Z",
+ "asof": "2027-01-01T02:02Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -966,7 +966,7 @@
   "nba": {
    "by_file": {
     "static/data/depth/nba.json": {
-     "flags": 1,
+     "flags": 0,
      "rows": 598
     },
     "static/data/nba-proj.json": {
@@ -979,7 +979,7 @@
     },
     "static/data/pctl-nba.json": {
      "flags": 6,
-     "rows": 506
+     "rows": 507
     },
     "static/data/xaav-nba.json": {
      "flags": 0,
@@ -987,24 +987,6 @@
     }
    },
    "flags": [
-    {
-     "d": "2026-12-31",
-     "field": "depth",
-     "file": "static/data/depth/nba.json",
-     "flag": "released",
-     "head": "Waived by Washington Thursday",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-31",
-      "head": "Waived by Washington Thursday",
-      "kind": "waived"
-     },
-     "pid": "5309",
-     "player": "Anthony Gill",
-     "pos": "C",
-     "rotowire": "FA",
-     "site": "WAS"
-    },
     {
      "d": "2026-10-22",
      "field": "tm",
@@ -1314,17 +1296,17 @@
    ],
    "joined": 0,
    "players": 614,
-   "rows": 2139
+   "rows": 2140
   },
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 16,
-     "rows": 2215
+     "flags": 17,
+     "rows": 2216
     },
     "static/data/nfl-fantasy.json": {
      "flags": 8,
-     "rows": 650
+     "rows": 651
     },
     "static/data/nfl-war.json": {
      "flags": 108,
@@ -1379,6 +1361,24 @@
      "pos": "FS",
      "rotowire": "FA",
      "site": "BAL"
+    },
+    {
+     "d": "2026-12-01",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Waived by Chicago",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Waived by Chicago",
+      "kind": "waived"
+     },
+     "pid": "12778",
+     "player": "Isaac Yiadom",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "CHI"
     },
     {
      "d": "2026-11-23",
@@ -6401,7 +6401,7 @@
    ],
    "joined": 0,
    "players": 2471,
-   "rows": 8479
+   "rows": 8481
   },
   "nhl": {
    "by_file": {
@@ -6419,7 +6419,7 @@
     },
     "static/data/pctl-nhl.json": {
      "flags": 3,
-     "rows": 925
+     "rows": 926
     },
     "static/data/xaav-nhl.json": {
      "flags": 16,
@@ -6822,7 +6822,7 @@
    ],
    "joined": 0,
    "players": 1509,
-   "rows": 3372
+   "rows": 3373
   }
  }
 }
