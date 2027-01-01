@@ -38,8 +38,28 @@ def last_tid(pid, n):
     return None, None
 
 
+OD = json.load(open(os.path.join(c.ROOT, 'scripts', '.cache', 'cfb', 'opp_difficulty.json')))
+FAMOF = {'QB': 'pass', 'RB': 'rush', 'WR': 'rec', 'TE': 'rec', 'EDGE': 'sack', 'DL': 'sack', 'LB': 'ypp', 'CB': 'ypp', 'S': 'ypp'}
+
+
+def oppd(pid, n):
+    """round 2: own game-by-game difficulty in season n's last graded season; next season's schedule on season-n allowances"""
+    g = pid.split('|')[1]; fam = FAMOF.get(g)
+    if not fam: return None, None, False
+    t0, y0 = last_tid(pid, n)
+    x0 = None
+    if t0:
+        d = OD['ovr'].get(f"{y0}|{t0}|{c.names.key(R[y0][pid]['name'])}", {}).get(fam)
+        x0 = d[0] if d else None
+    t1 = R[n + 1][pid]['tid'] if pid in R.get(n + 1, {}) else None
+    tz = OD['teamz'].get(str(n), {})
+    xs = [tz[o][fam] for o in OPP[n + 1].get(t1, []) if o in tz] if t1 else []
+    return x0, (float(np.mean(xs)) if xs else None), t0 != t1
+
+
 def ctx(pid, n, kind):
     """(X_n, X_n+1) for a season-n row, None where unknown"""
+    if kind == 'O': return oppd(pid, n)
     fn = sched if kind == 'S' else confm
     t0, y0 = last_tid(pid, n)
     x0 = fn(t0, y0, y0) if t0 else None
@@ -49,7 +69,7 @@ def ctx(pid, n, kind):
 
 
 MEAN = {}
-for kind in 'SC':
+for kind in 'SCO':
     xs = [v for n in PAIRS for pid, g, tv, w, f in D[n] for v in ctx(pid, n, kind)[:2] if v is not None]
     MEAN[kind] = float(np.mean(xs))
 
@@ -143,7 +163,7 @@ if __name__ == '__main__':
     bt, bp, bm = team_err(bf), player_err(bf), player_err(bf, mover)
     res = {'bar': BAR, 'mean': MEAN, 'movers': sum(len(v) for v in bm.values())}
     print('movers', res['movers'])
-    for kind in 'SC':
+    for kind in 'SCO':
         F = arm_fns(kind)
         t = c.paired(bt, team_err({n: F[n][1] for n in PAIRS}))
         p = c.paired(bp, player_err({n: F[n][0] for n in PAIRS}))
