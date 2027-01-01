@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-01T17:24:16Z",
+ "asof": "2027-01-01T17:31:35Z",
  "recenter": {
-  "2027-01-01": -0.14,
-  "2027-01-02": -0.4
+  "2027-01-01": -0.13,
+  "2027-01-02": 0.15
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2027-01-01T16:07:59Z",
-  "ageH": 1.3,
+  "ageH": 1.4,
   "stale": false
  },
  "picks": [],
@@ -1982,39 +1982,7 @@
    "x": 2.0,
    "why": "gap too big: a bad line",
    "m": 9.2,
-   "tm": 147.4
-  },
-  {
-   "id": "401921896",
-   "sport": "cbb",
-   "kick": "2027-01-02T20:45:00Z",
-   "home": "Nebraska",
-   "away": "Michigan State",
-   "mk": "total",
-   "side": "under",
-   "line": 171.5,
-   "price": -2695.0,
-   "edge": 18.1,
-   "x": 2.5,
-   "why": "gap too big: a bad line",
-   "m": 4.0,
-   "tm": 153.4
-  },
-  {
-   "id": "401902310",
-   "sport": "cbb",
-   "kick": "2027-01-02T23:00:00Z",
-   "home": "Texas",
-   "away": "Florida",
-   "mk": "total",
-   "side": "under",
-   "line": 163.5,
-   "price": -397.0,
-   "edge": 8.0,
-   "x": 2.5,
-   "why": "no edge at -397",
-   "m": 0.0,
-   "tm": 155.5
+   "tm": 146.9
   },
   {
    "id": "401902309",
@@ -2026,11 +1994,27 @@
    "side": "over",
    "line": 144.5,
    "price": -161.0,
-   "edge": 4.9,
+   "edge": 4.4,
    "x": 2.5,
    "why": "no edge at -161",
    "m": -1.2,
-   "tm": 149.4
+   "tm": 148.9
+  },
+  {
+   "id": "401902305",
+   "sport": "cbb",
+   "kick": "2027-01-02T23:00:00Z",
+   "home": "Mississippi State",
+   "away": "Alabama",
+   "mk": "total",
+   "side": "over",
+   "line": 164.5,
+   "price": -154.0,
+   "edge": 4.2,
+   "x": 2.5,
+   "why": "no edge at -154",
+   "m": -1.4,
+   "tm": 168.7
   },
   {
    "id": "401921197",
@@ -2049,20 +2033,36 @@
    "tm": 162.4
   },
   {
-   "id": "401902305",
+   "id": "401902310",
    "sport": "cbb",
    "kick": "2027-01-02T23:00:00Z",
-   "home": "Mississippi State",
-   "away": "Alabama",
+   "home": "Texas",
+   "away": "Florida",
    "mk": "total",
    "side": "over",
-   "line": 165.5,
-   "price": -127.0,
-   "edge": 3.7,
+   "line": 151.5,
+   "price": -154.0,
+   "edge": 3.5,
    "x": 2.5,
-   "why": "no edge at -127",
-   "m": -1.4,
-   "tm": 169.2
+   "why": "no edge at -154",
+   "m": 0.0,
+   "tm": 155.0
+  },
+  {
+   "id": "401921896",
+   "sport": "cbb",
+   "kick": "2027-01-02T20:45:00Z",
+   "home": "Nebraska",
+   "away": "Michigan State",
+   "mk": "total",
+   "side": "over",
+   "line": 149.5,
+   "price": -135.0,
+   "edge": 3.4,
+   "x": 2.5,
+   "why": "no edge at -135",
+   "m": 4.0,
+   "tm": 152.9
   },
   {
    "id": "401922769",
@@ -2073,12 +2073,12 @@
    "mk": "total",
    "side": "over",
    "line": 150.5,
-   "price": -142.0,
-   "edge": 3.1,
+   "price": -137.0,
+   "edge": 2.6,
    "x": 2.5,
-   "why": "no edge at -142",
+   "why": "no edge at -137",
    "m": 0.7,
-   "tm": 153.6
+   "tm": 153.1
   },
   {
    "id": "401924783",
@@ -2174,7 +2174,23 @@
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
    "m": 4.8,
-   "tm": 155.3
+   "tm": 154.8
+  },
+  {
+   "id": "401924849",
+   "sport": "cbb",
+   "kick": "2027-01-01T19:00:00Z",
+   "home": "Sacred Heart",
+   "away": "Niagara",
+   "mk": "total",
+   "side": "over",
+   "line": 154.5,
+   "price": -116.0,
+   "edge": 0.7,
+   "x": 2.0,
+   "why": "edge under 2 (conf: Metro)",
+   "m": 6.8,
+   "tm": 155.2
   },
   {
    "id": "401924768",
@@ -2206,7 +2222,7 @@
    "x": 2.0,
    "why": "edge under 2 (conf: B12)",
    "m": 2.1,
-   "tm": 139.2
+   "tm": 138.7
   },
   {
    "id": "401924033",
@@ -2255,22 +2271,6 @@
    "why": "edge under 4 (game: conference)",
    "m": -1.9,
    "tm": 143.8
-  },
-  {
-   "id": "401924849",
-   "sport": "cbb",
-   "kick": "2027-01-01T19:00:00Z",
-   "home": "Sacred Heart",
-   "away": "Niagara",
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
-   "price": -116.0,
-   "edge": 0.3,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": 6.8,
-   "tm": 155.2
   }
  ],
  "games": {
@@ -2384,11 +2384,11 @@
    "state": "under"
   },
   "401924849": {
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
+   "mk": "total",
+   "side": "over",
+   "line": 154.5,
    "price": -116.0,
-   "edge": 0.3,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "Sacred Heart",
@@ -2421,10 +2421,10 @@
   },
   "401902310": {
    "mk": "total",
-   "side": "under",
-   "line": 163.5,
-   "price": -397.0,
-   "edge": 8.0,
+   "side": "over",
+   "line": 151.5,
+   "price": -154.0,
+   "edge": 3.5,
    "ev": null,
    "units": 0.0,
    "home": "Texas",
@@ -2435,8 +2435,8 @@
    "mk": "total",
    "side": "over",
    "line": 150.5,
-   "price": -142.0,
-   "edge": 3.1,
+   "price": -137.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "Iowa State",
@@ -2445,10 +2445,10 @@
   },
   "401921896": {
    "mk": "total",
-   "side": "under",
-   "line": 171.5,
-   "price": -2695.0,
-   "edge": 18.1,
+   "side": "over",
+   "line": 149.5,
+   "price": -135.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Nebraska",
@@ -2460,7 +2460,7 @@
    "side": "over",
    "line": 144.5,
    "price": -161.0,
-   "edge": 4.9,
+   "edge": 4.4,
    "ev": null,
    "units": 0.0,
    "home": "Tennessee",
@@ -2506,9 +2506,9 @@
   "401902305": {
    "mk": "total",
    "side": "over",
-   "line": 165.5,
-   "price": -127.0,
-   "edge": 3.7,
+   "line": 164.5,
+   "price": -154.0,
+   "edge": 4.2,
    "ev": null,
    "units": 0.0,
    "home": "Mississippi State",
@@ -2568,14 +2568,14 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 53811,
+  "snapshots": 53820,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 1245,
-    "clvRet": 0.0962,
+    "clvN": 1246,
+    "clvRet": 0.0961,
     "clvT": 10.52,
-    "clv": 3.05,
+    "clv": 3.04,
     "beat": 0.512,
     "still": 0.193
    },
@@ -22894,7 +22894,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-01T17:24:16Z",
+ "checked": "2027-01-01T17:31:35Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
