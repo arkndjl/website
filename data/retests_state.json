@@ -1,6 +1,6 @@
 {
 "asof":"2027-01-01",
-"n":403,
+"n":404,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":13,
 "shipped":13,
 "due":4,
-"waiting":362
+"waiting":363
 },
 "next":[
 "understat_return",
@@ -3322,6 +3322,22 @@
 "was":"deferred Dec 7 2026: the board's starters (20 to 30 given 20.6 became 20.8, drafts 2015-23) and the backup hurdle (QB ranks 42-143 became 26.4) are each calibrated, so Bailey's 21 under backups in the 30s matches what each group became; the joint sample needs a full rebuild",
 "trigger":"a hand run of the full 2014-22 rebuild with snaps and undrafted signees in one table",
 "gate":"QB paired squared error t >= 2 and 6 of 9 classes held out, other positions by Holm; no 2026-27 outcomes",
+"due":"2027-05-31",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_fv_honors",
+"t":"CFB FV: accolades as drivers (all-conference teams, players of the week, preseason teams and watch lists, season awards, All-Americans, Heisman points, national awards), pooled and by position",
+"sp":[
+"CFB"
+],
+"ar":"fv",
+"kind":"retest",
+"how":"hand",
+"was":"Jan 1 2027 (scripts/research/fv_honors_jan01): 128 candidate tests on the PFN classes 2019-23. All-conference for WRs passed there (acfB|WR fold t 3.55, 5 of 5, top 32 draft capital +.085, t 2.94) but the same term read 0.4 to 1.5 over the 2014-23 classes on Oct 31, so it did not ship; pooled acf 2.61 lowered the top 32 (AV -.146, t -1.96, 1 of 5); players of the week .26, preseason .89, awards -.49, All-Americans 1.87, Heisman 1.09, national awards 2.13, young honors -.76",
+"trigger":"the 2024 draft's class has three NFL seasons as a sixth fold; read acfB|WR on six classes, and add the FWAA freshman All-America lists (sportswriters.net) if they can be read",
+"gate":"scripts/research/fv_honors_jan01/prereg.md: fold t at the ship bar with Spearman and top 32 not worse, on six classes and on the 2014-18 classes",
 "due":"2027-05-31",
 "est":0,
 "state":"waiting"
