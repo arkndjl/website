@@ -1200,8 +1200,11 @@
   in the build gate), drawn by `layouts/shortcodes/cfbportalboard.html`. Subtabs: portal (every player who has entered this cycle, by
   FV) | transfer classes (this cycle, the last finished one, last cycle's moves) | transfer watch (the likeliest movers, was the portal
   tab) | re-signed | team builder. Nothing typed: entries are the `out` reports of `scripts/college_returns.py` that name the portal
-  (its two portal searches, RotoWire), RotoWire exits in data/transactions/cfb.json and CFBD's list for the cycle
-  (`scripts/data/cfb_portal_next.json`, one call a board run inside the 6-hour memo); a commitment is CFBD's destination or a headline
+  (its two portal searches, RotoWire), RotoWire exits in data/transactions/cfb.json, CFBD's list for the cycle
+  (`scripts/data/cfb_portal_next.json`, one call a board run inside the 6-hour memo) and On3's transfer wire (Noah, Jan 1:
+  `scripts/data/cfb_on3_wire.json`, `cfb_on3_portal.mjs --wire` every 3 hours in recruit-news.yml and with `--live` on board runs;
+  expected or entered = an entry, committed / signed / enrolled = the commitment, withdrawn = back; On3 is a list like CFBD, so
+  `hold()` needs no second report, and On3's long school names the matcher misses sit in `ON3_TEAM`); a commitment is CFBD's destination or a headline
   that names a ledger player before "commits to" / "transfers to" and a board school after it (`commit_of()`); a return report dated
   after his entry reads as withdrew. The ledger (`scripts/data/cfb_portal_ledger.json`) is added to, never rebuilt.
 - The cycle is next season's year from July (`cycle()`): players entering in December 2026 are the 2027 class.

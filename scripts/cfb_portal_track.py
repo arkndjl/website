@@ -10,10 +10,12 @@ re-signed, and each school's transfer class.
 Read, nothing typed:
   entries      data/college_returns.json (`out` reports that name the portal: Google News and RotoWire headlines),
                data/transactions/cfb.json (RotoWire exits, players off the board too) and CFBD's list for the cycle
-               (scripts/data/cfb_portal_next.json, written by scripts/fetch_cfb.mjs)
-  commitments  CFBD's destination, else a headline that names a player already in the ledger and a school after
+               (scripts/data/cfb_portal_next.json, written by scripts/fetch_cfb.mjs), and On3's transfer wire
+               (scripts/data/cfb_on3_wire.json, scripts/cfb_on3_portal.mjs: every player On3 reports as expected to enter,
+               entered, committed or withdrawn). On3, CFBD, RotoWire and Noah are lists, so one of them is enough (hold())
+  commitments  On3's or CFBD's destination, else a headline that names a player already in the ledger and a school after
                "commits to" / "transfers to" (Google News, two searches a run)
-  back         a return report dated after his entry (college_returns locks)
+  back         a return report dated after his entry (college_returns locks), or On3 listing him as withdrawn
   staying      college_returns locks (the re-signed tab)
   grades       static/data/cfb-all.json at his old school, then at his new one; the ledger keeps the grade he entered at.
                An entrant no board row carries (he left the roster before ESPN or PFN listed him) gets a provisional grade
@@ -68,6 +70,9 @@ def av(fv):
     for (f0, a0), (f1, a1) in zip(AV_BY_FV, AV_BY_FV[1:]):
         if fv <= f1: return a0 + (a1 - a0) * max(0, fv - f0) / (f1 - f0)
     return AV_BY_FV[-1][1]
+
+
+FIRM = ('CFBD', 'RotoWire', 'Noah', 'On3')     # lists, never a lone headline
 
 
 def cycle(d): return d.year + 1 if d.month >= 7 else d.year
@@ -165,9 +170,21 @@ def board():
     return rows
 
 
-def entries(cy, feed, tx, cfbd, manual=()):
+ON3_DONE = ('Committed', 'Signed', 'Enrolled')
+# On3's names for board schools that the shared matcher does not fold (USF is San Francisco in basketball, so it stays here)
+ON3_TEAM = {'USF': 'South Florida', 'Appalachian State': 'App State', 'Louisiana-Monroe': 'UL Monroe', 'Middle Tennessee State': 'Middle Tennessee',
+            'Grambling State': 'Grambling', 'Nicholls State': 'Nicholls', 'McNeese State': 'McNeese', 'Central Connecticut State': 'Central Connecticut',
+            'Virginia Military Institute': 'VMI', 'The University of Texas Rio Grande Valley': 'UT Rio Grande Valley'}
+
+
+def entries(cy, feed, tx, cfbd, manual=(), wire=None):
     """every portal entry the files hold for the cycle: [{name, team, pos, d, src, url, to, stars}] (one a report)"""
     out = []
+    if wire and wire.get('cycle') == cy:   # On3's transfer wire (scripts/cfb_on3_portal.mjs): expected, entered, committed, withdrawn
+        for n, pos, frm, st, d, to, slug in wire.get('rows') or []:
+            if not (n and frm and d and st): continue
+            out.append({'name': n, 'team': ON3_TEAM.get(frm, frm), 'pos': pos, 'd': d, 'src': 'On3', 'url': f'https://www.on3.com/rivals/{slug}/' if slug else None,
+                        'on3': st, 'to': ON3_TEAM.get(to, to) if st in ON3_DONE else None})
     for x in feed:
         if x.get('kind') == 'out' and PORTAL.search(x['title']) and not DRAFT.search(x['title']):
             out.append({'name': x['name'], 'team': x['team'], 'pos': x.get('pos'), 'd': x['date'][:10], 'src': x.get('src'), 'url': x.get('url')})
@@ -202,10 +219,14 @@ def merge(led, ents, brd, teams, today):
         if e.get('d') and e['d'] < p['d']: p['d'] = e['d']
         if e.get('url') and not p.get('url'): p.update(url=e['url'], src=e.get('src'))
         if e.get('stars') and not p.get('stars'): p['stars'] = e['stars']
-        if e.get('cfbd'):
+        if e.get('cfbd') or e.get('on3'):
             to = teams.get(e.get('to')) if e.get('to') else None
             if e.get('to') and p.get('st') != 'done':
-                p.update(st='done', to=to['team'] if to else e['to'], cd=p.get('cd') or today, csrc='CFBD')
+                p.update(st='done', to=to['team'] if to else e['to'], cd=e['d'] if e.get('on3') else p.get('cd') or today, csrc='On3' if e.get('on3') else 'CFBD')
+            elif e.get('on3') == 'Withdrawn' and p.get('st') != 'done' and e['d'] >= p['d']:
+                p.update(st='back', bd=e['d'], wd=e['d'])     # On3 has him back at his school
+            elif e.get('on3') in ('Expected', 'Entered') and p.get('wd'):
+                p.pop('wd'); p['st'] = 'open'      # the wire lists him in the portal again
     return led
 
 
@@ -234,7 +255,7 @@ def misread(led, ents, teams, feed):
     if not feed: return 0
     P = led['players']; n = 0
     for k, p in list(P.items()):
-        if p.get('src') in ('CFBD', 'RotoWire', 'Noah') or p['st'] != 'open': continue
+        if p.get('src') in FIRM or p['st'] != 'open': continue
         sup = sorted((e for e in ents if e.get('d') and teams.get(e['team']) and names.same_team(teams.get(e['team'])['team'], p['from'])
                       and names.same(e['name'], p['name'])), key=lambda e: e['d'])
         if not sup: del P[k]; n += 1
@@ -243,7 +264,6 @@ def misread(led, ents, teams, feed):
 
 
 HOLD_FV, HOLD_QB_SNAP = 45, .5
-FIRM = ('CFBD', 'RotoWire', 'Noah')
 
 
 def hold(led, ents, brd, teams):
@@ -301,7 +321,7 @@ def build(led, brd, teams, locks, watch, past, k, today, prov=None, dec=None):
         if drafted(p, dec or {}) or p.get('hold'): continue
         l = lk.get(key)
         if l and p['st'] != 'done' and l.get('date', '') > p['d']: p.update(st='back', bd=l['date'])       # a return report after his entry
-        elif p['st'] == 'back' and not l: p['st'] = 'open'
+        elif p['st'] == 'back' and not l and not p.get('wd'): p['st'] = 'open'
         r = bix.get(pkey(p.get('bn') or p['name'], p.get('bt') or p['from'])) or (bix.get(pkey(p['name'], p['to'])) if p.get('to') else None) or {}
         f, t = teams.get(p['from']) or {}, (teams.get(p['to']) if p.get('to') else None) or {}
         fv = r.get('fv') if r.get('fv') is not None else p.get('fv0')
@@ -388,7 +408,7 @@ def main():
     led = j('scripts', 'data', 'cfb_portal_ledger.json', default=None)
     if not led or led.get('cycle') != cy: led = {'cycle': cy, 'players': {}}
     ents = entries(cy, ret.get('feed') or [], (j('data', 'transactions', 'cfb.json', default={}) or {}).get('rows') or [], j('scripts', 'data', 'cfb_portal_next.json', default=None),
-                   (j('data', 'cfb_portal_manual.json', default={}) or {}).get('entries') or [])
+                   (j('data', 'cfb_portal_manual.json', default={}) or {}).get('entries') or [], j('scripts', 'data', 'cfb_on3_wire.json', default=None))
     merge(led, ents, brd, teams, today)
     misread(led, ents, teams, ret.get('feed'))
     twins(led, brd)
@@ -481,6 +501,25 @@ def _test():
     assert abs(by['Michigan State']['in'] - round(av(44) * .1, 2)) < 1e-9 and by['West Virginia']['net'] == -by['West Virginia']['out']
     assert res['past']['teams'][0]['team'] == 'Missouri' and res['players'][0]['name'] == 'Bo Back'
     assert abs(av(55) - 4.35) < 1e-9 and av(None) == 0 and av(90) == 10.1 and cycle(dt.date(2026, 12, 6)) == 2027 and cycle(dt.date(2027, 6, 1)) == 2027
+    W = {'cycle': 2027, 'rows': [['Al Stay', 'LB', 'Missouri', 'Expected', '2026-12-22', None, 'al-stay-1'],
+                                 ['Jamar Browder', 'WR', 'Michigan', 'Committed', '2027-01-04', 'Michigan State', 'jb-2'],
+                                 ['Bo Back', 'S', 'Michigan State', 'Withdrawn', '2026-12-09', None, 'bb-3'],
+                                 ['Far Away', 'WR', 'Rowan', 'Entered', '2026-12-30', None, None], ['Not Merged', 'WR', 'Missouri', 'Entered', '2026-12-30', None, None]]}
+    assert entries(2027, [], [], None, (), {'cycle': 2027, 'rows': [['A B', 'WR', 'USF', 'Committed', '2027-01-04', 'Appalachian State', None]]})[0]['to'] == 'App State'
+    L3 = {'cycle': 2027, 'players': {}}
+    e3 = entries(2027, [], [], None, (), W)
+    assert len(e3) == 5 and not entries(2027, [], [], None, (), dict(W, cycle=2026))
+    merge(L3, [{'name': 'Bo Back', 'team': 'Michigan State', 'd': '2026-12-01', 'src': 'x'}, {'name': 'Jamar Browder', 'team': 'Michigan', 'd': '2026-12-04', 'src': 'x'}] + e3[:4], brd, T, '2027-01-05')
+    Q = L3['players']; st = Q[pkey('Al Stay', 'Missouri')]
+    assert len(Q) == 3 and st['src'] == 'On3' and st['url'] == 'https://www.on3.com/rivals/al-stay-1/' and st['fv0'] == 50    # Rowan is off the board
+    jb, bb = Q[pkey('Jamar Browder', 'Michigan')], Q[pkey('Bo Back', 'Michigan State')]
+    assert jb['st'] == 'done' and jb['to'] == 'Michigan State' and jb['cd'] == '2027-01-04' and jb['csrc'] == 'On3' and jb['d'] == '2026-12-04'
+    assert bb['st'] == 'back' and bb['bd'] == '2026-12-09'
+    assert hold(L3, e3, brd, T) == 0 and misread(L3, [], T, [{'x': 1}]) == 0 and 'Al Stay' in [x['name'] for x in L3['players'].values()]   # a list: no second report needed, never a misread
+    r3 = build(L3, brd, T, [], {}, {}, .1, '2027-01-05')
+    assert r3['counts']['back'] == 1 and r3['counts']['committed'] == 1, r3['counts']     # withdrawn stays back with no re-sign lock
+    merge(L3, [{'name': 'Bo Back', 'team': 'Michigan State', 'd': '2027-01-06', 'src': 'On3', 'on3': 'Entered'}], brd, T, '2027-01-06')
+    assert bb['st'] == 'open' and 'wd' not in bb
     m = j('data', 'cfb_backup_fit.json')
     pack = {'cols': ['name', 'c247', 'rank', 'tid', 'later'], 'prog': {'2024': {'1': ['P4', 0, 'Michigan'], '2': ['P4', 0, 'Missouri']}},
             'classes': {'2024': [['Top Kid', .98, 30, '1', []], ['Moved Kid', .90, None, '2', [['1', 2026]]], ['Moved Kid', .86, None, '2', []]]}}

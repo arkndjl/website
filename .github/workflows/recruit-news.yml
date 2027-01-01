@@ -55,6 +55,15 @@ jobs:
           python3 scripts/class_cards.py
       # portal entries, commitments and re-signings between board runs (scripts/college_returns.py, scripts/cfb_portal_track.py):
       # the portal and transfer classes tabs on the CFB page
+      # On3's transfer wire (entries, expected entries, commitments, withdrawals) for the tracker below
+      - name: On3 transfer wire
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          npm i --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          Y=$(python3 -c "import datetime as d; t=d.date.today(); print(t.year + (t.month >= 7))")
+          node scripts/cfb_on3_portal.mjs $Y --wire
       - name: Portal tracker, college football
         continue-on-error: true
         timeout-minutes: 6
@@ -78,4 +87,4 @@ jobs:
         run: |
           python3 scripts/data_push.py -m "Update the recruit news ($(date -u +%Y-%m-%d))" \
             --rebuild scripts/data/cfb_portal_ledger.json scripts/data/cfb_declare_ledger.json --regen "python3 scripts/cfb_portal_track.py --days 4; python3 scripts/cfb_declare_track.py --days 4" \
-            -- data/recruit_news.json data/cfb_recruits.json static/data/cfb-recruits.json static/data/cfb-builder.json static/data/classes static/data/moves scripts/data/player_moves_hist.json.gz data/news.json scripts/data/news_state.json data/recruit_extra.json data/transactions/values.json data/nil_deals.json scripts/data/nil_deal_candidates.json data/college_returns.json data/cfb_portal_track.json scripts/data/cfb_portal_ledger.json data/cfb_declare_track.json scripts/data/cfb_declare_ledger.json static/data/cfb-declare.json data/cfb_portal.json
+            -- data/recruit_news.json data/cfb_recruits.json static/data/cfb-recruits.json static/data/cfb-builder.json static/data/classes static/data/moves scripts/data/player_moves_hist.json.gz data/news.json scripts/data/news_state.json data/recruit_extra.json data/transactions/values.json data/nil_deals.json scripts/data/nil_deal_candidates.json data/college_returns.json data/cfb_portal_track.json scripts/data/cfb_portal_ledger.json data/cfb_declare_track.json scripts/data/cfb_declare_ledger.json static/data/cfb-declare.json data/cfb_portal.json scripts/data/cfb_on3_wire.json

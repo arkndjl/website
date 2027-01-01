@@ -6,6 +6,10 @@
 //                                                               data/cfb_on3_portal.json keeps its high school list, and his
 //                                                               picks are pulled again only when On3 shows predictions for him
 //   -> scripts/.cache/on3_portal/cfb-<year>.jsonl, one player a line (resumable); then scripts/cfb_on3_portal.py --pack <year>
+//   node scripts/cfb_on3_portal.mjs 2027 --wire               the wire alone (recruit-news.yml, every 3 hours)
+//   --live also reads On3's transfer wire (on3.com/transfer-portal/wire/football/, newest first, every player On3 has
+//   reported as entering, expected to enter, committed or withdrawn) into scripts/data/cfb_on3_wire.json for the portal
+//   tracker (scripts/cfb_portal_track.py): [name, position, school left, status, status day, school committed to, slug]
 // The list is On3's public API (api.on3.com/public/rdb/v2/transfers/best-available, 50 a page). Each player's profile
 // (the high school recruitment: schools that offered him, his dated visits; and every dated RPM expert pick) is read
 // from the profile's Next.js JSON routes inside one Chromium page, which clears Cloudflare. On3's robots.txt is open
@@ -24,7 +28,7 @@ const API = 'https://api.on3.com/public/rdb/v2/transfers/best-available';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const args = process.argv.slice(2);
 const years = args.filter(a => /^\d{4}$/.test(a)).map(Number);
-const force = args.includes('--force'), live = args.includes('--live');
+const force = args.includes('--force'), wireOnly = args.includes('--wire'), live = args.includes('--live') || wireOnly;
 const PAR = 6;
 if (!years.length) throw new Error('years: e.g. 2025 2026');
 
@@ -105,8 +109,42 @@ const PACK = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data
 const known = new Map();
 if (live && fs.existsSync(PACK)) for (const q of JSON.parse(fs.readFileSync(PACK, 'utf8')).players || []) known.set(q.slug, q);
 
+async function wire(y) {
+  const out = [];
+  for (let pg = 1, pages = 1; pg <= pages; pg++) {
+    let pp = null;
+    for (let i = 0; i < 4 && !pp; i++) {
+      const r = await page.evaluate(async u => {
+        try { const x = await fetch(u); return [x.status, x.status === 200 ? await x.text() : '']; } catch (e) { return [0, '']; }
+      }, `/_next/data/${bid}/transfer-portal/wire/football/${y}.json?sport=football&year=${y}&page=${pg}`);
+      if (r[0] === 200) pp = JSON.parse(r[1]).pageProps;
+      else if (r[0] === 404) await boot(`https://www.on3.com/transfer-portal/wire/football/${y}/`);
+      else await sleep(2000 * 2 ** i);
+    }
+    if (!pp?.list) throw new Error(`On3 wire ${y} page ${pg}: no answer`);
+    pages = pp.pagination?.pageCount || 1;
+    for (const it of pp.list) {
+      const pl = it.player || {}, st = it.status || {}, org = it.organization || it.organizationHistory?.at(-1)?.team || {};
+      if (!pl.fullName) continue;
+      out.push([pl.fullName, it.transferRating?.positionAbbr || it.rating?.positionAbbr || null, org.name || org.fullName || null,
+        st.type || null, day(st.date), st.committedAsset?.name || null, pl.slug || null]);
+    }
+  }
+  return out;
+}
+
 fs.mkdirSync(OUT, { recursive: true });
 await boot('https://www.on3.com/transfer-portal/industry/football/2026/');
+if (live) {
+  const y = Math.max(...years);
+  try {
+    const rows = await wire(y);
+    const f = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data', 'cfb_on3_wire.json');
+    fs.writeFileSync(f, JSON.stringify({ cycle: y, asof: new Date().toISOString().slice(0, 10), rows }) + '\n');
+    console.log(`On3 wire ${y}: ${rows.length} players`);
+  } catch (e) { console.log(`On3 wire ${y}: ${e.message} (the tracker keeps the last copy)`); }
+}
+if (wireOnly) years.length = 0;
 for (const y of years) {
   const f = path.join(OUT, `cfb-${y}.jsonl`);
   if ((force || live) && fs.existsSync(f)) fs.unlinkSync(f);
