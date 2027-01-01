@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-01T20:51:42Z",
+ "asof": "2027-01-01T22:29:01Z",
  "recenter": {
-  "2027-01-01": -0.08,
-  "2027-01-02": 0.03
+  "2027-01-01": -0.04,
+  "2027-01-02": 0.07
  },
  "monitor": {
   "clocks": {
@@ -1930,60 +1930,13 @@
  },
  "model": {
   "asof": "2027-01-01T16:07:59Z",
-  "ageH": 4.7,
+  "ageH": 6.4,
   "stale": false
  },
  "picks": [],
- "paperPicks": [
-  {
-   "id": "401924865",
-   "espn": "401924865",
-   "sport": "cbb",
-   "kick": "2027-01-01T19:00:00Z",
-   "home": "Quinnipiac",
-   "away": "Saint Peter's",
-   "mk": "total",
-   "side": "over",
-   "line": 132.5,
-   "price": 114,
-   "p": 0.481,
-   "ev": 0.029,
-   "units": 0.5,
-   "edge": 3.7,
-   "x": 2.0,
-   "pDU": 0.4807,
-   "evDU": 0.0286,
-   "bk": "poly",
-   "lineM": 130.5,
-   "seg": "conf: Metro",
-   "m": 4.3,
-   "tm": 134.2,
-   "tmRaw": 134.0,
-   "flagged": "2027-01-01T08:30:56Z",
-   "paper": true,
-   "betTo": 134.0,
-   "close": 130.5,
-   "now": null
-  }
- ],
+ "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401902309",
-   "sport": "cbb",
-   "kick": "2027-01-03T01:00:00Z",
-   "home": "Tennessee",
-   "away": "Vanderbilt",
-   "mk": "total",
-   "side": "over",
-   "line": 144.5,
-   "price": -168.0,
-   "edge": 4.5,
-   "x": 2.5,
-   "why": "no edge at -168",
-   "m": -1.2,
-   "tm": 149.0
-  },
   {
    "id": "401902305",
    "sport": "cbb",
@@ -1993,12 +1946,12 @@
    "mk": "total",
    "side": "over",
    "line": 164.5,
-   "price": -148.0,
-   "edge": 4.3,
+   "price": -142.0,
+   "edge": 4.2,
    "x": 2.5,
-   "why": "no edge at -148",
+   "why": "no edge at -142",
    "m": -1.4,
-   "tm": 168.8
+   "tm": 168.7
   },
   {
    "id": "401902310",
@@ -2014,7 +1967,7 @@
    "x": 1.5,
    "why": "no edge at -131",
    "m": 0.0,
-   "tm": 155.1
+   "tm": 155.0
   },
   {
    "id": "401922769",
@@ -2022,15 +1975,31 @@
    "kick": "2027-01-02T17:00:00Z",
    "home": "Iowa State",
    "away": "Arizona",
+   "mk": "spread",
+   "side": "away",
+   "line": 3.5,
+   "price": -121.0,
+   "edge": 2.8,
+   "x": 2.0,
+   "why": "no edge at -121",
+   "m": 0.7,
+   "tm": 153.1
+  },
+  {
+   "id": "401902309",
+   "sport": "cbb",
+   "kick": "2027-01-03T01:00:00Z",
+   "home": "Tennessee",
+   "away": "Vanderbilt",
    "mk": "total",
    "side": "over",
-   "line": 150.5,
-   "price": -131.0,
-   "edge": 2.7,
+   "line": 145.5,
+   "price": -142.0,
+   "edge": 3.4,
    "x": 2.5,
-   "why": "no edge at -131",
-   "m": 0.7,
-   "tm": 153.2
+   "why": "no edge at -142",
+   "m": -1.2,
+   "tm": 148.9
   },
   {
    "id": "401921896",
@@ -2042,91 +2011,11 @@
    "side": "over",
    "line": 150.5,
    "price": -121.0,
-   "edge": 2.5,
+   "edge": 2.4,
    "x": 2.5,
    "why": "edge under 2.5 (conf: B10)",
    "m": 4.0,
-   "tm": 153.0
-  },
-  {
-   "id": "401922527",
-   "sport": "cbb",
-   "kick": "2027-01-01T22:00:00Z",
-   "home": "Belmont",
-   "away": "UIC",
-   "mk": "total",
-   "side": "over",
-   "line": 135.5,
-   "price": -121.0,
-   "edge": 3.5,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 0.6,
-   "tm": 139.0
-  },
-  {
-   "id": "401922526",
-   "sport": "cbb",
-   "kick": "2027-01-01T21:00:00Z",
-   "home": "Murray State",
-   "away": "Drake",
-   "mk": "total",
-   "side": "under",
-   "line": 155.5,
-   "price": -112.0,
-   "edge": 3.0,
-   "x": 5.5,
-   "why": "edge under 5.5 (game: conference)",
-   "m": 16.2,
-   "tm": 152.5
-  },
-  {
-   "id": "401921782",
-   "sport": "cbb",
-   "kick": "2027-01-02T19:00:00Z",
-   "home": "Indiana",
-   "away": "USC",
-   "mk": "spread",
-   "side": "away",
-   "line": 6.5,
-   "price": -112.0,
-   "edge": 1.7,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": 4.8,
-   "tm": 154.9
-  },
-  {
-   "id": "401924033",
-   "sport": "cbb",
-   "kick": "2027-01-01T21:00:00Z",
-   "home": "Radford",
-   "away": "Presbyterian",
-   "mk": "total",
-   "side": "over",
-   "line": 138.5,
-   "price": -121.0,
-   "edge": 2.2,
-   "x": 5.5,
-   "why": "edge under 5.5 (game: conference)",
-   "m": 2.6,
-   "tm": 140.7
-  },
-  {
-   "id": "401924031",
-   "sport": "cbb",
-   "kick": "2027-01-01T22:00:00Z",
-   "home": "Longwood",
-   "away": "Charleston Southern",
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -112.0,
-   "edge": 1.5,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": 6.0,
-   "tm": 162.2
+   "tm": 152.9
   },
   {
    "id": "401922776",
@@ -2136,13 +2025,13 @@
    "away": "West Virginia",
    "mk": "spread",
    "side": "home",
-   "line": 8.5,
+   "line": 7.5,
    "price": -107.0,
-   "edge": 0.7,
+   "edge": 1.7,
    "x": 2.0,
    "why": "edge under 2 (conf: B12)",
    "m": 9.2,
-   "tm": 147.0
+   "tm": 146.9
   },
   {
    "id": "401924768",
@@ -2158,7 +2047,7 @@
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
    "m": -8.3,
-   "tm": 139.6
+   "tm": 139.5
   },
   {
    "id": "401922774",
@@ -2166,66 +2055,34 @@
    "kick": "2027-01-02T17:00:00Z",
    "home": "Cincinnati",
    "away": "Texas Tech",
-   "mk": "total",
-   "side": "under",
-   "line": 139.5,
-   "price": -142.0,
-   "edge": 0.7,
-   "x": 2.5,
-   "why": "edge under 2.5 (conf: B12)",
+   "mk": "spread",
+   "side": "home",
+   "line": 1.5,
+   "price": -112.0,
+   "edge": 0.6,
+   "x": 2.0,
+   "why": "edge under 2 (conf: B12)",
    "m": 2.1,
-   "tm": 138.8
+   "tm": 138.7
+  },
+  {
+   "id": "401921782",
+   "sport": "cbb",
+   "kick": "2027-01-02T19:00:00Z",
+   "home": "Indiana",
+   "away": "USC",
+   "mk": "spread",
+   "side": "away",
+   "line": 6.5,
+   "price": -116.0,
+   "edge": 0.4,
+   "x": 4.0,
+   "why": "edge under 4 (game: conference)",
+   "m": 6.1,
+   "tm": 154.8
   }
  ],
  "games": {
-  "401922526": {
-   "mk": "total",
-   "side": "under",
-   "line": 155.5,
-   "price": -112.0,
-   "edge": 3.0,
-   "ev": null,
-   "units": 0.0,
-   "home": "Murray State",
-   "away": "Drake",
-   "state": "under"
-  },
-  "401922527": {
-   "mk": "total",
-   "side": "over",
-   "line": 135.5,
-   "price": -121.0,
-   "edge": 3.5,
-   "ev": null,
-   "units": 0.0,
-   "home": "Belmont",
-   "away": "UIC",
-   "state": "under"
-  },
-  "401924033": {
-   "mk": "total",
-   "side": "over",
-   "line": 138.5,
-   "price": -121.0,
-   "edge": 2.2,
-   "ev": null,
-   "units": 0.0,
-   "home": "Radford",
-   "away": "Presbyterian",
-   "state": "under"
-  },
-  "401924031": {
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -112.0,
-   "edge": 1.5,
-   "ev": null,
-   "units": 0.0,
-   "home": "Longwood",
-   "away": "Charleston Southern",
-   "state": "under"
-  },
   "401924768": {
    "mk": "spread",
    "side": "home",
@@ -2251,11 +2108,11 @@
    "state": "under"
   },
   "401922769": {
-   "mk": "total",
-   "side": "over",
-   "line": 150.5,
-   "price": -131.0,
-   "edge": 2.7,
+   "mk": "spread",
+   "side": "away",
+   "line": 3.5,
+   "price": -121.0,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "Iowa State",
@@ -2267,7 +2124,7 @@
    "side": "over",
    "line": 150.5,
    "price": -121.0,
-   "edge": 2.5,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "Nebraska",
@@ -2277,9 +2134,9 @@
   "401902309": {
    "mk": "total",
    "side": "over",
-   "line": 144.5,
-   "price": -168.0,
-   "edge": 4.5,
+   "line": 145.5,
+   "price": -142.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Tennessee",
@@ -2289,9 +2146,9 @@
   "401922776": {
    "mk": "spread",
    "side": "home",
-   "line": 8.5,
+   "line": 7.5,
    "price": -107.0,
-   "edge": 0.7,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "Kansas",
@@ -2302,8 +2159,8 @@
    "mk": "spread",
    "side": "away",
    "line": 6.5,
-   "price": -112.0,
-   "edge": 1.7,
+   "price": -116.0,
+   "edge": 0.4,
    "ev": null,
    "units": 0.0,
    "home": "Indiana",
@@ -2311,11 +2168,11 @@
    "state": "under"
   },
   "401922774": {
-   "mk": "total",
-   "side": "under",
-   "line": 139.5,
-   "price": -142.0,
-   "edge": 0.7,
+   "mk": "spread",
+   "side": "home",
+   "line": 1.5,
+   "price": -112.0,
+   "edge": 0.6,
    "ev": null,
    "units": 0.0,
    "home": "Cincinnati",
@@ -2326,8 +2183,8 @@
    "mk": "total",
    "side": "over",
    "line": 164.5,
-   "price": -148.0,
-   "edge": 4.3,
+   "price": -142.0,
+   "edge": 4.2,
    "ev": null,
    "units": 0.0,
    "home": "Mississippi State",
@@ -2336,24 +2193,24 @@
   }
  },
  "record": {
-  "n": 442,
+  "n": 443,
   "w": 223,
-  "l": 219,
-  "units": -7.9,
-  "roi": -0.018,
-  "t": -0.38,
+  "l": 220,
+  "units": -8.9,
+  "roi": -0.02,
+  "t": -0.43,
   "ev": 0.07,
   "sized": {
-   "units": 1.3,
-   "risked": 263.0,
-   "roi": 0.005,
-   "bank": 1.0068
+   "units": 0.8,
+   "risked": 263.5,
+   "roi": 0.003,
+   "bank": 1.0017
   },
-  "clvN": 442,
-  "clvRet": -0.0014,
-  "clvT": -0.26,
-  "clv": 0.5,
-  "beat": 0.38,
+  "clvN": 443,
+  "clvRet": -0.0015,
+  "clvT": -0.28,
+  "clv": 0.49,
+  "beat": 0.379,
   "still": 0.312,
   "byMarket": {
    "spread": {
@@ -2375,19 +2232,19 @@
     "n": 35
    },
    "total": {
-    "clvN": 256,
-    "clvRet": 0.0039,
-    "clvT": 0.56,
-    "clv": 0.71,
-    "beat": 0.445,
-    "still": 0.27,
-    "n": 256
+    "clvN": 257,
+    "clvRet": 0.0037,
+    "clvT": 0.54,
+    "clv": 0.7,
+    "beat": 0.444,
+    "still": 0.268,
+    "n": 257
    }
   }
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 53901,
+  "snapshots": 53910,
   "buckets": [
    {
     "when": "24h+",
@@ -2428,6 +2285,44 @@
   ]
  },
  "recent": [
+  {
+   "id": "401924865",
+   "espn": "401924865",
+   "sport": "cbb",
+   "kick": "2027-01-01T19:00:00Z",
+   "home": "Quinnipiac",
+   "away": "Saint Peter's",
+   "mk": "total",
+   "side": "over",
+   "line": 132.5,
+   "price": 114,
+   "p": 0.481,
+   "ev": 0.029,
+   "units": 0.5,
+   "edge": 3.7,
+   "x": 2.0,
+   "pDU": 0.4807,
+   "evDU": 0.0286,
+   "bk": "poly",
+   "lineM": 130.5,
+   "seg": "conf: Metro",
+   "m": 4.3,
+   "tm": 134.2,
+   "tmRaw": 134.0,
+   "flagged": "2027-01-01T08:30:56Z",
+   "paper": true,
+   "betTo": 134.0,
+   "close": 130.5,
+   "score": [
+    60.0,
+    61.0
+   ],
+   "res": "l",
+   "profit": -1.0,
+   "clvRet": -0.0345,
+   "clv": -2.0,
+   "beat": -1
+  },
   {
    "id": "401913426",
    "espn": "401913426",
@@ -3882,42 +3777,6 @@
    "profit": 0.909,
    "clvRet": 0.1843,
    "clv": 5.0,
-   "beat": 1
-  },
-  {
-   "id": "401920436",
-   "espn": "401920436",
-   "sport": "cbb",
-   "kick": "2026-11-28T21:00:00Z",
-   "home": "Utah Valley",
-   "away": "San Jos\u00e9 State",
-   "mk": "total",
-   "side": "over",
-   "line": 143.5,
-   "price": -110,
-   "p": 0.58,
-   "ev": 0.107,
-   "units": 1.25,
-   "edge": 7.1,
-   "x": 7.0,
-   "pDU": 0.5456,
-   "evDU": 0.0417,
-   "bk": "poly",
-   "m": 14.2,
-   "tm": 150.6,
-   "tmRaw": 152.2,
-   "flagged": "2026-11-27T23:37:54Z",
-   "paper": true,
-   "betTo": 144.0,
-   "close": 151.5,
-   "score": [
-    81.0,
-    66.0
-   ],
-   "res": "w",
-   "profit": 0.909,
-   "clvRet": 0.3129,
-   "clv": 8.0,
    "beat": 1
   }
  ],
@@ -20669,7 +20528,16 @@
    "flagged": "2027-01-01T08:30:56Z",
    "paper": true,
    "betTo": 134.0,
-   "close": 130.5
+   "close": 130.5,
+   "score": [
+    60.0,
+    61.0
+   ],
+   "res": "l",
+   "profit": -1.0,
+   "clvRet": -0.0345,
+   "clv": -2.0,
+   "beat": -1
   }
  ],
  "withdrawnLog": [
@@ -22713,7 +22581,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-01T20:51:42Z",
+ "checked": "2027-01-01T22:29:01Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

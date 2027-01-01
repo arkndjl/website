@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01T20:48Z",
+ "asof": "2027-01-01T22:26Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -960,7 +960,7 @@
     }
    ],
    "joined": 0,
-   "players": 2823,
+   "players": 2826,
    "rows": 16746
   },
   "nba": {
@@ -1287,15 +1287,15 @@
      "rows": 2216
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 8,
+     "flags": 9,
      "rows": 651
     },
     "static/data/nfl-war.json": {
-     "flags": 108,
+     "flags": 109,
      "rows": 1988
     },
     "static/data/pctl-nfl.json": {
-     "flags": 105,
+     "flags": 106,
      "rows": 1912
     },
     "static/data/personnel/nfl.json": {
@@ -1303,7 +1303,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 44,
+     "flags": 45,
      "rows": 1650
     }
    },
@@ -3141,6 +3141,24 @@
      "site": "CLE"
     },
     {
+     "d": "2027-01-01",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "moved",
+     "head": "Claimed by Giants",
+     "kind": "claim",
+     "move": {
+      "d": "2027-01-01",
+      "head": "Claimed by Giants",
+      "kind": "claim"
+     },
+     "pid": "10856",
+     "player": "Carson Wentz",
+     "pos": "QB",
+     "rotowire": "NYG",
+     "site": "MIN"
+    },
+    {
      "d": "2026-11-30",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -3589,6 +3607,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "WAS"
+    },
+    {
+     "d": "2027-01-01",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "moved",
+     "head": "Claimed by Giants",
+     "kind": "claim",
+     "move": {
+      "d": "2027-01-01",
+      "head": "Claimed by Giants",
+      "kind": "claim"
+     },
+     "pid": "10856",
+     "player": "Carson Wentz",
+     "pos": "QB",
+     "rotowire": "NYG",
+     "site": "MIN"
     },
     {
      "d": "2026-10-26",
@@ -5877,6 +5913,24 @@
      "site": "CHI"
     },
     {
+     "d": "2027-01-01",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "moved",
+     "head": "Claimed by Giants",
+     "kind": "claim",
+     "move": {
+      "d": "2027-01-01",
+      "head": "Claimed by Giants",
+      "kind": "claim"
+     },
+     "pid": "10856",
+     "player": "Carson Wentz",
+     "pos": "QB",
+     "rotowire": "NYG",
+     "site": "MIN"
+    },
+    {
      "d": "2026-11-30",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -6235,6 +6289,24 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "KC"
+    },
+    {
+     "d": "2027-01-01",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "moved",
+     "head": "Claimed by Giants",
+     "kind": "claim",
+     "move": {
+      "d": "2027-01-01",
+      "head": "Claimed by Giants",
+      "kind": "claim"
+     },
+     "pid": "10856",
+     "player": "Carson Wentz",
+     "pos": "QB",
+     "rotowire": "NYG",
+     "site": "MIN"
     },
     {
      "d": "2026-12-25",
@@ -6803,7 +6875,7 @@
     }
    ],
    "joined": 0,
-   "players": 1510,
+   "players": 1512,
    "rows": 3373
   }
  }
