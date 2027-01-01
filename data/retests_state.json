@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-31",
-"n":398,
+"n":399,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":13,
 "shipped":13,
 "due":4,
-"waiting":357
+"waiting":358
 },
 "next":[
 "understat_return",
@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -588,6 +591,7 @@
 "gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
 "due":"2026-12-24",
 "est":0,
+"issue":1857,
 "state":"due"
 },
 {
@@ -1529,6 +1533,22 @@
 "gate":"the fixed seed alone, held 2021-26 walked forward: t <= -2 on the distance to the close, the 2026 games on the same side, the result no worse",
 "due":"2027-02-21",
 "est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_xnil_portal_prices",
+"t":"CBS Sports' 2027 portal position prices in the CFB xNIL / yNIL position split",
+"sp":[
+"CFB"
+],
+"ar":"value",
+"kind":"retest",
+"how":"hand",
+"was":"failed Dec 31 2026 (CSC A4 .619 to .667, On3 .524 to .555)",
+"trigger":"the Jan 4 to Feb 8 2027 portal window is closed and its reported deals are in data/nil_deals.json",
+"gate":"log error on the window's reported portal deals, position split from the poll against the shipped one, with CSC and On3 no worse",
+"due":"2027-02-22",
+"est":1,
 "state":"waiting"
 },
 {
