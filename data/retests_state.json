@@ -1,6 +1,6 @@
 {
 "asof":"2027-01-01",
-"n":401,
+"n":403,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":13,
 "shipped":13,
 "due":4,
-"waiting":360
+"waiting":362
 },
 "next":[
 "understat_return",
@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -588,6 +591,7 @@
 "gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
 "due":"2026-12-24",
 "est":0,
+"issue":1857,
 "state":"due"
 },
 {
@@ -5902,6 +5906,38 @@
 "pr":1398
 },
 "state":"shipped"
+},
+{
+"key":"cbb_nbapos_wt_footing",
+"t":"CBB projected NBA position: listed weight fit on the last college listing, served on today's",
+"sp":[
+"CBB"
+],
+"ar":"position",
+"kind":"deferred",
+"how":"hand",
+"was":"Jan 1 2027: ESPN's core API gives each college player's last listing only, so the fit reads the weight he left college at and the board reads this season's; a player still filling out reads light. Dated listings start with the board's own snapshots.",
+"trigger":"a season of dated ESPN listings in the board snapshots",
+"gate":"line on the listing of the season scored against the last listing, class held out at the ship bar",
+"due":"2027-07-24",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_nbapos_frame_after_wt",
+"t":"CBB projected NBA position: the combine frame layer on top of the line with listed weight",
+"sp":[
+"CBB"
+],
+"ar":"position",
+"kind":"deferred",
+"how":"hand",
+"was":"Jan 1 2027 (scripts/research/nbapos_wt_jan01): with ESPN listed weight in the line, the frame layer (combine height, weight, BMI) on top of it read cross-entropy .8533 to .8509 on 573 testers, t -1.49, class held out; it stays on as shipped Nov 16 and is read again with the 2027 class.",
+"trigger":"the 2027 class's combine and a seventh NBA season for the 2021 class",
+"gate":"layer on the weight line at the ship bar (data/gate_bar_research.json), class held out; off if it fails",
+"due":"2027-07-24",
+"est":1,
+"state":"waiting"
 },
 {
 "key":"recruit_pos_fv_cbb",
