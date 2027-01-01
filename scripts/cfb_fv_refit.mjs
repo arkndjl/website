@@ -1194,6 +1194,8 @@ if (process.argv.includes('--pos')) {
 // Result (Oct 14, 2026; data/cfb_context_backtest.json): nothing gains pooled. At QB all four lose (schedule -.003,
 // level -.003, cast 0, youth -.013 AV r); the level folds lean toward discounting low-Elo programs, not crediting
 // them. Of 28 position tests only DL schedule clears both outcomes (+.008 AV, +.020 capital), one in 28, not shipped
+// opp (Jan 1 2027, scripts/research/competition_jan01): opponents' allowances game by game in his position's stat. Pooled
+// gains -.001 AV and -.002 capital; LB +.013 AV at the grid's edge with capital 0, DL's folds change sign. Not shipped
 if (process.argv.includes('--context')) {
   const base = { ...ONE, ...SHIP };
   const ctxOf = new Map();
@@ -1204,16 +1206,26 @@ if (process.argv.includes('--context')) {
       for (const [g, gs] of Object.entries(REC)) if (gs.includes(x.position)) for (let s = y - 3; s <= y - 1; s++) { const k = g + s + '|' + school(x.college); cap[k] = Math.max(cap[k] ?? 0, capital(+x.pick)); } }
     const cs = {}; for (const p of rows) for (const h of p.hist) if (REC[p.g]) (cs[p.g + h.s] ||= new Map()).set(h.row, cap[p.g + h.s + '|' + h.sch] ?? 0);
     const cst = Object.fromEntries(Object.entries(cs).map(([k, m]) => [k, [mean([...m.values()]), sdv([...m.values()])]]));
+    // opp (Jan 1 2027, scripts/research/competition_jan01 round 2): what his opponents allowed or gained game by game in
+    // his position's stat, volume weighted (difficulty.py), z within position and season; no box line = 0
+    const OPPF = path.join(ROOT, 'scripts', '.cache', 'cfb', 'opp_difficulty.json'), FAMOF = { QB: 'pass', WR: 'rec', TE: 'rec', RB: 'rush', EDGE: 'sack', DL: 'sack', LB: 'ypp' };
+    const OD = fs.existsSync(OPPF) ? JSON.parse(fs.readFileSync(OPPF, 'utf8')).refit : {}, od = new Map(), ods = {};
+    for (const p of rows) for (const h of p.hist) { const x = OD[`${h.s}|${nm(h.row.name)}|${h.sch}`]?.[FAMOF[p.g]]; if (x) { od.set(h, x[0]); (ods[p.g + h.s] ||= new Set()).add(h.row); } }
+    const odst = {}; for (const p of rows) for (const h of p.hist) if (od.has(h)) (odst[p.g + h.s] ||= new Map()).set(h.row, od.get(h));
+    const odm = Object.fromEntries(Object.entries(odst).map(([k, m]) => [k, [mean([...m.values()]), sdv([...m.values()])]]));
+    let hit = 0, all = 0; for (const p of rows) for (const h of p.hist) { all++; if (od.has(h)) hit++; } console.log('opp join', hit, 'of', all);
     for (const p of rows) for (const h of p.hist) {
       const sk = st[p.g + h.s], ck = cst[p.g + h.s];
       ctxOf.set(h, { sos: num(h.row.sos) != null && sk ? (h.row.sos - sk[0]) / sk[1] : 0, elo: elo[h.s]?.[h.sch] ?? 0,
-        cast: REC[p.g] && ck ? ((cs[p.g + h.s].get(h.row) ?? 0) - ck[0]) / ck[1] : 0, yrs: p.years - h.k });
+        cast: REC[p.g] && ck ? ((cs[p.g + h.s].get(h.row) ?? 0) - ck[0]) / ck[1] : 0, yrs: p.years - h.k,
+        opp: od.has(h) && odm[p.g + h.s] ? (od.get(h) - odm[p.g + h.s][0]) / odm[p.g + h.s][1] : 0 });
     }
   }
   const CAND = {
     sos: { grid: [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.5], f: (h, c, v) => h.z + v * c.sos },
     level: { grid: [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3], f: (h, c, v) => h.z + v * c.elo },
     cast: { grid: [-0.2, -0.1, 0, 0.1, 0.2, 0.3], f: (h, c, v) => h.z - v * c.cast, only: ['QB', 'WR', 'TE'] },
+    opp: { grid: [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.5], f: (h, c, v) => h.z + v * c.opp },
     youth: { grid: [-0.15, -0.1, -0.05, 0, 0.05, 0.1, 0.15, 0.2], f: (h, c, v) => h.z * (1 + v * (3 - c.yrs)) },
   };
   const restandardize = () => { for (const P of Object.values(POOLS)) { const m = mean(P.map(p => p.marcel)), sd = sdv(P.map(p => p.marcel)); for (const p of P) p.zPfn = (p.marcel - m) / sd; } };
