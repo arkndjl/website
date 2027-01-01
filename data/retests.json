@@ -6850,6 +6850,22 @@
    "trigger": "the Jan 4 to Feb 8 2027 portal window is closed and its reported deals are in data/nil_deals.json",
    "gate": "log error on the window's reported portal deals, position split from the poll against the shipped one, with CSC and On3 no worse",
    "run_hint": "scripts/research/nil_portal_dec31/cbs.py"
+  },
+  {
+   "key": "cfb_fv_standout_shrink",
+   "t": "CFB FV: standout seasons above one SD (zHi, bHi, pHi, yHi), a lighter production shrink (kLo) and the frame's size (frameC, light), pooled and by position",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Jan 1 2027 (scripts/research/fv_standout_jan01): 56 candidate tests on the PFN classes 2019-23, none past t 1.31 (frameC|DL); pooled zHi -1.50, bHi -1.00, pHi -1.00, yHi -1.04, kLo -1.70 (QB -1.51, the training folds picked a heavier shrink), frameC .25 (QB -.92, folds picked more frame), light -2.24",
+   "after": "nfl:draft:2027",
+   "lag": 30,
+   "trigger": "the 2024 draft's class has three NFL seasons as a sixth fold",
+   "gate": "scripts/research/fv_standout_jan01/prereg.md, the same keys: fold t >= bar.t in data/gate_bar_research.json, 4 of the classes, Spearman and top 32 not worse, forward not worse, then the served chain",
+   "run_hint": "node scripts/cfb_statplus_backtest.mjs && node scripts/cfb_source_backtest.mjs (git checkout the two data files after), nflverse players.csv into scripts/.cache/statplus, then node scripts/cfb_fv_refit.mjs --eval --stage=cand --gates --cand=zHi,bHi,pHi,yHi,kLo,frameC,light and their |POS forms"
   }
  ]
 }
