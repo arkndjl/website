@@ -1,7 +1,7 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2027-01-01T11:19:33Z",
+ "asof": "2027-01-01T13:06:06Z",
  "recenter": {
   "2027-01-01": 1.23
  },
@@ -353,29 +353,13 @@
  },
  "model": {
   "asof": "2027-01-01T08:23:19Z",
-  "ageH": 2.9,
+  "ageH": 4.7,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401910237",
-   "sport": "nba",
-   "kick": "2027-01-02T00:30:00Z",
-   "home": "TOR",
-   "away": "LAC",
-   "mk": "total",
-   "side": "over",
-   "line": 217.5,
-   "price": -116.0,
-   "edge": 3.4,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: over)",
-   "m": 7.4,
-   "tm": 220.9
-  },
   {
    "id": "401910240",
    "sport": "nba",
@@ -409,6 +393,22 @@
    "tm": 223.0
   },
   {
+   "id": "401910237",
+   "sport": "nba",
+   "kick": "2027-01-02T00:30:00Z",
+   "home": "TOR",
+   "away": "LAC",
+   "mk": "total",
+   "side": "over",
+   "line": 218.5,
+   "price": -116.0,
+   "edge": 2.4,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: over)",
+   "m": 7.4,
+   "tm": 220.9
+  },
+  {
    "id": "401910235",
    "sport": "nba",
    "kick": "2027-01-01T22:00:00Z",
@@ -430,13 +430,13 @@
    "kick": "2027-01-02T01:00:00Z",
    "home": "MIL",
    "away": "PHI",
-   "mk": "spread",
-   "side": "home",
-   "line": -11.5,
-   "price": -112.0,
-   "edge": 0.8,
-   "x": 3.5,
-   "why": "edge under 3.5 (line: 9-15)",
+   "mk": "total",
+   "side": "over",
+   "line": 226.5,
+   "price": -116.0,
+   "edge": 1.2,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: over)",
    "m": -10.7,
    "tm": 227.7
   },
@@ -485,9 +485,9 @@
   "401910237": {
    "mk": "total",
    "side": "over",
-   "line": 217.5,
+   "line": 218.5,
    "price": -116.0,
-   "edge": 3.4,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "TOR",
@@ -495,11 +495,11 @@
    "state": "under"
   },
   "401910238": {
-   "mk": "spread",
-   "side": "home",
-   "line": -11.5,
-   "price": -112.0,
-   "edge": 0.8,
+   "mk": "total",
+   "side": "over",
+   "line": 226.5,
+   "price": -116.0,
+   "edge": 1.2,
    "ev": null,
    "units": 0.0,
    "home": "MIL",
@@ -583,7 +583,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 11305,
+  "snapshots": 11311,
   "buckets": [
    {
     "when": "24h+",
@@ -7258,7 +7258,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-01T11:19:33Z",
+ "checked": "2027-01-01T13:06:06Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

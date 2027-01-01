@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-01T11:31:55Z",
+ "asof": "2027-01-01T13:05:50Z",
  "recenter": {
-  "2027-01-01": -0.12
+  "2027-01-01": -0.14
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2027-01-01T11:26:17Z",
-  "ageH": 0.1,
+  "ageH": 1.7,
   "stale": false
  },
  "picks": [],
@@ -1968,6 +1968,22 @@
  "withdrawn": [],
  "board": [
   {
+   "id": "401921197",
+   "sport": "cbb",
+   "kick": "2027-01-01T20:00:00Z",
+   "home": "Siena",
+   "away": "Iona",
+   "mk": "total",
+   "side": "under",
+   "line": 164.5,
+   "price": -112.0,
+   "edge": 2.1,
+   "x": 2.0,
+   "why": "no edge at -112",
+   "m": 9.6,
+   "tm": 162.4
+  },
+  {
    "id": "401924783",
    "sport": "cbb",
    "kick": "2027-01-01T19:00:00Z",
@@ -1976,7 +1992,7 @@
    "mk": "spread",
    "side": "home",
    "line": -4.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.4,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -1992,7 +2008,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 3.4,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2008,28 +2024,12 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -103.0,
+   "price": -107.0,
    "edge": 2.5,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
    "m": 6.0,
    "tm": 162.2
-  },
-  {
-   "id": "401924849",
-   "sport": "cbb",
-   "kick": "2027-01-01T19:00:00Z",
-   "home": "Sacred Heart",
-   "away": "Niagara",
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -137.0,
-   "edge": 2.3,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": 6.8,
-   "tm": 155.2
   },
   {
    "id": "401922527",
@@ -2048,20 +2048,20 @@
    "tm": 139.0
   },
   {
-   "id": "401921197",
+   "id": "401924849",
    "sport": "cbb",
-   "kick": "2027-01-01T20:00:00Z",
-   "home": "Siena",
-   "away": "Iona",
+   "kick": "2027-01-01T19:00:00Z",
+   "home": "Sacred Heart",
+   "away": "Niagara",
    "mk": "spread",
    "side": "home",
-   "line": 8.5,
-   "price": -107.0,
-   "edge": 1.1,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": 9.6,
-   "tm": 162.4
+   "line": 5.5,
+   "price": -121.0,
+   "edge": 1.3,
+   "x": 4.0,
+   "why": "edge under 4 (game: conference)",
+   "m": 6.8,
+   "tm": 155.2
   },
   {
    "id": "401924768",
@@ -2170,11 +2170,11 @@
    "state": "under"
   },
   "401921197": {
-   "mk": "spread",
-   "side": "home",
-   "line": 8.5,
-   "price": -107.0,
-   "edge": 1.1,
+   "mk": "total",
+   "side": "under",
+   "line": 164.5,
+   "price": -112.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Siena",
@@ -2197,7 +2197,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -103.0,
+   "price": -107.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -2209,7 +2209,7 @@
    "mk": "spread",
    "side": "home",
    "line": -4.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.4,
    "ev": null,
    "units": 0.0,
@@ -2232,9 +2232,9 @@
   "401924865": {
    "mk": "total",
    "side": "over",
-   "line": 132.5,
-   "price": 114,
-   "ev": 0.028,
+   "line": 131.5,
+   "price": 101,
+   "ev": 0.015,
    "edge": 3.6,
    "units": 0.25,
    "bk": "poly",
@@ -2258,7 +2258,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 3.4,
    "ev": null,
    "units": 0.0,
@@ -2269,9 +2269,9 @@
   "401924849": {
    "mk": "spread",
    "side": "home",
-   "line": 4.5,
-   "price": -137.0,
-   "edge": 2.3,
+   "line": 5.5,
+   "price": -121.0,
+   "edge": 1.3,
    "ev": null,
    "units": 0.0,
    "home": "Sacred Heart",
@@ -2343,7 +2343,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 53701,
+  "snapshots": 53711,
   "buckets": [
    {
     "when": "24h+",
@@ -2356,7 +2356,7 @@
    },
    {
     "when": "6-24h",
-    "clvN": 9072,
+    "clvN": 9074,
     "clvRet": -0.005,
     "clvT": -2.88,
     "clv": 0.69,
@@ -22669,7 +22669,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-01T11:31:55Z",
+ "checked": "2027-01-01T13:05:50Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
