@@ -412,7 +412,14 @@ for (let S = 2015; S <= LASTCUT - 1; S++) {
 const CFBD_POS = { QB: 'QB', RB: 'RB', WR: 'WR', TE: 'TE' };
 const cfbdOf = h => { const M = CFBD[h.s]; if (!M || !CFBD_POS[h.row._g]) return undefined; const ck = 'cfbd|' + h.s + '|' + h.row.id; if (XC.has(ck)) return XC.get(ck);
   const [hit] = M.find(h.row.name, { team: h.row.team, pos: CFBD_POS[h.row._g], crossTeam: 'none' }); XC.set(ck, hit || null); return hit || null; };
-const CAND_KEYS = ['bttQ', 'bttV', 'avail', 'availMin', 'slope', 'peak', 'recent', 'nSeasons', 'transfer', 'transUp', 'wtGain', 'hsLrk', 'hsXprod', 'young1', 'zXage', 'zOld', ...RECV_KEYS, ...GAME_KEYS, ...X_KEYS, ...N1_KEYS];
+// Jan 1 2027 (scripts/research/fv_standout_jan01/prereg.md): the top of the production scale on its own. zHi = max(0, this
+// season's z - 1), bHi = the same on the 5/4/3 blend, pHi = max(0, best season z - 1.5), yHi = zHi in years 1-2 only
+const HI_KEYS = ['zHi', 'bHi', 'pHi', 'yHi'];
+// Jan 1 2027, same prereg (round 2): kLo = the blend shrunk at K / 3 less the blend at K (a weight on it is a lighter
+// shrink, a standout season regressed less), frameC = the frame term's own FV points (a negative weight says the frame
+// costs too much), light = a listing under 212 lb (QB's step in data/cfb_frame_backtest.json)
+const FR_KEYS = ['kLo', 'frameC', 'light'];
+const CAND_KEYS = [...HI_KEYS, ...FR_KEYS, 'bttQ', 'bttV', 'avail', 'availMin', 'slope', 'peak', 'recent', 'nSeasons', 'transfer', 'transUp', 'wtGain', 'hsLrk', 'hsXprod', 'young1', 'zXage', 'zOld', ...RECV_KEYS, ...GAME_KEYS, ...X_KEYS, ...N1_KEYS];
 let CANDW = {}, REC_TERMS = false;
 function candTerm(p, g) {
   let t = 0;
@@ -441,6 +448,13 @@ function candRaw(r, by, hist, rc, rl, n, sch, s, h0, tg) {
   const yrs = rc ? s - rc.y + 1 : hist.length;
   o.zXage = r._z * (21.0 - (17.9 + yrs));
   o.zOld = r._z * Math.max(0, yrs - 3);
+  o.zHi = Math.max(0, r._z - 1);
+  { let a = 0, w = 0; for (const h of hist) if (h.z != null && isFinite(h.z)) { a += h.w * h.z; w += h.w; } o.bHi = w ? Math.max(0, a / w - 1) : null; }
+  o.pHi = o.peak != null ? Math.max(0, o.peak - 1.5) : null;
+  o.yHi = yrs <= 2 ? o.zHi : 0;
+  { let a = 0, d = 0; for (const h of hist) { a += h.w * h.z; d += h.w; } o.kLo = d ? a / (d + CUR.K / 3) - a / (d + CUR.K) : 0; }
+  o.frameC = rl?.ht && rl?.wt ? frameFV(r._g, rl.ht, rl.wt) : null;
+  o.light = rl?.wt ? +(rl.wt < 212) : null;
   // receiving sums for the depth terms (finished in the pool loop, which shrinks them to the pool)
   let tar = 0, rec = 0, yds = 0, yac = 0, rt = 0, tr = 0;
   for (const h of hist) {
