@@ -35,3 +35,21 @@ An arm ships when 1 passes and 2 holds. If both arms pass, the one with the lowe
 If an arm ships, its level-neutral seasons are offered to FV through the whole chain (model grade, board blend, odds,
 class held out) as a new `--context` candidate, scored on NFL AV and draft capital like the Oct 14 four. FV does not
 take a competition term that OVR's own test did not pass.
+
+## Round 2: opponent strength game by game (Jan 1 2027, Noah: "Try that"; written before any round 2 arm is scored)
+
+Round 1 read schedule strength off team SRS, which a team's own players help make. Round 2 reads, for each game a player
+has a line in ESPN's box score, how much the opponent gave up in the stat his position lives on, over the opponent's
+other games that season (FBS teams, this game left out), z'd across FBS teams, and averages it over his games weighted
+by his own volume that game. Stats: QB and WR / TE pass yards per attempt allowed (weights attempts, catches); RB rush
+yards per carry allowed (carries); EDGE and DL sacks per pass attempt allowed by the offense they faced (tackles + 1);
+LB, CB and S yards per play gained by the offense they faced (tackles + 1). A soft opponent for an offensive player is
+one that gave up more; for a defender, one that gained less. The result, `opp`, is z'd within position and season;
+players with no box line keep 0. Boxes: scripts/.cache/cfb/boxall (boxes.mjs, 2017-25), measure: difficulty.py.
+- FV: a fifth candidate in `cfb_fv_refit.mjs --context`, z + v x opp on each season before the blend, v picked on
+  three final-season classes and scored on the fourth, pooled and by position, gains in out-of-sample r with NFL AV and
+  draft capital over v = 0, the same screen as the Oct 14 four. Passes when the pooled gain is positive on both
+  outcomes in the fold read and the position results are not one in many; a pass then goes through the registered FV
+  ship path (class held out, whole chain) before anything is served.
+- OVR: arm O = the served form + b x opp_n + b' x opp'_{n+1} where opp' is next season's schedule read the same way on
+  last season's allowances (known before the season); the same team test and player guard as round 1.
