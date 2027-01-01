@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-01T16:11:49Z",
+ "asof": "2027-01-01T16:16:34Z",
  "recenter": {
   "2027-01-01": -0.15,
-  "2027-01-02": -0.08
+  "2027-01-02": -0.07
  },
  "monitor": {
   "clocks": {
@@ -1969,22 +1969,6 @@
  "withdrawn": [],
  "board": [
   {
-   "id": "401902310",
-   "sport": "cbb",
-   "kick": "2027-01-02T23:00:00Z",
-   "home": "Texas",
-   "away": "Florida",
-   "mk": "spread",
-   "side": "away",
-   "line": 8.5,
-   "price": -336.0,
-   "edge": 8.5,
-   "x": 1.5,
-   "why": "no edge at -336",
-   "m": 0.0,
-   "tm": 155.2
-  },
-  {
    "id": "401902309",
    "sport": "cbb",
    "kick": "2027-01-03T01:00:00Z",
@@ -2033,20 +2017,20 @@
    "tm": 134.2
   },
   {
-   "id": "401922769",
+   "id": "401902310",
    "sport": "cbb",
-   "kick": "2027-01-02T17:00:00Z",
-   "home": "Iowa State",
-   "away": "Arizona",
+   "kick": "2027-01-02T23:00:00Z",
+   "home": "Texas",
+   "away": "Florida",
    "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": -199.0,
-   "edge": 3.2,
-   "x": 2.0,
-   "why": "no edge at -199",
-   "m": 0.7,
-   "tm": 153.3
+   "side": "away",
+   "line": 2.5,
+   "price": -142.0,
+   "edge": 2.5,
+   "x": 1.5,
+   "why": "no edge at -142",
+   "m": 0.0,
+   "tm": 155.2
   },
   {
    "id": "401921197",
@@ -2065,6 +2049,22 @@
    "tm": 162.5
   },
   {
+   "id": "401922769",
+   "sport": "cbb",
+   "kick": "2027-01-02T17:00:00Z",
+   "home": "Iowa State",
+   "away": "Arizona",
+   "mk": "total",
+   "side": "over",
+   "line": 150.5,
+   "price": -148.0,
+   "edge": 2.8,
+   "x": 2.5,
+   "why": "no edge at -148",
+   "m": 0.7,
+   "tm": 153.3
+  },
+  {
    "id": "401921896",
    "sport": "cbb",
    "kick": "2027-01-02T20:45:00Z",
@@ -2073,10 +2073,10 @@
    "mk": "total",
    "side": "over",
    "line": 150.5,
-   "price": -110,
+   "price": -109.0,
    "edge": 2.6,
    "x": 2.5,
-   "why": "no edge at -110",
+   "why": "no edge at -109",
    "m": 4.0,
    "tm": 153.1
   },
@@ -2129,6 +2129,22 @@
    "tm": 162.3
   },
   {
+   "id": "401922774",
+   "sport": "cbb",
+   "kick": "2027-01-02T17:00:00Z",
+   "home": "Cincinnati",
+   "away": "Texas Tech",
+   "mk": "total",
+   "side": "over",
+   "line": 137.5,
+   "price": -110.0,
+   "edge": 1.4,
+   "x": 2.5,
+   "why": "edge under 2.5 (conf: B12)",
+   "m": 2.1,
+   "tm": 138.9
+  },
+  {
    "id": "401922526",
    "sport": "cbb",
    "kick": "2027-01-01T21:00:00Z",
@@ -2169,7 +2185,7 @@
    "mk": "spread",
    "side": "home",
    "line": 8.5,
-   "price": -110,
+   "price": -102.0,
    "edge": 0.7,
    "x": 2.0,
    "why": "edge under 2 (conf: B12)",
@@ -2185,7 +2201,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.3,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2207,22 +2223,6 @@
    "why": "edge under 4 (game: conference)",
    "m": -8.3,
    "tm": 139.7
-  },
-  {
-   "id": "401922774",
-   "sport": "cbb",
-   "kick": "2027-01-02T17:00:00Z",
-   "home": "Cincinnati",
-   "away": "Texas Tech",
-   "mk": "spread",
-   "side": "home",
-   "line": 1.5,
-   "price": -131.0,
-   "edge": 0.6,
-   "x": 2.0,
-   "why": "edge under 2 (conf: B12)",
-   "m": 2.1,
-   "tm": 138.8
   },
   {
    "id": "401924032",
@@ -2402,7 +2402,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2437,9 +2437,9 @@
   "401902310": {
    "mk": "spread",
    "side": "away",
-   "line": 8.5,
-   "price": -336.0,
-   "edge": 8.5,
+   "line": 2.5,
+   "price": -142.0,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "Texas",
@@ -2447,11 +2447,11 @@
    "state": "under"
   },
   "401922769": {
-   "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": -199.0,
-   "edge": 3.2,
+   "mk": "total",
+   "side": "over",
+   "line": 150.5,
+   "price": -148.0,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "Iowa State",
@@ -2462,7 +2462,7 @@
    "mk": "total",
    "side": "over",
    "line": 150.5,
-   "price": -110,
+   "price": -109.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2486,7 +2486,7 @@
    "mk": "spread",
    "side": "home",
    "line": 8.5,
-   "price": -110,
+   "price": -102.0,
    "edge": 0.7,
    "ev": null,
    "units": 0.0,
@@ -2507,11 +2507,11 @@
    "state": "under"
   },
   "401922774": {
-   "mk": "spread",
-   "side": "home",
-   "line": 1.5,
-   "price": -131.0,
-   "edge": 0.6,
+   "mk": "total",
+   "side": "over",
+   "line": 137.5,
+   "price": -110.0,
+   "edge": 1.4,
    "ev": null,
    "units": 0.0,
    "home": "Cincinnati",
@@ -2583,15 +2583,15 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 53756,
+  "snapshots": 53765,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 1238,
-    "clvRet": 0.095,
-    "clvT": 10.38,
+    "clvN": 1240,
+    "clvRet": 0.0953,
+    "clvT": 10.43,
     "clv": 3.02,
-    "beat": 0.512,
+    "beat": 0.513,
     "still": 0.191
    },
    {
@@ -22909,7 +22909,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-01T16:11:49Z",
+ "checked": "2027-01-01T16:16:34Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
