@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2027-01-02T10:16:20Z",
+ "asof": "2027-01-02T10:26:24Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2027-01-02T10:16:07Z",
-  "ageH": 0.0,
+  "ageH": 0.2,
   "stale": false
  },
  "picks": [],
@@ -534,7 +534,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 13049,
+  "snapshots": 13050,
   "buckets": [
    {
     "when": "24h+",
@@ -2950,9 +2950,14 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T10:16:20Z",
+ "checked": "2027-01-02T10:26:24Z",
  "nightCap": {
   "cap": 40.0,
-  "nights": {}
+  "nights": {
+   "2027-01-03": {
+    "raw": 0.25,
+    "scale": 1.0
+   }
+  }
  }
 }
