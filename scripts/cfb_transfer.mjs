@@ -500,7 +500,7 @@ export function teamBuilder(rows, teamList, { fit, geo, price, season, young = {
   }
   const minGain = {}; for (const l of ['P4', 'G5']) minGain[l] = MIN_GAIN * Object.values(bar[l]).reduce((a, x) => a + x, 0) / Math.max(1e-9, Object.values(bar.P4).reduce((a, x) => a + x, 0));
   const land = landingModel(fit, geo, rows, teamList, coachOpen), landMin = LAND_FLOOR / (fit.landing ? Object.keys(fit.landing.schools).length : 264);
-  const card = r => ({ name: r.name, pos: r.pos, ...(r._lane || r.spot ? { spot: r._lane || r.spot } : {}), team: r.team, logo: r.logo, fv: r.fv, cls: r.cls, photo: r.photo || null, div: r.div === 'FCS' ? 'FCS' : null,
+  const card = r => ({ name: r.name, pos: r.pos, ...(r._lane || r.spot ? { spot: r._lane || r.spot } : {}), team: r.team, logo: r.logo, fv: r.fv, fvx: r.fvx, cls: r.cls, photo: r.photo || null, div: r.div === 'FCS' ? 'FCS' : null,
     xnil: r.xnil || null, ynil: r.ynil ?? null, znil: r.znil ?? null, tp: r.transferP, dp: r.draftP ?? null, stay: r.stayP, star: r.star || null });
   const out = [];
   for (const t of teamList) {
@@ -769,13 +769,13 @@ export function teamBuilder(rows, teamList, { fit, geo, price, season, young = {
 export const WATCH_MIN = 0.25, WATCH_N = 150;
 // `pick` (a row test) swaps the watch's own cut for the rows it names, uncapped: the players already in the portal
 // (scripts/cfb_portal_track.py reads their schools as the Lean / 2nd / 3rd of the portal leaderboard)
-export function transferWatch(rows, teamList, { fit, geo, coachFlows = [], coachOpen = {}, pick = null }) {
+export function transferWatch(rows, teamList, { fit, geo, coachFlows = [], coachOpen = {}, pick = null, also = [] }) {
   const land = landingModel(fit, geo, rows, teamList, coachOpen); if (!land) return null;
   const follow = fit.landing?.follow ?? HC_FOLLOW;
   const hc = {}; for (const f of coachFlows) if (f.role === 'HC') ((hc[f.from] ||= {})[f.to] = (hc[f.from]?.[f.to] || 0) + f.p);
   const info = {}; for (const r of rows) if (r.tid && !info[r.tid]) info[r.tid] = { team: r.team, logo: r.logo || null };
   for (const t of teamList) info[t.tid] = { team: t.team, logo: t.logo || null };
-  const cand = pick ? rows.filter(r => r.tid && r.fv != null && pick(r)).sort((a, b) => b.fv - a.fv)
+  const cand = pick ? [...rows, ...also].filter(r => r.tid && r.fv != null && pick(r)).sort((a, b) => b.fv - a.fv)
     : rows.filter(r => r.div !== 'FCS' && !r.portLock && r.tid && r.fv != null && (r.transferP ?? 0) >= WATCH_MIN)
       .sort((a, b) => b.fv - a.fv || b.transferP - a.transferP).slice(0, WATCH_N);
   return cand.map(r => {
@@ -783,7 +783,7 @@ export function transferWatch(rows, teamList, { fit, geo, coachFlows = [], coach
     const h = hc[r.tid] || {}, H = Object.values(h).reduce((a, v) => a + v, 0);
     const P = {}; for (const [j, s] of Object.entries(L.share)) P[j] = (1 - follow * H) * s + follow * (h[j] || 0);
     const top = Object.entries(P).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    return { name: r.name, pos: r.pos, cls: r.cls, team: r.team, logo: r.logo || null, conf: r.conf, fv: r.fv, photo: r.photo || null, star: r.star || null,
+    return { name: r.name, pos: r.pos, cls: r.cls, team: r.team, logo: r.logo || null, conf: r.conf, fv: r.fv, fvx: r.fvx, photo: r.photo || null, star: r.star || null,
       tp: r.transferP != null ? r3(r.transferP) : null, stay: r3(r.stayP ?? 0), dp: r.draftP != null ? r3(r.draftP) : null,
       dest: top.map(([j, p]) => ({ team: info[j]?.team || j, logo: info[j]?.logo || null, p: r3(p) })) };
   }).filter(Boolean);

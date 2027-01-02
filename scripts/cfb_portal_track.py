@@ -179,21 +179,21 @@ ON3_TEAM = {'USF': 'South Florida', 'Appalachian State': 'App State', 'Louisiana
 
 def entries(cy, feed, tx, cfbd, manual=(), wire=None):
     """every portal entry the files hold for the cycle: [{name, team, pos, d, src, url, to, stars}] (one a report)"""
-    out = []
+    out, lo = [], f'{cy - 1}-08-01'      # a date before August is an earlier cycle's move (On3 kept Chad Warner's from June 2025)
     if wire and wire.get('cycle') == cy:   # On3's transfer wire (scripts/cfb_on3_portal.mjs): expected, entered, committed, withdrawn
         for n, pos, frm, st, d, to, slug in wire.get('rows') or []:
-            if not (n and frm and d and st): continue
+            if not (n and frm and d and st) or d < lo: continue
             out.append({'name': n, 'team': ON3_TEAM.get(frm, frm), 'pos': pos, 'd': d, 'src': 'On3', 'url': f'https://www.on3.com/rivals/{slug}/' if slug else None,
                         'on3': st, 'to': ON3_TEAM.get(to, to) if st in ON3_DONE else None})
     for x in feed:
         if x.get('kind') == 'out' and PORTAL.search(x['title']) and not DRAFT.search(x['title']):
             out.append({'name': x['name'], 'team': x['team'], 'pos': x.get('pos'), 'd': x['date'][:10], 'src': x.get('src'), 'url': x.get('url')})
-    lo = f'{cy - 1}-08-01'
     for r in tx:
         if r.get('k') == 'exit' and r.get('fr') and PORTAL.search(r.get('h') or '') and (r.get('d') or '') >= lo:
             out.append({'name': r['n'], 'team': r['fr'], 'pos': r.get('pos'), 'd': r['d'], 'src': 'RotoWire', 'url': None})
     if cfbd and cfbd.get('cycle') == cy:
         for n, pos, frm, to, d, stars, _ in cfbd.get('rows') or []:
+            if d and d < lo: continue
             out.append({'name': n, 'team': frm, 'pos': pos, 'd': d, 'src': 'CFBD', 'url': None, 'to': to, 'stars': stars, 'cfbd': 1})
     for m in manual:     # Noah's word (data/cfb_portal_manual.json), until CFBD lists him
         if m.get('cycle') == cy:
@@ -205,6 +205,7 @@ def merge(led, ents, brd, teams, today):
     """fold the entries into the ledger. A row is one player and the school he left; the first report dates it"""
     P = led['players']
     bix = {pkey(r['name'], r['team']): r for r in brd}
+    for k in [k for k, p in P.items() if (p.get('d') or '9') < f"{led['cycle'] - 1}-08-01"]: del P[k]     # an earlier cycle's date: read again below
     for e in sorted(ents, key=lambda e: e['d'] or '9'):
         t = teams.get(e['team'])
         if not t: continue                      # a school off the board (lower divisions)
@@ -465,6 +466,10 @@ def _test():
     P = led['players']
     P['x'] = {'name': 'Jamar Browder', 'from': 'Browder', 'st': 'open'}; P['y'] = {'name': 'Solo Brown', 'from': 'Brown', 'st': 'open'}
     P['z'] = {'name': 'Al Stay', 'from': 'Stay', 'pos': 'LB', 'st': 'open', 'd': '2026-12-04'}
+    wr = {'cycle': 2027, 'rows': [['Jamar Browder', 'WR', 'Michigan', 'Expected', '2025-06-22', None, 's']]}
+    old = {'cycle': 2027, 'players': {pkey('Jamar Browder', 'Michigan'): {'name': 'Jamar Browder', 'from': 'Michigan', 'st': 'open', 'd': '2025-06-22', 'src': 'On3'}}}
+    merge(old, entries(2027, [], tx, None, wire=wr), brd, T, '2026-12-06')
+    assert old['players'][pkey('Jamar Browder', 'Michigan')]['d'] == '2026-12-04'      # On3's date from an earlier year is not his entry
     assert twins(led, brd) == 2 and 'x' not in P and 'y' in P and 'z' not in P and P[pkey('Al Stay', 'Missouri')]['fv0'] == 50
     del P['y'], P[pkey('Al Stay', 'Missouri')]
     assert len(P) == 3, P.keys()                                    # Fox once (two spellings), Browder, Back; no draft, no dismissal, no old cycle
