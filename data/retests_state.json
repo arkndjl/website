@@ -1,13 +1,13 @@
 {
 "asof":"2027-01-02",
-"n":410,
+"n":411,
 "count":{
 "watching":3,
 "done":3,
 "part shipped":6,
 "failed":15,
 "shipped":13,
-"waiting":370
+"waiting":371
 },
 "next":[
 "understat_return",
@@ -3738,6 +3738,22 @@
 "was":"Dec 17 2026: the attack part beat GAR Off on club goals for (R2 .902 against .836, t -10.79, 12 of 12) and the defence part lost to GAR Def on goals against (.736 against .806, t 19.05; .798, t 3.0 once keepers' saves were read on shots on target). Both sides had to pass.",
 "trigger":"2026-27 finished, or a season-only defensive input beyond on-pitch xG against is on hand",
 "gate":"both sides: club goals for and against, same season, slope left one season out, paired t <= -2 against GAR's Off and Def",
+"due":"2027-06-29",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"soccer_inj_value_3yr",
+"t":"Soccer injury term on three seasons of value instead of last season's",
+"sp":[
+"Soccer"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Jan 2 2027: failed held out. GAR a 90 over three seasons (5 / 4 / 3) with 1,800 minutes of .05 added, weight .5: log loss x 10,000 -1.08 on 2013-22 (t -2.14), -1.82 on 2022-23 to 2025-26 (t -1.64), better in 10 of 11 seasons from 2015-16 on",
+"trigger":"2026-27 finished",
+"gate":"the same arm (K 1,800, weight .5) on 2022-23 to 2026-27: t <= -bar.t in data/gate_bar_research.json, and not worse on 2026-27 alone",
 "due":"2027-06-29",
 "est":1,
 "state":"waiting"
