@@ -130,11 +130,11 @@
         gp = Math.min(data.games, ({ 2013: 48, 2020: 70, 2021: 56 })[data.season] || (data.season >= 2027 ? 84 : 82)), qual = Math.round(400 * gp / 82), mp = e.mp.value === '' ? qual : +e.mp.value,
         ag = e.age.value.split('-'), amin = ag[0] ? +ag[0] : -Infinity, amax = ag.length > 1 && ag[1] ? +ag[1] : Infinity;
     data.players.forEach(function (p) { if (p.g60 === undefined) p.g60 = p.toi && p.gar != null ? p.gar / p.toi * 60 : null; });
-    if (!data.tg) { data.tg = {}; data.players.forEach(function (p) { var t = String(p.tm || '').split('/').pop(); data.tg[t] = Math.max(data.tg[t] || 0, p.gp || 0); }); }
+    if (!data.tg) { data.own = 1; data.tg = {}; data.players.forEach(function (p) { var t = String(p.tm || '').split('/').pop(); data.tg[t] = Math.max(data.tg[t] || 0, p.gp || 0); }); }
     data.players.forEach(function (p) { if (p.w84 === undefined) { var g = data.tg[String(p.tm || '').split('/').pop()] || gp; p.w84 = p.war != null && g ? p.war * 84 / g : null;
       p.p84 = p.pwar == null ? null : p.grp === 'G' ? (g ? p.pwar * 84 / g : null) : (p.gp ? p.pwar * 84 / p.gp : null); } });   // pWAR pace: per game he played (skaters) beat team games, t 6.19 (scripts/research/pwar_nov28/nhl.py)
     var list = data.players.filter(function (p) {
-      if (p.toi < mp) return false;
+      if (p.toi < (e.mp.value === '' && !data.own ? 400 * (data.tg[String(p.tm || '').split('/').pop()] || gp) / 82 : mp)) return false;      // qualified on his own club's games
       if (pos && p.pos !== pos) return false;
       if (team && p.tm !== team) return false;
       if (e.age.value && (p.age == null || p.age < amin || p.age > amax)) return false;
@@ -168,7 +168,7 @@
     var gfxRow = function (p) {
       var c = {
         rk: '<td class="cfb__rk">' + p.rk + '</td>',
-        n: '<td>' + face(p) + '<b>' + esc(p.n) + '</b>' + medals(p, 'n') + (p.rook ? ' <span class="nflwar__rook" data-term="R" title="Calder rule: under 25 games in any earlier season, not 6+ in two, under 26 on Sep 15">R</span>' : '') + ' <span class="cfb__dim nbaxpm__tm">' + tl(p.tm) + esc(p.tm) + ' · ' + p.toi + ' min' + medals(p, 't') + '</span></td>',
+        n: '<td>' + face(p) + '<b>' + esc(p.n) + '</b>' + medals(p, 'n') + (p.rook ? ' <span class="nflwar__rook" data-term="R" title="Calder rule: 25 games or fewer in any earlier season, not 6+ in two, under 26 on Sep 15">R</span>' : '') + ' <span class="cfb__dim nbaxpm__tm">' + tl(p.tm) + esc(p.tm) + ' · ' + p.toi + ' min' + medals(p, 't') + '</span></td>',
         wk: p[key] == null && wkf ? __wk.none : __wk.rk(p, wkf, WL[key] || key, null, p[key]),
         war: '<td class="cfb__num c-vorx nbaxpm__v' + k('war') + '">' + p.war.toFixed(1) + '</td>',
         w84: '<td class="cfb__num c-vorx">' + (p.w84 == null ? '' : p.w84.toFixed(1)) + '</td>',

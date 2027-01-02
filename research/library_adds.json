@@ -100,11 +100,12 @@
     "term": "Exit hurdle (NHL / NBA 3Y)",
     "short": "3Y WAR is the chance he plays in the next three seasons × his WAR if he does.",
     "body": [
-     "The stay chance is a logistic on pWAR pace, age, age squared, ln TOI per 82 and the share of team games played.",
-     "WAR if he plays is the 3Y form refit on the players who stayed.",
+     "The stay chance is a logistic on pWAR pace, age, age squared, ln TOI per 82 and the share of team games played, and for skaters on the minutes he played over the two seasons before, with a flag for a player who has none.",
+     "WAR if he plays is the 3Y form refit on the players who stayed. For skaters it also counts this season's rate over the minutes of his last two seasons, so a regular who got hurt in October is no longer read as a player on his way out of the league.",
      "Leaving one season out 2010-23, skaters RMSE goes from {@data/nhl_exit_fit.json:skaters.grid.-1.rmse.0|f3} to {@data/nhl_exit_fit.json:skaters.grid.-1.rmse.1|f3} (t = {@data/nhl_exit_fit.json:skaters.grid.-1.t|f1} by season, {@data/nhl_exit_fit.json:skaters.grid.-1.won|s} of {@data/nhl_exit_fit.json:skaters.grid.-1.seasons|s}) and goalies from {@data/nhl_exit_fit.json:goalies.grid.-1.rmse.0|f3} to {@data/nhl_exit_fit.json:goalies.grid.-1.rmse.1|f3} (t = {@data/nhl_exit_fit.json:goalies.grid.-1.t|f1}, {@data/nhl_exit_fit.json:goalies.grid.-1.won|s} of {@data/nhl_exit_fit.json:goalies.grid.-1.seasons|s}).",
      "It is kept at every season share from .1 to 1.",
-     "The IN 3Y column is the chance he plays in season S+3. For skaters its held-out error is under 3 points in every tenth.",
+     "The IN 3Y column is the chance he plays in season S+3. At a full season skaters miss by {@data/nhl_exit_fit.json:skaters.grid.-1.ilMaxBinErr|pts} points in their worst tenth, held out.",
+     "The form with the earlier minutes in it was fit with each season left out in turn, picked on 2012-17, and read on 2018-23 (Jan 2 2027): three-year WAR squared error went from {@data/nhl_exit_fit.json:skaters.played.y3.before|f3} to {@data/nhl_exit_fit.json:skaters.played.y3.after|f3} (t = {@data/nhl_exit_fit.json:skaters.played.y3.t|f2}) and the log loss of IN 3Y from {@data/nhl_exit_fit.json:skaters.played.il.before|f3} to {@data/nhl_exit_fit.json:skaters.played.il.after|f3} (t = {@data/nhl_exit_fit.json:skaters.played.il.t|f2}), by player over {@data/nhl_exit_fit.json:skaters.played.n|n} player-seasons cut at six points of the year. The same terms failed for goalies, who keep the earlier form.",
      "At a full season goalies miss by {@data/nhl_exit_fit.json:goalies.grid.-1.ilMaxBinErr|pts} points in their worst tenth, where a column that is calibrated exactly misses by up to {@data/nhl_exit_fit.json:goalies.grid.-1.ilNull95|pts} by chance in {@data/nhl_exit_fit.json:goalies.n|n} goalie-seasons, so the 5-point line kept them out on sample size alone. Since Dec 15 2026 the check takes the larger of 5 points and what chance alone gives, and goalies pass it at every season share from .1 to 1.",
      "In the NBA, 3Y ARKPM = stay × ARKPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y ARKPM."
     ],

@@ -227,7 +227,7 @@ def unit_tiers(sport, obj):
         cut, (nm, ori, _) = cfg['cuts'][ck], cfg['names'][ck]
         grp = collections.defaultdict(list)
         for r in V['rows']:
-            r.pop('tier', None); r.pop('pct', None)
+            r.pop('tier', None); r.pop('pct', None)      # 'pct' is the tier's percentile: no column may use the key
             if r.get('adj') is not None and (r.get('g') or 0) >= UNIT_MIN_G[sport]:
                 grp[r.get('cf') if sport == 'soccer' else 0].append(r)
         for rs in grp.values():
@@ -932,11 +932,11 @@ def nhl():
                     'hd': per60(t, '5on5', 'highDangerxGoalsAgainst'),
                     'gsax': rnd((agg[(t, 'all')]['xGoalsAgainst'] - agg[(t, 'all')]['goalsAgainst']) / g, 2),
                     'gapg': pg(t, 'all', 'goalsAgainst'), 'xapg': pg(t, 'all', 'xGoalsAgainst')})
-        pp.append({**base, 'adj': rnd(ppx['mu'] + ppx['O'].get(t, 0), 2), 'pct': rnd(100 * A['powerPlayPct'], 1) if A.get('powerPlayPct') is not None else None,
+        pp.append({**base, 'adj': rnd(ppx['mu'] + ppx['O'].get(t, 0), 2), 'ppc': rnd(100 * A['powerPlayPct'], 1) if A.get('powerPlayPct') is not None else None,
                    'opp': rnd(A.get('ppOpportunitiesPerGame'), 2), 'toi': rnd(agg[(t, '5on4')]['iceTime'] / 60 / g, 1),
                    'xgf': per60(t, '5on4', 'xGoalsFor'), 'gf': per60(t, '5on4', 'goalsFor'),
                    'cf': per60(t, '5on4', 'shotAttemptsFor'), 'ppg': A.get('powerPlayGoalsFor'), 'sha': A.get('shGoalsAgainst')})
-        pk.append({**base, 'adj': rnd(ppx['mu'] + ppx['D'].get(t, 0), 2), 'pct': rnd(100 * A['penaltyKillPct'], 1) if A.get('penaltyKillPct') is not None else None,
+        pk.append({**base, 'adj': rnd(ppx['mu'] + ppx['D'].get(t, 0), 2), 'pkc': rnd(100 * A['penaltyKillPct'], 1) if A.get('penaltyKillPct') is not None else None,
                    'tsh': rnd((A.get('timesShorthanded') or 0) / g, 2) if A.get('timesShorthanded') is not None else None,
                    'toi': rnd(agg[(t, '4on5')]['iceTime'] / 60 / g, 1), 'xga': per60(t, '4on5', 'xGoalsAgainst'),
                    'ga': per60(t, '4on5', 'goalsAgainst'), 'ca': per60(t, '4on5', 'shotAttemptsAgainst'),
@@ -963,7 +963,7 @@ def nhl():
            col('xapg', 'xGA/G', 'expected goals against a game, all situations', '.2f', x=True, lo=True)]
     pc_ = [col('g', 'G', 'games', '.0f', x=True),
            col('adj', 'Adj', f"5-on-4 expected goals for a 60, opponent-adjusted (the penalty kills faced) and shrunk toward the league by {hrs(kp['ko'])} (split-half r {kp['ro'] or 0:.2f}); the rank", '.2f', key=True),
-           col('pct', 'PP%', 'power play goals a power play opportunity (NHL)', '.1f'),
+           col('ppc', 'PP%', 'power play goals a power play opportunity (NHL)', '.1f'),
            col('opp', 'Opp/G', 'power play opportunities a game (penalties drawn)', '.2f'),
            col('toi', 'TOI/G', '5-on-4 minutes a game', '.1f', x=True),
            col('xgf', 'xGF/60', '5-on-4 expected goals for a 60, raw', '.2f', x=True),
@@ -973,7 +973,7 @@ def nhl():
            col('sha', 'SHGA', 'shorthanded goals allowed on the power play', '.0f', x=True, lo=True)]
     kc_ = [col('g', 'G', 'games', '.0f', x=True),
            col('adj', 'Adj', f"4-on-5 expected goals against a 60, opponent-adjusted (the power plays faced) and shrunk toward the league by {hrs(kp['kd'])} (split-half r {kp['rd'] or 0:.2f}); lower is better; the rank", '.2f', lo=True, key=True),
-           col('pct', 'PK%', 'power plays killed without a goal (NHL)', '.1f'),
+           col('pkc', 'PK%', 'power plays killed without a goal (NHL)', '.1f'),
            col('tsh', 'TSH/G', 'times shorthanded a game (penalties taken)', '.2f', lo=True),
            col('toi', 'TOI/G', '4-on-5 minutes a game', '.1f', x=True, lo=True),
            col('xga', 'xGA/60', '4-on-5 expected goals against a 60, raw', '.2f', x=True, lo=True),
