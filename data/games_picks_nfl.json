@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2027-01-02T21:11:09Z",
+ "asof": "2027-01-02T21:14:04Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -51,8 +51,8 @@
   }
  },
  "model": {
-  "asof": "2027-01-02T17:31:40Z",
-  "ageH": 3.7,
+  "asof": "2027-01-02T21:12:51Z",
+  "ageH": 0.0,
   "stale": false
  },
  "picks": [],
@@ -92,22 +92,6 @@
    "tm": 49.0
   },
   {
-   "id": "2026_17_NO_ATL",
-   "sport": "nfl",
-   "kick": "2027-01-03T18:00:00Z",
-   "home": "ATL",
-   "away": "NO",
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -105.0,
-   "edge": 4.1,
-   "x": null,
-   "why": "spread market off",
-   "m": 2.6,
-   "tm": 43.5
-  },
-  {
    "id": "2026_17_DEN_NE",
    "sport": "nfl",
    "kick": "2027-01-04T01:20:00Z",
@@ -122,6 +106,22 @@
    "why": "spread market off",
    "m": -6.6,
    "tm": 41.8
+  },
+  {
+   "id": "2026_17_NO_ATL",
+   "sport": "nfl",
+   "kick": "2027-01-03T18:00:00Z",
+   "home": "ATL",
+   "away": "NO",
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -105.0,
+   "edge": 3.9,
+   "x": null,
+   "why": "spread market off",
+   "m": 2.4,
+   "tm": 43.5
   },
   {
    "id": "2026_17_PIT_TEN",
@@ -168,7 +168,7 @@
    "edge": 3.0,
    "x": null,
    "why": "total market off",
-   "m": -5.8,
+   "m": -5.7,
    "tm": 40.5
   },
   {
@@ -188,36 +188,36 @@
    "tm": 42.2
   },
   {
-   "id": "2026_17_HOU_GB",
-   "sport": "nfl",
-   "kick": "2027-01-05T01:15:00Z",
-   "home": "GB",
-   "away": "HOU",
-   "mk": "spread",
-   "side": "away",
-   "line": 3.5,
-   "price": -116.0,
-   "edge": 2.3,
-   "x": null,
-   "why": "spread market off",
-   "m": 1.2,
-   "tm": 43.1
-  },
-  {
    "id": "2026_17_WAS_JAX",
    "sport": "nfl",
    "kick": "2027-01-02T21:30:00Z",
    "home": "JAX",
    "away": "WAS",
-   "mk": "total",
-   "side": "over",
-   "line": 42.5,
-   "price": -119.0,
+   "mk": "spread",
+   "side": "home",
+   "line": 5.5,
+   "price": -121.0,
    "edge": 2.0,
    "x": null,
-   "why": "total market off",
-   "m": 7.3,
+   "why": "spread market off",
+   "m": 7.5,
    "tm": 44.5
+  },
+  {
+   "id": "2026_17_HOU_GB",
+   "sport": "nfl",
+   "kick": "2027-01-05T01:15:00Z",
+   "home": "GB",
+   "away": "HOU",
+   "mk": "total",
+   "side": "over",
+   "line": 41.5,
+   "price": -109.0,
+   "edge": 1.6,
+   "x": null,
+   "why": "total market off",
+   "m": 2.2,
+   "tm": 43.1
   },
   {
    "id": "2026_17_KC_LAC",
@@ -302,10 +302,10 @@
  ],
  "games": {
   "2026_17_WAS_JAX": {
-   "mk": "total",
-   "side": "over",
-   "line": 42.5,
-   "price": -119.0,
+   "mk": "spread",
+   "side": "home",
+   "line": 5.5,
+   "price": -121.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -378,7 +378,7 @@
    "side": "home",
    "line": -1.5,
    "price": -105.0,
-   "edge": 4.1,
+   "edge": 3.9,
    "ev": null,
    "units": 0.0,
    "home": "ATL",
@@ -470,11 +470,11 @@
    "state": "off"
   },
   "2026_17_HOU_GB": {
-   "mk": "spread",
-   "side": "away",
-   "line": 3.5,
-   "price": -116.0,
-   "edge": 2.3,
+   "mk": "total",
+   "side": "over",
+   "line": 41.5,
+   "price": -109.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "GB",
@@ -534,11 +534,11 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 13106,
+  "snapshots": 13113,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 5260,
+    "clvN": 5261,
     "clvRet": -0.0368,
     "clvT": -33.47,
     "clv": 0.28,
@@ -547,12 +547,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 813,
+    "clvN": 816,
     "clvRet": -0.0439,
-    "clvT": -17.21,
+    "clvT": -17.29,
     "clv": 0.16,
-    "beat": 0.236,
-    "still": 0.665
+    "beat": 0.235,
+    "still": 0.667
    },
    {
     "when": "1-6h",
@@ -565,10 +565,10 @@
    },
    {
     "when": "<1h",
-    "clvN": 85,
-    "clvRet": -0.0565,
-    "clvT": -9.51,
-    "clv": 0.04,
+    "clvN": 86,
+    "clvRet": -0.0568,
+    "clvT": -9.66,
+    "clv": 0.03,
     "beat": 0.035,
     "still": 0.965
    }
@@ -2950,7 +2950,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T21:11:09Z",
+ "checked": "2027-01-02T21:14:04Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
