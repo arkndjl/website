@@ -17,6 +17,7 @@ Possessions are the game's (box-score team counts: FGA - ORB + TO + .475 FTA, bo
 
 Season = the year it ends (2027 = 2026-27). The display keeps this season and last.
 """
+import bisect
 import datetime as dt
 import gzip
 import json
@@ -100,6 +101,32 @@ def period_len(p):
 
 def period_start(p):
     return 1200 * min(p - 1, 2) + 300 * max(0, p - 3)
+
+
+def steady(vals):
+    """a team's running score with the rows that do not belong taken out: the longest run that never falls is kept and a row
+    off it reads as the row before (Towson v James Madison opened on the halftime score, 27-30, which put a half's points
+    on one five's first three minutes). None = a row with no score"""
+    ix = [i for i, v in enumerate(vals) if v is not None]
+    tails, at, back = [], [], {}
+    for i in ix:
+        j = bisect.bisect_right(tails, vals[i])
+        back[i] = at[j - 1] if j else None
+        if j == len(tails): tails.append(vals[i]); at.append(i)
+        else: tails[j] = vals[i]; at[j] = i
+    keep, i = set(), at[-1] if at else None
+    while i is not None:
+        keep.add(i); i = back[i]
+    out, last = [], 0
+    for i, v in enumerate(vals):
+        if i in keep: last = v
+        out.append(last)
+    return out
+
+
+def lumped(g):
+    """a stint with 20 points past six a minute: no five scores like that, the feed's score was off"""
+    return any(s[3] + s[4] - s[0] / 10 > 20 for s in g.get('stints', []))
 
 
 def parse(pbp, box=None):
@@ -303,6 +330,8 @@ def parse(pbp, box=None):
             for _, k in sorted(opts)[:5 - len(s)]:
                 s.add(k)
 
+    num = lambda x: int(x) if str(x or '').strip().isdigit() else None
+    HS, VS = steady([num(e['hs']) for e in ev]), steady([num(e['vs']) for e in ev])
     hs = vs = 0
     lastp = None
     group = defaultdict(set)
@@ -313,12 +342,7 @@ def parse(pbp, box=None):
             cur = {t: set(v) for t, v in starts[e['p']].items()}
             lastp = e['p']
             acc = dict(t0=period_start(e['p']), hs=hs, vs=vs)
-        try:
-            nh, nv = int(e['hs']), int(e['vs'])
-        except (TypeError, ValueError):
-            nh, nv = hs, vs
-        if nh >= hs and nv >= vs:
-            hs, vs = nh, nv
+        hs, vs = HS[i], VS[i]
         if 'sub' in e:
             io, tid, k = e['sub']
             # a run of subs at one clock is one change
@@ -338,7 +362,7 @@ def parse(pbp, box=None):
     if acc is not None and lastp:
         close(period_start(lastp) + period_len(lastp), hs, vs)
     total = sum(s[0] for s in stints)
-    return dict(home=home, away=away, players=players, stints=stints, bad=round(bad, 1), secs=round(total, 1),
+    return dict(home=home, away=away, st=1, players=players, stints=stints, bad=round(bad, 1), secs=round(total, 1),
                 hs=hs, vs=vs, nper=len(periods))
 
 
@@ -446,6 +470,32 @@ def load(season):
     return games
 
 
+def one_spelling(games):
+    """each team's players under one spelling a season: the play-by-play writes a name two ways in different games
+    (Jr., an accent, a short first name), which split his minutes and his units. Two names are one player when they fit by
+    the shared matcher (scripts/names.py) and never appear in the same game; the commoner spelling is kept."""
+    seen = defaultdict(lambda: defaultdict(set))
+    for gid, g in games.items():
+        if 'stints' in g:
+            for t in (g['home'], g['away']):
+                for n in g['players'][t]:
+                    if n: seen[t][n].add(gid)
+    n_ = 0
+    for t, v in seen.items():
+        to, kept = {}, []
+        for n in sorted(v, key=lambda n: (-len(v[n]), n)):
+            fits = [k for k in kept if (N.key(k) == N.key(n) or N.strength(k, n) >= 1)]
+            if len(fits) == 1 and not v[fits[0]] & v[n]:
+                to[n] = fits[0]; v[fits[0]] = v[fits[0]] | v[n]; n_ += 1
+            else:
+                kept.append(n)
+        if to:
+            for gid in set().union(*(v[n] for n in to)):
+                p = games[gid]['players']
+                p[t] = [to.get(x, x) for x in p[t]]
+    return n_
+
+
 def save(season, games):
     os.makedirs(CACHE, exist_ok=True)
     tmp = cache_path(season) + '.tmp'
@@ -481,7 +531,7 @@ def pull(season, upto=None, workers=3, log=True, budget=None, retry=False):
                 sbc[ds] = day
         for gid, h, a in day:
             old = games.get(gid)
-            if old and 'stints' in old and not (retry and old.get('bad', 0) > 30):
+            if old and 'stints' in old and not (retry and old.get('bad', 0) > 30) and not (lumped(old) and not old.get('st')):
                 continue
             if old and old.get('err') and d < today - dt.timedelta(days=3) and not (retry and old['err'].startswith('start')):
                 continue                    # an old miss stays a miss
@@ -634,25 +684,81 @@ def load_board():
     return board
 
 
-def board_teams(board, tname, on):
-    """NCAA team id -> board team key: the school name (bracketed state dropped: 'Miami (FL)'), else the board team
-    sharing the most player names (3+)"""
-    out = {}
+IDS = os.path.join(HERE, 'data', 'cbb_ncaa_ids.json')      # NCAA team id -> ESPN team id, the D-I schools
+
+
+def espn_id(logo):
+    m = re.search(r'/(\d+)\.png', logo or '')
+    return m[1] if m else None
+
+
+def board_teams(board, tname, on, tot, live=True, ids=None):
+    """NCAA team id -> board team key, one NCAA team a school. First the id map (IDS: an NCAA id is the same school every
+    season), then the school's name (bracketed state dropped: 'Miami (FL)'), then, this season only, the school sharing
+    the most player names (3+): the board is this season's rosters, and last season's South Florida read as VCU and its
+    Southeast Missouri State as Cal Poly through the players who had moved. When two teams read as one school (Notre
+    Dame's Maryland and Ohio namesakes, one exhibition each) the one with the most games is the school."""
+    ids = ids if ids is not None else {}
+    by_espn = {espn_id(v[0]['logo']): k for k, v in board.items()}
     names = defaultdict(set)
     for (t, n) in on:
         names[t].add(N.key(n))
     bnames = {k: {N.key(r['name']) for r in v} for k, v in board.items()}
+    out = {t: by_espn[ids[t]] for t in tname if ids.get(t) in by_espn}
+    def claim(got):
+        for t, k in sorted(got.items(), key=lambda x: -tot[x[0]][4]):
+            if k not in out.values():
+                out[t] = k
+    got = {}
     for t, tn in tname.items():
+        if t in out:
+            continue
         for s in (tn.get('name') or '', re.sub(r'\s*\(.*?\)', '', tn.get('name') or ''), (tn.get('seo') or '').replace('-', ' ')):
             k = N.team_key(s)
             if k in board:
-                out[t] = k
+                got[t] = k
                 break
-        else:
-            best = max(bnames, key=lambda k: len(bnames[k] & names[t]), default=None)
+    claim(got)
+    if live:
+        got = {}
+        for t in tname:
+            if t in out or tot[t][4] < 3:
+                continue
+            best = max((k for k in bnames if k not in out.values()), key=lambda k: len(bnames[k] & names[t]), default=None)
             if best and len(bnames[best] & names[t]) >= 3:
-                out[t] = best
+                got[t] = best
+        claim(got)
     return out
+
+
+def relabel(teams, ids, board, get, put):
+    """a past season's tables on file, school names read again from the id map: a team the map knows takes its school, one it
+    does not know keeps its name unless that school is another team's (then the row was the wrong school and goes)"""
+    by = {espn_id(v[0]['logo']): v[0] for v in board.values()}
+    out = {t: put(v, by[ids[t]]) for t, v in teams.items() if ids.get(t) in by}
+    taken = {get(v) for v in out.values()}
+    for t, v in teams.items():
+        if t not in out and get(v) not in taken:
+            out[t] = v; taken.add(get(v))
+    return out
+
+
+def _test():
+    row = lambda n, team, i: dict(name=n, team=team, fv=20, logo=f'/x/{i}.png', pos='G', conf='X')
+    board = {N.team_key(t): [row(n, t, i) for n in names] for t, i, names in
+             (('VCU', 2670, ('Al Ames', 'Bo Byrd', 'Cy Cole')), ('South Florida', 58, ('Di Dunn',)), ('Maryland', 120, ('Ed Eads',)))}
+    tn = {'1': {'name': 'South Fla.'}, '2': {'name': 'VCU'}, '3': {'name': 'Maryland'}, '4': {'name': 'Maryland'}}
+    on = {(t, n): 0 for t, ns in (('1', ('Al Ames', 'Bo Byrd', 'Cy Cole')), ('2', ('Zed Zane',)), ('3', ('Ed Eads',)), ('4', ('Di Dye',))) for n in ns}
+    tot = {t: [0, 0, 0, 0, g] for t, g in (('1', 30), ('2', 30), ('3', 1), ('4', 30))}
+    got = board_teams(board, tn, on, tot, live=False, ids={'1': '58'})
+    assert got == {'1': N.team_key('South Florida'), '2': N.team_key('VCU'), '4': N.team_key('Maryland')}, got
+    assert '1' not in board_teams(board, tn, on, tot, live=False), 'a past season is never read by this season\'s rosters'
+    old = {'1': {'name': 'VCU'}, '2': {'name': 'VCU'}, '9': {'name': 'VCU'}, '8': {'name': 'Elon'}}
+    new = relabel(old, {'1': '58', '2': '2670'}, board, lambda v: v['name'], lambda v, b: {**v, 'name': b['team']})
+    assert {t: v['name'] for t, v in new.items()} == {'1': 'South Florida', '2': 'VCU', '8': 'Elon'}, new
+    assert steady([27, 0, 0, 2, None, 5, 4, 5, 55, 7]) == [0, 0, 0, 2, 2, 2, 4, 5, 5, 7], steady([27, 0, 0, 2, None, 5, 4, 5, 55, 7])
+    assert lumped({'stints': [[191.0, [], [], 27, 30]]}) and not lumped({'stints': [[120.0, [], [], 9, 8]]})
+    print('cbb_lineups test ok')
 
 
 def build(seasons=None):
@@ -668,18 +774,31 @@ def build(seasons=None):
     except Exception:
         lprev = {}
     lead = dict(asof=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), seasons={})
-    for S in seasons:
+    try:
+        ids = json.load(open(IDS))
+    except (OSError, ValueError):
+        ids = {}
+    for S in sorted(seasons, reverse=True):       # this season first: its rosters name the ids last season is read by
         games = load(S)
         ok = [g for g in games.values() if 'stints' in g]
+        merged = one_spelling(games)
+        if merged: print(f'{S}: {merged} second spellings of a player joined')
         if not ok and str(S) in prev and S < LIVE_SEASON:
-            out['seasons'][str(S)] = prev[str(S)]       # a past season's tables stay when its cache isn't here (CI)
+            p = prev[str(S)]       # a past season's tables stay when its cache isn't here (CI)
+            out['seasons'][str(S)] = {**p, 'teams': relabel(p['teams'], ids, board, lambda v: v['name'],
+                                      lambda v, b: {**v, 'name': b['team'], 'conf': b['conf'], 'logo': b['logo']})}
             if str(S) in lprev:
-                lead['seasons'][str(S)] = lprev[str(S)]
+                l = lprev[str(S)]
+                tm = relabel(l['teams'], ids, board, lambda v: v[0], lambda v, b: [b['team'], b['logo'], b['conf']])
+                lead['seasons'][str(S)] = {**l, 'teams': tm, 'rows': {z: [r for r in v if r[1] in tm] for z, v in l['rows'].items()}}
             continue
         unit, on, tot, tname = season_tables(games)
         oo = onoff_rows(on, tot)
         teams = {}
-        bt = board_teams(board, tname, on)
+        bt = board_teams(board, tname, on, tot, S == LIVE_SEASON, ids)
+        if S == LIVE_SEASON:
+            ids.update({t: espn_id(board[k][0]['logo']) for t, k in bt.items() if tot[t][4] >= 5 and t not in ids and espn_id(board[k][0]['logo'])})
+            json.dump(dict(sorted(ids.items(), key=lambda x: int(x[0]))), open(IDS, 'w'), indent=0)
         U = defaultdict(dict)
         for (tt, ns), v in unit.items():
             if tt in bt:
@@ -727,6 +846,7 @@ def build(seasons=None):
             teams[t] = dict(name=cand[0]['team'], conf=conf, logo=logo, g=T[4], min=round(T[0] / 60), poss=round(T[1]), ortg=round(100 * T[5] / T[1], 1),
                             drtg=round(100 * T[6] / T[1], 1), units=us, players=ps)
         out['seasons'][str(S)] = dict(games=len(ok), teams=teams)
+    out['seasons'] = dict(sorted(out['seasons'].items())); lead['seasons'] = dict(sorted(lead['seasons'].items()))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     s = json.dumps(out, separators=(',', ':'), allow_nan=False)
     open(OUT, 'w').write(s)
@@ -738,6 +858,8 @@ def build(seasons=None):
 
 def main():
     a = sys.argv[1:]
+    if '--test' in a:
+        return _test()
     if '--pull' in a:
         S = int(a[a.index('--pull') + 1])
         pull(S, retry='--retry' in a)

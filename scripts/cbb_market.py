@@ -54,6 +54,12 @@ LEVEL_FIT = os.environ.get('CBB_NIL_LEVEL', '0') == '1'   # off: the level is th
 SOFT = 0.25            # the NIL budget is a soft target: P(over) cost rises over 25% of budget (as the CFB builder)
 
 
+def xb_of(p):
+    """a player's xARKPM, replacement level only when he has none (an xARKPM of exactly 0.0 is a real number: read as
+    missing, 49 players were priced as replacement players)"""
+    return p['xbpm'] if p.get('xbpm') is not None else REP_BPM
+
+
 def lvl(conf):
     return 'HM' if conf in HM else 'MM' if conf in LEVELS['MM'] else 'LM'
 
@@ -108,13 +114,32 @@ def px_next(p):
     return None
 
 
+MIN_K = 1.0      # team games the preseason minutes projection is worth against the minutes to date (min_now)
+
+
+def min_now(pre, now, games, k=MIN_K):
+    """his Min% this season, the input the fits were trained on as a finished season's: the November projection and his
+    share of the team's minutes to date, weighted by games. The projection alone was served all season (scripts/research/
+    cbb_audit_jan02/min_now.py, 2022-23 to 2025-26 read on Jan 2: full-season Min% r .528 on a preseason read, .938 this way)"""
+    if not games: return 8.0 if pre is None else pre
+    n = now or {}
+    cur = 100 * (n.get('mpg') or 0) * (n.get('gp') or 0) / (40 * games)
+    return cur if pre is None else (k * pre + games * cur) / (k + games)
+
+
 def load_players():
     d = json.load(open(ALL))
     c = d['cols']
     P = [dict(zip(c, r)) for r in d['rows']]
     pm = json.load(open(PMIN))['min'] if os.path.exists(PMIN) else {}
+    tg = defaultdict(int)       # a team's games in the box scores: the most any of its players has played
+    for p in P: tg[p['team']] = max(tg[p['team']], (p.get('now') or {}).get('gp') or 0)
     for p in P:
-        m = pm.get(f"{p['name']}|{p['team']}")
+        pre = pm.get(f"{p['name']}|{p['team']}")
+        p['minNow'] = max(0.0, min(95.0, min_now(pre, p.get('now'), tg[p['team']]))) / 100      # Transfer%, open minutes and the builder
+        # xNIL stays on the November projection: on minutes to date its error against On3's values went .406 to .608
+        # (retest cbb_xnil_minutes_now)
+        m = pre
         if m is None:
             m = (p.get('now') or {}).get('mpg')
             m = m / 40 * 100 if m else 8.0
@@ -247,11 +272,11 @@ def main():
     for p in P:
         byteam[p['team']].append(p)
     for t, ps in byteam.items():
-        for i, p in enumerate(sorted(ps, key=lambda q: -q['min'])):
+        for i, p in enumerate(sorted(ps, key=lambda q: -q['minNow'])):
             p['minrk'] = i + 1
     feats = []
     for p in P:
-        r = {'bpm': px_next(p), 'min_per': p['min'] * 100, 'usg': p['usg'], 'yr': p.get('cls') or 'Fr', 'rg_lrk': p['lrk'], 'hti': p['hti'],
+        r = {'bpm': px_next(p), 'min_per': p['minNow'] * 100, 'usg': p['usg'], 'yr': p.get('cls') or 'Fr', 'rg_lrk': p['lrk'], 'hti': p['hti'],
              'gp': 30, 'age': p.get('age')}
         cc = 1 - jobs.get(p['team'], {}).get('stay', 0.85)
         tr = bool((p.get('last') or {}).get('team')) and (p.get('last') or {}).get('team') != p['team']
@@ -278,7 +303,7 @@ def main():
     for p in P:
         nba = max(0.0, xpm_of(p.get('fv'), cuts) - NBA_REPL)
         p['vNba'] = nba
-        p['vCol'] = max(0.0, p['min'] * ((p.get('xbpm') or REP_BPM) - REP_BPM))
+        p['vCol'] = max(0.0, p['min'] * (xb_of(p) - REP_BPM))
         if p['lastV'] is not None:
             p['vPre'] = p['lastV']
         else:   # freshmen and newcomers with no D-I line: the freshman projection from recruiting rank
@@ -498,8 +523,8 @@ def main():
     tconf = {t: power[t].get('conf') for t in teams}
     openm = {}
     for t, ps in byteam.items():
-        tot = sum(p['min'] for p in ps) or 1
-        openm[t] = sum(p['min'] * (1 - p['pBack']) for p in ps) / tot
+        tot = sum(p['minNow'] for p in ps) or 1
+        openm[t] = sum(p['minNow'] * (1 - p['pBack']) for p in ps) / tot
     newhc = {t: 1 - jobs.get(t, {}).get('stay', .85) for t in teams}
     pool = [p for p in P if p['pMove'] >= 0.12 and p['team'] in power]
     land = {}
@@ -556,7 +581,7 @@ def main():
         so a step would count the new team's strength twice in the rotation sum"""
         if p.get('pxn') is not None or p.get('pxpm') is not None:
             return px_next(p)
-        return (p.get('xbpm') or REP_BPM) + dev.get(p.get('cls') or 'Fr', 0.5)
+        return xb_of(p) + dev.get(p.get('cls') or 'Fr', 0.5)
 
     def rate(bpms):
         """next season's team rating (points per 100 over an average D-I team): the rotation's minutes schedule
@@ -565,7 +590,7 @@ def main():
         b += [REP_BPM] * (len(sched) - len(b))
         return float(sum(s * x for s, x in zip(sched, b)))
     # the rotation sum on the ARK rating's scale: ARK rating now on this season's projected rotations, across D-I
-    xs = [(rate([p.get('xbpm') or REP_BPM for p in byteam[t]]), power[t]['rating']) for t in byteam if t in power]
+    xs = [(rate([xb_of(p) for p in byteam[t]]), power[t]['rating']) for t in byteam if t in power]
     A = np.array([[1, a] for a, _ in xs]); ra, rk = np.linalg.lstsq(A, np.array([b for _, b in xs]), rcond=None)[0]
     ark = lambda v: float(ra + rk * v)
     print('rotation -> ARK', round(float(ra), 2), round(float(rk), 3))
@@ -649,8 +674,8 @@ def main():
         why = lambda p: 'draft' if (p.get('draft') or 0) >= max(p['pMove'], 0.3) else 'eligibility' if p.get('cls') == 'Sr' and p['pGone'] >= p['pMove'] else 'transfer' if p['pMove'] >= p['pGone'] else 'leaves D-I'
         out_b.append({'t': t, 'id': pw['id'], 'logo': pw.get('logo'), 'conf': pw.get('conf'), 'coach': CO.get(t, {}).get('name'), 'rk': pw['rk'],
                       'budget': money(budget), 'spend': money(spend), 'now': round(pw['rating'], 1), 'ret': round(ark(r_ret), 1), 'after': round(ark(rate(cur)), 1),
-                      'back': [{'name': p['name'], 'pos': p['pos'], 'cls': p.get('cls'), 'fv': p.get('fv'), 'bpm': round(nxt(p), 1), 'p': round(p['pBack'], 2), 'x': p['xnil'], 'mn': round(p['min'], 3), 'age': p.get('age') and round(p['age'], 1)} for p in back],
-                      'leave': [{'name': p['name'], 'pos': p['pos'], 'cls': p.get('cls'), 'fv': p.get('fv'), 'why': why(p), 'back': round(p['pBack'], 2), 'tp': round(p['pMove'], 2), 'x': p['xnil'], 'bpm': round(nxt(p), 1), 'mn': round(p['min'], 3), 'age': p.get('age') and round(p['age'], 1)} for p in leave],
+                      'back': [{'name': p['name'], 'pos': p['pos'], 'cls': p.get('cls'), 'fv': p.get('fv'), 'bpm': round(nxt(p), 1), 'p': round(p['pBack'], 2), 'x': p['xnil'], 'mn': round(p['minNow'], 3), 'age': p.get('age') and round(p['age'], 1)} for p in back],
+                      'leave': [{'name': p['name'], 'pos': p['pos'], 'cls': p.get('cls'), 'fv': p.get('fv'), 'why': why(p), 'back': round(p['pBack'], 2), 'tp': round(p['pMove'], 2), 'x': p['xnil'], 'bpm': round(nxt(p), 1), 'mn': round(p['minNow'], 3), 'age': p.get('age') and round(p['age'], 1)} for p in leave],
                       'commits': cm, 'plan': plan})
     out_b.sort(key=lambda x: x['rk'])
 
@@ -714,5 +739,13 @@ def write_watch(asof, season, P, pool, land, power, jl, dest, CO, fit):
     print('watch', len(rows), 'players', len(coaches), 'coaches')
 
 
+def _test():
+    assert xb_of({'xbpm': 0.0}) == 0.0 and xb_of({'xbpm': None}) == REP_BPM and xb_of({}) == REP_BPM
+    assert min_now(40, None, 0) == 40 and min_now(None, None, 0) == 8.0 and min_now(40, None, 9) == 4.0
+    assert abs(min_now(20, {'mpg': 32, 'gp': 9}, 9) - 74.0) < 1e-9 and min_now(None, {'mpg': 20, 'gp': 5}, 10) == 25.0
+    print('cbb market: zeros are numbers, minutes to date read')
+
+
 if __name__ == '__main__':
+    if '--test' in sys.argv: _test(); sys.exit()
     main()

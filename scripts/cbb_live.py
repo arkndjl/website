@@ -498,6 +498,53 @@ def repair_links(prior, ci):
     print(f'preseason links repaired: {fixed}', flush=True)
 
 
+def repair_teams(prior, ci, power=None, bt_names=None):
+    """the frozen board's teams set against the live ranking (data/cbb_games.json power, every D-I school) and the games
+    file's ESPN id -> Barttorvik name, by ESPN id. A school the preseason pull could not place at Barttorvik (UT Martin,
+    Mississippi Valley State, West Florida) had no conference and its players never found their season lines; a school
+    ESPN's team list leaves out (Lindenwood, Queens, Southern Indiana) had no players at all. Returns the schools with
+    no row on the board, {Barttorvik name: (school, logo, conference)}, for unboarded()."""
+    import gzip
+    import cbb_espn_logs as EL
+    import fetch_cbb as B
+    if power is None:
+        try: power = json.load(open(os.path.join(D.ROOT, 'data', 'cbb_games.json')))['power']
+        except (OSError, ValueError, KeyError): power = []
+    if bt_names is None:
+        bt_names = EL.team_names(*[json.load(gzip.open(f)) for f in (EL.HIST, os.path.join(D.HERE, 'data', f'cbb_games_{SEASON}.json.gz')) if os.path.exists(f)])
+    conf = {str(x['id']): x.get('conf') or None for x in power}
+    K = {k: i for i, k in enumerate(prior['keep'])}
+    seen, fixed = set(), set()
+    for row, m in zip(prior['rows'], prior['careers']):
+        t = (re.search(r'/(\d+)\.png', row[ci['logo']] or '') or [None, None])[1]
+        seen.add(t)
+        if not m.get('bt') and bt_names.get(t):
+            m['bt'] = bt_names[t]; fixed.add(row[ci['team']])
+        if not row[ci['conf']] and conf.get(t):
+            row[ci['conf']] = conf[t]; fixed.add(row[ci['team']])
+            for q in m['seasons']:
+                if q[K['year']] == SEASON:
+                    q[K['team']], q[K['conf']] = m.get('bt') or q[K['team']], conf[t]
+    extra = {bt_names[t]: (x['t'], B.local_logo(x.get('logo')), x.get('conf') or None)
+             for x in power for t in [str(x['id'])] if t not in seen and t in bt_names}
+    if fixed or extra:
+        print(f"schools placed from the live ranking: {', '.join(sorted(fixed)) or 'none'}; not on the preseason board: {', '.join(sorted(v[0] for v in extra.values())) or 'none'}", flush=True)
+    return extra
+
+
+def check_teams(rows, ci, nowi, power, least=5):
+    """every school the ARK Ranking lists has players on the board, a conference and season lines once it has played 5"""
+    by = defaultdict(list)
+    for r in rows: by[(re.search(r'/(\d+)\.png', r[ci['logo']] or '') or [None, None])[1]].append(r)
+    bad = []
+    for x in power:
+        rs = by.get(str(x['id']), [])
+        if not rs: bad.append(f"{x['t']}: no players"); continue
+        if any(not r[ci['conf']] for r in rs): bad.append(f"{x['t']}: no conference")
+        if (x.get('g') or 0) >= 5 and sum(1 for r in rs if r[nowi]) < least: bad.append(f"{x['t']}: {sum(1 for r in rs if r[nowi])} season lines")
+    return bad
+
+
 def claim_lines(careers, names, lines, keys):
     """each board row's season line (a Barttorvik pid, or None), one line per row: first the rows whose own pid has a
     line at the row's team; then the name at the row's team (exact, then the shared matcher, scripts/names.py: Ant /
@@ -549,7 +596,7 @@ PROV_LABEL = {'ht': 'height', 'wt': 'weight', 'bmi': 'BMI', 'wt_known': 'weight 
 
 def inches(h):
     try:
-        a, b = str(h).split('-'); return int(a) * 12 + int(b)
+        a, b = re.findall(r'\d+', str(h))[:2]; return int(a) * 12 + int(b)      # 6' 4" (ESPN, the board) or 6-4
     except (ValueError, AttributeError):
         return None
 
@@ -639,14 +686,14 @@ def unboarded_hist():
     return f
 
 
-def unboarded(lines, used, prior, ci, fit, lf, full_games, season_label, emap):
+def unboarded(lines, used, prior, ci, fit, lf, full_games, season_label, emap, extra=None):
     """players in this season's box scores the preseason board doesn't have (a walk-on, a mid-year arrival, a player
     ESPN's roster missed). Each starts at the 20 floor and takes the board-calibrated drivers we have on him (prov_fit:
     height, weight and BMI, class, age for class, Barttorvik's recruiting rank, conference, his team's top-8 FV): his
     provisional grade. As he plays, his line's grade by the board's own model (on the board's FV scale through emap,
     the boarded players' E[FV] -> FV) takes over by minutes, the same blend as everyone else. Placed on the board in FV
     order, but scored against it, never added to its pools, so no boarded player's grade moves. src 'bt'."""
-    teams = {}
+    teams = dict(extra or {})      # the schools with no row on the preseason board (repair_teams)
     for row, m in zip(prior['rows'], prior['careers']):
         if m.get('bt') and m['bt'] not in teams:
             teams[m['bt']] = (row[ci['team']], row[ci['logo']], row[ci['conf']])
@@ -720,7 +767,7 @@ def unboarded(lines, used, prior, ci, fit, lf, full_games, season_label, emap):
         n_ros = (ln['mp'] or 0) * max(0.0, full_games - ln['team_g']) * min(1.0, ln['gp'] / max(1, ln['team_g']))
         row = [None] * len(prior['cols'])
         for c, v in (('name', ln['name']), ('team', tname), ('logo', logo), ('conf', conf), ('pos', 'G' if hti <= 76 else 'F' if hti <= 80 else 'C'),
-                     ('cls', yr), ('elig', elig), ('ht', f'{hti // 12}-{hti % 12}'), ('wt', wt), ('age', None if age_est else age),
+                     ('cls', yr), ('elig', elig), ('ht', f'{hti // 12}\' {hti % 12}"'), ('wt', wt), ('age', None if age_est else age),
                      ('ageEst', round(age_est, 1) if age_est else None), ('new', 0 if hc else 1),
                      ('links', {'bt': f"https://barttorvik.com/playerstat.php?year={SEASON}&p={ln['name'].replace(' ', '%20')}&t={ln['team'].replace(' ', '%20')}"})):
             if c in ci: row[ci[c]] = v
@@ -744,6 +791,7 @@ def main():
     cols = prior['cols']
     ci = {c: j for j, c in enumerate(cols)}
     repair_links(prior, ci)
+    extra = repair_teams(prior, ci)
     lines, keys, tg, last = season_to_date(prior)
     # the team context the xBPM ridge reads (cbb_fit.set_context): this season's rosters are the board's rows
     F.set_context([{'pid': m['pid'], 'name': row[ci['name']], 'rec': m['rec'], 'seasons': [dict(zip(keep, q)) for q in m['seasons']]}
@@ -754,6 +802,7 @@ def main():
     full_games = lf.get('fullGames', 31.0)
     season_label = f'{SEASON - 1}-{str(SEASON)[2:]}'
     recs, used = [], set()
+    since = max(0.0, (time.time() - time.mktime(time.strptime(prior['asof'][:10], '%Y-%m-%d'))) / 86400 / 365.25)
     # badges (scripts/cbb_badges.py): from last college season, the line the preseason grade reads; shown, not in FV
     bdg = CBADGE.prior_badges(prior)
     dob_of = dob_lookup()
@@ -764,6 +813,7 @@ def main():
         cc = {'pid': m['pid'], 'name': row[ci['name']], 'dob': dob, 'rec': m['rec'], 'seasons': [dict(zip(keep, s)) for s in m['seasons']]}
         if exact_dob(dob): row[ci['age']], row[ci['ageEst']] = age_now(dob), None
         elif dob: row[ci['age']], row[ci['ageEst']] = None, round(age_now(D.dob_est(dob, cc['seasons'])), 1)
+        elif row[ci['ageEst']] is not None: row[ci['ageEst']] = round(row[ci['ageEst']] + since, 1)      # his class's median age on the preseason board's day, moved to today
         i = len(cc['seasons']) - 1
         f_pre = F.features(cc, i)
         e0, p0, parts0 = score(f_pre, fit)
@@ -833,7 +883,7 @@ def main():
     # the board's E[FV] -> FV, for players graded against it without joining it
     es = np.array([r['e'] for r in recs]); o = np.argsort(es)
     emap = lambda e: float(np.interp(e, es[o], fvx[o]))
-    for r in unboarded(lines, used, prior, ci, fit, lf, full_games, season_label, emap):
+    for r in unboarded(lines, used, prior, ci, fit, lf, full_games, season_label, emap, extra):
         r['fv'], r['plus'], r['fvx'] = int(math.floor(r['fvx'] + 1e-9)), False, round(r['fvx'], 2)
         recs.append(r)
     for r in recs:   # the headline at the mean outcome, the grade kept as fvg (fetch_cbb.restate)
@@ -872,6 +922,9 @@ def main():
             if c in ci: row[ci[c]] = new[c]
         out.append(row + [r['now'], round(r['w'], 3), r.get('src')] + [new[c] for c in add])
     played = sum(1 for r in recs if r['now'])
+    try:
+        for b in check_teams(out, ci, out_cols.index('now'), json.load(open(os.path.join(D.ROOT, 'data', 'cbb_games.json')))['power']): print('::warning::cbb board:', b)
+    except (OSError, ValueError, KeyError): pass
     path = os.path.join(D.ROOT, 'static', 'data', 'cbb-all.json')
     body = json.dumps({'cols': out_cols, 'rows': out}, separators=(',', ':'))
     if os.path.exists(path) and open(path).read() == body:

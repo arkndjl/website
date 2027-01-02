@@ -1167,7 +1167,7 @@ def board_teams():
     return out
 
 
-TEAM_SLUG = {'detroit-titans': 'Detroit Mercy', 'albany-great-danes': 'UAlbany', 'ipfw-mastodons': 'Purdue Fort Wayne', 'queens-royals': 'Queens',
+TEAM_SLUG = {'detroit-titans': 'Detroit Mercy', 'albany-great-danes': 'UAlbany', 'ipfw-mastodons': 'Purdue Fort Wayne', 'queens-royals': 'Queens University',
              'lindenwood-university-lions': 'Lindenwood'}
 
 
@@ -1212,6 +1212,25 @@ def reclassed(c, raw):
             out.append(dict(r, reclass=n['ocls'])); have.add(N.key(n['n']))
             print(f"  {n['n']}: class {n['ocls']} -> {c} (reclass {n['d']})", file=sys.stderr)
     return out
+
+
+def one_class(raws):
+    """On3 can list one recruit (one page, one key) in two classes while he moves: he stays in the class On3 ranks him in, the
+    later class when it ranks him in both or neither"""
+    at = {}
+    for c, raw in raws.items():
+        for r in raw:
+            if r.get('key'): at.setdefault(r['key'], []).append((bool((r.get('svc') or {}).get('on3')), c))
+    return {c: [r for r in raw if not r.get('key') or max(at[r['key']])[1] == c] for c, raw in raws.items()}
+
+
+def _test():
+    a = {2027: [{'key': 'k', 'svc': {}}, {'key': 'm', 'svc': {'on3': [90, 150]}}, {}], 2028: [{'key': 'k', 'svc': {'on3': [90, 150]}}]}
+    got = one_class(a)
+    assert [r.get('key') for r in got[2027]] == ['m', None] and [r['key'] for r in got[2028]] == ['k'], got
+    bt = {t: 1 for t in ('Queens University', 'Lindenwood', 'Southern Indiana', 'Indiana')}
+    assert [team_of(s, {}, bt) for s in ('queens-royals', 'lindenwood-university-lions', 'southern-indiana-screaming-eagles', 'indiana-hoosiers')] == list(bt)
+    print('cbb_recruit_fit test ok')
 
 
 def news_team(name, cls, tm, signed, news, smap, bt):
@@ -1317,7 +1336,7 @@ def write():
     bfv = np.sort([float(r[bi['fvx']] if r[bi['fvx']] is not None else r[bi['fv']]) for r in bd['rows'] if r[bi['fv']] is not None])
     out_classes, intl = [], []
     news = recent_news()
-    raws = {c: reclassed(c, load_on3(c)) for c in LIVE}
+    raws = one_class({c: reclassed(c, load_on3(c)) for c in LIVE})
     fiba = fiba_rows({N.key(r['name']) for c in LIVE for r in raws[c]})
     for c in LIVE:
         raw = raws[c]
@@ -1412,4 +1431,4 @@ def write():
 
 
 if __name__ == '__main__':
-    relink_hist() if '--relink' in sys.argv else write()
+    _test() if '--test' in sys.argv else relink_hist() if '--relink' in sys.argv else write()

@@ -29,7 +29,7 @@ Reach / value: predictive and conviction grade each other, both grade the blende
 is 2.5x+ and 16+ later (undrafted = 75), value the mirror. Site table only.
 """
 import csv, json, math, os, re, sys, time
-from collections import defaultdict
+from collections import Counter, defaultdict
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cbb_data as D
@@ -38,6 +38,7 @@ import cbb_boards as CB
 
 BOARDS_DIR = os.environ.get('CBB_BOARDS', '/mnt/project-files/cbb/boards')
 LIVE = ['tankathon_2027', 'cbs_2027', 'espn_woo_2027', 'fansided_2027', 'si_2027']
+DRAFT = 2027
 UND = 75          # slot of an undrafted player, for errors and grades
 GRADE_RATIO, GRADE_SPOTS = 2.5, 16
 NB = 7            # boards in today's consensus (live_pool)
@@ -326,6 +327,40 @@ def noise_sd(noise, days):
     return bs[0]['sd'] if days >= 150 else bs[-1]['sd']
 
 
+def one_name(boards, idx):
+    """the boards with one spelling a player: two names that match the same row of ours (Hugo Yimga / Hugo
+    Yimga-Moukouri) are one prospect, under the name more boards use. Two entries drafted him twice in a mock."""
+    n = Counter((name, school) for b in boards for name, school, _, _ in b)
+    by = defaultdict(list)
+    for name, school in n:
+        m = match(name, school, idx)
+        if m is not None: by[id(m)].append((name, school))
+    to = {}
+    for v in by.values():
+        if len({key(a) for a, _ in v}) < 2: continue
+        top = max(v, key=lambda x: (sum(n[y] for y in v if key(y[0]) == key(x[0])), n[x]))
+        for x in v: to[x] = top
+    return [[(*to.get((a, s), (a, s)), *rest) for a, s, *rest in b] for b in boards]
+
+
+def age_draft(o, today=None):
+    """a board row's age on draft night: the boards carry his age today (birth date, else the estimate for his class),
+    the conviction fit his age on June 25 of the draft year. None when neither is known."""
+    import datetime as dt
+    a = o.get('age') if o.get('age') is not None else o.get('ageEst')
+    if a is None: return None
+    d = (dt.date(DRAFT, 6, 25) - (today or dt.date.today())).days
+    return round(a + d / 365.25, 2)
+
+
+def too_young(o, today=None):
+    """a player whose birth date leaves him under 19 at the end of the draft's calendar year can't enter it (the NBA's
+    age rule, internationals included); never on an estimated age"""
+    import datetime as dt
+    if o.get('age') is None: return False
+    return o['age'] + (dt.date(DRAFT, 12, 31) - (today or dt.date.today())).days / 365.25 < 18.99
+
+
 def make_pool(boards, ours, slots, year, extra=40, weights=None):
     """consensus over boards, our board matched in, plus our top `extra` players no board has."""
     ppl = consensus(boards, weights)
@@ -497,8 +532,8 @@ def save_live_boards():
     os.makedirs(LIVE_DIR, exist_ok=True)
     cols = ['source', 'draft_year', 'board_date', 'rank', 'name', 'school', 'pos']
     for f in LIVE + ['noceilings']:
-        rows = [r for r in read_csv(f) if r['draft_year'] == '2027']
-        dst = os.path.join(LIVE_DIR, (f if f != 'noceilings' else 'noceilings_2027') + '.csv')
+        rows = [r for r in read_csv(f) if r['draft_year'] == str(DRAFT)]
+        dst = os.path.join(LIVE_DIR, (f if f != 'noceilings' else f'noceilings_{DRAFT}') + '.csv')
         if os.path.exists(dst) and rows:
             have = read_csv(dst, LIVE_DIR)
             if have and have[0]['board_date'] >= max(r['board_date'] for r in rows): continue
@@ -521,20 +556,25 @@ def live_pool():
     # board entrants from our side: FV 40+ (one-and-done or upperclass) the boards have not listed (40 on the mean
     # scale, Oct 21 2026, is the old 75th-percentile 50: about the top 15 on the board)
     top = [r for r in ours if G(r) >= 40]
-    pool = make_pool(boards, top, None, 2027, extra=len(top), weights=wts)
-    # players a board lists who are on our board below FV 40: match against everyone
     idx = build_index(ours)
+    boards = one_name(boards, idx)
+    pool = make_pool(boards, top, None, DRAFT, extra=len(top), weights=wts)
+    # players a board lists who are on our board below FV 40: match against everyone
     for p in pool:
         if p['ours'] is None: p['ours'] = match(p['name'], p['school'], idx)
+    young = [p for p in pool if p['ours'] and too_young(p['ours'])]
+    if young: print('too young for this draft:', ', '.join(p['name'] for p in young))
+    pool = [p for p in pool if not (p['ours'] and too_young(p['ours']))]
+    for i, p in enumerate(pool, 1): p['cons'] = i
     col = sorted([p for p in pool if p['ours']], key=lambda p: -G(p['ours']))
     for i, p in enumerate(col, 1): p['mrank'] = i
-    return pool, len(boards)
+    return pool, len(boards), [p for p in young if p['ours'].get('cls') in ('Fr', 'So', 'Jr', 'Sr')]
 
 
 def live_careers():
     """the college careers still running (last season 2026 or later), trimmed to what live_feats reads."""
     cs = json.load(open(os.path.join(D.CACHE, 'careers.json')))
-    return [{'name': c['name'], 'seasons': [{k: s.get(k) for k in SEASON_KEYS} for s in c['seasons']]} for c in cs if c['last'] >= 2026]
+    return [{'name': c['name'], 'seasons': [{k: s.get(k) for k in SEASON_KEYS} for s in c['seasons']]} for c in cs if c['last'] >= DRAFT - 1]
 
 
 def career_index(cs):
@@ -547,10 +587,9 @@ def live_feats(p, cidx):
     if o:
         f['fv'] = G(o)
         f['lrank'] = lrank_of(o.get('rec'))
-        a = o.get('age') or o.get('ageEst')
-        f['age'] = a + 0.7 if a else None        # season start -> draft night
+        f['age'] = age_draft(o)
         cm = match(o['name'], o['team'], cidx)
-        ss = [s for s in cm['c']['seasons'] if s['year'] <= 2026] if cm else []
+        ss = [s for s in cm['c']['seasons'] if s['year'] <= DRAFT - 1] if cm else []
         f['bpm'] = o.get('xbpm')                 # the draft season is this one: our projected BPM
         if ss:
             L = ss[-1]
@@ -608,7 +647,6 @@ RETURNS = os.path.join(D.ROOT, 'data', 'college_returns.json')    # scripts/coll
 # 3 of 3); CFB 0 of 18. Both sports lock at .026, the larger of the two measured rates, since the live headline reader
 # can misread. A reported declaration failed in both (CBB t -.4: testing the waters)
 RET_LOCK, RET_FROM = 0.026, '03-15'
-DRAFT = 2027
 
 
 def declare_odds(pool):
@@ -702,7 +740,7 @@ def main():
                   open(FIT, 'w'), separators=(',', ':'))
 
     global NB
-    pool, nb = live_pool()
+    pool, nb, young = live_pool()
     NB = nb
     w = bt['w']
     cidx = career_index(careers)
@@ -757,7 +795,7 @@ def main():
         pos = o.get('pos') or pos_of(p['pos'])
         return dict(pk, name=o.get('name') or p['name'], pos=pos, role=o.get('role'), school=o.get('team') or p['school'],
                     logo=o.get('logo'), conf=o.get('conf'), fv=o.get('fv'), plus=o.get('plus'), fvx=o.get('fvx'),
-                    cls=o.get('cls') or ('Intl' if not o else None), age=round(o['age'] + 0.7, 2) if o.get('age') else (round(o['ageEst'] + 0.7, 1) if o.get('ageEst') else None),
+                    cls=o.get('cls') or ('Intl' if not o else None), age=age_draft(o),
                     ageEst=bool(o and not o.get('age')), ht=o.get('ht'), cons=p['cons'] if p['nboards'] else None, boards=p['nboards'],
                     xxpm=round(p['xxpm'], 2), declare=round(p['declare'], 3), slots={m: eff[m][i] for m in S if m != mode}, grades=grades, why=why,
                     sim=sims[i], own=own[pk['pick'] - 1], trade=trades.get(pk['pick']))
@@ -776,7 +814,7 @@ def main():
         p, o = pool[i], pool[i]['ours'] or {}
         udfa.append({'rank': len(udfa) + 1, 'name': o.get('name') or p['name'], 'pos': o.get('pos') or pos_of(p['pos']), 'role': o.get('role'),
                      'school': o.get('team') or p['school'], 'logo': o.get('logo'), 'fv': o.get('fv'), 'plus': o.get('plus'), 'nbaP': o.get('nbaP'),
-                     'cls': o.get('cls') or ('Intl' if not o else None), 'age': round(o['age'] + 0.7, 2) if o.get('age') else (round(o['ageEst'] + 0.7, 1) if o.get('ageEst') else None),
+                     'cls': o.get('cls') or ('Intl' if not o else None), 'age': age_draft(o),
                      'ageEst': bool(o and not o.get('age')), 'cons': p['cons'] if p['nboards'] else None, 'boards': p['nboards'], 'xPick': S['pred'][i],
                      'declare': round(p['declare'], 3), 'dr': sims[i]['dr']})
     try:                # headshots from the CBB board (scripts/photos.py); internationals have none
@@ -786,8 +824,8 @@ def main():
         print('mock photos skipped', e)
     out = {'asof': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'orderAsof': order_asof, 'boards': nb, 'sources': CB.source_list(), 'pool': len(pool),
            'staying': [{'name': (p['ours'] or {}).get('name') or p['name'], 'school': (p['ours'] or {}).get('team') or p['school'],
-                        'cls': (p['ours'] or {}).get('cls'), 'cons': p['cons'] if p['nboards'] else None, 'declare': round(p['declare'], 3)}
-                       for p in sorted(staying, key=lambda p: p['cons'])],
+                        'cls': (p['ours'] or {}).get('cls'), 'cons': p['cons'] if p['nboards'] else None, 'declare': round(p['declare'], 3), **({'young': 1} if p['declare'] == 0 else {})}
+                       for p in sorted(staying + [dict(p, declare=0.0) for p in young], key=lambda p: p['cons'])],
            'method': {'pred': bt, 'conv': {k: v for k, v in conv.items() if k not in ('mu', 'sd', 'b')}},
            'gradeRatio': GRADE_RATIO, 'gradeSpots': GRADE_SPOTS, 'mocks': mocks, 'udfa': udfa,
            'udfaTeam': json.load(open(UDFA_TEAM))['models'] if os.path.exists(UDFA_TEAM) else None,
@@ -805,5 +843,20 @@ def pos_of(s):
     return {'PG': 'G', 'SG': 'G', 'G': 'G', 'GUARD': 'G', 'SF': 'F', 'PF': 'F', 'F': 'F', 'FORWARD': 'F', 'C': 'C', 'CENTER': 'C', 'WING': 'F', 'BIG': 'C'}.get(t, t[:1])
 
 
+def _test():
+    import datetime as dt
+    day = dt.date(2027, 1, 2)
+    assert age_draft({'age': 19.22}, day) == 19.7 and age_draft({'ageEst': 20.0}, day) == 20.48 and age_draft({}, day) is None
+    assert too_young({'age': 17.6}, day) and not too_young({'age': 18.05}, day) and not too_young({'ageEst': 17.0}, day)
+    idx = build_index([{'name': 'Hugo Yimga-Moukouri', 'school': 'Nanterre 92'}, {'name': 'Tyran Stokes', 'school': 'Kansas'}])
+    b = one_name([[('Hugo Yimga-Moukouri', 'Nanterre 92', 'SF', 1), ('Tyran Stokes', 'Kansas', 'SF', 2)], [('Hugo Yimga-Moukouri', 'Nanterre 92', 'F', 3)],
+                  [('Hugo Yimga', 'Nanterre 92', 'SF', 1)]], idx)
+    assert len(consensus(b)) == 2, 'two spellings of one prospect'
+    m = json.load(open(OUT))
+    bad = [(k, x) for k, v in {**m['mocks'], 'udfa': m['udfa'] + m['mocks']['pred']}.items() for x, n in Counter((r['name'], r['school']) for r in v).items() if n > 1]
+    if bad: sys.exit(f'drafted twice in data/cbb_mock.json: {bad[:5]}')
+    print('cbb mock: ages, age rule and one entry a prospect')
+
+
 if __name__ == '__main__':
-    main()
+    _test() if '--test' in sys.argv else main()
