@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2027-01-02T17:41:31Z",
+ "asof": "2027-01-02T17:47:44Z",
  "recenter": {
-  "week": 1.26
+  "week": 1.27
  },
  "monitor": {
   "clocks": {
@@ -269,13 +269,29 @@
  },
  "model": {
   "asof": "2027-01-02",
-  "ageH": -6.3,
+  "ageH": -6.2,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
+  {
+   "id": "401874301",
+   "sport": "cfb",
+   "kick": "2027-01-16T00:30:00.000Z",
+   "home": "Utah",
+   "away": "Notre Dame",
+   "mk": "total",
+   "side": "under",
+   "line": 56.5,
+   "price": -110,
+   "edge": 2.9,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": -3,
+   "tm": 53.6
+  },
   {
    "id": "401923399",
    "sport": "cfb",
@@ -301,7 +317,7 @@
    "mk": "spread",
    "side": "home",
    "line": -16.5,
-   "price": -114.0,
+   "price": -107.0,
    "edge": 13.6,
    "x": null,
    "why": "spread market off",
@@ -316,29 +332,13 @@
    "away": "Iowa State",
    "mk": "spread",
    "side": "home",
-   "line": 6.5,
-   "price": -114.0,
-   "edge": 6.8,
+   "line": 5.5,
+   "price": -109.0,
+   "edge": 7.8,
    "x": null,
    "why": "spread market off",
    "m": 13.3,
    "tm": 50.1
-  },
-  {
-   "id": "401874301",
-   "sport": "cfb",
-   "kick": "2027-01-16T00:30:00.000Z",
-   "home": "Utah",
-   "away": "Notre Dame",
-   "mk": "spread",
-   "side": "home",
-   "line": -6.0,
-   "price": -110.0,
-   "edge": 3.0,
-   "x": null,
-   "why": "spread market off",
-   "m": -3,
-   "tm": 53.6
   },
   {
    "id": "401874321",
@@ -359,16 +359,16 @@
  ],
  "games": {
   "401874301": {
-   "mk": "spread",
-   "side": "home",
-   "line": -6.0,
-   "price": -110.0,
-   "edge": 3.0,
+   "mk": "total",
+   "side": "under",
+   "line": 56.5,
+   "price": -110,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "Utah",
    "away": "Notre Dame",
-   "state": "off"
+   "state": "under"
   },
   "401874321": {
    "mk": "spread",
@@ -385,9 +385,9 @@
   "401874395": {
    "mk": "spread",
    "side": "home",
-   "line": 6.5,
-   "price": -114.0,
-   "edge": 6.8,
+   "line": 5.5,
+   "price": -109.0,
+   "edge": 7.8,
    "ev": null,
    "units": 0.0,
    "home": "LSU",
@@ -398,7 +398,7 @@
    "mk": "spread",
    "side": "home",
    "line": -16.5,
-   "price": -114.0,
+   "price": -107.0,
    "edge": 13.6,
    "ev": null,
    "units": 0.0,
@@ -471,34 +471,34 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 38943,
+  "snapshots": 38949,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8902,
-    "clvRet": -0.0361,
-    "clvT": -22.99,
-    "clv": 0.4,
-    "beat": 0.45,
-    "still": 0.248
+    "clvN": 8903,
+    "clvRet": -0.0367,
+    "clvT": -23.31,
+    "clv": 0.39,
+    "beat": 0.451,
+    "still": 0.238
    },
    {
     "when": "6-24h",
-    "clvN": 1127,
-    "clvRet": -0.059,
-    "clvT": -26.85,
-    "clv": 0.01,
+    "clvN": 1129,
+    "clvRet": -0.0598,
+    "clvT": -27.1,
+    "clv": -0.01,
     "beat": 0.228,
-    "still": 0.536
+    "still": 0.522
    },
    {
     "when": "1-6h",
-    "clvN": 524,
+    "clvN": 526,
     "clvRet": -0.0582,
-    "clvT": -22.34,
+    "clvT": -22.44,
     "clv": -0.02,
-    "beat": 0.168,
-    "still": 0.658
+    "beat": 0.167,
+    "still": 0.66
    },
    {
     "when": "<1h",
@@ -5254,7 +5254,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T17:41:31Z",
+ "checked": "2027-01-02T17:47:44Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
