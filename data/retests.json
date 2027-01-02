@@ -3167,8 +3167,8 @@
    "ar": "players",
    "kind": "deferred",
    "how": "hand",
-   "was": "not run (CBB's two maps had been fit on arithmetic the live board no longer used and ran 4 FV low in the top 25)",
-   "due": "2026-12-16",
+   "was": "not run (CBB's two maps had been fit on arithmetic the live board no longer used and ran 4 FV low in the top 25) Pushed back Jan 2 2027: the read needs each board's past in-season boards rebuilt through its live code path, and none of the four has a held-out in-season rebuild on file (the held-out tables the boards write are draft-day or October grades, the fit path). On those tables the top bands sit inside 2 FV: hockey top 10 of each 2008-19 class -0.45 (t -.94), top 25 -1.12 (t -1.64); soccer calib 55+ and 60+ within .6; ATP 50 and up within 1.7; WTA runs hot from 50 up (50-54 graded 52.0 and became 47.2, n 127; 55-59 57.1 and 54.3; 60-64 62.3 and 59.0, n 30), which is the first band to read on the live path, with CFB: 65+ graded 71.2 and became 74.9 (n 19) and 50-54 graded 51.8 and became 48.5 (n 64).",
+   "due": "2027-03-02",
    "trigger": "for each board that turns a score into a grade through a fitted map (CFB live FV, hockey prospects, soccer prospects, tennis), rebuild the headline with the code path the live board runs on held-out seasons and read headline given against became in the top 10, 25 and 100",
    "gate": "a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
    "pr": 1629
@@ -3630,7 +3630,13 @@
    "due": "2026-12-16",
    "trigger": "python3 scripts/cbb_live_backtest.py on the current cbb_fit.json, with cbb_odds_minutes_spread (same rows)",
    "gate": "k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
-   "run_hint": "scripts/cbb_live_backtest.py; scripts/research/cbb_fvdist_dec02/build.py"
+   "run_hint": "scripts/cbb_live_backtest.py; scripts/research/cbb_fvdist_dec02/build.py",
+   "result": {
+    "d": "2027-01-02",
+    "v": "f",
+    "e": "cbb_live_backtest.py rerun on the current cbb_fit.json (Nov 26 drivers), game logs 2009-10 to 2025-26 and season lines from the CBB kit: k on the full-season grade with a season held out, newcomers 85 to 85, returners 156 to 141 (a move of 9.6%, under the registered tenth), projected reading kept for both. Held-out blend error against the full-season grade newcomers .734, returners .278. The live weights stand and cbb_live_cal.py is not rerun",
+    "pr": null
+   }
   },
   {
    "key": "cfb_dist_odds_form",
