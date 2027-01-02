@@ -1,13 +1,13 @@
 {
 "asof":"2027-01-02",
-"n":406,
+"n":407,
 "count":{
 "watching":3,
 "done":3,
 "part shipped":6,
 "failed":15,
 "shipped":13,
-"waiting":366
+"waiting":367
 },
 "next":[
 "understat_return",
@@ -5258,6 +5258,22 @@
 "was":"Dec 21 2026 (scripts/research/arkpm_within_dec21/): blended, within-team t -4.64, team R2 .6766 (P .50), player RMSE 1.7543; alone, team R2 .5129",
 "trigger":"2026-27 finished, or a fuller box panel (per-100 rates, tracking) for the features",
 "gate":"scripts/research/arkpm_within_dec21/prereg.md",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"arkpm_layer_movers",
+"t":"ARKPM's and pARKPM's lineup layers: a traded player's credit centred on the clubs he played for",
+"sp":[
+"NBA"
+],
+"ar":"value",
+"kind":"deferred",
+"how":"hand",
+"was":"Jan 2 2027 (scripts/research/audit_jan02/nba, prereg.md): a finished season writes a traded player's clubs as one string, so he is a group of one and his layer is zero, while the season in progress reads today's club. Centred by the clubs his stints were played for, pARKPM's within-team error fell .096 (t -1.99; the stints with a traded player t -3.14, 10 of 12) and team net R2 went .6921 to .6929; ARKPM's layer tied (t -.18, traded players .04). Under the bar, so both stay as they were",
+"trigger":"2026-27 finished",
+"gate":"centre.py with 2026-27 added: pARKPM's t at the ship bar over all stints and next-season team net R2 not worse; ARKPM's layer the same on its own",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
