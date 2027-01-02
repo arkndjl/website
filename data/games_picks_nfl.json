@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2027-01-02T02:25:00Z",
+ "asof": "2027-01-02T02:58:15Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -51,8 +51,8 @@
   }
  },
  "model": {
-  "asof": "2027-01-01T22:59:50Z",
-  "ageH": 3.4,
+  "asof": "2027-01-02T02:58:04Z",
+  "ageH": 0.0,
   "stale": false
  },
  "picks": [],
@@ -72,7 +72,7 @@
    "edge": 7.4,
    "x": null,
    "why": "total market off",
-   "m": 16.3,
+   "m": 16.2,
    "tm": 45.9
   },
   {
@@ -81,14 +81,14 @@
    "kick": "2027-01-03T18:00:00Z",
    "home": "MIA",
    "away": "BUF",
-   "mk": "total",
-   "side": "over",
-   "line": 44.5,
-   "price": -112.0,
-   "edge": 4.5,
+   "mk": "spread",
+   "side": "away",
+   "line": -16.5,
+   "price": -109.0,
+   "edge": 4.6,
    "x": null,
-   "why": "total market off",
-   "m": -20.8,
+   "why": "spread market off",
+   "m": -21.1,
    "tm": 49.0
   },
   {
@@ -101,10 +101,10 @@
    "side": "away",
    "line": -2.5,
    "price": -121.0,
-   "edge": 4.4,
+   "edge": 4.2,
    "x": null,
    "why": "spread market off",
-   "m": -6.9,
+   "m": -6.7,
    "tm": 41.8
   },
   {
@@ -117,10 +117,10 @@
    "side": "home",
    "line": -1.5,
    "price": -107.0,
-   "edge": 3.8,
+   "edge": 3.9,
    "x": null,
    "why": "spread market off",
-   "m": 2.3,
+   "m": 2.4,
    "tm": 43.5
   },
   {
@@ -136,7 +136,7 @@
    "edge": 3.8,
    "x": null,
    "why": "total market off",
-   "m": -6.0,
+   "m": -5.9,
    "tm": 42.3
   },
   {
@@ -172,22 +172,6 @@
    "tm": 40.5
   },
   {
-   "id": "2026_17_SEA_CAR",
-   "sport": "nfl",
-   "kick": "2027-01-03T18:00:00Z",
-   "home": "CAR",
-   "away": "SEA",
-   "mk": "spread",
-   "side": "away",
-   "line": -3.5,
-   "price": -119.0,
-   "edge": 2.9,
-   "x": null,
-   "why": "spread market off",
-   "m": -6.4,
-   "tm": 45.0
-  },
-  {
    "id": "2026_17_HOU_GB",
    "sport": "nfl",
    "kick": "2027-01-05T01:15:00Z",
@@ -197,10 +181,10 @@
    "side": "away",
    "line": 3.5,
    "price": -116.0,
-   "edge": 2.8,
+   "edge": 2.6,
    "x": null,
    "why": "spread market off",
-   "m": 0.7,
+   "m": 0.9,
    "tm": 43.1
   },
   {
@@ -229,11 +213,27 @@
    "side": "away",
    "line": -7.5,
    "price": -103.0,
-   "edge": 1.4,
+   "edge": 1.5,
    "x": null,
    "why": "spread market off",
-   "m": -8.9,
+   "m": -9.0,
    "tm": 44.1
+  },
+  {
+   "id": "2026_17_SEA_CAR",
+   "sport": "nfl",
+   "kick": "2027-01-03T18:00:00Z",
+   "home": "CAR",
+   "away": "SEA",
+   "mk": "spread",
+   "side": "away",
+   "line": -3.5,
+   "price": -119.0,
+   "edge": 1.2,
+   "x": null,
+   "why": "spread market off",
+   "m": -4.7,
+   "tm": 45.0
   },
   {
    "id": "2026_17_LV_ARI",
@@ -245,10 +245,10 @@
    "side": "home",
    "line": -4.5,
    "price": -109.0,
-   "edge": 1.3,
+   "edge": 1.2,
    "x": null,
    "why": "spread market off",
-   "m": -3.2,
+   "m": -3.3,
    "tm": 46.2
   },
   {
@@ -280,7 +280,7 @@
    "edge": 0.6,
    "x": null,
    "why": "total market off",
-   "m": 5.2,
+   "m": 5.5,
    "tm": 50.1
   },
   {
@@ -318,7 +318,7 @@
    "side": "away",
    "line": -7.5,
    "price": -103.0,
-   "edge": 1.4,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "LAC",
@@ -326,11 +326,11 @@
    "state": "off"
   },
   "2026_17_BUF_MIA": {
-   "mk": "total",
-   "side": "over",
-   "line": 44.5,
-   "price": -112.0,
-   "edge": 4.5,
+   "mk": "spread",
+   "side": "away",
+   "line": -16.5,
+   "price": -109.0,
+   "edge": 4.6,
    "ev": null,
    "units": 0.0,
    "home": "MIA",
@@ -378,7 +378,7 @@
    "side": "home",
    "line": -1.5,
    "price": -107.0,
-   "edge": 3.8,
+   "edge": 3.9,
    "ev": null,
    "units": 0.0,
    "home": "ATL",
@@ -414,7 +414,7 @@
    "side": "away",
    "line": -3.5,
    "price": -119.0,
-   "edge": 2.9,
+   "edge": 1.2,
    "ev": null,
    "units": 0.0,
    "home": "CAR",
@@ -426,7 +426,7 @@
    "side": "home",
    "line": -4.5,
    "price": -109.0,
-   "edge": 1.3,
+   "edge": 1.2,
    "ev": null,
    "units": 0.0,
    "home": "ARI",
@@ -462,7 +462,7 @@
    "side": "away",
    "line": -2.5,
    "price": -121.0,
-   "edge": 4.4,
+   "edge": 4.2,
    "ev": null,
    "units": 0.0,
    "home": "NE",
@@ -474,7 +474,7 @@
    "side": "away",
    "line": 3.5,
    "price": -116.0,
-   "edge": 2.8,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "GB",
@@ -534,13 +534,13 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 13014,
+  "snapshots": 13025,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 5221,
+    "clvN": 5228,
     "clvRet": -0.0367,
-    "clvT": -33.14,
+    "clvT": -33.18,
     "clv": 0.28,
     "beat": 0.318,
     "still": 0.55
@@ -2950,7 +2950,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T02:25:00Z",
+ "checked": "2027-01-02T02:58:15Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
