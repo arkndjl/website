@@ -71,6 +71,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nfl_games as G  # noqa: E402
 import nfl_war as NW  # noqa: E402
+import names as NK  # noqa: E402  the shared player-name key
 
 ROOT, CACHE, REL = G.ROOT, G.CACHE, G.REL
 FIT = os.path.join(ROOT, 'data', 'nfl_fantasy_fit.json')
@@ -1476,12 +1477,17 @@ def build():
     live_statuses(inj, status, last, week)
     model, snapv = implied(last, fresh=False, snaps_at=[(last, week)])
     imp_model = snapv[(last, week)]
+    rests = {}          # (club, QB) -> his chance to start in a last week his club's seed cannot move (nfl_games.resolve_qbs)
     # this week's injury reports: the game board's injury term (nfl_games.py runs first; its margin points, split
     # evenly so the total holds), for a game without a market line
     try:
         B = json.load(open(os.path.join(ROOT, 'data', 'nfl_games.json')))
         if B.get('season') == last and B.get('week') == week:
             for r in B['games']:
+                for sd in ('home', 'away'):
+                    q = r.get(sd[0] + 'qbP') or {}
+                    if q.get('status') == 'seed locked' and 'final' not in r:
+                        rests[(r[sd], NK.key(r[sd[0] + 'qb']))] = q['p']
                 d = (r.get('parts') or {}).get('inj') or 0.0
                 if r['id'] in imp_model and d and 'final' not in r:
                     h, a = imp_model[r['id']]
@@ -1537,15 +1543,16 @@ def build():
         pr = project(W, info, coef[pos], pos, gsis, t, last, tg, imp_of, pa_sd, vacs.get(t) if pos in SKILL else None, ex)
         wk = [(g, v) for g, v in pr if int(g['week']) == week]
         ros, eg = defaultdict(float), 0.0
+        rest = rests.get((t, NK.key((info.get(gsis) or {}).get('n') or '')), 1.0) if pos == 'QB' else 1.0
         for k, (g, v) in enumerate(pr):
-            p = p_play(avail, cls, k); eg += p
+            p = p_play(avail, cls, k) * (rest if int(g['week']) == week else 1.0); eg += p
             for c, x in v.items():
                 ros[c] += p * x
         q = W.sea.get(gsis, {}).get(last)
         rep = inj.get((last, week, gsis))
         tag = '' if cls.startswith('rq') and rep != 'Questionable' else STATUS_TAG.get(cls.rstrip('-'), '')
         rec = {'id': gsis, 'n': (info.get(gsis) or {}).get('n') or gsis, 'pos': pos, 't': t, 'st': tag,
-               'av': round(p_play(avail, cls, 0), 2) if wk else 0, 'r': r2(ros), 'rg': len(tg), 'eg': round(eg, 1),
+               'av': round(p_play(avail, cls, 0) * rest, 2) if wk else 0, 'r': r2(ros), 'rg': len(tg), 'eg': round(eg, 1),
                'g': q[1] if q else 0, 'ppg': [round(q[2] / q[1], 1), round(q[0] / q[1], 1), round(q[3] / q[1], 1)] if q and q[1] else None}
         if rep == 'Practice':
             rep = 'back on the report from a reserve list, no game status' if cls.startswith('rq') else None

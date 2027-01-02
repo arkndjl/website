@@ -879,6 +879,18 @@
   keeps the boards' xPick); the pick's Slot line names the prices. Inside the band on 2026 round 1 still read t -2.87, top 10 t -1.67.
 - `node scripts/gfx_terms/render.mjs` fills gfx.js's Hugo tags itself; a new tag in gfx.js needs a line there.
 
+## NFL sweep (Jan 2 2027; `scripts/research/nfl_jan02/`, `prereg.md` first)
+
+- `mv` in the NFL game model, ranking and season sims (`scripts/nfl_mktval.py`, needs numpy; settings `MV` in nfl_games.py): a filter over 32 clubs and every
+  starting quarterback on earlier closes, so a line set with the backup in moves the backup (held margin MAE 9.988 to 9.888, t -4.84, tune flat; season odds
+  no worse; retest `nfl_market_qb_confirm`). Every quarterback input of a club's rating goes through `qbpts()` / `mvpts()` on the Model, never a copy of the sum.
+  Playoff margins pulled toward even failed (`nfl_playoff_margin_shrink`).
+- A contract and a board row join by id first (`PFR` map in payrolls.py, `nfl_ids()` in xaav.py), a name only on his own club; an OTC player's deal is the
+  active one, then the newest signed (`nfl_deal_key`), never the first row of the latest year.
+- NFL season boards (QBs, ARKSV, kickers, returners, special teams) read the regular season alone; the game model keeps the playoffs.
+- Team WAR splits a traded player by his snaps at each club (`by` on nfl-war.json rows, `team_war()`). Projections take out the games he is ruled out of (`nfl_cuts()`).
+- The season is over when the Super Bowl is played (`season_over()`), never when the schedule has no row left. The backup watch skips a backup who is out himself.
+
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
 - A failed or deferred test with a later retest goes into `data/retests.json` in the same PR (trigger, gate, `after` =

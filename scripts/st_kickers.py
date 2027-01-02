@@ -297,7 +297,7 @@ def nfl_plays(seasons):
                 continue
             if g(r, 'down') == '1' and g(r, 'ydstogo') == '10' and g(r, 'play_type') in ('run', 'pass') and f(g(r, 'ep')) is not None:
                 epc[int(yl)][0] += 1; epc[int(yl)][1] += f(g(r, 'ep'))
-            if g(r, 'penalty') == '1' or g(r, 'season_type') not in ('REG', 'POST'):
+            if g(r, 'penalty') == '1' or g(r, 'season_type') != 'REG':
                 continue
             fga, xpa, ko, pu = (g(r, c) == '1' for c in ('field_goal_attempt', 'extra_point_attempt', 'kickoff_attempt', 'punt_attempt'))
             if not (fga or xpa or ko or pu):

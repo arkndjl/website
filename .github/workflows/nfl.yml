@@ -175,7 +175,7 @@ jobs:
         timeout-minutes: 15
         run: /tmp/tbv/bin/python scripts/team_units.py nfl
       - name: NFL games
-        run: python3 scripts/nfl_games.py
+        run: pip install -q numpy && python3 scripts/nfl_games.py   # numpy: the market rating's filter (scripts/nfl_mktval.py)
       # QBs tab: the game model's QB list + this season's play-by-play line (scripts/nfl_qb.py -> data/nfl_qb.json), display only
       - name: QBs tab
         continue-on-error: true

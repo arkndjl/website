@@ -1152,6 +1152,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
 ]})
 
 # ---------------------------------------------------------------- team ratings
+_NMK = json.load(open(os.path.join(ROOT, 'data', 'nfl_games_fit.json')))['mktTest']['2021-25 (held out)']
 _LW = ld('data/nfl_last_week.json')
 _CRK = ld('data/college_rank_research.json')['cbb']['heldLined']
 sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
@@ -1167,6 +1168,8 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
       'CFB ARK Ranking, games, season odds', ['CFB']),
     E('NFL rating', 'Expected margin against an average team on a neutral field, with this week\'s QB and injuries.',
       ['The fitted terms are Elo, starting QB, rest, home, injuries, a market rating from earlier closes, and the return game.',
+       'A second market rating reads each earlier close as a club and a quarterback, and the quarterback keeps what the lines have said of him when he changes clubs, so a line set with the backup in moves the backup. '
+       + 'On {games:,} held-out games margin MAE goes from {noMv[mae]:.3f} to {with[mae]:.3f} (the close is {line:.3f}).'.format(games=_NMK['with']['games'], **_NMK),
        'Injury cost = WAR a game × 36 points a win × P(miss), where questionable is .25 and doubtful is .98.',
        f'In the last week of the regular season, a club whose playoff seed cannot change has its usual quarterback at {100 * _LW["pStart"]:.0f}% to start ({_LW["started"]} of {_LW["n"]} started from 2015 to 2025) until a report says he plays or sits. In {_LW["test"]["n"]} held-out games it moved the margin {-_LW["test"]["dClose"]:.2f} points closer to the closing line (t = {_LW["test"]["tClose"]:.2f}).',
        'The playoff sim rates each club by round, so an injured player is charged only in the rounds he is expected to miss.'],

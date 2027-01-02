@@ -66,7 +66,7 @@ def walk(games, box, qbs, params, inj, weeks=WEEKS):
                     q.setdefault(N.team(h[f'{side}_team']), h[f'{side}_qb_id'])
             qa = lambda t: (m.qbval(q[t]) - m.rate(m.qbt, t, m.repl)) if q.get(t) else 0.0
             snaps[(s, wk)] = {t: {'elo': (m.elo[t] - 1505) / 25, 'epa': (m.rate(m.off, t, L) - m.rate(m.dfn, t, L)) * 62,
-                                  'qb': qa(t) * 38, 'mkt': m.mkt[t]} for t in N.DIV_OF}
+                                  'qb': qa(t) * 38, 'mkt': m.mkt[t], 'mv': m.mvpts(t, q.get(t))} for t in N.DIV_OF}
         data.append((g, x))
         m.update(g, box, qbs)
     return data, snaps
@@ -160,7 +160,7 @@ def sim_test(games, data, snaps, B, sd, gmode='full'):
         rest = lambda x: max(-7, min(7, N.num(x, 7) - 7))
         for wk in WEEKS:
             snap = snaps[(s, wk)]
-            R = {t: sum(b.get(f, 0.0) * v[f] for f in ('elo', 'epa', 'qb', 'mkt')) for t, v in snap.items()}
+            R = {t: sum(b.get(f, 0.0) * v[f] for f in ('elo', 'epa', 'qb', 'mkt', 'mv')) for t, v in snap.items()}
             res0 = [r if int(g['week']) < wk else None for g, r in zip(sg, res_all)]
             mus = {k: R[N.team(g['home_team'])] - R[N.team(g['away_team'])] + (b['home'] if g['location'] != 'Neutral' else 0)
                    + b['rest'] * (rest(g['home_rest']) - rest(g['away_rest'])) for k, g in enumerate(sg) if res0[k] is None}
@@ -387,7 +387,7 @@ def order_test(G, snaps, B, sd):
         rest = lambda x: max(-7, min(7, N.num(x, 7) - 7))
         for wk in ORDER_WEEKS:
             snap = snaps[(s, wk)]
-            R = {t: sum(b.get(f, 0.0) * v[f] for f in ('elo', 'epa', 'qb', 'mkt')) for t, v in snap.items()}
+            R = {t: sum(b.get(f, 0.0) * v[f] for f in ('elo', 'epa', 'qb', 'mkt', 'mv')) for t, v in snap.items()}
             res0 = [r if int(g['week']) < wk else None for g, r in zip(sg, res_all)]
             mus = {k: R[N.team(g['home_team'])] - R[N.team(g['away_team'])] + (b['home'] if g['location'] != 'Neutral' else 0)
                    + b['rest'] * (rest(g['home_rest']) - rest(g['away_rest'])) for k, g in enumerate(sg) if res0[k] is None}

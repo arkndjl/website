@@ -704,7 +704,7 @@ def board(y, thru=None, fresh=False, st=True):
                    'p2': display_pos(og, op, '', o_st, a['ss'][1 - side])}
             line = (f"{int(st['rec'])} rec yds, {int(st['retd'])} TD; " + (f"{int(st['prss'])} prss, " if sd.get('adv') and st['prss'] else '') +
                     f"{int(st['tkl'])} tkl, {int(st['int'])} INT, {int(st['pd'])} PD") if 'WR' in (g, og) or 'DB' in (g, og) else line
-        out.append({'n': a['name'], 'id': pfr, 't': team, 'tm': '/'.join(sorted({t for _, t in a['teams']})), 'pos': pos,
+        out.append({'n': a['name'], 'id': pfr, 't': team, 'tm': '/'.join(sorted({t for _, t in a['teams']})), 'pos': pos, **club_split(a['teams']),
                     'sp': {'SWR': 'slot', 'NCB': 'nickel', 'OT': 'OT', 'IOL': 'IOL'}.get(sub, ''),
                     'g': a['g'], 'sn': int(a['snaps']), 'av': round(av, 2), 'war': round(war, 2),
                     'wav': round(wav, 2), 'xv': None if xv is None else round(xv, 2), 'waa': None if waa is None else round(waa, 2),
@@ -723,6 +723,16 @@ def board(y, thru=None, fresh=False, st=True):
 
 
 ST_PTS_PER_WIN = 35.5     # as nfl_xv.py
+
+
+def club_split(teams):
+    """{'by': {club: share of his snaps}}. 't' is the club he is on today, and a team's WAR (nfl_games.py team_war) is what was
+    played for it; publish() keeps 'by' only where it says more than 't'"""
+    n = Counter()
+    for c, t in teams:
+        n[t] += c
+    tot = sum(n.values())
+    return {'by': {t: round(c / tot, 3) for t, c in n.most_common()}} if tot > 0 else {}
 
 
 def st_line(v):
@@ -757,7 +767,7 @@ def st_rows(stv, y, gs2pfr, teamg, fresh=False, stb=None):
         team = v['t'].most_common(1)[0][0]
         tg = max(1, teamg.get(team, 1))
         war = v['pts'] / ST_PTS_PER_WIN
-        p = {'n': r['full_name'], 'id': gs2pfr.get(gs) or r.get('pfr_id') or gs, 't': team, 'tm': '/'.join(sorted(v['t'])), 'pos': pos, 'sp': '',
+        p = {'n': r['full_name'], 'id': gs2pfr.get(gs) or r.get('pfr_id') or gs, 't': team, 'tm': '/'.join(sorted(v['t'])), 'pos': pos, 'sp': '', **club_split([(c, t) for t, c in v['t'].items()]),
              'g': v.get('g', 0), 'sn': int(v['n'].get('kick', 0) + v['n'].get('punt', 0)), 'av': 0.0, 'war': round(war, 2), 'wav': None, 'xv': None,
              'waa': round(war, 2), 'pace': round(war * 17 / tg, 2), 'waaP': round(war * 17 / tg, 2), 'sh': 0.0, 'line': st_line(v),
              'stw': round(war, 2), 'age': age(r.get('birth_date'), y), 'ax': age_x(r.get('birth_date'), y), 'exp': r.get('years_exp', ''),
@@ -805,7 +815,7 @@ def current_clubs(out, y):
 
 
 def publish(out, y, week, done, lines, alpha):
-    out = [{k: v for k, v in p.items() if k[0] != '_'} for p in out]
+    out = [{k: v for k, v in p.items() if k[0] != '_' and not (k == 'by' and list(v) == [p['t']])} for p in out]
     import datetime
     last = max(g['gameday'] for g in done if int(g['season']) == y)
     meta = {'season': y, 'week': week, 'last': last, 'n': len(out), 'replAv': lines, 'warPerAv': round(NWAR_PER_AV, 4), 'replWins': REPL_WINS, 'xvAlpha': alpha,
