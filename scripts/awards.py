@@ -293,7 +293,8 @@ def poly(slug):
             if not name or name.lower() == 'other': continue
             try:
                 bb, ba = m.get('bestBid'), m.get('bestAsk')
-                if bb is None or ba is None or float(ba) - float(bb) > .10: continue      # no two-sided quote
+                if bb is None or ba is None: continue
+                if float(ba) - float(bb) > .10 and float(bb) < .5 * float(ba): continue      # no two-sided quote (a favourite at 64 / 77 is one)
                 px = (float(bb) + float(ba)) / 2
             except (ValueError, IndexError, TypeError): continue
             if name and px > 0: out[name] = px
@@ -655,7 +656,7 @@ def nhl(fit, rng):
         if tm not in teams: continue
         k = NM.key(r['n'])
         past = hist.get(r['id'], [])
-        rookie = (not any(g > 25 for g in past)) and sum(g > 6 for g in past[-2:]) < 2 and (r.get('age') or 30) < 26
+        rookie = D.rookie(past, r.get('age') or 30)
         q = last.get(r['id'], {})
         gp = r.get('gp') or 0
         cands.append({'id': r['id'], 'n': r['n'], 'tm': tm, 'ph': r.get('ph'), 'grp': r['grp'], 'gp': gp, 'tg': TG[tm],

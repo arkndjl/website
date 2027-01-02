@@ -535,7 +535,7 @@
     "n": "GSW",
     "ovr": 75,
     "v": 0.375,
-    "np": 18,
+    "np": 16,
     "logo": null,
     "tier": null,
     "top": [
@@ -805,10 +805,15 @@
     "n": "WAS",
     "ovr": 64,
     "v": -5.046,
-    "np": 18,
+    "np": 20,
     "logo": null,
     "tier": null,
     "top": [
+     [
+      "Kristaps Porzi\u0146\u0123is",
+      83,
+      "C"
+     ],
      [
       "Trae Young",
       80,
@@ -818,11 +823,6 @@
       "Kyshawn George",
       80,
       "SG"
-     ],
-     [
-      "Alex Sarr",
-      80,
-      "C"
      ]
     ],
     "rk": 29
@@ -863,7 +863,7 @@
   },
   "replOVR": 76,
   "sport": "nba",
-  "asof": "2027-01-02T18:46:21Z",
+  "asof": "2027-01-02T21:01:02Z",
   "n": 520,
   "anchors": {
    "r": -1.4,
@@ -2080,7 +2080,7 @@
   },
   "replOVR": 71,
   "sport": "nhl",
-  "asof": "2027-01-02T18:46:22Z",
+  "asof": "2027-01-02T21:01:04Z",
   "n": 933,
   "anchors": {
    "r": 0.0,
@@ -3270,7 +3270,7 @@
   },
   "replOVR": 75,
   "sport": "nfl",
-  "asof": "2027-01-02T18:46:22Z",
+  "asof": "2027-01-02T21:01:04Z",
   "n": 1912,
   "anchors": {
    "r": -0.256,
@@ -3584,7 +3584,7 @@
   ],
   "replOVR": 73,
   "sport": "soccer",
-  "asof": "2027-01-02T18:46:22Z",
+  "asof": "2027-01-02T21:01:04Z",
   "n": 300,
   "anchors": {
    "r": 0.0,
@@ -3675,9 +3675,9 @@
     "tm": "Barcelona",
     "pos": "M",
     "ovr": 92,
-    "lo": 87,
-    "hi": 94,
-    "age": 28.6
+    "lo": 88,
+    "hi": 95,
+    "age": 28.7
    },
    {
     "n": "Ousmane Demb\u00e9l\u00e9",
@@ -3707,15 +3707,6 @@
     "age": 30.0
    },
    {
-    "n": "Bruno Fernandes",
-    "tm": "Manchester United",
-    "pos": "M",
-    "ovr": 90,
-    "lo": 86,
-    "hi": 93,
-    "age": 32.3
-   },
-   {
     "n": "Joshua Kimmich",
     "tm": "Bayern Munich",
     "pos": "M",
@@ -3723,6 +3714,15 @@
     "lo": 85,
     "hi": 93,
     "age": 31.9
+   },
+   {
+    "n": "Karim Adeyemi",
+    "tm": "Barcelona",
+    "pos": "F",
+    "ovr": 90,
+    "lo": 85,
+    "hi": 93,
+    "age": 25.0
    },
    {
     "n": "Lautaro Mart\u00ednez",
@@ -3743,12 +3743,21 @@
     "age": 24.5
    },
    {
+    "n": "Bruno Fernandes",
+    "tm": "Manchester United",
+    "pos": "M",
+    "ovr": 89,
+    "lo": 85,
+    "hi": 93,
+    "age": 32.3
+   },
+   {
     "n": "Martin Odegaard",
     "tm": "Arsenal",
     "pos": "M",
     "ovr": 89,
     "lo": 85,
-    "hi": 92,
+    "hi": 93,
     "age": 28.0
    },
    {
@@ -3797,15 +3806,6 @@
     "age": 26.5
    },
    {
-    "n": "Karim Adeyemi",
-    "tm": "Barcelona",
-    "pos": "F",
-    "ovr": 89,
-    "lo": 85,
-    "hi": 93,
-    "age": 24.9
-   },
-   {
     "n": "Bukayo Saka",
     "tm": "Arsenal",
     "pos": "F",
@@ -3829,17 +3829,8 @@
     "pos": "F",
     "ovr": 88,
     "lo": 83,
-    "hi": 91,
-    "age": 20.1
-   },
-   {
-    "n": "Federico Dimarco",
-    "tm": "Inter",
-    "pos": "M",
-    "ovr": 88,
-    "lo": 84,
     "hi": 92,
-    "age": 29.1
+    "age": 20.1
    },
    {
     "n": "Donyell Malen",
@@ -3851,6 +3842,24 @@
     "age": 27.9
    },
    {
+    "n": "Bradley Barcola",
+    "tm": "Liverpool",
+    "pos": "F",
+    "ovr": 88,
+    "lo": 84,
+    "hi": 92,
+    "age": 24.3
+   },
+   {
+    "n": "Federico Dimarco",
+    "tm": "Inter",
+    "pos": "M",
+    "ovr": 88,
+    "lo": 84,
+    "hi": 92,
+    "age": 29.1
+   },
+   {
     "n": "Achraf Hakimi",
     "tm": "Paris Saint Germain",
     "pos": "D",
@@ -3858,15 +3867,6 @@
     "lo": 84,
     "hi": 92,
     "age": 28.2
-   },
-   {
-    "n": "D\u00e9sir\u00e9 Dou\u00e9",
-    "tm": "Paris Saint Germain",
-    "pos": "F",
-    "ovr": 88,
-    "lo": 83,
-    "hi": 92,
-    "age": 21.6
    }
   ]
  },
@@ -3914,7 +3914,7 @@
   ],
   "replOVR": 81,
   "sport": "atp",
-  "asof": "2027-01-02T18:46:22Z",
+  "asof": "2027-01-02T21:12:04Z",
   "n": 200,
   "anchors": {
    "r": -0.0194,
@@ -3979,6 +3979,15 @@
     "age": 29.2
    },
    {
+    "n": "Lorenzo Musetti",
+    "tm": null,
+    "pos": null,
+    "ovr": 89,
+    "lo": null,
+    "hi": null,
+    "age": 24.8
+   },
+   {
     "n": "Alex De Minaur",
     "tm": null,
     "pos": null,
@@ -3986,15 +3995,6 @@
     "lo": null,
     "hi": null,
     "age": 27.9
-   },
-   {
-    "n": "Daniil Medvedev",
-    "tm": null,
-    "pos": null,
-    "ovr": 89,
-    "lo": null,
-    "hi": null,
-    "age": 30.9
    },
    {
     "n": "Rafael Jodar",
@@ -4006,6 +4006,15 @@
     "age": 20.3
    },
    {
+    "n": "Daniil Medvedev",
+    "tm": null,
+    "pos": null,
+    "ovr": 89,
+    "lo": null,
+    "hi": null,
+    "age": 30.9
+   },
+   {
     "n": "Ben Shelton",
     "tm": null,
     "pos": null,
@@ -4013,15 +4022,6 @@
     "lo": null,
     "hi": null,
     "age": 24.2
-   },
-   {
-    "n": "Lorenzo Musetti",
-    "tm": null,
-    "pos": null,
-    "ovr": 89,
-    "lo": null,
-    "hi": null,
-    "age": 24.8
    },
    {
     "n": "Tommy Paul",
@@ -4033,15 +4033,6 @@
     "age": 29.6
    },
    {
-    "n": "Joao Fonseca",
-    "tm": null,
-    "pos": null,
-    "ovr": 88,
-    "lo": null,
-    "hi": null,
-    "age": 20.4
-   },
-   {
     "n": "Jiri Lehecka",
     "tm": null,
     "pos": null,
@@ -4051,13 +4042,13 @@
     "age": 25.1
    },
    {
-    "n": "Alex Michelsen",
+    "n": "Joao Fonseca",
     "tm": null,
     "pos": null,
     "ovr": 88,
     "lo": null,
     "hi": null,
-    "age": 22.4
+    "age": 20.4
    },
    {
     "n": "Jakub Mensik",
@@ -4067,6 +4058,15 @@
     "lo": null,
     "hi": null,
     "age": 21.3
+   },
+   {
+    "n": "Alex Michelsen",
+    "tm": null,
+    "pos": null,
+    "ovr": 88,
+    "lo": null,
+    "hi": null,
+    "age": 22.4
    },
    {
     "n": "Alejandro Davidovich Fokina",
@@ -4081,19 +4081,10 @@
     "n": "Casper Ruud",
     "tm": null,
     "pos": null,
-    "ovr": 88,
-    "lo": null,
-    "hi": null,
-    "age": 28.0
-   },
-   {
-    "n": "Felix Auger Aliassime",
-    "tm": null,
-    "pos": null,
     "ovr": 87,
     "lo": null,
     "hi": null,
-    "age": 26.4
+    "age": 28.0
    },
    {
     "n": "Learner Tien",
@@ -4103,6 +4094,15 @@
     "lo": null,
     "hi": null,
     "age": 21.1
+   },
+   {
+    "n": "Felix Auger Aliassime",
+    "tm": null,
+    "pos": null,
+    "ovr": 87,
+    "lo": null,
+    "hi": null,
+    "age": 26.4
    },
    {
     "n": "Hubert Hurkacz",
@@ -4186,13 +4186,13 @@
     "age": 29.5
    },
    {
-    "n": "Holger Rune",
+    "n": "Karen Khachanov",
     "tm": null,
     "pos": null,
     "ovr": 85,
     "lo": null,
     "hi": null,
-    "age": 23.7
+    "age": 30.6
    }
   ]
  },
@@ -4232,7 +4232,7 @@
   ],
   "replOVR": 81,
   "sport": "wta",
-  "asof": "2027-01-02T18:46:22Z",
+  "asof": "2027-01-02T21:12:04Z",
   "n": 200,
   "anchors": {
    "r": -1.1742,
@@ -4396,15 +4396,6 @@
     "age": 32.1
    },
    {
-    "n": "Elise Mertens",
-    "tm": null,
-    "pos": null,
-    "ovr": 87,
-    "lo": null,
-    "hi": null,
-    "age": 31.1
-   },
-   {
     "n": "Belinda Bencic",
     "tm": null,
     "pos": null,
@@ -4412,6 +4403,15 @@
     "lo": null,
     "hi": null,
     "age": 29.8
+   },
+   {
+    "n": "Elise Mertens",
+    "tm": null,
+    "pos": null,
+    "ovr": 87,
+    "lo": null,
+    "hi": null,
+    "age": 31.1
    },
    {
     "n": "Leylah Fernandez",
@@ -4432,15 +4432,6 @@
     "age": 25.6
    },
    {
-    "n": "Taylor Townsend",
-    "tm": null,
-    "pos": null,
-    "ovr": 86,
-    "lo": null,
-    "hi": null,
-    "age": 30.7
-   },
-   {
     "n": "Marie Bouzkova",
     "tm": null,
     "pos": null,
@@ -4448,6 +4439,24 @@
     "lo": null,
     "hi": null,
     "age": 28.5
+   },
+   {
+    "n": "Sonay Kartal",
+    "tm": null,
+    "pos": null,
+    "ovr": 86,
+    "lo": null,
+    "hi": null,
+    "age": 25.2
+   },
+   {
+    "n": "Taylor Townsend",
+    "tm": null,
+    "pos": null,
+    "ovr": 86,
+    "lo": null,
+    "hi": null,
+    "age": 30.7
    },
    {
     "n": "Sorana Cirstea",
@@ -4466,15 +4475,6 @@
     "lo": null,
     "hi": null,
     "age": 30.6
-   },
-   {
-    "n": "Sonay Kartal",
-    "tm": null,
-    "pos": null,
-    "ovr": 86,
-    "lo": null,
-    "hi": null,
-    "age": 25.2
    },
    {
     "n": "Jelena Ostapenko",
@@ -4504,13 +4504,13 @@
     "age": 21.6
    },
    {
-    "n": "Jasmine Paolini",
+    "n": "Maria Sakkari",
     "tm": null,
     "pos": null,
     "ovr": 86,
     "lo": null,
     "hi": null,
-    "age": 31.0
+    "age": 31.4
    }
   ]
  },
@@ -4721,7 +4721,7 @@
     "tm": "g2",
     "n": "G2",
     "ovr": 74,
-    "v": -0.014,
+    "v": -0.016,
     "np": 5,
     "logo": true,
     "tier": 1,
@@ -4856,7 +4856,7 @@
     "tm": "parivision",
     "n": "PARIVISION",
     "ovr": 71,
-    "v": -0.774,
+    "v": -0.772,
     "np": 6,
     "logo": true,
     "tier": 1,
@@ -4937,7 +4937,7 @@
     "tm": "faze",
     "n": "FaZe",
     "ovr": 70,
-    "v": -1.06,
+    "v": -1.08,
     "np": 4,
     "logo": true,
     "tier": 2,
@@ -5018,7 +5018,7 @@
     "tm": "mibr",
     "n": "MIBR",
     "ovr": 70,
-    "v": -1.174,
+    "v": -1.176,
     "np": 5,
     "logo": true,
     "tier": 2,
@@ -5288,7 +5288,7 @@
     "tm": "nemiga",
     "n": "Nemiga",
     "ovr": 67,
-    "v": -1.73,
+    "v": -1.728,
     "np": 5,
     "logo": true,
     "tier": 2,
@@ -5315,7 +5315,7 @@
     "tm": "m80",
     "n": "M80",
     "ovr": 67,
-    "v": -1.758,
+    "v": -1.76,
     "np": 5,
     "logo": true,
     "tier": 3,
@@ -5396,7 +5396,7 @@
     "tm": "tyloo",
     "n": "TYLOO",
     "ovr": 67,
-    "v": -1.846,
+    "v": -1.844,
     "np": 7,
     "logo": true,
     "tier": 3,
@@ -5422,8 +5422,8 @@
    {
     "tm": "fnatic",
     "n": "fnatic",
-    "ovr": 67,
-    "v": -1.92,
+    "ovr": 66,
+    "v": -1.94,
     "np": 4,
     "logo": true,
     "tier": 3,
@@ -5477,7 +5477,7 @@
     "tm": "k27",
     "n": "K27",
     "ovr": 66,
-    "v": -2.04,
+    "v": -2.042,
     "np": 5,
     "logo": true,
     "tier": 3,
@@ -5521,7 +5521,7 @@
      ],
      [
       "maxxkor",
-      77,
+      76,
       null
      ]
     ],
@@ -5916,7 +5916,7 @@
     "tm": "nucleartigeres",
     "n": "Nuclear TigeRES",
     "ovr": 64,
-    "v": -2.516,
+    "v": -2.512,
     "np": 5,
     "logo": false,
     "tier": 3,
@@ -5943,7 +5943,7 @@
     "tm": "wildcard",
     "n": "Wildcard",
     "ovr": 64,
-    "v": -2.56,
+    "v": -2.58,
     "np": 4,
     "logo": true,
     "tier": 3,
@@ -5994,28 +5994,6 @@
     "rk": 55
    },
    {
-    "tm": "virtuspro",
-    "n": "Virtus.pro",
-    "ovr": 64,
-    "v": -2.64,
-    "np": 2,
-    "logo": true,
-    "tier": 3,
-    "top": [
-     [
-      "b1st",
-      79,
-      null
-     ],
-     [
-      "tO0RO",
-      75,
-      null
-     ]
-    ],
-    "rk": 56
-   },
-   {
     "tm": "eyeballers",
     "n": "EYEBALLERS",
     "ovr": 64,
@@ -6040,7 +6018,7 @@
       null
      ]
     ],
-    "rk": 57
+    "rk": 56
    },
    {
     "tm": "runeeaters",
@@ -6059,6 +6037,28 @@
      [
       "demente",
       74,
+      null
+     ]
+    ],
+    "rk": 57
+   },
+   {
+    "tm": "virtuspro",
+    "n": "Virtus.pro",
+    "ovr": 63,
+    "v": -2.68,
+    "np": 2,
+    "logo": true,
+    "tier": 3,
+    "top": [
+     [
+      "b1st",
+      79,
+      null
+     ],
+     [
+      "tO0RO",
+      75,
       null
      ]
     ],
@@ -6528,6 +6528,17 @@
     "rk": 78
    },
    {
+    "tm": "blackphoenix",
+    "n": "Black Phoenix",
+    "ovr": 62,
+    "v": -3.02,
+    "np": 5,
+    "logo": false,
+    "tier": 3,
+    "top": [],
+    "rk": 79
+   },
+   {
     "tm": "inoxdivision",
     "n": "INOX Division",
     "ovr": 62,
@@ -6542,7 +6553,7 @@
       null
      ]
     ],
-    "rk": 79
+    "rk": 80
    },
    {
     "tm": "rareatom",
@@ -6553,7 +6564,7 @@
     "logo": false,
     "tier": 3,
     "top": [],
-    "rk": 80
+    "rk": 81
    },
    {
     "tm": "unity",
@@ -6570,7 +6581,7 @@
       null
      ]
     ],
-    "rk": 81
+    "rk": 82
    },
    {
     "tm": "wbtacademy",
@@ -6587,24 +6598,13 @@
       null
      ]
     ],
-    "rk": 82
-   },
-   {
-    "tm": "blackphoenix",
-    "n": "Black Phoenix",
-    "ovr": 62,
-    "v": -3.04,
-    "np": 5,
-    "logo": false,
-    "tier": 3,
-    "top": [],
     "rk": 83
    },
    {
     "tm": "nexus",
     "n": "Nexus",
     "ovr": 62,
-    "v": -3.06,
+    "v": -3.04,
     "np": 1,
     "logo": true,
     "tier": 3,
@@ -6674,6 +6674,28 @@
     "rk": 87
    },
    {
+    "tm": "luntiki",
+    "n": "LUNTIKI",
+    "ovr": 61,
+    "v": -3.18,
+    "np": 2,
+    "logo": false,
+    "tier": 3,
+    "top": [
+     [
+      "SquEzxc",
+      76,
+      null
+     ],
+     [
+      "pleynnn",
+      74,
+      null
+     ]
+    ],
+    "rk": 88
+   },
+   {
     "tm": "alterego",
     "n": "Alter Ego",
     "ovr": 61,
@@ -6682,7 +6704,7 @@
     "logo": true,
     "tier": 3,
     "top": [],
-    "rk": 88
+    "rk": 89
    },
    {
     "tm": "infinite",
@@ -6696,28 +6718,6 @@
      [
       "sl3nd",
       79,
-      null
-     ]
-    ],
-    "rk": 89
-   },
-   {
-    "tm": "luntiki",
-    "n": "LUNTIKI",
-    "ovr": 61,
-    "v": -3.22,
-    "np": 2,
-    "logo": false,
-    "tier": 3,
-    "top": [
-     [
-      "SquEzxc",
-      76,
-      null
-     ],
-     [
-      "pleynnn",
-      74,
       null
      ]
     ],
@@ -6763,6 +6763,23 @@
     "rk": 92
    },
    {
+    "tm": "baks",
+    "n": "BAKS",
+    "ovr": 61,
+    "v": -3.24,
+    "np": 1,
+    "logo": true,
+    "tier": 3,
+    "top": [
+     [
+      "glowiing",
+      74,
+      null
+     ]
+    ],
+    "rk": 93
+   },
+   {
     "tm": "acend",
     "n": "Acend",
     "ovr": 61,
@@ -6787,23 +6804,6 @@
       null
      ]
     ],
-    "rk": 93
-   },
-   {
-    "tm": "baks",
-    "n": "BAKS",
-    "ovr": 61,
-    "v": -3.26,
-    "np": 1,
-    "logo": true,
-    "tier": 3,
-    "top": [
-     [
-      "glowiing",
-      74,
-      null
-     ]
-    ],
     "rk": 94
    },
    {
@@ -6818,23 +6818,6 @@
     "rk": 95
    },
    {
-    "tm": "johnnyspeeds",
-    "n": "Johnny Speeds",
-    "ovr": 61,
-    "v": -3.32,
-    "np": 1,
-    "logo": false,
-    "tier": 3,
-    "top": [
-     [
-      "draken",
-      78,
-      null
-     ]
-    ],
-    "rk": 96
-   },
-   {
     "tm": "esea-3afba5b9",
     "n": "BAKS Esports",
     "ovr": 61,
@@ -6843,7 +6826,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 97
+    "rk": 96
    },
    {
     "tm": "innercircleacademy",
@@ -6860,11 +6843,22 @@
       null
      ]
     ],
-    "rk": 98
+    "rk": 97
    },
    {
     "tm": "quazar",
     "n": "QUAZAR",
+    "ovr": 61,
+    "v": -3.36,
+    "np": 5,
+    "logo": false,
+    "tier": 3,
+    "top": [],
+    "rk": 98
+   },
+   {
+    "tm": "bountyhunters",
+    "n": "Bounty Hunters",
     "ovr": 61,
     "v": -3.38,
     "np": 5,
@@ -6924,17 +6918,6 @@
     "rk": 102
    },
    {
-    "tm": "bountyhunters",
-    "n": "Bounty Hunters",
-    "ovr": 61,
-    "v": -3.4,
-    "np": 5,
-    "logo": false,
-    "tier": 3,
-    "top": [],
-    "rk": 103
-   },
-   {
     "tm": "butterfly",
     "n": "Butterfly",
     "ovr": 61,
@@ -6959,7 +6942,7 @@
       null
      ]
     ],
-    "rk": 104
+    "rk": 103
    },
    {
     "tm": "bigacademy",
@@ -6976,7 +6959,7 @@
       null
      ]
     ],
-    "rk": 105
+    "rk": 104
    },
    {
     "tm": "esea-27eab7ad",
@@ -6987,7 +6970,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 106
+    "rk": 105
    },
    {
     "tm": "state",
@@ -6998,13 +6981,13 @@
     "logo": false,
     "tier": 3,
     "top": [],
-    "rk": 107
+    "rk": 106
    },
    {
     "tm": "turmadopagode",
     "n": "Turma do Pagode",
     "ovr": 60,
-    "v": -3.44,
+    "v": -3.46,
     "np": 1,
     "logo": true,
     "tier": 3,
@@ -7015,7 +6998,7 @@
       null
      ]
     ],
-    "rk": 108
+    "rk": 107
    },
    {
     "tm": "basementboys",
@@ -7026,7 +7009,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 109
+    "rk": 108
    },
    {
     "tm": "lazercats",
@@ -7043,7 +7026,7 @@
       null
      ]
     ],
-    "rk": 110
+    "rk": 109
    },
    {
     "tm": "esea-a8bffebf",
@@ -7054,7 +7037,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 111
+    "rk": 110
    },
    {
     "tm": "xmeta",
@@ -7071,7 +7054,7 @@
       null
      ]
     ],
-    "rk": 112
+    "rk": 111
    },
    {
     "tm": "oldboyspl",
@@ -7093,13 +7076,24 @@
       null
      ]
     ],
+    "rk": 112
+   },
+   {
+    "tm": "wxm",
+    "n": "WXM",
+    "ovr": 60,
+    "v": -3.58,
+    "np": 5,
+    "logo": false,
+    "tier": 4,
+    "top": [],
     "rk": 113
    },
    {
     "tm": "voca",
     "n": "Voca",
     "ovr": 60,
-    "v": -3.58,
+    "v": -3.64,
     "np": 1,
     "logo": false,
     "tier": 3,
@@ -7111,17 +7105,6 @@
      ]
     ],
     "rk": 114
-   },
-   {
-    "tm": "wxm",
-    "n": "WXM",
-    "ovr": 60,
-    "v": -3.58,
-    "np": 5,
-    "logo": false,
-    "tier": 4,
-    "top": [],
-    "rk": 115
    },
    {
     "tm": "ww",
@@ -7148,7 +7131,7 @@
       null
      ]
     ],
-    "rk": 116
+    "rk": 115
    },
    {
     "tm": "chinggiswarriors",
@@ -7175,7 +7158,7 @@
       null
      ]
     ],
-    "rk": 117
+    "rk": 116
    },
    {
     "tm": "nordicpartners",
@@ -7186,7 +7169,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 118
+    "rk": 117
    },
    {
     "tm": "spiritacademy",
@@ -7200,6 +7183,23 @@
      [
       "Kiryasoo",
       77,
+      null
+     ]
+    ],
+    "rk": 118
+   },
+   {
+    "tm": "johnnyspeeds",
+    "n": "Johnny Speeds",
+    "ovr": 59,
+    "v": -3.7,
+    "np": 1,
+    "logo": false,
+    "tier": 4,
+    "top": [
+     [
+      "draken",
+      78,
       null
      ]
     ],
@@ -7373,6 +7373,17 @@
     "rk": 132
    },
    {
+    "tm": "leo",
+    "n": "Leo",
+    "ovr": 59,
+    "v": -3.82,
+    "np": 5,
+    "logo": false,
+    "tier": 3,
+    "top": [],
+    "rk": 133
+   },
+   {
     "tm": "g2ares",
     "n": "G2 Ares",
     "ovr": 59,
@@ -7381,7 +7392,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 133
+    "rk": 134
    },
    {
     "tm": "kaleido",
@@ -7398,35 +7409,13 @@
       null
      ]
     ],
-    "rk": 134
-   },
-   {
-    "tm": "gothic",
-    "n": "Gothic",
-    "ovr": 59,
-    "v": -3.82,
-    "np": 5,
-    "logo": false,
-    "tier": 4,
-    "top": [],
     "rk": 135
-   },
-   {
-    "tm": "leo",
-    "n": "Leo",
-    "ovr": 59,
-    "v": -3.84,
-    "np": 5,
-    "logo": false,
-    "tier": 3,
-    "top": [],
-    "rk": 136
    },
    {
     "tm": "6yubojlbl",
     "n": "6yuBoJlbl",
     "ovr": 59,
-    "v": -3.84,
+    "v": -3.82,
     "np": 2,
     "logo": false,
     "tier": 4,
@@ -7442,6 +7431,17 @@
       null
      ]
     ],
+    "rk": 136
+   },
+   {
+    "tm": "gothic",
+    "n": "Gothic",
+    "ovr": 59,
+    "v": -3.82,
+    "np": 5,
+    "logo": false,
+    "tier": 4,
+    "top": [],
     "rk": 137
    },
    {
@@ -7476,7 +7476,7 @@
     "tm": "aurorayoungblud",
     "n": "Aurora Young Blud",
     "ovr": 59,
-    "v": -3.88,
+    "v": -3.86,
     "np": 1,
     "logo": false,
     "tier": 4,
@@ -7814,7 +7814,7 @@
     "tm": "esea-e22e9b31",
     "n": "CPHW Academy",
     "ovr": 58,
-    "v": -4.12,
+    "v": -4.1,
     "np": 5,
     "logo": false,
     "tier": 4,
@@ -7825,7 +7825,7 @@
     "tm": "falconsforce",
     "n": "Falcons Force",
     "ovr": 58,
-    "v": -4.12,
+    "v": -4.1,
     "np": 1,
     "logo": false,
     "tier": 4,
@@ -7927,6 +7927,17 @@
     "rk": 176
    },
    {
+    "tm": "esea-52f0d3d8",
+    "n": "NEW VISION",
+    "ovr": 57,
+    "v": -4.22,
+    "np": 5,
+    "logo": false,
+    "tier": 4,
+    "top": [],
+    "rk": 177
+   },
+   {
     "tm": "misa",
     "n": "Misa",
     "ovr": 57,
@@ -7935,7 +7946,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 177
+    "rk": 178
    },
    {
     "tm": "yngods",
@@ -7946,7 +7957,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 178
+    "rk": 179
    },
    {
     "tm": "naocopulas",
@@ -7955,17 +7966,6 @@
     "v": -4.22,
     "np": 5,
     "logo": true,
-    "tier": 4,
-    "top": [],
-    "rk": 179
-   },
-   {
-    "tm": "esea-52f0d3d8",
-    "n": "NEW VISION",
-    "ovr": 57,
-    "v": -4.24,
-    "np": 5,
-    "logo": false,
     "tier": 4,
     "top": [],
     "rk": 180
@@ -8015,6 +8015,17 @@
     "rk": 184
    },
    {
+    "tm": "marsborne",
+    "n": "Marsborne",
+    "ovr": 57,
+    "v": -4.28,
+    "np": 5,
+    "logo": false,
+    "tier": 3,
+    "top": [],
+    "rk": 185
+   },
+   {
     "tm": "phantomacademy",
     "n": "Phantom Academy",
     "ovr": 57,
@@ -8023,7 +8034,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 185
+    "rk": 186
    },
    {
     "tm": "esea-272f3232",
@@ -8033,17 +8044,6 @@
     "np": 4,
     "logo": false,
     "tier": 4,
-    "top": [],
-    "rk": 186
-   },
-   {
-    "tm": "marsborne",
-    "n": "Marsborne",
-    "ovr": 57,
-    "v": -4.3,
-    "np": 5,
-    "logo": false,
-    "tier": 3,
     "top": [],
     "rk": 187
    },
@@ -8126,6 +8126,17 @@
     "rk": 193
    },
    {
+    "tm": "esea-0bc946ec",
+    "n": "XP Academy",
+    "ovr": 57,
+    "v": -4.36,
+    "np": 5,
+    "logo": false,
+    "tier": 4,
+    "top": [],
+    "rk": 194
+   },
+   {
     "tm": "esea-31e5585b",
     "n": "Coinstep United",
     "ovr": 57,
@@ -8134,7 +8145,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 194
+    "rk": 195
    },
    {
     "tm": "bushidowildcats",
@@ -8151,7 +8162,7 @@
       null
      ]
     ],
-    "rk": 195
+    "rk": 196
    },
    {
     "tm": "isurus",
@@ -8162,7 +8173,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 196
+    "rk": 197
    },
    {
     "tm": "mouznxt",
@@ -8171,17 +8182,6 @@
     "v": -4.38,
     "np": 5,
     "logo": true,
-    "tier": 4,
-    "top": [],
-    "rk": 197
-   },
-   {
-    "tm": "esea-0bc946ec",
-    "n": "XP Academy",
-    "ovr": 57,
-    "v": -4.38,
-    "np": 5,
-    "logo": false,
     "tier": 4,
     "top": [],
     "rk": 198
@@ -8279,7 +8279,7 @@
     "tm": "balkanoutlaws",
     "n": "Balkan Outlaws",
     "ovr": 56,
-    "v": -4.48,
+    "v": -4.46,
     "np": 5,
     "logo": false,
     "tier": 4,
@@ -8353,10 +8353,10 @@
     "rk": 212
    },
    {
-    "tm": "sawyoungsters",
-    "n": "SAW Youngsters",
+    "tm": "b8academy",
+    "n": "B8 Academy",
     "ovr": 56,
-    "v": -4.62,
+    "v": -4.6,
     "np": 5,
     "logo": false,
     "tier": 4,
@@ -8364,8 +8364,8 @@
     "rk": 213
    },
    {
-    "tm": "b8academy",
-    "n": "B8 Academy",
+    "tm": "sawyoungsters",
+    "n": "SAW Youngsters",
     "ovr": 56,
     "v": -4.62,
     "np": 5,
@@ -8483,7 +8483,7 @@
     "tm": "youngtigeres",
     "n": "Young TigeRES",
     "ovr": 55,
-    "v": -4.8,
+    "v": -4.78,
     "np": 5,
     "logo": false,
     "tier": 4,
@@ -8590,43 +8590,10 @@
     "rk": 233
    },
    {
-    "tm": "quintessncia",
-    "n": "QUINTESS\u00caNCIA",
-    "ovr": 55,
-    "v": -4.86,
-    "np": 5,
-    "logo": true,
-    "tier": 4,
-    "top": [],
-    "rk": 234
-   },
-   {
-    "tm": "berg",
-    "n": "BERG",
-    "ovr": 55,
-    "v": -4.86,
-    "np": 5,
-    "logo": false,
-    "tier": 4,
-    "top": [],
-    "rk": 235
-   },
-   {
-    "tm": "lag",
-    "n": "LAG",
-    "ovr": 55,
-    "v": -4.88,
-    "np": 5,
-    "logo": false,
-    "tier": 4,
-    "top": [],
-    "rk": 236
-   },
-   {
     "tm": "withoutaroof",
     "n": "Without a Roof",
     "ovr": 55,
-    "v": -4.88,
+    "v": -4.86,
     "np": 1,
     "logo": false,
     "tier": 4,
@@ -8637,11 +8604,44 @@
       null
      ]
     ],
+    "rk": 234
+   },
+   {
+    "tm": "quintessncia",
+    "n": "QUINTESS\u00caNCIA",
+    "ovr": 55,
+    "v": -4.86,
+    "np": 5,
+    "logo": true,
+    "tier": 4,
+    "top": [],
+    "rk": 235
+   },
+   {
+    "tm": "berg",
+    "n": "BERG",
+    "ovr": 55,
+    "v": -4.86,
+    "np": 5,
+    "logo": false,
+    "tier": 4,
+    "top": [],
+    "rk": 236
+   },
+   {
+    "tm": "jumbo",
+    "n": "JUMBO",
+    "ovr": 55,
+    "v": -4.86,
+    "np": 5,
+    "logo": false,
+    "tier": 4,
+    "top": [],
     "rk": 237
    },
    {
-    "tm": "overtime",
-    "n": "overTIME",
+    "tm": "lag",
+    "n": "LAG",
     "ovr": 55,
     "v": -4.88,
     "np": 5,
@@ -8651,8 +8651,8 @@
     "rk": 238
    },
    {
-    "tm": "jumbo",
-    "n": "JUMBO",
+    "tm": "overtime",
+    "n": "overTIME",
     "ovr": 55,
     "v": -4.88,
     "np": 5,
@@ -8959,22 +8959,22 @@
     "rk": 266
    },
    {
-    "tm": "groundzero",
-    "n": "Ground Zero",
+    "tm": "esea-51e8244f",
+    "n": "Eternal 21",
     "ovr": 52,
     "v": -5.46,
-    "np": 5,
+    "np": 4,
     "logo": false,
     "tier": 4,
     "top": [],
     "rk": 267
    },
    {
-    "tm": "esea-51e8244f",
-    "n": "Eternal 21",
+    "tm": "groundzero",
+    "n": "Ground Zero",
     "ovr": 52,
-    "v": -5.48,
-    "np": 4,
+    "v": -5.46,
+    "np": 5,
     "logo": false,
     "tier": 4,
     "top": [],
@@ -8984,7 +8984,7 @@
     "tm": "overtakesector",
     "n": "Overtake Sector",
     "ovr": 52,
-    "v": -5.48,
+    "v": -5.46,
     "np": 5,
     "logo": false,
     "tier": 4,
@@ -9025,8 +9025,8 @@
     "rk": 272
    },
    {
-    "tm": "esea-1de68e33",
-    "n": "SANCTUM",
+    "tm": "esea-0b63e766",
+    "n": "NoTime",
     "ovr": 52,
     "v": -5.58,
     "np": 4,
@@ -9036,22 +9036,22 @@
     "rk": 273
    },
    {
-    "tm": "esea-0b63e766",
-    "n": "NoTime",
+    "tm": "detonate",
+    "n": "DETONATE",
     "ovr": 52,
-    "v": -5.6,
-    "np": 4,
+    "v": -5.58,
+    "np": 5,
     "logo": false,
     "tier": 4,
     "top": [],
     "rk": 274
    },
    {
-    "tm": "detonate",
-    "n": "DETONATE",
+    "tm": "esea-1de68e33",
+    "n": "SANCTUM",
     "ovr": 52,
-    "v": -5.6,
-    "np": 5,
+    "v": -5.58,
+    "np": 4,
     "logo": false,
     "tier": 4,
     "top": [],
@@ -9146,10 +9146,10 @@
     "rk": 283
    },
    {
-    "tm": "esea-c208f2a5",
-    "n": "Oxingame Esports",
+    "tm": "esea-c2ee5f3e",
+    "n": "Swole Patrol",
     "ovr": 51,
-    "v": -5.76,
+    "v": -5.74,
     "np": 5,
     "logo": false,
     "tier": 4,
@@ -9157,8 +9157,8 @@
     "rk": 284
    },
    {
-    "tm": "privateer",
-    "n": "Privateer",
+    "tm": "esea-c208f2a5",
+    "n": "Oxingame Esports",
     "ovr": 51,
     "v": -5.76,
     "np": 5,
@@ -9168,8 +9168,8 @@
     "rk": 285
    },
    {
-    "tm": "esea-c2ee5f3e",
-    "n": "Swole Patrol",
+    "tm": "privateer",
+    "n": "Privateer",
     "ovr": 51,
     "v": -5.76,
     "np": 5,
@@ -9212,22 +9212,22 @@
     "rk": 289
    },
    {
-    "tm": "antidaun",
-    "n": "antidaun",
+    "tm": "esea-1b152f73",
+    "n": "forfeit-exe",
     "ovr": 51,
     "v": -5.86,
-    "np": 5,
+    "np": 4,
     "logo": false,
     "tier": 4,
     "top": [],
     "rk": 290
    },
    {
-    "tm": "esea-1b152f73",
-    "n": "forfeit-exe",
+    "tm": "antidaun",
+    "n": "antidaun",
     "ovr": 51,
-    "v": -5.88,
-    "np": 4,
+    "v": -5.86,
+    "np": 5,
     "logo": false,
     "tier": 4,
     "top": [],
@@ -9267,22 +9267,22 @@
     "rk": 294
    },
    {
-    "tm": "iowastormboar",
-    "n": "Iowa Stormboar",
+    "tm": "esea-15275e07",
+    "n": "FC Detonate",
     "ovr": 50,
-    "v": -5.94,
-    "np": 5,
+    "v": -5.92,
+    "np": 4,
     "logo": false,
     "tier": 4,
     "top": [],
     "rk": 295
    },
    {
-    "tm": "esea-15275e07",
-    "n": "FC Detonate",
+    "tm": "iowastormboar",
+    "n": "Iowa Stormboar",
     "ovr": 50,
     "v": -5.94,
-    "np": 4,
+    "np": 5,
     "logo": false,
     "tier": 4,
     "top": [],
@@ -9336,7 +9336,7 @@
     "tm": "esea-ed39d1fb",
     "n": "DOFUS",
     "ovr": 50,
-    "v": -6.14,
+    "v": -6.12,
     "np": 4,
     "logo": false,
     "tier": 4,
@@ -9399,10 +9399,10 @@
     "rk": 306
    },
    {
-    "tm": "dusty",
-    "n": "DUSTY",
+    "tm": "villainous",
+    "n": "Villainous",
     "ovr": 49,
-    "v": -6.26,
+    "v": -6.24,
     "np": 5,
     "logo": false,
     "tier": 4,
@@ -9410,8 +9410,8 @@
     "rk": 307
    },
    {
-    "tm": "villainous",
-    "n": "Villainous",
+    "tm": "dusty",
+    "n": "DUSTY",
     "ovr": 49,
     "v": -6.26,
     "np": 5,
@@ -9443,6 +9443,17 @@
     "rk": 310
    },
    {
+    "tm": "elusive",
+    "n": "Elusive",
+    "ovr": 49,
+    "v": -6.4,
+    "np": 5,
+    "logo": false,
+    "tier": 4,
+    "top": [],
+    "rk": 311
+   },
+   {
     "tm": "esea-3f1e2bff",
     "n": "29AvgAge",
     "ovr": 48,
@@ -9451,7 +9462,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 311
+    "rk": 312
    },
    {
     "tm": "esea-16962af4",
@@ -9462,7 +9473,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 312
+    "rk": 313
    },
    {
     "tm": "zomblers",
@@ -9473,7 +9484,7 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 313
+    "rk": 314
    },
    {
     "tm": "kodex",
@@ -9484,22 +9495,11 @@
     "logo": false,
     "tier": 4,
     "top": [],
-    "rk": 314
+    "rk": 315
    },
    {
     "tm": "esea-c9113070",
     "n": "LEO",
-    "ovr": 48,
-    "v": -6.52,
-    "np": 5,
-    "logo": false,
-    "tier": 4,
-    "top": [],
-    "rk": 315
-   },
-   {
-    "tm": "elusive",
-    "n": "Elusive",
     "ovr": 48,
     "v": -6.52,
     "np": 5,
@@ -9512,7 +9512,7 @@
     "tm": "farmville",
     "n": "FarmVille",
     "ovr": 48,
-    "v": -6.54,
+    "v": -6.52,
     "np": 5,
     "logo": false,
     "tier": 4,
@@ -9523,7 +9523,7 @@
     "tm": "esea-5e2a401b",
     "n": "Playing for fun",
     "ovr": 48,
-    "v": -6.54,
+    "v": -6.52,
     "np": 4,
     "logo": false,
     "tier": 4,
@@ -9542,22 +9542,22 @@
     "rk": 319
    },
    {
-    "tm": "kzg",
-    "n": "KZG",
+    "tm": "esea-2e54c309",
+    "n": "CLUB 333",
     "ovr": 48,
     "v": -6.56,
-    "np": 5,
+    "np": 4,
     "logo": false,
     "tier": 4,
     "top": [],
     "rk": 320
    },
    {
-    "tm": "esea-2e54c309",
-    "n": "CLUB 333",
+    "tm": "kzg",
+    "n": "KZG",
     "ovr": 48,
-    "v": -6.58,
-    "np": 4,
+    "v": -6.56,
+    "np": 5,
     "logo": false,
     "tier": 4,
     "top": [],
@@ -9577,8 +9577,8 @@
    {
     "tm": "esea-7af80a64",
     "n": "Wanted Goons",
-    "ovr": 47,
-    "v": -6.68,
+    "ovr": 48,
+    "v": -6.66,
     "np": 5,
     "logo": false,
     "tier": 4,
@@ -9588,8 +9588,8 @@
    {
     "tm": "esea-7c162f95",
     "n": "InControl",
-    "ovr": 47,
-    "v": -6.68,
+    "ovr": 48,
+    "v": -6.66,
     "np": 5,
     "logo": false,
     "tier": 5,
@@ -9611,7 +9611,7 @@
     "tm": "esea-932eb89c",
     "n": "Holly Molly",
     "ovr": 47,
-    "v": -6.76,
+    "v": -6.74,
     "np": 5,
     "logo": false,
     "tier": 5,
@@ -9630,10 +9630,10 @@
     "rk": 327
    },
    {
-    "tm": "esea-e366e893",
-    "n": "VasterasEsport",
+    "tm": "esea-6e30925c",
+    "n": "F5 Esports",
     "ovr": 47,
-    "v": -6.8,
+    "v": -6.78,
     "np": 4,
     "logo": false,
     "tier": 4,
@@ -9641,8 +9641,8 @@
     "rk": 328
    },
    {
-    "tm": "esea-6e30925c",
-    "n": "F5 Esports",
+    "tm": "esea-e366e893",
+    "n": "VasterasEsport",
     "ovr": 47,
     "v": -6.8,
     "np": 4,
@@ -9666,7 +9666,7 @@
     "tm": "esea-ad5e40f9",
     "n": "Beyond Limits",
     "ovr": 47,
-    "v": -6.84,
+    "v": -6.82,
     "np": 5,
     "logo": false,
     "tier": 4,
@@ -9765,7 +9765,7 @@
     "tm": "esea-8a9c9fce",
     "n": "Memeories",
     "ovr": 45,
-    "v": -7.22,
+    "v": -7.2,
     "np": 4,
     "logo": false,
     "tier": 4,
@@ -9787,7 +9787,7 @@
     "tm": "esea-3641e2be",
     "n": "The Vynz",
     "ovr": 45,
-    "v": -7.3,
+    "v": -7.28,
     "np": 5,
     "logo": false,
     "tier": 4,
@@ -9831,7 +9831,7 @@
     "tm": "overknight",
     "n": "OverKnight",
     "ovr": 44,
-    "v": -7.54,
+    "v": -7.52,
     "np": 5,
     "logo": false,
     "tier": 5,
@@ -9864,12 +9864,23 @@
     "tm": "esea-35eebad9",
     "n": "Nocturnal",
     "ovr": 43,
-    "v": -7.7,
+    "v": -7.68,
     "np": 4,
     "logo": false,
     "tier": 4,
     "top": [],
     "rk": 349
+   },
+   {
+    "tm": "esea-ab8d6f20",
+    "n": "Wide Open",
+    "ovr": 43,
+    "v": -7.7,
+    "np": 5,
+    "logo": false,
+    "tier": 5,
+    "top": [],
+    "rk": 350
    },
    {
     "tm": "esea-2162ad25",
@@ -9880,18 +9891,18 @@
     "logo": false,
     "tier": 5,
     "top": [],
-    "rk": 350
+    "rk": 351
    },
    {
-    "tm": "esea-ab8d6f20",
-    "n": "Wide Open",
+    "tm": "esea-008c1679",
+    "n": "Team Factor",
     "ovr": 43,
     "v": -7.74,
-    "np": 5,
+    "np": 4,
     "logo": false,
     "tier": 5,
     "top": [],
-    "rk": 351
+    "rk": 352
    },
    {
     "tm": "esea-c56f9d7d",
@@ -9899,17 +9910,6 @@
     "ovr": 43,
     "v": -7.74,
     "np": 5,
-    "logo": false,
-    "tier": 5,
-    "top": [],
-    "rk": 352
-   },
-   {
-    "tm": "esea-008c1679",
-    "n": "Team Factor",
-    "ovr": 43,
-    "v": -7.76,
-    "np": 4,
     "logo": false,
     "tier": 5,
     "top": [],
@@ -9930,7 +9930,7 @@
     "tm": "reignabove",
     "n": "Reign Above",
     "ovr": 43,
-    "v": -7.86,
+    "v": -7.84,
     "np": 5,
     "logo": false,
     "tier": 5,
@@ -9985,7 +9985,7 @@
     "tm": "esea-d4de48f0",
     "n": "Clockwork",
     "ovr": 42,
-    "v": -8.1,
+    "v": -8.08,
     "np": 4,
     "logo": false,
     "tier": 5,
@@ -10004,6 +10004,17 @@
     "rk": 361
    },
    {
+    "tm": "esea-51f1a64f",
+    "n": "firesale",
+    "ovr": 41,
+    "v": -8.28,
+    "np": 5,
+    "logo": false,
+    "tier": 5,
+    "top": [],
+    "rk": 362
+   },
+   {
     "tm": "blitzkrieg",
     "n": "Blitzkrieg",
     "ovr": 41,
@@ -10012,24 +10023,13 @@
     "logo": false,
     "tier": 6,
     "top": [],
-    "rk": 362
-   },
-   {
-    "tm": "esea-51f1a64f",
-    "n": "firesale",
-    "ovr": 41,
-    "v": -8.3,
-    "np": 5,
-    "logo": false,
-    "tier": 5,
-    "top": [],
     "rk": 363
    },
    {
     "tm": "esea-ed2c71c5",
     "n": "SN Comets",
     "ovr": 41,
-    "v": -8.38,
+    "v": -8.36,
     "np": 4,
     "logo": false,
     "tier": 5,
@@ -10039,8 +10039,8 @@
    {
     "tm": "esea-ff4df091",
     "n": "absolute cinema",
-    "ovr": 40,
-    "v": -8.42,
+    "ovr": 41,
+    "v": -8.4,
     "np": 4,
     "logo": false,
     "tier": 5,
@@ -10051,7 +10051,7 @@
     "tm": "esea-20f5644e",
     "n": "NZ Gaming",
     "ovr": 40,
-    "v": -8.44,
+    "v": -8.42,
     "np": 5,
     "logo": false,
     "tier": 5,
@@ -10072,8 +10072,8 @@
    {
     "tm": "esea-ce4315ee",
     "n": "Smokepoint",
-    "ovr": 39,
-    "v": -8.68,
+    "ovr": 40,
+    "v": -8.66,
     "np": 4,
     "logo": false,
     "tier": 5,
@@ -10117,7 +10117,7 @@
     "tm": "esea-a1c98555",
     "n": "Sedated",
     "ovr": 36,
-    "v": -9.5,
+    "v": -9.48,
     "np": 5,
     "logo": false,
     "tier": 5,
@@ -10127,8 +10127,8 @@
    {
     "tm": "esea-a98f9a0c",
     "n": "Crimson Vortex",
-    "ovr": 35,
-    "v": -9.72,
+    "ovr": 36,
+    "v": -9.52,
     "np": 5,
     "logo": false,
     "tier": 5,
@@ -10172,7 +10172,7 @@
     "tm": "esea-f3782681",
     "n": "NYX",
     "ovr": 29,
-    "v": -11.38,
+    "v": -11.36,
     "np": 5,
     "logo": false,
     "tier": 6,
@@ -10188,7 +10188,7 @@
   },
   "replOVR": 71,
   "sport": "cs2",
-  "asof": "2027-01-02T18:46:22Z",
+  "asof": "2027-01-02T21:01:04Z",
   "n": 400,
   "anchors": {
    "r": -3.55,
@@ -11481,7 +11481,7 @@
     "tm": "g2",
     "n": "G2",
     "ovr": 74,
-    "v": -0.014,
+    "v": -0.016,
     "np": 5,
     "logo": true,
     "tier": 1,

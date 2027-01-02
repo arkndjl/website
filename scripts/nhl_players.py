@@ -761,11 +761,15 @@ def exit_at(ef, part, f):
     return {'cc': mix(a['cc'], b['cc']), 'stay': lm('stay'), 'il': lm('il') if P.get('il') else None}
 
 
-def proj3(S, rows, repl, f, gS):
+def proj3(S, rows, repl, gs, L):
     """p3: projected WAR over the next three seasons (82-game pace), data/nhl_proj_fit.json (scripts/nhl_proj_research.py):
     c . [1, pw, pm, age terms by group, pw x (age - 27), ARKHPM - replacement, ln(1 + TOI82 / 100)], pw = pWAR at an 82-game
     pace, pm = Marcel WAR a minute (S, S-1, S-2 at 1/.7/.5, 1,600 minutes toward the group mean) x TOI82, TOI82 = TOI x
-    82 / gS (team games); coefficients at season share f, linear between the grid's shares"""
+    82 / his club's games (gs); coefficients at the club's share of the season, linear between the grid's shares.
+    Jan 2 2027 (scripts/research/hockey_jan02/, prereg.md first): skaters' stay chances and line are fit on the games each
+    had really played by that point, with his minutes a season over the two seasons before, a flag for none, and his Marcel
+    WAR a minute x those minutes ('hist' in the fit file): a regular hurt in October was read as a fringe player. Held
+    2018-23 squared error 8.14 to 7.61 (t -4.07), in-league log loss .441 to .422 (t -5.08); goalies kept the form before"""
     try:
         pf = json.load(open(PROJ))
     except (OSError, ValueError):
@@ -783,6 +787,8 @@ def proj3(S, rows, repl, f, gS):
     for r in rows:
         part = pf['goalies' if r['grp'] == 'G' else 'skaters']
         g = part['grid']
+        gS = gs.get(r['tm']) or max(gs.values())
+        f = min(1.0, gS / L)
         ff = min(max(f, g[0]['f']), 1.0)
         c = g[-1]['c']
         for a, b in zip(g, g[1:]):
@@ -794,11 +800,11 @@ def proj3(S, rows, repl, f, gS):
             r['p3'] = None
             continue
         toi82 = r['toi'] * 82 / gS
-        num, den = PM_W[0] * r['war'], PM_W[0] * r['toi']
-        for w, ix in zip(PM_W[1:], past):
+        num, den, back = PM_W[0] * r['war'], PM_W[0] * r['toi'], 0.0
+        for j, (w, ix) in enumerate(zip(PM_W[1:], past), 1):
             q = ix.get(r['id'])
             if q:
-                num += w * q['war']; den += w * q['toi']
+                num += w * q['war']; den += w * q['toi']; back += q['toi'] * 82 / D.season_len(S - j)
         pm = (num + PM_K * pf['mu'][r['grp']]) / (den + PM_K) * toi82
         pw = r.get('pw0', r['pwar']) * 82 / gS          # fit on the raw pWAR (before the Nov 28 calibration)
         A = r['age'] - pf['A0']
@@ -811,11 +817,30 @@ def proj3(S, rows, repl, f, gS):
         if ex:
             # the exit hurdle (data/nhl_exit_fit.json): the chance he plays in the next three seasons x the form refit on those who did
             hz = [1.0, pw, A, A * A, math.log1p(toi82 / 100), min(1.0, (r.get('gp') or 0) / gS) if gS else 0.0]
+            if ef['goalies' if r['grp'] == 'G' else 'skaters'].get('hist'):
+                hh = [math.log1p(back / 200), float(back == 0)]
+                hz += hh; x += hh + [pm / toi82 * back / 2]
             r['p3'] = round(_lg(ex['stay'], hz) * sum(a * b for a, b in zip(ex['cc'], x)), 1)
             if ex['il'] is not None:
                 r['il'] = round(100 * _lg(ex['il'], hz))
             continue
         r['p3'] = round(sum(a * b for a, b in zip(c, x)), 1)
+
+
+def club_games(S, rows):
+    """{club: regular-season games so far}: MoneyPuck's team game log, never under the most one of its players has. Clubs are
+    up to six games apart in January, and the league's most (the file's 'games') had stood in for all of them"""
+    n, log, L = {}, {}, D.season_len(S)
+    for r in rows:
+        n[r['tm']] = max(n.get(r['tm'], 0), r['gp'] or 0)
+    try:
+        for gid, by in D.moneypuck_teams().items():
+            if gid // 10000 == (S - 1) * 100 + 2:
+                for t in by:
+                    log[t] = log.get(t, 0) + 1
+    except (OSError, ValueError, KeyError) as e:
+        print('club games: the team log did not load, the most games one of its players has stands in:', repr(e), file=sys.stderr)
+    return {t: min(L, max(k, log.get(t, 0))) for t, k in n.items()}
 
 
 def build(seasons=None):
@@ -836,8 +861,8 @@ def build(seasons=None):
         asof = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
         L = D.season_len(S)                                      # 84 from 2026-27, 82 before
         gmax = min(L, max(r['gp'] for r in rows))               # traded players can pass a full season (83-85 at 82)
-        f = min(1.0, gmax / L) if S == cur else 1.0              # only the season in progress is partial
-        proj3(S, rows, repl, f, gmax if S == cur else L)
+        tg = club_games(S, rows) if S == cur else {}             # only the season in progress is partial
+        proj3(S, rows, repl, tg or {'': L}, L)
         calibrate(S, rows)
         # predictive badges (scripts/nhl_badges.py; tested against next season's WAR in scripts/nhl_badge_backtest.py)
         nhl_badges.assign(S, rows, gmax)
@@ -852,7 +877,7 @@ def build(seasons=None):
             faces.nhl_attach(rows, fresh=S == cur)   # the old seasons reuse the map
         except Exception as e:
             print('faces skipped:', e)
-        json.dump({'season': S, 'label': f'{S - 1}-{S % 100:02d}', 'asof': asof, 'n': len(rows), 'games': gmax,
+        json.dump({'season': S, 'label': f'{S - 1}-{S % 100:02d}', 'asof': asof, 'n': len(rows), 'games': gmax, **({'tg': tg} if tg else {}),
                    'repl': {k: round(v, 3) for k, v in repl.items()}, 'replWar': fitd['desc']['repl'], 'players': rows},
                   open(os.path.join(OUTD, f'{S}.json'), 'w'), separators=(',', ':'))
         have[S] = {'season': S, 'label': f'{S - 1}-{S % 100:02d}', 'n': len(rows), 'games': gmax, 'asof': asof}

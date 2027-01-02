@@ -7,6 +7,7 @@
 {{- $d := . -}}
 {{- with index .leagues "usa.1" -}}
 {{- $L := . -}}
+{{- $seats := int (.seats | default 9) -}}
 {{- $confs := slice }}{{ range .teams }}{{ if and .conf (not (in $confs .conf)) }}{{ $confs = $confs | append .conf }}{{ end }}{{ end -}}
 {{- range $c := sort $confs -}}
 {{- $rows := sort (where $L.teams "conf" $c) "cpos" -}}
@@ -17,8 +18,10 @@
     <th title="played">GP</th><th title="won-drawn-lost">Rec</th><th title="goal difference">GD</th><th>Pts</th>
     <th title="points so far + mean simulated points, matches left">xPts</th>
     <th title="P(Supporters' Shield: most points in the league)">Shield</th>
-    <th title="P(top 9 in the conference: play-offs)">Playoffs</th>
+    <th title="P(top {{ $seats }} in the conference: play-offs)">Playoffs</th>
+    {{- if eq $seats 9 }}
     <th title="P(top 7 in the conference: straight to round one, no wild card)">R1</th>
+    {{- end }}
     <th title="P(conference title)">Conf</th>
     <th title="P(MLS Cup)">Cup</th>
     <th title="goals a match vs the average MLS club, neutral ground (MLS rank)">Rating</th>
@@ -33,7 +36,7 @@
     <td class="cfb__num">{{ printf "%+d" (int .gd) }}</td>
     <td class="cfb__num">{{ .pts }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%.1f" (float .xpts)) }}</td>
-    {{- range $v := slice .title .po .r1 .cf .cup }}
+    {{- range $v := (cond (eq $seats 9) (slice .title .po .r1 .cf .cup) (slice .title .po .cf .cup)) }}
     <td class="cfb__num" data-v="{{ $v }}">{{ if lt $v 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else if ge $v 0.995 }}&gt;99%{{ else }}{{ partial "num.html" (slice "%.0f" (float (mul $v 100))) }}%{{ end }}</td>
     {{- end }}
     <td class="cfb__num" data-v="{{ .rating }}">{{ partial "num.html" (slice "%+.2f" (float .rating)) }} <span class="cfb__dim">#{{ .rrk }}</span></td>
@@ -41,7 +44,7 @@
   {{- end }}
   </tbody>
 </table>
-{{- partial "wintable-close.html" (dict "fresh" "soccer_games" "rows" (len $rows) "note" (printf "%v of %v regular-season matches left" $L.left $L.games) "about" "Play-offs: top 9 in each conference. 8 v 9 wild card; round one best of three (1 v wild card, 2 v 7, 3 v 6, 4 v 5), level after 90 goes to penalties; single matches after that with extra time, the better seed at home; MLS Cup at the club with more points. Ties on points: goal difference, goals scored. Rating is against the average MLS club, since MLS rarely plays the European leagues and stays off the ARK Ranking. No MLS picks: the model trails the closing line held out (2023-26).") -}}
+{{- partial "wintable-close.html" (dict "fresh" "soccer_games" "rows" (len $rows) "note" (printf "%v of %v regular-season matches left" $L.left $L.games) "about" (cond (eq $seats 8) "2027 sprint season: 14 matches inside the conference, then the top 8 in each conference play single matches with the side higher in the Shield table at home, MLS Cup too. Level matches go to extra time and penalties. Ties on points: goal difference, goals scored. Rating is against the average MLS club, since MLS rarely plays the European leagues and stays off the ARK Ranking." "Play-offs: top 9 in each conference. 8 v 9 wild card; round one best of three (1 v wild card, 2 v 7, 3 v 6, 4 v 5), level after 90 goes to penalties; single matches after that with extra time, the better seed at home; MLS Cup at the club with more points. Ties on points: goal difference, goals scored. Rating is against the average MLS club, since MLS rarely plays the European leagues and stays off the ARK Ranking. No MLS picks: the model trails the closing line held out (2023-26)."))  -}}
 {{- end -}}
 {{- end -}}
 {{- end -}}

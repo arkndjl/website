@@ -5389,7 +5389,12 @@
    "due": "2027-03-01",
    "trigger": "none",
    "gate": "next season's hold and break rates (500+ service games): squared error of xHold / xBreak with the fitted slope against the columns as shown, t <= -2 by season, 9+ of 15",
-   "run_hint": "the S1 rows of scripts/research/arkmetrics_dec17/tennis/score.py carry the slopes"
+   "run_hint": "the S1 rows of scripts/research/arkmetrics_dec17/tennis/score.py carry the slopes",
+   "result": {
+    "d": "2027-01-02",
+    "v": "s",
+    "e": "each side times a slope before the game chain (ATP .77 and .80, WTA .73 and .53): squared error on next season's hold and break rates t -6.41 over 12 seasons, 12 of 12 (scripts/research/audit_jan02/tennis/xhold.py)"
+   }
   },
   {
    "key": "cs2_ark_pro_surface",
@@ -6981,6 +6986,90 @@
    "trigger": "an open source that posts CBB starting lineups at least 45 minutes before tip",
    "gate": "the same read on that source's dated lineups, held lined MAE at the ship bar with the tune sign",
    "run_hint": "python3 scripts/research/cbb_starters_jan02/rows.py, then score.py with the source's lineups in place of the game's minutes"
+  },
+  {
+   "key": "arkpm_layer_movers",
+   "t": "ARKPM's and pARKPM's lineup layers: a traded player's credit centred on the clubs he played for",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Jan 2 2027 (scripts/research/audit_jan02/nba, prereg.md): a finished season writes a traded player's clubs as one string, so he is a group of one and his layer is zero, while the season in progress reads today's club. Centred by the clubs his stints were played for, pARKPM's within-team error fell .096 (t -1.99; the stints with a traded player t -3.14, 10 of 12) and team net R2 went .6921 to .6929; ARKPM's layer tied (t -.18, traded players .04). Under the bar, so both stay as they were",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "centre.py with 2026-27 added: pARKPM's t at the ship bar over all stints and next-season team net R2 not worse; ARKPM's layer the same on its own",
+   "run_hint": "python3 scripts/nba_lineups.py --pull 2013 2027, then python3 scripts/research/audit_jan02/nba/centre.py"
+  },
+  {
+   "key": "nhl_sim_lineup_arm",
+   "t": "NHL season sims: the lineup term at its last-ten or season mean",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "game",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Jan 2 2027: 2021-26 later games log loss .66455 as served, .66465 on the last-ten mean (t .80), .66478 on the season mean (t 1.17), .66478 with no term (t .33)",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "held log loss of games 20+ ahead better at the bar, tune the same sign",
+   "run_hint": "python3 scripts/research/hockey_jan02/sims.py"
+  },
+  {
+   "key": "nhl_newcomer_lineup",
+   "t": "NHL game model: newcomers in the lineup term by games dressed",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "game",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Jan 2 2027: n / (n + 20) of the games he has dressed, summed over newcomers, made lined games worse on both reads (tune t .42, held t 2.12)",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "tune and held log loss better at the bar on lined games",
+   "run_hint": "python3 scripts/research/hockey_jan02/sims.py"
+  },
+  {
+   "key": "nhl_exit_goalies_played",
+   "t": "NHL goalies: 3Y and IN 3Y on earlier minutes",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Jan 2 2027: IN 3Y held t -1.15 to -1.34, 3Y t .02 to .49; the skaters passed on the same terms",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished, one more class of three-year outcomes",
+   "gate": "held 3Y squared error and IN 3Y log loss better at the bar",
+   "run_hint": "python3 scripts/research/hockey_jan02/hurdle_b.py goalies"
+  },
+  {
+   "key": "tennis_match_ace_home",
+   "t": "Tennis match model: ace rate, points rating by certainty, home country",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Jan 2 2027, beside the live blend, walk-forward: ace rate over 52 weeks tune t -2.36, held t .12 (ATP alone .53); points gap by certainty tune t 1.79, held -.60; home country tune t -1.49, held .12 (the home player won 46% of the 20% of matches with one)",
+   "after": "tennis:champ:2027",
+   "lag": 21,
+   "trigger": "the 2027 season is over",
+   "gate": "held 2026-27 log loss by tournament past the ship bar, the tune sign kept",
+   "run_hint": "python3 scripts/research/audit_jan02/tennis/match_tests.py"
   }
  ]
 }

@@ -499,6 +499,8 @@ def build(season, fresh=False):
             rotowire_moves.retag('nba', players, club='tm', label='xpm')
         except ImportError:
             pass
+        for p in players:      # traded and no RotoWire item on him: the last club he played for (the stints are in order)
+            if '/' in str(p['tm']): p['tm'] = p['tm'].split('/')[-1]
     out = {'season': season, 'label': f'{season - 1}-{str(season)[2:]}', 'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
            'n': len(players), 'games': gmax, 'dpmSrc': src, 'dpmShare': round(hitmp / allmp, 3) if allmp else 0,
            'players': players}

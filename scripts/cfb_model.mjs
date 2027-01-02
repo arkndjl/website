@@ -1191,9 +1191,10 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
       };
     }
   }
-  // the record shown counts a played title game
-  const recW = t => base[t].w + ccgRows.filter(r => r.done && (r.m > 0 ? r.h : r.a) === t).length,
-    recL = t => base[t].l + ccgRows.filter(r => r.done && (r.m > 0 ? r.a : r.h) === t).length;
+  // the record shown counts a played title game, bowl and playoff game
+  const played = [...ccgRows, ...post];
+  const recW = t => base[t].w + played.filter(r => r.done && (r.m > 0 ? r.h : r.a) === t).length,
+    recL = t => base[t].l + played.filter(r => r.done && (r.m > 0 ? r.a : r.h) === t).length;
   const res = teams.map(t => ({ tid: t, rec: `${recW(t)}-${recL(t)}`, conf: conf[t] || null, projW: r1(acc[t].w / N),
     ccg: r3(acc[t].ccg / N), title: r3(acc[t].title / N), cfp: r3(acc[t].cfp / N), bye: r3(acc[t].bye / N), semi: r3(acc[t].semi / N),
     natl: r3(acc[t].natl / N), seed: acc[t].cfp ? r1(acc[t].seed / acc[t].cfp) : null, bowl: r3(acc[t].bowl / N),

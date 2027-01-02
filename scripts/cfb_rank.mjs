@@ -40,7 +40,33 @@ function ols(X, y, ridge = 1) {
   }
   return b.map((v, i) => v / A[i][i]);
 }
-const CAP = 45;
+const CAP = 45;   // blowouts capped, as in the game model
+
+// the rating inputs, by group; everything else in the model (home field, rest, travel, FCS) is game context
+const GROUPS = [
+  { key: 'elo', name: 'Elo', feats: ['elo'] },
+  { key: 'eff', name: 'Efficiency (EPA/play)', feats: ['net'] },
+  { key: 'talent', name: 'Roster talent', feats: ['talent', 'talentLate'] },
+  { key: 'st', name: 'Special teams', feats: ['st'] },
+  { key: 'results', name: 'Record and margin (unadjusted)', feats: ['wpct', 'mov'] },   // only if the model kept them
+  { key: 'conf', name: 'Conference tier (Power 4 vs Group of 5)', feats: ['p4'] },     // the same
+  { key: 'ctl', name: 'Game control (long memory)', feats: ['gc'] },
+  { key: 'situ', name: 'Situational', feats: null },   // the model's other kept extras (report.extra)
+];
+const RESULTS = ['wpct', 'mov'], OWN = [...RESULTS, 'p4', 'gc'];   // extras with a group of their own
+const CONTEXT = ['home', 'rest', 'tz', 'dist', 'alt', 'fcs'];
+
+// fit on one set of walk-forward predictions, score another: log loss on the winner, winner picked, margin MAE
+function fitScore(fit, on, cols) {
+  const X = p => cols.map(i => p.x[i]);
+  const b = ols(fit.map(X), fit.map(p => Math.max(-CAP, Math.min(CAP, p.r.m))));
+  const sig = sd(fit.map(p => p.r.m - dot(b, X(p))));
+  const per = on.map(p => {
+    const m = dot(b, X(p)), ph = Math.min(1 - 1e-9, Math.max(1e-9, phi(m / sig))), y = p.r.m > 0 ? 1 : p.r.m < 0 ? 0 : 0.5;
+    return { ll: -(y * Math.log(ph) + (1 - y) * Math.log(1 - ph)), hit: y === 0.5 ? 0.5 : (m > 0) === (y === 1) ? 1 : 0, ae: Math.abs(p.r.m - m) };
+  });
+  return { b, sig, per, logLoss: mean(per.map(x => x.ll)), acc: mean(per.map(x => x.hit)), mae: mean(per.map(x => x.ae)) };
+}
 const paired = (a, b) => { const d = a.map((x, i) => x.ll - b[i].ll), se = sd(d) / Math.sqrt(d.length); return { d: mean(d), t: mean(d) / se }; };
 
 // polls by season and week from CFBD's rankings endpoint: { [S]: [{ week, polls: { ap: {tid: rank}, coaches: {...} } }] }
@@ -235,4 +261,20 @@ export function rankOdds(rows, sims = 4000) {
     r.rsd = Math.round(100 * sd[i]) / 100;
   });
   return rows;
+}
+
+// node scripts/cfb_rank.mjs --test: a made-up model through the whole ranking, the evidence included (Jan 2 2027: a constant
+// deleted from this file threw inside fetch_cfb's catch, and the ranking stood still from Dec 23 with the board run green)
+if (process.argv[1]?.endsWith('cfb_rank.mjs') && process.argv.includes('--test')) {
+  const ids = ['1', '2', '3', '4'], beta = { home: 2.5, elo: 2, net: 1, talent: 1, gc: 0 }, n = Object.keys(beta).length;
+  let s = 1; const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647 - 0.5; };
+  const game = S => { const x = Array.from({ length: n }, () => 2 * u()), m = 7 * (x[0] + 2 * x[1] + x[2] + x[3]) + 10 * u(); return { x, r: { done: true, fbsGame: true, S, w: 5, m, h: '1', a: '2' } }; };
+  const model = { report: { beta, seasons: { train: 2025, test: 2026 }, extra: ['gc'] }, rating: { 1: 9, 2: 3, 3: -2, 4: -10 }, elo: { 1: 1700, 2: 1600, 3: 1450, 4: 1300 },
+    eff: { ppa: { O: {}, D: {} } }, _debug: { train: Array.from({ length: 240 }, () => game(2025)), test: Array.from({ length: 60 }, () => game(2026)) } };
+  const R = teamRankings({ model, teamList: ids.map(t => ({ tid: t, team: 'T' + t, rec: { w: 6, l: 2 } })), week: 8, inj: { 1: -1 },
+    hist: { 2026: [{ week: 4, polls: [{ poll: 'AP Top 25', ranks: [{ rank: 1, teamId: 1 }] }] }] }, resolve: () => null });
+  const ok = R.teams.length === 4 && R.teams.map(t => t.tid).join() === '1,2,3,4' && R.teams[0].score === 8 && R.teams[0].full === 9
+    && R.evidence.inputs?.length >= 3 && R.evidence.inputs.every(g => Number.isFinite(g.without.logLoss)) && R.evidence.full.logLoss < R.evidence.context.logLoss && R.evidence.vsPolls.length === 1;
+  if (!ok) { console.error('cfb_rank: FAILED', JSON.stringify(R.teams.map(t => [t.tid, t.score, t.full])), JSON.stringify(R.evidence)); process.exit(1); }
+  console.log('cfb_rank: ok');
 }

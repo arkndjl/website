@@ -52,7 +52,7 @@ YEARS = 5          # seasons shown from this one on
 # league structure, this season (2026-27 for the NHL and NBA, 2026 for the NFL and MLS)
 NHL = {'season': 2027, 'label': '2026-27', 'cap': 104.0, 'floor': 76.9, 'min': 0.85}
 NBA = {'season': 2027, 'label': '2026-27', 'cap': 164.961, 'floor': 148.465, 'tax': 200.428, 'apron1': 209.015,
-       'apron2': 221.686, 'min': 1.272}
+       'apron2': 221.686, 'min': 1.358}
 NFL = {'season': 2026, 'label': '2026', 'cap': 301.2, 'min': 0.885}
 MLS = {'season': 2026, 'label': '2026', 'cap': 6.425, 'min': 0.1134}
 
@@ -409,13 +409,16 @@ def nba_parse(h):
     m = re.search(r'<table[^>]*id="contracts".*?</table>', h, re.S)
     if not m:
         return []
-    out = []
+    out, total = [], None
     for row in re.findall(r'<tr[^>]*>.*?</tr>', m.group(0), re.S):
+        if '>Team Totals<' in row:
+            t = re.search(r'data-stat="y1"[^>]*>(?:<\w+>)*([^<]*)<', row)
+            total = money(t.group(1)) if t else None
         pid = re.search(r'data-stat="player" csk="(\w+)"', row)
         nm = re.search(r"<a href='/players/\w/\w+\.html'>([^<]+)</a>", row)
         if not pid or not nm:
             continue
-        cells = dict((k, (cl, v)) for cl, k, v in re.findall(r'<td class="([^"]*)" data-stat="(y\d|remain_gtd|age_today)"[^>]*>([^<]*)<', row))
+        cells = dict((k, (cl, v)) for cl, k, v in re.findall(r'<td class="([^"]*)" data-stat="(y\d|remain_gtd|age_today)"[^>]*>(?:<(?:em|strong|i|b)>)*([^<]*)<', row))
         h, o = [], []
         for i in range(1, 7):
             cl, v = cells.get(f'y{i}', ('', ''))
@@ -426,7 +429,31 @@ def nba_parse(h):
         dead = 'partial_table' in row[:row.find('>')] or bool(re.search(r"<em><a href='/players/", row))
         out.append({'id': pid.group(1), 'n': __import__('html').unescape(nm.group(1)), 'age': int(age) if age.isdigit() else None,
                     'h': h, 'o': o, 'gtd': money(g) if g else None, 'dead': dead})   # dead: waived or stretched (italic row)
+    # an amount not fully guaranteed is printed inside <em>: until Jan 2 2027 those cells read as empty and the contract was dropped
+    got = sum(r['h'][0] or 0 for r in out)
+    if total is not None and abs(got - total) > .01:
+        raise ValueError(f'parsed ${got:.3f}M, the page totals ${total:.3f}M')
     return out
+
+
+def nba_traded(players, deals, today=None):
+    """Basketball-Reference moves a traded contract some days after the deal: a live contract still on the page of the club
+    that traded him (data/transactions/nba.json, last 30 days) goes to the club that got him"""
+    import rotowire_moves as RM
+    back = {v: k for k, vs in RM.ALIAS['nba'].items() for v in vs}
+    logo = {back.get(v, v): v for v in [NBA_LOGO.get(t, t) for t in NBA_TEAMS]}
+    day = ((today or dt.date.today()) - dt.timedelta(days=30)).isoformat()
+    by = {}
+    for p in players:
+        if not p.get('dead'):
+            by.setdefault(NM.key(p['n']), []).append(p)
+    n = 0
+    for d in sorted((d for d in deals or [] if d['d'] >= day), key=lambda d: d['d']):
+        for name, fr, to in d['players']:
+            for p in by.get(NM.key(name), []):
+                if fr and to and back.get(p['tm'], p['tm']) == back.get(fr, fr) and back.get(to, to) in logo:
+                    p['tm'] = logo[back.get(to, to)]; n += 1
+    return n
 
 
 def nba():
@@ -472,6 +499,16 @@ def nba():
                             'aav': r2(sum(ys) / len(ys)), 'tot': r2(sum(ys), 2), 'gtd': r2(r['gtd'], 2), 'left': left, 'len': None,
                             'thru': ystr(L['season'] + last), 'fa': fa, 'st': 'FA' if last == 0 else (r['o'][1] or None) if fa else None,
                             'v': r2(p.get('vorx'), 2), 'x': r2(X.get(r['id']), 2) if isinstance(X, dict) else None})
+            if r['h'][YEARS] is not None:     # a sixth season on file (a rookie deal with its extension), for the contract value tab
+                players[-1]['y6'] = [r2(r['h'][YEARS]), r['o'][YEARS] or None]
+    if len({p['tm'] for p in players}) < len(NBA_TEAMS):       # a page that could not be read: the last file stands
+        raise RuntimeError('a club has no contract page')
+    try:
+        deals = json.load(open(os.path.join(ROOT, 'data', 'transactions', 'nba.json'))).get('deals')
+    except (OSError, ValueError):
+        deals = []
+    print('payrolls nba:', nba_traded(players, deals), 'contracts moved to the club that traded for them')
+    for code in [NBA_LOGO.get(t, t) for t in NBA_TEAMS]:
         pay = sum(p['h'][0] or 0 for p in players if p['tm'] == code)
         dead = sum(p['h'][0] or 0 for p in players if p['tm'] == code and p.get('dead'))
         teams.append({'tm': code, 'name': NBA_NAMES.get(code, code), 'pay': r2(pay, 2), 'dead': r2(dead, 2), 'space': r2(L['cap'] - pay, 2), 'tax': r2(L['tax'] - pay, 2),
@@ -739,6 +776,17 @@ def test():
          'Bradley Beal</a></em></th><td class="right " data-stat="y1" csk="1" >$19,383,010</td></tr><tr ><th data-stat="player" '
          'csk="bookede01" ><a href=\'/players/b/bookede01.html\'>Devin Booker</a></th><td class="right " data-stat="y1" >$53,000,000</td></tr></table>')
     assert [r['dead'] for r in nba_parse(t)] == [True, False], nba_parse(t)    # waived / stretched rows are dead money
+    t = ('<table id="contracts"><tr ><th data-stat="player" csk="portemi01" ><a href=\'/players/p/portemi01.html\'>Michael Porter Jr.</a></th>'
+         '<td class="right " data-stat="y1" csk="40806150" ><em>$40,806,150</em></td></tr><tr ><th data-stat="player" >Team Totals</th>'
+         '<td class="right " data-stat="y1" >$40,806,150</td></tr></table>')
+    assert nba_parse(t)[0]['h'][0] == 40.80615                                 # not fully guaranteed: an italic amount
+    try:
+        nba_parse(t.replace('<td class="right " data-stat="y1" >$40', '<td class="right " data-stat="y1" >$50')); assert False, 'page total'
+    except ValueError:
+        pass
+    P = [{'n': 'Anthony Davis', 'tm': 'WSH'}, {'n': 'Moses Moody', 'tm': 'GS'}, {'n': 'Aaron Gordon', 'tm': 'LAC'}, {'n': 'Moses Moody', 'tm': 'GS', 'dead': 1}]
+    D = [{'d': '2026-12-29', 'players': [['Anthony Davis', 'WAS', 'GSW'], ['Moses Moody', 'GSW', 'WAS'], ['Aaron Gordon', 'DEN', 'LAC']]}]
+    assert nba_traded(P, D, dt.date(2027, 1, 2)) == 2 and [p['tm'] for p in P] == ['GS', 'WSH', 'LAC', 'GS'], P
     assert nhl_status('RFA (Arb)') == ('RFA', 'RFA (Arb)')
     ix = {(NM.key(n), g): [{'n': n, 'tm': t}] for n, g, t in (('Alexander Kerfoot', 'F', 'UTA'), ('Nick Paul', 'F', 'TBL'), ('Egor Chinakhov', 'F', 'PIT'),
                                                              ('Will Smith', 'F', 'SJS'), ('Tim Stützle', 'F', 'OTT'))}

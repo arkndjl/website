@@ -174,7 +174,7 @@ def merge(led, reps, locks, manual, rows, dy, lo, today, portal=()):
         if p is None:
             p = P[k] = {'name': r['name'], 'team': r['team'], 'pos': r.get('pos'), 'cls': r.get('cls'), 'fv0': r.get('fv'), 'retP0': r.get('retP'),
                         'dect0': r.get('dect'), 'dectL0': r.get('dectL'), 'dectD0': r.get('dectD'), 'h': []}
-        if e.get('n'): p['rsN'] = e['n']                       # outlets behind the re-sign lock (college_returns.json `srcs`)
+        if e.get('n'): p['rsN'] = max(p.get('rsN') or 0, e['n'])                       # outlets behind the re-sign lock (college_returns.json `srcs`)
         if [e['d'], e['st']] not in [h[:2] for h in p['h']]:
             p['h'].append([e['d'], e['st'], e.get('src'), e.get('url'), e.get('t')])
         p['h'].sort(key=lambda h: (h[0], h[1] == 'P'))       # same day: the portal entry after a declaration (the grace rule reads it)
@@ -222,7 +222,8 @@ def held(p):
     if any(x[2] == 'Noah' for x in run): return False
     heads = [x for x in run if x[2] != 're-signed']
     k = max(len({x[2] for x in heads}), len({x[0] for x in heads}))      # two outlets, or the same one on two days
-    if any(x[2] == 're-signed' for x in run): k += p.get('rsN') or 1     # the re-sign lock's own reports
+    rs = {x[0] for x in run if x[2] == 're-signed'}
+    if rs: k += max(p.get('rsN') or 1, len(rs))     # the re-sign lock's own reports, or the days it was reported on
     return k < 2
 
 
@@ -311,6 +312,7 @@ def _test():
     assert held(top) and not held({**top, 'h': top['h'] + [['2026-12-20', 'R', 'ESPN', None, None]]})
     assert not held({**top, 'h': [['2026-12-19', 'R', 'Noah', None, None]]}) and not held({**top, 'fv0': 45, 'retP0': .3})
     assert held({**top, 'h': [['2026-12-19', 'R', 're-signed', None, None]], 'rsN': 1}) and not held({**top, 'h': [['2026-12-19', 'R', 're-signed', None, None]], 'rsN': 2})
+    assert not held({**top, 'h': [[d, 'R', 're-signed', None, None] for d in ('2026-12-19', '2026-12-28')], 'rsN': 1})      # a lock reported on two days
     assert held({**top, 'h': [['2026-12-10', 'R', 'ESPN', None, None], ['2026-12-12', 'D', 'x', None, None], ['2026-12-19', 'R', 'AOL.com', None, None]]})
     rows = [{'name': 'Al Stay', 'team': 'Missouri', 'pos': 'LB', 'cls': 'Jr', 'fv': 50, 'draft': True, 'retP': .6, 'dect': 1.2, 'dectL': 'C', 'dectD': 2, 'logo': 'a', 'photo': None, '_teams': ['Missouri']},
             {'name': 'Bo Go', 'team': 'Michigan', 'pos': 'WR', 'cls': 'Jr', 'fv': 60, 'draft': True, 'retP': .1, 'dect': -3, 'dectL': 'D', 'dectD': 9, 'logo': 'b', 'photo': None, '_teams': ['Michigan']},

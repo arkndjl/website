@@ -273,7 +273,7 @@ def schedules(games, keys, sport=None, today=None):
         t0 = datetime.strptime(today, '%Y-%m-%d') if today else datetime.now(timezone.utc).replace(tzinfo=None) - __import__('datetime').timedelta(hours=5)
         games = [dict(g) for g in games]
         for g in games:
-            if g.get('hs') is None and isinstance(g.get('d'), str) and g.get('dr') is None:
+            if g.get('hs') is None and isinstance(g.get('d'), str) and g.get('dr') is None and not g.get('own'):
                 try:
                     h = (datetime.strptime(g['d'][:10], '%Y-%m-%d') - t0).days
                 except ValueError:
@@ -321,6 +321,10 @@ def cfb():
         url = f'https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{tid}/schedule?season={season}'
         reg = events_of(url + '&seasontype=2')
         return tid, None if reg is None else reg + (events_of(url + '&seasontype=3') or [])
+    # a game on the week's slate (data/cfb_games.json) keeps the game model's own chance, the number the games tab shows:
+    # its site, rest, travel, injuries and opt-outs are priced there, and it is already read for its own day
+    slate = {str(x['id']): x for x in (_load(os.path.join(ROOT, 'data', 'cfb_games.json')) or {}).get('games') or []
+             if x.get('pHome') is not None and x.get('spread') is not None}
     games, names, got = {}, {}, set()
     with ThreadPoolExecutor(12) as ex:
         for tid, evs in ex.map(one, list(score)):
@@ -344,6 +348,9 @@ def cfb():
                 sc = lambda x: (x.get('score') or {}).get('value') if isinstance(x.get('score'), dict) else x.get('score')
                 if st.get('completed') and sc(cs['home']) is not None:
                     g.update(hs=int(float(sc(cs['home']))), **{'as': int(float(sc(cs['away'])))})
+                elif str(e['id']) in slate and str((slate[str(e['id'])].get('home') or {}).get('id')) == h:
+                    x = slate[str(e['id'])]
+                    g.update(m=-x['spread'], p=x['pHome'], own=1)
                 elif h in score and a in score:
                     m = score[h] - score[a] + (0 if g['n'] else hfa)
                     g.update(m=m, p=0.5 * (1 + math.erf(m / sig / math.sqrt(2))))

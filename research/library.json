@@ -1389,6 +1389,7 @@
       "SPW+ and RPW+ are the two sides of ARKPA. The serve side is the serve points he won over what an average player wins against the same returners, a 100 serve points, and the return side is the same on return.",
       "Each match is weighted by recency with a half-life of a year, each side is shrunk by 150 points, and both are shown over the average top-100 player.",
       "xHold and xBreak are games held or broken against an average top-100 opponent on a hard court, from SPW+ and RPW+ through the game chain.",
+      "Each side is multiplied by a slope first (.77 on serve and .80 on return for the ATP, .73 and .53 for the WTA), because the columns ran wider than what players went on to do. On the next season's hold and break rates the squared error fell in 12 of 12 seasons (t = -6.4), and for ATP hold it went from 11.8 to 10.3.",
       "Before Dec 17 2026 the four columns read the serve and return ratings from the Kalman filter. On next season's serve points in tour matches the ARKPA sides had a log loss a point of .6629, compared to .6634 for the ratings (t = -20.2, better in 15/15 seasons).",
       "Their next-season r is .91 on serve and .88 on return, compared to .76 and .70 for the ratings.",
       "rSPW+ and rRPW+ are the same two sides over the last 52 weeks only. On the held-out half of the same season's matches they had a log loss a point of .6629, compared to .6639 for raw SPW and RPW (t = -20.6).",
@@ -1707,7 +1708,7 @@
       "The contender line is the league's top seed group: the CFP field in football, the top four seed lines in college basketball, and the top four seeds in each conference in the NBA, NFL and NHL (CFB 12 of 138, CBB 16 of 362, NFL 8 of 32, NBA 8 of 30, NHL 8 of 32). The floor is the bottom third of the league.",
       "CONTENDER is inside the line the first two seasons. LAST CALL is inside it the first season only. ASCENDING is outside it the first season and inside it in season two or three, or up a sixth of the league or more into the top half by season three. REBUILD is in the bottom third all three seasons, and HOLDING is everything else.",
       "It reads projections that passed their own held-out tests (the roster chain, value under contract), so it has no test of its own.",
-      "Now: CFB 9 contender, 3 last call, 7 ascending, 73 holding, 46 rebuild; CBB 15 contender, 1 last call, 2 ascending, 230 holding, 114 rebuild; NFL 7 contender, 1 last call, 2 ascending, 15 holding, 7 rebuild; NBA 7 contender, 1 last call, 3 ascending, 10 holding, 9 rebuild; NHL 5 contender, 3 last call, 6 ascending, 12 holding, 6 rebuild."
+      "Now: CFB 9 contender, 3 last call, 7 ascending, 73 holding, 46 rebuild; CBB 15 contender, 1 last call, 2 ascending, 230 holding, 114 rebuild; NFL 7 contender, 1 last call, 2 ascending, 15 holding, 7 rebuild; NBA 7 contender, 1 last call, 2 ascending, 11 holding, 9 rebuild; NHL 5 contender, 3 last call, 6 ascending, 12 holding, 6 rebuild."
      ],
      "where": "team builder GFX cards: CFB, CBB, NFL, NBA, NHL",
      "sports": [
@@ -1796,11 +1797,12 @@
      "term": "Exit hurdle (NHL / NBA 3Y)",
      "short": "3Y WAR is the chance he plays in the next three seasons × his WAR if he does.",
      "body": [
-      "The stay chance is a logistic on pWAR pace, age, age squared, ln TOI per 82 and the share of team games played.",
-      "WAR if he plays is the 3Y form refit on the players who stayed.",
+      "The stay chance is a logistic on pWAR pace, age, age squared, ln TOI per 82 and the share of team games played, and for skaters on the minutes he played over the two seasons before, with a flag for a player who has none.",
+      "WAR if he plays is the 3Y form refit on the players who stayed. For skaters it also counts this season's rate over the minutes of his last two seasons, so a regular who got hurt in October is no longer read as a player on his way out of the league.",
       "Leaving one season out 2010-23, skaters RMSE goes from 2.455 to 2.447 (t = -6.9 by season, 14 of 14) and goalies from 4.074 to 4.066 (t = -3.0, 9 of 14).",
       "It is kept at every season share from .1 to 1.",
-      "The IN 3Y column is the chance he plays in season S+3. For skaters its held-out error is under 3 points in every tenth.",
+      "The IN 3Y column is the chance he plays in season S+3. At a full season skaters miss by 4 points in their worst tenth, held out.",
+      "The form with the earlier minutes in it was fit with each season left out in turn, picked on 2012-17, and read on 2018-23 (Jan 2 2027): three-year WAR squared error went from 8.143 to 7.609 (t = -4.07) and the log loss of IN 3Y from 0.441 to 0.422 (t = -5.08), by player over 40,187 player-seasons cut at six points of the year. The same terms failed for goalies, who keep the earlier form.",
       "At a full season goalies miss by 7 points in their worst tenth, where a column that is calibrated exactly misses by up to 12 by chance in 1,128 goalie-seasons, so the 5-point line kept them out on sample size alone. Since Dec 15 2026 the check takes the larger of 5 points and what chance alone gives, and goalies pass it at every season share from .1 to 1.",
       "In the NBA, 3Y ARKPM = stay × ARKPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y ARKPM."
      ],
@@ -2712,7 +2714,7 @@
       "It was formerly Dengler Units (DU), where 1 DU = 1% of bankroll. A pick qualifies where its edge at the price is above 0.",
       "The cap is 5% a bet (tennis 2%). A joint slate Kelly gave the same growth as per-pick (rho about 0).",
       "Walk-forward, 1× Kelly had the most log growth at the backtest edge and at half of it.",
-      "The stake multiplier r is close value per point of staked edge on the book's live picks, a normal update around .5 (sd .25), clipped 0-1. Walk-forward by game day it beat the posted stakes at the close (all books from +63.8% to +34.0% log growth, NBA from +0.72% to +1.02%)."
+      "The stake multiplier r is close value per point of staked edge on the book's live picks, a normal update around .5 (sd .25), clipped 0-1. Walk-forward by game day it beat the posted stakes at the close (all books from +63.7% to +34.0% log growth, NBA from +0.72% to +1.02%)."
      ],
      "where": "Predictions picks, game table, paper book",
      "sports": [
@@ -4358,28 +4360,28 @@
      "60",
      "peak like year-end No. 12",
      "top 2 of a birth year",
-     "4 of 653 (0.61%)",
+     "5 of 653 (0.77%)",
      "60-64: 62.2 -> 60.8 (n 58, 50+ 91%)"
     ],
     [
      "55",
      "peak like year-end No. 29",
      "top 4",
-     "4 of 653 (0.61%)",
+     "5 of 653 (0.77%)",
      "55-59: 57.5 -> 55.8 (n 77, 50+ 78%)"
     ],
     [
      "50",
      "peak like year-end No. 52",
      "top 7",
-     "9 of 653 (1.4%)",
+     "11 of 653 (1.7%)",
      "50-54: 52.2 -> 51.3 (n 110, 50+ 67%)"
     ],
     [
      "45",
      "peak like year-end No. 76",
      "top 10",
-     "19 of 653 (2.9%)",
+     "20 of 653 (3.1%)",
      "45-49: 47.6 -> 50.9 (n 115, 50+ 65%)"
     ],
     [
@@ -4393,7 +4395,7 @@
      "30",
      "some value: peak between No. 200 and No. 100",
      "-",
-     "49 of 653 (7.5%)",
+     "50 of 653 (7.7%)",
      "30-34: 32.2 -> 32.8 (n 475, 50+ 17%)"
     ],
     [
@@ -4476,14 +4478,14 @@
      "40",
      "peak like year-end No. 102",
      "top 13 (top-100 regular)",
-     "33 of 575 (5.7%)",
+     "34 of 575 (5.9%)",
      "40-44: 42.3 -> 41.8 (n 465, 50+ 37%)"
     ],
     [
      "30",
      "some value: peak between No. 200 and No. 100",
      "-",
-     "62 of 575 (10.8%)",
+     "66 of 575 (11.5%)",
      "30-34: 32.3 -> 33.8 (n 600, 50+ 20%)"
     ],
     [

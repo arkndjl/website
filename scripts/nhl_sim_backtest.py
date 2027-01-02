@@ -63,7 +63,7 @@ def divisions(S):
 
 def snapshots(P):
     """walk every game; at each checkpoint keep the rating parts of every team, the points so far and the games left"""
-    hist = G.load_hist()
+    hist = [g for g in G.load_hist() if g['S'] <= max(SCORED)]
     m = G.Model(P)
     rows, snaps = [], []
     by_s = {}
@@ -87,7 +87,7 @@ def snapshots(P):
             teams = sorted({x for d in divisions(S).values() for x in d})
             snaps.append({'S': S, 'k': k, 'day': day,
                           'comp': {t: {'elo': (m.elo.r[t] - 1505) / 100, 'xg': m.xg.strength(t), 'g': m.gl.strength(t),
-                                       'gk': m.gk.expected(t)} for t in teams},
+                                       'gk': m.gk.expected(t), 'rv': m.lineup(t)} for t in teams},      # every input team_logit() serves
                           'pts': {t: 2 * m.W[t] + m.OTL[t] for t in teams}})
         if g.get('hs') is not None and g['S'] >= 2012:
             rows.append((g, m.feats(g)))

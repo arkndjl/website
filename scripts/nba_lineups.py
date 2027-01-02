@@ -215,6 +215,11 @@ def season(S, workers=8):
     return gs, res
 
 
+def regular(gs):
+    """the season's own games: the lineups tab and the leaders hold no play-in or playoff possessions"""
+    return [g for g in gs if g['type'] == 2]
+
+
 def check(S):
     gs, res = season(S)
     n = len(gs); have = sum(1 for v in res.values() if v)
@@ -361,6 +366,9 @@ def agg_season(gs, res, upto=None, adj=True):
 def build(S=None):
     S = S or N_current()
     gs, res = season(S)
+    gs = regular(gs)
+    if not any(res.get(g['id']) for g in gs):          # August to opening night: last season's tables stay up
+        print('lineups', S, 'kept: no game played yet'); return
     names = player_names(res)
     U, T, ON = agg_season(gs, res)
     out = {'season': S, 'label': f'{S - 1}-{S % 100:02d}', 'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -402,7 +410,7 @@ def build(S=None):
 
 def leaders(S, cur=None):
     """static/data/nba-lineup-leaders.json: league-wide 5-man / trio / pair leaders, this season and last (last
-    season's block is kept from the old file once written; delete the file to rebuild it from the cache)"""
+    season's block is kept from the old file once written on regular-season games; delete the file to rebuild it from the cache)"""
     try:
         prev = json.load(open(LEAD_OUT)).get('seasons', {})
     except Exception:
@@ -411,16 +419,18 @@ def leaders(S, cur=None):
     for s in (S, S - 1):
         if s == S and cur:
             gs, res, U, names = cur
-        elif str(s) in prev:
+        elif (prev.get(str(s)) or {}).get('rs'):
             out['seasons'][str(s)] = prev[str(s)]      # a finished season never changes
             continue
         else:
             gs, res = season(s)
+            gs = regular(gs)
             names = player_names(res)
             U = agg_season(gs, res)[0]
         n = sum(1 for g in gs if res.get(g['id']))
         teams = {t: [t, f'/img/nba/{t.lower()}.png', ''] for t in U}
         out['seasons'][str(s)] = LL.season_block(U, K_LEAD, lambda t, p: names.get(p, p), teams, f'{s - 1}-{s % 100:02d}', n)
+        out['seasons'][str(s)]['rs'] = 1               # regular season only (since Jan 2 2027)
     with open(LEAD_OUT, 'w') as f:
         json.dump(out, f, separators=(',', ':'), allow_nan=False)
     print('leaders', ', '.join(f"{k} {len(v['rows']['5'])}/{len(v['rows']['3'])}/{len(v['rows']['2'])}" for k, v in out['seasons'].items()), '->', LEAD_OUT)

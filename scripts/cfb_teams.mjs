@@ -368,7 +368,7 @@ export function teamModels(rows, teams, games, fbsIds, opts = {}) {
       war: ps.some(p => p.savQ != null) ? teamWar(ps) : null, talentWar: sideWar(starters),
       offWar: sideWar(starters.filter(p => OFFENSE.includes(p.pos))), defWar: sideWar(starters.filter(p => DEFENSE.includes(p.pos))),
       n50: ps.filter(p => (p.fv ?? 0) >= 50).length, n60: ps.filter(p => (p.fv ?? 0) >= 60).length,
-      top: ps.filter(p => p.fv != null).sort((a, b) => b.fv - a.fv).slice(0, 3).map(p => ({ name: p.name, pos: p.pos, fv: p.fv })),
+      top: ps.filter(p => p.fv != null).sort((a, b) => b.fv - a.fv).slice(0, 3).map(p => ({ name: p.name, pos: p.pos, fv: p.fv, fvx: p.fvx })),
       recruited: r2(recruited[tid]), prior: prior[tid] ?? null,
       elo: rating[tid] != null ? Math.round(rating[tid]) : prior[tid] ?? null, rec: record[tid] || { w: 0, l: 0, pf: 0, pa: 0 },
       xnil: Math.round(ps.reduce((a, p) => a + (p.xnil || 0), 0)), ynil: Math.round(ps.reduce((a, p) => a + (p.ynil || 0), 0)),
@@ -551,7 +551,7 @@ export function gamesModel(upcoming, teamList, rows, injuries = {}, opts = {}) {
     // a season-ending injury takes the player off the depth chart once the team's ratings carry the games without him
     // (absorbed); a recent one is charged like any player out
     const ps = all.filter(p => !(seasonOut(st(p)) || longOut(tid, p)) || !absorbed(tid, p));
-    const tag = p => ({ name: p.name, pos: p.pos, fv: p.fv, plus: p.plus, star: p.star, riser: p.riser, logo: p.logo, cls: p.cls, inj: st(p) });
+    const tag = p => ({ name: p.name, pos: p.pos, fv: p.fv, fvx: p.fvx, plus: p.plus, star: p.star, riser: p.riser, logo: p.logo, cls: p.cls, inj: st(p) });
     const top = groups => ps.filter(p => groups.includes(p.pos)).sort((a, b) => b.fv - a.fv || (b.fvx ?? b.fv) - (a.fvx ?? a.fv) || b.comp - a.comp).slice(0, 5).map(tag);
     // starters, each missing with 1 - P(plays) by his designation (out, doubtful, questionable, probable)
     const starters = [];
@@ -575,8 +575,8 @@ export function gamesModel(upcoming, teamList, rows, injuries = {}, opts = {}) {
     const kOut = k && kst && kp < 1 && k.poeG > 0 ? { name: k.name, status: kst, pts: r1(-(1 - kp) * k.poeG * (M?.stBeta ?? 0.65)) } : null;
     if (kOut) out.push({ p: { name: k.name, pos: 'K', fv: null }, miss: 1 - kp });
     return { off: top(OFFENSE), def: top(DEFENSE), injAdj: adj, injPts: r1(nonQb + (qbOut?.pts ?? 0) + (kOut?.pts ?? 0)), qbOut, kOut,
-      out: out.map(({ p, miss }) => ({ name: p.name, pos: p.pos, fv: p.fv, status: st(p), miss: r2(miss) })),
-      seasonOut: all.filter(p => seasonOut(st(p)) && absorbed(tid, p)).sort((a, b) => b.fv - a.fv).slice(0, 4).map(p => ({ name: p.name, pos: p.pos, fv: p.fv })) };
+      out: out.map(({ p, miss }) => ({ name: p.name, pos: p.pos, fv: p.fv, fvx: p.fvx, status: st(p), miss: r2(miss) })),
+      seasonOut: all.filter(p => seasonOut(st(p)) && absorbed(tid, p)).sort((a, b) => b.fv - a.fv).slice(0, 4).map(p => ({ name: p.name, pos: p.pos, fv: p.fv, fvx: p.fvx })) };
   };
   const M = opts.model || null;
   // bowls (not the CFP): expected opt-outs and a coaching change (data/cfb_optout.json, scripts/cfb_optout.py). Each
@@ -1986,7 +1986,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     picks.push({ pick: o.pick, round: o.round, team: o.team, teamName: o.teamName, from: o.from, comp: o.comp, trade: o.trade || null,
       via: o.via || null, viaTo: o.dealTo || null, deal: o.deal || null, cond: o.cond || null,
       name: pl.name, pos: bestPos, group: nk, spot: moved ? null : best.ol ? nk : olSpot(pl.spot), movedFrom: moved ? pl.pos : null, moveWhy: moved ? pl.moveWhy : null,
-      school: pl.team, logo: pl.logo, fv: pl.fv, plus: pl.plus, fcs: pl.div === 'FCS' || null,
+      school: pl.team, logo: pl.logo, fv: pl.fv, fvx: pl.fvx, plus: pl.plus, fcs: pl.div === 'FCS' || null,
       cls: pl.cls, age: pl.age ?? pl.ageEst, ageEst: pl.age == null, ovr: pl.ovr, need: ni >= 0 ? `need #${ni + 1}` : null,
       cons: pl.consRk ?? null, xPick: Math.round(pl._x), ...(pl._kx && !conv ? { kx: pl._kx, xBoard: Math.round(pl._xBoard) } : {}), ...(conv ? { fvM: Math.round(meanAt(pl, gradeX(pl) - (pl.consAdj ?? 0))), mRk: pl._mRk } : {}) });
   }
@@ -2009,7 +2009,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     const best = cand.sort((a, b) => b.v - a.v || a.n - b.n || b.need - a.need)[0];
     (signed[best.t] ||= []).push(pos);
     udfa.push({ rank: udfa.length + 1, team: best.t, teamName: tank.teams[best.t]?.name || best.t, name: p.name, pos, group: nk, spot: olSpot(p.spot),
-      school: p.team, logo: p.logo, fv: p.fv, plus: p.plus, fcs: p.div === 'FCS' || null, cls: p.cls, xPick: Math.round(p._x), cons: p.consRk ?? null,
+      school: p.team, logo: p.logo, fv: p.fv, fvx: p.fvx, plus: p.plus, fcs: p.div === 'FCS' || null, cls: p.cls, xPick: Math.round(p._x), cons: p.consRk ?? null,
       sign: Math.round(Math.exp(best.v) / sum * 1000) / 1000, local: best.mi,
       why: `${best.mi != null ? `${best.mi} ${best.mi === 1 ? 'mile' : 'miles'} from campus, ` : ''}${best.drafted ? `${best.drafted} ${pos} drafted` : `no ${pos} drafted`}${best.adds ? `, ${best.adds} signed` : ''}` });
   }
