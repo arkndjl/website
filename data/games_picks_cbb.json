@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-02T17:25:04Z",
+ "asof": "2027-01-02T17:29:07Z",
  "recenter": {
   "2027-01-02": 0.33
  },
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2027-01-02T14:54:30Z",
-  "ageH": 2.5,
+  "ageH": 2.6,
   "stale": false
  },
  "picks": [],
@@ -1991,8 +1991,15 @@
    "flagged": "2027-01-02T16:22:05Z",
    "paper": true,
    "betTo": 135.5,
-   "close": 144.5,
-   "now": null
+   "close": 142.5,
+   "now": {
+    "mk": "total",
+    "side": "under",
+    "line": 142.5,
+    "price": -107.0,
+    "ev": 0.1,
+    "units": 0.25
+   }
   },
   {
    "id": "401927637",
@@ -2214,22 +2221,6 @@
  ],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401918104",
-   "sport": "cbb",
-   "kick": "2027-01-02T18:00:00Z",
-   "home": "NC State",
-   "away": "Clemson",
-   "mk": "total",
-   "side": "under",
-   "line": 144.5,
-   "price": -131.0,
-   "edge": 5.6,
-   "x": 2.5,
-   "why": "no edge at -131",
-   "m": 8.6,
-   "tm": 138.9
-  },
   {
    "id": "401922773",
    "sport": "cbb",
@@ -2559,10 +2550,10 @@
    "mk": "spread",
    "side": "away",
    "line": 3.5,
-   "price": -108.0,
+   "price": -111.0,
    "edge": 4.1,
    "x": 4.0,
-   "why": "no edge at -108",
+   "why": "no edge at -111",
    "m": -0.6,
    "tm": 160.0
   },
@@ -2613,6 +2604,22 @@
    "why": "edge under 2.5 (conf: SEC)",
    "m": 7.0,
    "tm": 153.9
+  },
+  {
+   "id": "401918100",
+   "sport": "cbb",
+   "kick": "2027-01-02T19:15:00Z",
+   "home": "Duke",
+   "away": "California",
+   "mk": "total",
+   "side": "under",
+   "line": 146.5,
+   "price": -112.0,
+   "edge": 2.4,
+   "x": 2.5,
+   "why": "edge under 2.5 (conf: ACC)",
+   "m": 19.7,
+   "tm": 144.1
   }
  ],
  "games": {
@@ -2884,14 +2891,15 @@
   "401918104": {
    "mk": "total",
    "side": "under",
-   "line": 144.5,
-   "price": -131.0,
-   "edge": 5.6,
-   "ev": null,
-   "units": 0.0,
+   "line": 136.5,
+   "price": 182,
+   "ev": 0.084,
+   "edge": 3.6,
+   "units": 0.5,
+   "bk": "poly",
    "home": "NC State",
    "away": "Clemson",
-   "state": "under"
+   "state": "paper"
   },
   "401921895": {
    "mk": "total",
@@ -3303,10 +3311,10 @@
   },
   "401917599": {
    "mk": "spread",
-   "side": "away",
-   "line": 9.5,
+   "side": "home",
+   "line": 7.5,
    "price": -131.0,
-   "edge": 1.3,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "San Francisco",
@@ -3450,7 +3458,7 @@
    "side": "over",
    "line": 149.5,
    "price": 124,
-   "ev": 0.02,
+   "ev": 0.019,
    "edge": 3.5,
    "units": 0.25,
    "bk": "poly",
@@ -3798,9 +3806,9 @@
   "401922229": {
    "mk": "total",
    "side": "under",
-   "line": 161.5,
-   "price": -112.0,
-   "edge": 4.0,
+   "line": 162.5,
+   "price": -121.0,
+   "edge": 5.0,
    "ev": null,
    "units": 0.0,
    "home": "Tarleton State",
@@ -4048,11 +4056,11 @@
    "state": "under"
   },
   "401919835": {
-   "mk": "spread",
-   "side": "home",
-   "line": -3.5,
-   "price": -116.0,
-   "edge": 1.7,
+   "mk": "total",
+   "side": "under",
+   "line": 128.5,
+   "price": -126.0,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "New Haven",
@@ -4087,7 +4095,7 @@
    "mk": "spread",
    "side": "away",
    "line": 3.5,
-   "price": -108.0,
+   "price": -111.0,
    "edge": 4.1,
    "ev": null,
    "units": 0.0,
@@ -4208,7 +4216,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 56073,
+  "snapshots": 56092,
   "buckets": [
    {
     "when": "24h+",
@@ -4230,9 +4238,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 3340,
+    "clvN": 3342,
     "clvRet": -0.0412,
-    "clvT": -41.61,
+    "clvT": -41.64,
     "clv": 0.07,
     "beat": 0.176,
     "still": 0.69
@@ -22704,7 +22712,7 @@
    "flagged": "2027-01-02T16:22:05Z",
    "paper": true,
    "betTo": 135.5,
-   "close": 144.5
+   "close": 142.5
   },
   {
    "id": "401927637",
@@ -24806,7 +24814,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T17:25:04Z",
+ "checked": "2027-01-02T17:29:07Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
