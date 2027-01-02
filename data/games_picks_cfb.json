@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2027-01-02T15:21:36Z",
+ "asof": "2027-01-02T15:23:53Z",
  "recenter": {
   "week": 1.22
  },
@@ -293,6 +293,22 @@
    "tm": 58.8
   },
   {
+   "id": "401874432",
+   "sport": "cfb",
+   "kick": "2027-01-02T17:00:00.000Z",
+   "home": "Wisconsin",
+   "away": "Oklahoma",
+   "mk": "spread",
+   "side": "away",
+   "line": 2.5,
+   "price": -119.0,
+   "edge": 6.8,
+   "x": null,
+   "why": "spread market off",
+   "m": -4.3,
+   "tm": 36.3
+  },
+  {
    "id": "401874395",
    "sport": "cfb",
    "kick": "2027-01-03T00:50:00.000Z",
@@ -307,22 +323,6 @@
    "why": "spread market off",
    "m": 13.3,
    "tm": 50.2
-  },
-  {
-   "id": "401874432",
-   "sport": "cfb",
-   "kick": "2027-01-02T17:00:00.000Z",
-   "home": "Wisconsin",
-   "away": "Oklahoma",
-   "mk": "spread",
-   "side": "away",
-   "line": 1.5,
-   "price": -114.0,
-   "edge": 5.8,
-   "x": null,
-   "why": "spread market off",
-   "m": -4.3,
-   "tm": 36.3
   },
   {
    "id": "401923399",
@@ -401,9 +401,9 @@
   "401874432": {
    "mk": "spread",
    "side": "away",
-   "line": 1.5,
-   "price": -114.0,
-   "edge": 5.8,
+   "line": 2.5,
+   "price": -119.0,
+   "edge": 6.8,
    "ev": null,
    "units": 0.0,
    "home": "Wisconsin",
@@ -499,7 +499,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 38924,
+  "snapshots": 38926,
   "buckets": [
    {
     "when": "24h+",
@@ -521,12 +521,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 517,
-    "clvRet": -0.0567,
-    "clvT": -21.93,
-    "clv": 0.01,
+    "clvN": 518,
+    "clvRet": -0.057,
+    "clvT": -22.02,
+    "clv": 0.0,
     "beat": 0.17,
-    "still": 0.671
+    "still": 0.666
    },
    {
     "when": "<1h",
@@ -5282,7 +5282,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T15:21:36Z",
+ "checked": "2027-01-02T15:23:53Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {

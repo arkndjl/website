@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-02T15:21:45Z",
+ "asof": "2027-01-02T15:24:04Z",
  "recenter": {
-  "2027-01-02": 0.23
+  "2027-01-02": 0.24
  },
  "monitor": {
   "clocks": {
@@ -2342,6 +2342,22 @@
    "tm": 148.7
   },
   {
+   "id": "401922775",
+   "sport": "cbb",
+   "kick": "2027-01-02T21:00:00Z",
+   "home": "UCF",
+   "away": "Utah",
+   "mk": "total",
+   "side": "over",
+   "line": 148.5,
+   "price": -116.0,
+   "edge": 3.2,
+   "x": 2.5,
+   "why": "no edge at -116",
+   "m": 12.0,
+   "tm": 151.7
+  },
+  {
    "id": "401911968",
    "sport": "cbb",
    "kick": "2027-01-02T19:00:00Z",
@@ -2500,22 +2516,6 @@
    "why": "no edge at -102",
    "m": -0.6,
    "tm": 160.1
-  },
-  {
-   "id": "401922769",
-   "sport": "cbb",
-   "kick": "2027-01-02T17:00:00Z",
-   "home": "Iowa State",
-   "away": "Arizona",
-   "mk": "total",
-   "side": "over",
-   "line": 150.5,
-   "price": -116.0,
-   "edge": 2.5,
-   "x": 2.5,
-   "why": "edge under 2.5 (conf: B12)",
-   "m": 1.2,
-   "tm": 153.0
   }
  ],
  "games": {
@@ -2619,7 +2619,7 @@
    "mk": "total",
    "side": "under",
    "line": 139.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -2631,7 +2631,7 @@
    "mk": "spread",
    "side": "away",
    "line": -13.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -2775,7 +2775,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2978,9 +2978,9 @@
   "401922775": {
    "mk": "total",
    "side": "over",
-   "line": 149.5,
-   "price": -107.0,
-   "edge": 2.2,
+   "line": 148.5,
+   "price": -116.0,
+   "edge": 3.2,
    "ev": null,
    "units": 0.0,
    "home": "UCF",
@@ -3171,7 +3171,7 @@
    "mk": "total",
    "side": "under",
    "line": 169.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -3903,7 +3903,7 @@
    "mk": "spread",
    "side": "away",
    "line": 11.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -3987,7 +3987,7 @@
    "mk": "total",
    "side": "over",
    "line": 140.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -4047,7 +4047,7 @@
    "mk": "total",
    "side": "under",
    "line": 143.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -4143,7 +4143,7 @@
    "mk": "total",
    "side": "over",
    "line": 135.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -4216,7 +4216,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 55725,
+  "snapshots": 55739,
   "buckets": [
    {
     "when": "24h+",
@@ -4229,7 +4229,7 @@
    },
    {
     "when": "6-24h",
-    "clvN": 9201,
+    "clvN": 9203,
     "clvRet": -0.005,
     "clvT": -2.88,
     "clv": 0.69,
@@ -4238,12 +4238,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 3327,
+    "clvN": 3328,
     "clvRet": -0.0412,
-    "clvT": -41.54,
+    "clvT": -41.55,
     "clv": 0.07,
     "beat": 0.176,
-    "still": 0.69
+    "still": 0.691
    },
    {
     "when": "<1h",
@@ -24727,7 +24727,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T15:21:45Z",
+ "checked": "2027-01-02T15:24:04Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
