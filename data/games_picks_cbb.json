@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-02T12:47:33Z",
+ "asof": "2027-01-02T12:50:51Z",
  "recenter": {
-  "2027-01-02": 0.28
+  "2027-01-02": 0.29
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2027-01-02T10:29:22Z",
-  "ageH": 2.3,
+  "ageH": 2.4,
   "stale": false
  },
  "picks": [],
@@ -2168,20 +2168,20 @@
    "tm": 137.9
   },
   {
-   "id": "401918100",
+   "id": "401911074",
    "sport": "cbb",
-   "kick": "2027-01-02T19:15:00Z",
-   "home": "Duke",
-   "away": "California",
-   "mk": "spread",
-   "side": "home",
-   "line": 16.5,
-   "price": -126.0,
-   "edge": 3.2,
+   "kick": "2027-01-02T20:00:00Z",
+   "home": "Central Michigan",
+   "away": "Toledo",
+   "mk": "total",
+   "side": "under",
+   "line": 156.5,
+   "price": -116.0,
+   "edge": 3.3,
    "x": 2.0,
-   "why": "no edge at -126",
-   "m": 19.7,
-   "tm": 144.1
+   "why": "no edge at -116",
+   "m": -3.9,
+   "tm": 153.2
   },
   {
    "id": "401902309",
@@ -2278,6 +2278,22 @@
    "why": "no edge at -121",
    "m": 1.2,
    "tm": 152.9
+  },
+  {
+   "id": "401918100",
+   "sport": "cbb",
+   "kick": "2027-01-02T19:15:00Z",
+   "home": "Duke",
+   "away": "California",
+   "mk": "total",
+   "side": "under",
+   "line": 147.5,
+   "price": -121.0,
+   "edge": 3.4,
+   "x": 2.5,
+   "why": "no edge at -121",
+   "m": 19.7,
+   "tm": 144.1
   },
   {
    "id": "401913433",
@@ -2390,22 +2406,6 @@
    "why": "no edge at -112",
    "m": -7.8,
    "tm": 150.5
-  },
-  {
-   "id": "401911074",
-   "sport": "cbb",
-   "kick": "2027-01-02T20:00:00Z",
-   "home": "Central Michigan",
-   "away": "Toledo",
-   "mk": "total",
-   "side": "under",
-   "line": 155.5,
-   "price": -112.0,
-   "edge": 2.3,
-   "x": 2.0,
-   "why": "no edge at -112",
-   "m": -3.9,
-   "tm": 153.2
   },
   {
    "id": "401924959",
@@ -2601,7 +2601,7 @@
    "mk": "spread",
    "side": "away",
    "line": -13.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -2697,7 +2697,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.9,
    "ev": null,
    "units": 0.0,
@@ -2706,11 +2706,11 @@
    "state": "under"
   },
   "401918100": {
-   "mk": "spread",
-   "side": "home",
-   "line": 16.5,
-   "price": -126.0,
-   "edge": 3.2,
+   "mk": "total",
+   "side": "under",
+   "line": 147.5,
+   "price": -121.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Duke",
@@ -3286,7 +3286,7 @@
    "mk": "spread",
    "side": "away",
    "line": 9.5,
-   "price": -137.0,
+   "price": -131.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -3490,7 +3490,7 @@
    "mk": "spread",
    "side": "home",
    "line": -4.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -3538,7 +3538,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 1.4,
    "ev": null,
    "units": 0.0,
@@ -3585,9 +3585,9 @@
   "401911074": {
    "mk": "total",
    "side": "under",
-   "line": 155.5,
-   "price": -112.0,
-   "edge": 2.3,
+   "line": 156.5,
+   "price": -116.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Central Michigan",
@@ -3727,11 +3727,11 @@
    "state": "under"
   },
   "401917961": {
-   "mk": "total",
-   "side": "under",
-   "line": 147.5,
-   "price": -131.0,
-   "edge": 3.7,
+   "mk": "spread",
+   "side": "home",
+   "line": -2.5,
+   "price": -121.0,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "West Florida",
@@ -3824,10 +3824,10 @@
   },
   "401920715": {
    "mk": "total",
-   "side": "under",
-   "line": 163.5,
+   "side": "over",
+   "line": 161.5,
    "price": -131.0,
-   "edge": 1.8,
+   "edge": 0.2,
    "ev": null,
    "units": 0.0,
    "home": "Lipscomb",
@@ -4017,9 +4017,9 @@
   "401913274": {
    "mk": "total",
    "side": "under",
-   "line": 142.5,
-   "price": -116.0,
-   "edge": 1.0,
+   "line": 143.5,
+   "price": -121.0,
+   "edge": 2.0,
    "ev": null,
    "units": 0.0,
    "home": "UMBC",
@@ -4187,7 +4187,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 55370,
+  "snapshots": 55386,
   "buckets": [
    {
     "when": "24h+",
@@ -4200,9 +4200,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 9171,
+    "clvN": 9173,
     "clvRet": -0.0051,
-    "clvT": -2.93,
+    "clvT": -2.94,
     "clv": 0.69,
     "beat": 0.389,
     "still": 0.395
@@ -24669,7 +24669,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T12:47:33Z",
+ "checked": "2027-01-02T12:50:51Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
