@@ -178,8 +178,11 @@ def hold_starters(league, charts):
         k = f'{tm}|{chart}|{slot}'
         st = M.get(k)
         i = next((j for j, a in enumerate(ath) if st and NM.key(a[0]) == NM.key(st)), None)
-        if i and ath[i][2]:
-            FILL.add((tm, slot, ath[0][0]))
+        # he goes back to the top only when the man ESPN has first is healthier: with the club's starter out himself (Drake
+        # Maye, out Jan 2 2027, over DeVito, questionable, who had started the week before) the remembered one is the fill-in
+        if i and ath[i][2] and not (ath[0][2] in HURT and ath[i][2] not in HURT):
+            if ath[0][2] not in HURT:
+                FILL.add((tm, slot, ath[0][0]))
             ath.insert(0, ath.pop(i))
         elif ath[0][2] not in HURT:
             M[k] = ath[0][0]
@@ -231,8 +234,8 @@ def depth_rows(charts, grade, team_of, skip=lambda chart, slot: False, slot_name
         if s is None:
             continue
         n += 1
-        for i, (nm, aid, _) in enumerate(ath[1:3], start=2):
-            if (t, NM.key(nm)) in starters:
+        for i, (nm, aid, inj) in enumerate(ath[1:3], start=2):
+            if (t, NM.key(nm)) in starters or inj in HURT:      # a backup who is out is nobody's next man up
                 continue
             b = grade(nm, t, **kw)
             if b is None or b['n'] < need or b['g'] <= s['g']:
@@ -560,7 +563,35 @@ def clean(o):
     return o
 
 
+def _test():
+    """the injured-starter rules on made-up charts, each from a chart that read wrong"""
+    import tempfile
+    global ROOT
+    keep, ROOT = ROOT, tempfile.mkdtemp()
+    os.makedirs(os.path.join(ROOT, 'data'))
+    try:
+        ch = lambda *a: [('NE', 'base', 'qb', [(n, i, s) for i, (n, s) in enumerate(a)])]
+        top = lambda c: [a[0] for a in c[0][3]]
+        hold_starters('x/nfl', ch(('Drake Maye', None), ('Tommy DeVito', None)))
+        FILL.clear()      # the starter listed second with an injury goes back first, the man ESPN has first fills in
+        assert top(hold_starters('x/nfl', ch(('Tommy DeVito', None), ('Drake Maye', 'O')))) == ['Drake Maye', 'Tommy DeVito']
+        assert FILL == {('NE', 'qb', 'Tommy DeVito')}, FILL
+        hold_starters('x/nfl', ch(('Tommy DeVito', None), ('Drake Maye', None)))      # DeVito started, so he is remembered
+        FILL.clear()      # the starter is out and the remembered man questionable: the chart stays, the remembered man fills in
+        c = hold_starters('x/nfl', ch(('Drake Maye', 'O'), ('Tommy DeVito', 'Q')))
+        assert top(c) == ['Drake Maye', 'Tommy DeVito'] and FILL == {('NE', 'qb', 'Tommy DeVito')}, (c, FILL)
+        # a backup who is out himself is not listed above a starter
+        g = lambda n, t: {'g': {'A': 1.0, 'B': 3.0, 'C': 2.0}[n], 'n': 500, 'age': 25}
+        rows, _ = depth_rows([('NE', 'base', 'wr', [('A', 1, None), ('B', 2, 'IR'), ('C', 3, 'Q')])], g, lambda a: a)
+        assert [r['name'] for r in rows] == ['C'], rows
+    finally:
+        ROOT = keep; FILL.clear()
+    print('backup_watch: tests pass')
+
+
 def main():
+    if '--test' in sys.argv:
+        return _test()
     want = [a for a in sys.argv[1:] if a in ('nfl', 'nba', 'cbb', 'nhl')] or ['nfl', 'nba', 'cbb', 'nhl']
     for s in want:
         try:

@@ -6998,6 +6998,38 @@
    "trigger": "2026-27 finished",
    "gate": "centre.py with 2026-27 added: pARKPM's t at the ship bar over all stints and next-season team net R2 not worse; ARKPM's layer the same on its own",
    "run_hint": "python3 scripts/nba_lineups.py --pull 2013 2027, then python3 scripts/research/audit_jan02/nba/centre.py"
+  },
+  {
+   "key": "nfl_market_qb_confirm",
+   "t": "NFL market rating that knows the quarterback: a season it has never seen",
+   "sp": [
+    "NFL"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Shipped Jan 2 2027 as the margin input mv (scripts/nfl_mktval.py): 9.951 to 9.949 on 2015-20 (t -0.14, the season set it was picked on), 9.988 to 9.888 on 2021-25 (t -4.84). Most of the held gain is 2023-25; it sits nearer the close in every season since 2015, by less than the held gain would suggest, so some of that gain is likely chance.",
+   "after": "nfl:champ:2027",
+   "lag": 14,
+   "trigger": "the finished 2026 season in nflverse's games file",
+   "gate": "the walk-forward margin with mv against without it on 2026: MAE worse at t >= 1 takes mv out, else it stays. Dropping mkt beside it is a second arm (t 1.1 in the fit), at the ship bar over 2021-26",
+   "run_hint": "python3 scripts/research/nfl_jan02/mq.py held (set LAST = 2026 and read the season alone)"
+  },
+  {
+   "key": "nfl_playoff_margin_shrink",
+   "t": "NFL playoff margins pulled toward even",
+   "sp": [
+    "NFL"
+   ],
+   "ar": "games",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Jan 2 2027 (scripts/research/nfl_jan02/, Q2): the playoff games' margins times .834, the least squares on 68 playoff games of 2015-20, read .5750 to .5843 log loss on 65 games of 2021-25 (t 1.35, worse); the held games' own slope was 1.00. The closes do sit nearer even than the model in both spans (.79, .81).",
+   "after": "nfl:champ:2027",
+   "lag": 14,
+   "trigger": "the 2026 playoffs, then every season after",
+   "gate": "log loss at the ship bar on the playoff games since 2021 with c fit on the seasons before",
+   "run_hint": "python3 scripts/research/nfl_jan02/mq.py tune && python3 scripts/research/nfl_jan02/mq.py held"
   }
  ]
 }

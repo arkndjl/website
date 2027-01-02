@@ -706,6 +706,18 @@ def nfl_basis_save():
         fh.write('\n')
 
 
+def nfl_ids(age_h=72):
+    """{Pro Football Reference id: gsis id} from nflverse's player file, {} when it cannot be read"""
+    import csv
+    import io
+    try:
+        raw = get('https://github.com/nflverse/nflverse-data/releases/download/players/players.csv', 'nfl_players.csv', age_h)
+        return {r['pfr_id']: r['gsis_id'] for r in csv.DictReader(io.StringIO(raw.decode('utf-8', 'replace'))) if r.get('pfr_id') and r.get('gsis_id')}
+    except Exception as e:  # noqa: BLE001
+        print(f'xaav nfl: player file unavailable ({e!r}), contracts joined by name')
+        return {}
+
+
 def nfl_own_contract(cs, ax, y1):
     """the newest of a player's own active contracts. cs = the same-name, same-position ones; when they belong to more
     than one person (two Jordan Phillips, two Jonah Williams) only those whose date of birth agrees with the board age
@@ -742,9 +754,11 @@ def nfl_live():
         cur = {p['id']: p for p in json.load(open(os.path.join(ROOT, 'static', 'data', 'nfl-war.json')))['players']}
     except (OSError, ValueError, KeyError):
         pass
-    act = defaultdict(list)
+    act, byid, ids = defaultdict(list), defaultdict(list), nfl_ids()
     for c in con:
         act[NM.key(c['player'])].append(c)
+        if c.get('gsis_id'):
+            byid[c['gsis_id']].append(c)
     forms = nfl_forms()
     rows = []
     for p in B[y1]:
@@ -752,7 +766,9 @@ def nfl_live():
             continue
         r = nfl_feats(p, prev.get(p['id']))
         x = price(f, forms, r, 0.0015, NFL_MAX) * cap
-        cs = [c for c in act.get(NM.key(p['n']), []) if NM.pos_fits(c['position'], p['pos']) or OTC_POS.get(c['position']) == r['grp']]
+        # his own deals by id; by name and position only where no id joins (two Byron Youngs, two DeVonta Smiths had none)
+        cs = byid.get(ids.get(p['id']) or '') or [c for c in act.get(NM.key(p['n']), []) if (NM.pos_fits(c['position'], p['pos']) or
+              OTC_POS.get(c['position']) == r['grp']) and not (p['id'] in ids and c.get('gsis_id') and c['gsis_id'] != ids[p['id']])]
         c = nfl_own_contract(cs, p.get('ax'), y1)
         q = cur.get(p['id'], {})
         apy = c['apy'] if c else None

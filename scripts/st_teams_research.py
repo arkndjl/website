@@ -39,7 +39,7 @@ def events(sp, raw=None):
     for e in (raw if raw is not None else ST.load(sp)):
         if not e['date']:
             continue
-        ev.append(dict(t=SR.when(e['date']), S=e['S'], h=e['h'], a=e['a'], gid=str(e['gid']),
+        ev.append(dict(t=SR.when(e['date']), S=e['S'], h=e['h'], a=e['a'], gid=str(e['gid']), wk=e.get('wk', 0),
                        sh={k: (e['sh'][k], 1.0) for k in STATS}, sa={k: (e['sa'][k], 1.0) for k in STATS}))
     ev.sort(key=lambda e: e['t'])
     return ev
@@ -128,6 +128,9 @@ def prior_of(ev, S):
     return {'season': S, 'teams': {t: {st: r(x) for st, x in d.items()} for t, d in tm.items()}, 'lg': {st: r(x) for st, x in lg.items()}}
 
 
+NFL_REG = 18      # the regular season's last week since 2021
+
+
 def build(sp):
     """this season's table: per team games, raw per-game units, the shrunk rating (as of now), the badge tier"""
     S = ST.season_now()
@@ -149,7 +152,8 @@ def build(sp):
         for s, k in (('h', 'sh'), ('a', 'sa')):
             for st in STATS:
                 R[n0[st]].add(e['S'], e[s], st, *e[k][st])
-            if e['S'] == S:
+            # games and points a game are the regular season's (18 weeks since 2021); the rating keeps reading the playoffs
+            if e['S'] == S and not (sp == 'nfl' and e.get('wk', 0) > NFL_REG):
                 gp[e[s]] += 1
                 for st in STATS:
                     raw[e[s]][st] += e[k][st][0]
@@ -171,6 +175,7 @@ def build(sp):
                      **({'tier': tier} if tier else {}), 'z': round(z, 2)})
     rows.sort(key=lambda r: -r['adj'])
     wk = max((e.get('wk', 0) for e in raw_ev if e['S'] == S), default=0)
+    wk = min(wk, NFL_REG) if sp == 'nfl' else wk
     out = {'asof': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'season': S, 'week': wk,
            'n0': n0['st'], 'rel': res['reliability']['st']['season_r'], 'own': res['own']['st'],
            'rating': {k: {'held': res['rating'][k]['held'], 'seHeld': res['rating'][k]['seHeld'], 'pass': res['rating'][k]['pass']}

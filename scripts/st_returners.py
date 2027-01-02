@@ -165,7 +165,7 @@ def nfl():
         h = next(rd); I = {c: i for i, c in enumerate(h)}
         for r in rd:
             ko, pu = r[I['kickoff_attempt']] == '1', r[I['punt_attempt']] == '1'
-            if not (ko or pu) or r[I['penalty']] == '1' or r[I['touchback']] == '1':
+            if not (ko or pu) or r[I['season_type']] != 'REG' or r[I['penalty']] == '1' or r[I['touchback']] == '1':
                 continue
             if r[I['kickoff_fair_catch' if ko else 'punt_fair_catch']] == '1' or r[I['punt_blocked']] == '1':
                 continue

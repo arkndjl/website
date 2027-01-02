@@ -148,6 +148,14 @@
    ]
   },
   {
+   "id": "nfl-contract-basis-2026",
+   "on": "2027-02-22",
+   "do": "alert",
+   "t": "NFL contract value reads 2026, and the last week's rest rate takes it in",
+   "lead": 0,
+   "body": "Before the league year opens on March 10: python3 scripts/xaav.py --fit nfl (the live board prices players on data/xaav_nfl_basis.json, 2025 WAR until this runs), then python3 scripts/xaav.py nfl --force and python3 scripts/payrolls.py nfl. Then python3 scripts/research/audit_dec21/football/nfl_locked_qb.py for pStart in data/nfl_last_week.json."
+  },
+  {
    "id": "nfl-draft-fits-2027",
    "on": "2027-05-10",
    "do": "alert",

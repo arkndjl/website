@@ -110,10 +110,13 @@ INJ_OUT = os.path.join(ROOT, 'data', 'nfl_injuries.json')     # this week's stat
 REL = 'https://github.com/nflverse/nflverse-data/releases/download'
 GAMES = 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv'
 FIRST = 2009                       # EPA history starts here; ratings warm up for three seasons before scoring
-FEATS = ['elo', 'qb', 'rest', 'home', 'inj', 'mkt', 'ret', 'ir']
+FEATS = ['elo', 'qb', 'rest', 'home', 'inj', 'mkt', 'ret', 'ir', 'mv']
 # ret: the Return Game team badge (scripts/team_badges.py, Nov 1 2026): kick and punt return yards a return, season to
 # date, shrunk to half last season's team rate and half the league's worth RET_N0 games, against the league this season.
 # Passed vs the close (tune 2015-21 t 1.95, held 2022-26 b +.65 t 2.5, held SE t -1.7) and vs this model held out.
+# mv: the market rating that knows the quarterback (scripts/nfl_mktval.py, Jan 2 2027): club and quarterback states read from
+# the earlier closing lines, picked on 2015-20 among 96 forms (scripts/research/nfl_jan02/)
+MV = {'share': .4, 'sq': 2, 'qu': .1, 'su': 2, 'keep': .7}
 RET_N0 = 10
 LK_QB, LK_INJ = 0.45, 1.36           # the qb and inj terms' points a unit (fit Oct 2026), for the lineup gap      # epa out Oct 21 2026 (harness re-score)
 TFEATS = ['pts', 'dome', 'one', 'epa', 'tmkt']
@@ -173,7 +176,7 @@ def load(last, fresh=False):
 class Model:
     """Walks games in order and keeps every rating; feats(g) before a game, update(g) after it."""
     def __init__(self, hl=6.0, carry=0.5, qb_n0=250.0, qb_repl=-0.12, elo_k=20.0, mk=0.2, mrev=0.4, tk=0.4, trev=0.0,
-                 lk=0.0, lk_mkt=0.0, lk_parts='both', inj=None):
+                 lk=0.0, lk_mkt=0.0, lk_parts='both', inj=None, mv=None):
         self.a = 0.5 ** (1 / hl)         # weight decay a game
         # lineup-adjusted ratings: each side's lineup gap that game in points (the QB who started against the team's
         # recent QB play, and the injury report's cost; LK_QB, LK_INJ) taken off the result before Elo updates (lk)
@@ -185,6 +188,10 @@ class Model:
         # market ratings: each team's points against an average team as the closing spreads have priced it, and its
         # scoring environment as the closing totals have, nudged toward each earlier game's line (never the game's own)
         self.mk, self.mrev, self.tk, self.trev = mk, mrev, tk, trev
+        self.mv = None                   # the market rating that knows the quarterback (scripts/nfl_mktval.py; needs numpy)
+        if mv:
+            import nfl_mktval
+            self.mv = nfl_mktval.MarketValues(**mv)
         self.mkt = defaultdict(float)
         self.tm = defaultdict(float)
         self.tlg = 44.0
@@ -224,6 +231,8 @@ class Model:
             q[0] *= 0.7; q[1] *= 0.7
         for t in list(self.mkt):
             self.mkt[t] *= self.mrev
+        if self.mv:
+            self.mv.new_season()
         for t in list(self.tm):
             self.tm[t] *= self.trev
         self.season = s
@@ -239,6 +248,14 @@ class Model:
         v, n = self.qb[gsis]
         return (v + self.repl * self.n0) / (n + self.n0)
 
+    def qbpts(self, t, q):
+        """a quarterback against the play his club has had, points a game (the qb input's one side)"""
+        return (self.qbval(q) - self.rate(self.qbt, t, self.repl)) * 38 if q else 0.0
+
+    def mvpts(self, t, q):
+        """the mv input's one side: the club and this quarterback as the closing lines have them"""
+        return self.mv.side(t, q, self.qbpts(t, q)) if self.mv else 0.0
+
     def feats(self, g):
         s = int(g['season'])
         if s != self.season:
@@ -252,7 +269,8 @@ class Model:
         x = {'elo': (self.elo[h] - self.elo[a]) / 25, 'epa': (net(h) - net(a)) * 62,
              'qb': (qadj(h, g['home_qb_id']) - qadj(a, g['away_qb_id'])) * 38,
              'rest': rest(g['home_rest']) - rest(g['away_rest']), 'home': home, 'inj': 0.0,
-             'mkt': self.mkt[h] - self.mkt[a], 'ret': self.retv(h) - self.retv(a), 'ir': 0.0}
+             'mkt': self.mkt[h] - self.mkt[a], 'ret': self.retv(h) - self.retv(a), 'ir': 0.0,
+             'mv': self.mvpts(h, g['home_qb_id']) - self.mvpts(a, g['away_qb_id'])}
         if self.lk or self.lk_mkt:
             r = self.inj.get(g['game_id']) or (0.0, 0.0, 0.0, 0.0)
             self._gap[g['game_id']] = (self.lq * 38 * qadj(h, g['home_qb_id']) - self.li * (r[0] + r[1]),
@@ -268,6 +286,9 @@ class Model:
         """Fold a game's lines into the market ratings once it kicks off (or, for later weeks' projections, as listed now)."""
         h, a = team(g['home_team']), team(g['away_team'])
         line, tl = num(g['spread_line'], None), num(g['total_line'], None)
+        if self.mv:
+            qh, qa = g['home_qb_id'], g['away_qb_id']
+            self.mv.close(h, a, qh, qa, self.qbpts(h, qh), self.qbpts(a, qa), line, g['location'] == 'Neutral')
         if line is not None:
             gp = self._gap.get(g['game_id'], (0.0, 0.0))
             e = line - (self.mkt[h] - self.mkt[a] + (0 if g['location'] == 'Neutral' else 1.8) + self.lk_mkt * (gp[0] - gp[1]))
@@ -943,15 +964,16 @@ def fit():
     # (qb_n0 100 plays) and the market-rating steps (spreads mk .2, kept .4 over the summer; totals tk .4, reset
     # each summer) were picked the same way, on 2015-20, in the Oct 2026 accuracy pass
     grid = []
+    NOMV = [f for f in FEATS if f != 'mv']
     for hl in (4, 6, 8, 12):
         for carry in (0.3, 0.5, 0.7):
-            p = {'hl': hl, 'carry': carry, 'qb_n0': 100.0, 'mk': 0.2, 'mrev': 0.4, 'tk': 0.4, 'trev': 0.0}
-            D, X, y, TX, ty, S, line, tline, pred, tpred = run(p)
+            p = {'hl': hl, 'carry': carry, 'qb_n0': 100.0, 'mk': 0.2, 'mrev': 0.4, 'tk': 0.4, 'trev': 0.0}      # without mv, which was picked beside them (Jan 2 2027)
+            D, X, y, TX, ty, S, line, tline, pred, tpred = run(p, NOMV)
             k = (S >= 2015) & (S <= 2020)
             grid.append((float(np.mean(np.abs(pred[k] - y[k]))), p))
             print('grid', p, round(grid[-1][0], 3))
     grid.sort(key=lambda z: z[0])
-    best = grid[0][1]
+    best = {**grid[0][1], 'mv': MV}
     D, X, y, TX, ty, S, line, tline, pred, tpred = run(best)
     ok = ~np.isnan(line) & ~np.isnan(pred)
     sd = float(np.std((pred - y)[ok]))
@@ -986,13 +1008,14 @@ def fit():
                 'ats1': round(float((np.sign(e[pick]) == np.sign(r[pick])).mean()), 3)}
     inj_test = {lab: {'with': cmp(k, pred), 'without': cmp(k, p0), 'line': round(float(np.mean(np.abs(line[k & ok] - y[k & ok]))), 3)}
                 for lab, k in (('2017-25', S >= 2017), ('2021-25', S >= 2021))}
-    # market ratings: the same walk-forward without them (margins without 'mkt', totals on points alone)
-    _, _, _, _, _, _, _, _, m0, t0 = run(best, [f for f in FEATS if f != 'mkt'], ['pts', 'dome', 'one'])
+    # market ratings: the same walk-forward without them (margins without 'mkt' and 'mv', totals on points alone)
+    _, _, _, _, _, _, _, _, m0, t0 = run(best, [f for f in FEATS if f not in ('mkt', 'mv')], ['pts', 'dome', 'one'])
     tmae = lambda k, pr: round(float(np.mean(np.abs(pr[k] - ty[k]))), 3)
+    mv0 = run(best, NOMV)[8]
     mkt_test = {}
     for lab, k in (('2015-20 (tuning)', (S >= 2015) & (S <= 2020)), ('2021-25 (held out)', S >= 2021)):
         kt = k & ok & ~np.isnan(tline)
-        mkt_test[lab] = {'with': cmp(k, pred), 'without': cmp(k, m0), 'line': round(float(np.mean(np.abs(line[k & ok] - y[k & ok]))), 3),
+        mkt_test[lab] = {'with': cmp(k, pred), 'without': cmp(k, m0), 'noMv': cmp(k, mv0), 'line': round(float(np.mean(np.abs(line[k & ok] - y[k & ok]))), 3),
                          'totalWith': tmae(kt, tpred), 'totalWithout': tmae(kt, t0), 'totalLine': tmae(kt, tline)}
     # blending with the line: what share of the model's edge holds up out of sample (2015-25)
     b = np.linalg.lstsq(X[S >= 2012], y[S >= 2012], rcond=None)[0]
@@ -1025,6 +1048,11 @@ def phi(z):
     return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 
 
+def season_over(games, season):
+    """the season's Super Bowl has been played"""
+    return any(g['game_type'] == 'SB' and g['home_score'] not in ('', 'NA') for g in games if int(g['season']) == season)
+
+
 def build():
     import datetime
     F = json.load(open(FIT))
@@ -1037,10 +1065,12 @@ def build():
     upcoming = [g for g in games if int(g['season']) == last and g['home_score'] in ('', 'NA')]
     # after the Super Bowl (to the next season's first kickoff) the board keeps the finished season: the last week's
     # games, the standings, the real bracket and the champion, every result fixed; no injury reports
-    over = not upcoming
-    if over:
+    # the Super Bowl has to be in the file played: for some hours after a round nflverse has no row yet for the next one, and
+    # those hours had read as the offseason (injuries dropped, the season called over the night week 18 ended)
+    over = season_over(games, last)
+    if not upcoming:
         week = max(int(g['week']) for g in games if int(g['season']) == last)
-        print(f'nfl games: {last} season over, keeping its final views')
+        print(f'nfl games: {last} season over, keeping its final views' if over else f'nfl games: {last} waits on the next round\'s schedule')
     else:
         week = min(int(g['week']) for g in upcoming if g['game_type'] == 'REG') if any(g['game_type'] == 'REG' for g in upcoming) else int(upcoming[0]['week'])
     nxt = [g for g in upcoming if int(g['week']) == week]
@@ -1090,14 +1120,13 @@ def build():
         r = hist.get(gid)
         if r:
             x['inj'] = (r[2] + r[3]) - (r[0] + r[1]); x['ir'] = r[5] - r[4]
-    qa = lambda t, q: (m.qbval(q) - m.rate(m.qbt, t, m.repl)) if q else 0.0
     for g in nxt:
         x = proj[g['game_id']][0]
         h, a = team(g['home_team']), team(g['away_team'])
         x['inj'] = icost.get(a, 0.0) - icost.get(h, 0.0)
         x['ir'] = rcost.get(a, 0.0) - rcost.get(h, 0.0)
-        mix = lambda t, q: qbinfo[t]['pNow'] * qa(t, q) + (1 - qbinfo[t]['pNow']) * qa(t, qbinfo[t]['alt'][0]) if t in qbinfo and qbinfo[t]['alt'][0] else qa(t, q)
-        x['qb'] = (mix(h, g['home_qb_id']) - mix(a, g['away_qb_id'])) * 38
+        mix = lambda f, t, q: qbinfo[t]['pNow'] * f(t, q) + (1 - qbinfo[t]['pNow']) * f(t, qbinfo[t]['alt'][0]) if t in qbinfo and qbinfo[t]['alt'][0] else f(t, q)
+        x['qb'] = mix(m.qbpts, h, g['home_qb_id']) - mix(m.qbpts, a, g['away_qb_id'])
     # Polymarket US's main lines after its fee first (Novig only where Polymarket has no game); ESPN's DraftKings for the rest
     try:
         import polymarket
@@ -1450,22 +1479,30 @@ LAST_WEEK = os.path.join(ROOT, 'data', 'nfl_last_week.json')
 def last_week_flags(games, season, n=400):
     """The regular season's last week: (its number, clubs whose playoff seed is the same in every one of n random finishes
     of that week, clubs in the field in none), read from the results before it. Empty sets until every earlier game is
-    played. (scripts/research/audit_dec21/football/nfl_last_week.py)"""
+    played. A club still to play also counts the last week's games already in: what Saturday settled, a Sunday club knows.
+    (scripts/research/audit_dec21/football/nfl_last_week.py)"""
     import random
     sg, res = season_results(games, season)
     wk = max((int(g['week']) for g in sg), default=0)
     if not wk or any(r is None for g, r in zip(sg, res) if int(g['week']) < wk):
         return wk, set(), set()
     lg = League([(g['home_team'], g['away_team']) for g in sg], 3 if season >= 2020 else 2)
-    rng = random.Random(season)
-    seen = defaultdict(set)
-    for _ in range(n):
-        r = [float(rng.random() < .5) if int(g['week']) == wk else x for g, x in zip(sg, res)]
-        s, _w = lg.seeds(r, rng)
-        pos = {t: j for c in s.values() for j, t in enumerate(c)}
-        for t in lg.T:
-            seen[t].add(pos.get(t))
-    return wk, {t for t, v in seen.items() if len(v) == 1 and v != {None}}, {t for t, v in seen.items() if v == {None}}
+    def flags(res):
+        rng = random.Random(season)
+        seen = defaultdict(set)
+        for _ in range(n):
+            r = [float(rng.random() < .5) if x is None else x for x in res]
+            s, _w = lg.seeds(r, rng)
+            pos = {t: j for c in s.values() for j, t in enumerate(c)}
+            for t in lg.T:
+                seen[t].add(pos.get(t))
+        return {t for t, v in seen.items() if len(v) == 1 and v != {None}}, {t for t, v in seen.items() if v == {None}}
+    lock, outs = flags([None if int(g['week']) == wk else x for g, x in zip(sg, res)])
+    if any(x is not None for g, x in zip(sg, res) if int(g['week']) == wk):
+        todo = {t for g, x in zip(sg, res) if x is None for t in (team(g['home_team']), team(g['away_team']))}
+        l2, o2 = flags(res)
+        lock, outs = {t for t in lock if t not in todo} | l2 & todo, {t for t in outs if t not in todo} | o2 & todo
+    return wk, lock, outs
 
 
 def last_week_fit():
@@ -1781,6 +1818,19 @@ def miss_later(table, status, j):
     return v[min(j, len(v)) - 1]
 
 
+def team_war(players, groups):
+    """{club: {position group: WAR, 'total': WAR}}: each player's WAR goes to the clubs he played for, by his snaps at each
+    ('by' on the board, nfl_war.club_split). A traded player's whole season had gone to his new club: 102 players and 3.9 wins on
+    Jan 2 2027"""
+    tw = defaultdict(lambda: defaultdict(float))
+    for p in players:
+        for t, s in (p.get('by') or {p['t']: 1.0}).items():
+            t = team(t)
+            tw[t][groups.get(p['pos'], 'other')] += p['war'] * s
+            tw[t]['total'] += p['war'] * s
+    return tw
+
+
 def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, carry=None, stakes=None):
     """Power rankings, QB values, team WAR and a simulated rest of the season (playoff, division, seed, title odds).
     carry: team -> [(status, points a game)] for this week's listed non-QBs, carried into the later weeks by the hazard
@@ -1794,11 +1844,12 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
     teams = sorted(DIV_OF)
 
     def qpts(gsis):            # points a game over a replacement-level QB
-        return b['qb'] * (m.qbval(gsis) - m.repl) * 38
+        v, mv = (m.qbval(gsis) - m.repl) * 38, b.get('mv', 0.0)
+        return b['qb'] * v + (mv * (m.mv.side('', gsis, v)) if mv and m.mv else 0.0)
 
     inj = inj or {}
     roster = roster or {}      # the offseason roster prior's points now (it fades as games are played; held there)
-    qa = lambda t, q: (m.qbval(q) - m.rate(m.qbt, t, m.repl)) if q else 0.0
+    qa = lambda t, q: b['qb'] * m.qbpts(t, q) + b.get('mv', 0.0) * m.mvpts(t, q)      # every input that reads the quarterback
 
     def rating(t, who=starter, k='pNow'):   # neutral-field points against an average team, with a given starter
         q = who.get(t, ('', ''))[0]
@@ -1807,7 +1858,7 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
             a = p * qa(t, q) + (1 - p) * qa(t, qbinfo[t]['alt'][0])
         else:
             a = qa(t, q)
-        return (b['elo'] * (m.elo[t] - 1505) / 25 + b.get('epa', 0.0) * (m.rate(m.off, t, L) - m.rate(m.dfn, t, L)) * 62 + b['qb'] * a * 38
+        return (b['elo'] * (m.elo[t] - 1505) / 25 + b.get('epa', 0.0) * (m.rate(m.off, t, L) - m.rate(m.dfn, t, L)) * 62 + a
                 + b.get('mkt', 0.0) * m.mkt[t] + b.get('ret', 0.0) * m.retv(t) + roster.get(t, 0.0))
     # this week: the starter and the week's injury reports
     R = {t: rating(t, k='pRate') - inj.get(t, 0.0) for t in teams}      # the ranking: health, not a rested starter
@@ -1820,11 +1871,9 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
     RL = {t: v - avg for t, v in RL.items()}
 
     # team WAR from the leaderboard (built first in the board job)
-    tw = defaultdict(lambda: defaultdict(float))
+    tw = {}
     try:
-        for p in json.load(open(os.path.join(ROOT, 'static', 'data', 'nfl-war.json')))['players']:
-            tw[p['t']][GROUPS.get(p['pos'], 'other')] += p['war']
-            tw[p['t']]['total'] += p['war']
+        tw = team_war(json.load(open(os.path.join(ROOT, 'static', 'data', 'nfl-war.json')))['players'], GROUPS)
     except (OSError, ValueError, KeyError):
         pass
 
@@ -1867,7 +1916,7 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
         d = 0.0
         if haz and q1 and out_q and stt not in GONE and stt != 'Active':
             p = (1 - play_prob(stt)) if j == 0 else miss_later(haz, stt, j)
-            d = b['qb'] * p * (qa(t, out_q) - qa(t, q1)) * 38
+            d = p * (qa(t, out_q) - qa(t, q1))
         if j == 0:
             return RL[t] - inj.get(t, 0.0) + d
         return RL[t] - sum(miss_later(haz, st_, j) * v for st_, v in (carry or {}).get(t, ())) + d
@@ -1956,13 +2005,10 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
         import team_detail
         comps = {}
         for t in teams:
-            q = starter.get(t, ('', ''))[0]
-            if t in qbinfo and qbinfo[t]['alt'][0]:
-                p = qbinfo[t]['pRate']; a = p * qa(t, q) + (1 - p) * qa(t, qbinfo[t]['alt'][0])
-            else:
-                a = qa(t, q)
+            q, i = starter.get(t, ('', ''))[0], qbinfo.get(t)
+            mix = lambda f: i['pRate'] * f(t, q) + (1 - i['pRate']) * f(t, i['alt'][0]) if i and i['alt'][0] else f(t, q)
             comps[t] = {'elo': b['elo'] * (m.elo[t] - 1505) / 25, 'eff': b.get('epa', 0.0) * (m.rate(m.off, t, L) - m.rate(m.dfn, t, L)) * 62,
-                        'qb': b['qb'] * a * 38, 'mkt': b.get('mkt', 0.0) * m.mkt[t], 'ret': b.get('ret', 0.0) * m.retv(t), 'roster': roster.get(t, 0.0), 'inj': -inj.get(t, 0.0)}
+                        'qb': b['qb'] * mix(m.qbpts), 'mkt': b.get('mkt', 0.0) * m.mkt[t], 'mv': b.get('mv', 0.0) * mix(m.mvpts), 'ret': b.get('ret', 0.0) * m.retv(t), 'roster': roster.get(t, 0.0), 'inj': -inj.get(t, 0.0)}
         parts = team_detail.center(comps, R, rest='inj')
         mu_of = {k: mu for k, _, _, mu in mus}
         sch = []
@@ -2133,6 +2179,15 @@ def _test(sims=2000):
             g['home_score'] = g['away_score'] = g['result'] = ''
     wk, lock, outs = last_week_flags(two, Y, 60)
     assert wk == 2 and not lock & outs and outs and all(strength[t] > 6 for t in outs), (wk, lock, outs)
+    # a club still to play knows the last week's games already in: with all but one of them played, more clubs are settled
+    for g in two:
+        g0 = next(q for q in rows_ if (q['home_team'], q['away_team']) == (g['home_team'], g['away_team']))
+        g.update(home_score=g0['home_score'], away_score=g0['away_score'], result=g0['result'])
+    left = [g for g in two if g['week'] == '2']
+    left[0].update(home_score='', away_score='', result='')
+    pair = {left[0]['home_team'], left[0]['away_team']}
+    _, lock2, outs2 = last_week_flags(two, Y, 60)
+    assert lock2 - pair == lock - pair and outs2 - pair == outs - pair and (lock | outs) & pair <= (lock2 | outs2), (lock2, outs2)
     two[1]['home_score'] = ''
     assert last_week_flags(two, Y, 5)[1:] == (set(), set()), 'an earlier week not finished sets no flags'
     # a locked club's healthy quarterback stands at pStart, one a report says will play does not, a club not locked keeps his own chance

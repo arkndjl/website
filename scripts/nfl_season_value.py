@@ -3,7 +3,7 @@
 Descriptive, this season only; nothing here feeds a model.
 
 Skill (RB, WR, TE): every designed run (rusher) and target (receiver, sacks out) from nflverse play-by-play, regular season
-+ playoffs, two-point tries, spikes and kneels out.
+(as WAR beside it), two-point tries, spikes and kneels out.
   aEPA   EPA a play less the defense's EPA allowed a play of that kind (run / pass) over the league's, from its other
          games, shrunk with K_DEF = 300 plays (RB and WR; TE left raw). RBs also less the play's weather (WX, fit 2016-25 on
          every run and dropback: wind over 10 mph, cold under 40 F, rain / snow, outdoor games)
@@ -70,7 +70,7 @@ def plays(y, fresh):
         h = next(rd); I = {k: i for i, k in enumerate(h)}
         for r in rd:
             g = lambda k: r[I[k]]  # noqa: E731
-            if g('two_point_attempt') == '1' or g('season_type') not in ('REG', 'POST'):
+            if g('two_point_attempt') == '1' or g('season_type') != 'REG':
                 continue
             pt, db = g('play_type'), g('qb_dropback') == '1'
             if pt not in ('run', 'pass') or g('qb_spike') == '1' or g('qb_kneel') == '1':
@@ -128,6 +128,8 @@ def main():
     with open(get(f'stats_player_week_{y}.csv', f'{REL}/stats_player/stats_player_week_{y}.csv', fresh), newline='', encoding='utf-8') as fh:
         for r in csv.DictReader(fh):
             P[r['player_id']] = (r['player_display_name'], tm(r['team']), r['position'], r['headshot_url'])
+            if r['season_type'] != 'REG':
+                continue
             S = ST[r['player_id']]
             for k in ('carries', 'rushing_yards', 'rushing_tds', 'targets', 'receptions', 'receiving_yards', 'receiving_tds',
                       'def_sacks', 'def_interceptions', 'def_pass_defended', 'def_tackles_for_loss', 'def_fumbles_forced',
@@ -141,7 +143,7 @@ def main():
     osn, dsn = defaultdict(set), defaultdict(lambda: [set(), 0])
     for r in csv.DictReader(open(get(f'snap_counts_{y}.csv', f'{REL}/snap_counts/snap_counts_{y}.csv', fresh), newline='', encoding='utf-8')):
         gs = by_pfr.get(r['pfr_player_id'])
-        if not gs:
+        if not gs or r['game_type'] != 'REG':
             continue
         if (f(r['offense_snaps']) or 0) > 0:
             osn[gs].add(r['game_id'])
@@ -167,9 +169,13 @@ def main():
     for p in WAR:
         war[(names.tokens(p['n']) or [''])[-1]].append(p)
 
-    def war_of(n, t):
-        L = [p for p in war.get((names.tokens(n) or [''])[-1], []) if names.same(p['n'], n)]
-        L = [p for p in L if t in (p.get('tm') or p.get('t') or '').split('/')] or L
+    wid = {by_pfr[p['id']]: p for p in WAR if p['id'] in by_pfr}
+
+    def war_of(pid, n, t):
+        if pid in wid:
+            return wid[pid]
+        L = [p for p in war.get((names.tokens(n) or [''])[-1], []) if names.same(p['n'], n) and p['id'] not in by_pfr]
+        L = [p for p in L if t in (p.get('tm') or p.get('t') or '').split('/')]
         return L[0] if L else {}
     r1 = lambda x, k=1: None if x is None else round(x, k)  # noqa: E731
     skill, dfn = [], []
@@ -177,7 +183,7 @@ def main():
         g = grp(pid)
         n, t, _, ph = P.get(pid, ('', '', '', ''))
         S, X = ST.get(pid, {}), V.get(pid, {})
-        w = war_of(n, t)
+        w = war_of(pid, n, t)
         if g in ('RB', 'WR', 'TE'):
             if X.get('n', 0) < MIN_SKILL:
                 continue

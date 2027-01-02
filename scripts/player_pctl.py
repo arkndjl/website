@@ -913,11 +913,12 @@ def project(sport, S, cur, tlen, value_td, X=None):
         if p['g'] <= 0:
             continue
         hg, htl, he = last_season(H, S, pid)
-        Eh, gs, epg = exposure(spec, p['tg'], p['g'], p['e'], rem, hg, htl, he)
+        left = max(0, rem - p.get('cut', 0))        # games he can still play: not the ones he is already ruled out of
+        Eh, gs, epg = exposure(spec, p['tg'], p['g'], p['e'], left, hg, htl, he)
         frac = rem / tl if tl else 0.0
         b = ubin(spec, frac, p['miss'], p['grp'], epg, p.get('sn', 0) / max(1, p['g']) if sport == 'nfl' else None)
         rng = random.Random(f'{sport}{S}{pid}')
-        us = draws_u(pool_of(pools, b), NDRAW // 2, rng) if rem > 0 else [0.0] * (NDRAW // 2)
+        us = draws_u(pool_of(pools, b), NDRAW // 2, rng) if left > 0 else [0.0] * (NDRAW // 2)
         row = {'id': pid, 'n': p['n'], 'tm': p['tm'], 'pos': p.get('pos', p['grp']), 'g': p['g'], 'td': {}, 'ros': {}}
         for k, label, kind, grps, dec in targets:
             if grps and p['grp'] not in grps:
@@ -1125,6 +1126,36 @@ def build_nhl():
     write('nhl', S, rows, targets, {'games': max(tg.values())})
 
 
+# the statuses that rule a player out (data/nfl_injuries.json): the rest of the season, or this week's game alone. A doubtful
+# or questionable player still has his share of games from the fit
+NFL_GONE, NFL_OUT = {'Out (season)'}, {'Out', 'Injured Reserve', 'Physically Unable to Perform', 'Non Football Injury', 'Suspended'}
+
+
+def nfl_ruled_out(status, left, due):
+    """games of the left ones he cannot play. due: his club has yet to play the week the report is for"""
+    return left if status in NFL_GONE else min(1, left) if status in NFL_OUT and due else 0
+
+
+def nfl_cuts(y, games, cur, tlen):
+    """sets 'cut' on cur's players from the injury report; a report of another season or a missing file cuts nothing"""
+    import nfl_war as W
+    try:
+        d = json.load(open(os.path.join(ROOT, 'data', 'nfl_injuries.json')))
+        if d['season'] != y:
+            return 0
+        by_pfr = W.gsis_map(y)[0]
+    except (OSError, ValueError, KeyError) as e:
+        print('pctl nfl: injury report not read', repr(e)); return 0
+    st = {gs: v[0] for ps in d['teams'].values() for gs, v in ps.items()}
+    due = {t for g in games if g['season'] == str(y) and g['week'] == str(d['week']) and g['home_score'] in ('', 'NA')
+           for t in (g['home_team'], g['away_team'])}
+    n = 0
+    for pid, p in cur.items():
+        p['cut'] = nfl_ruled_out(st.get(by_pfr.get(pid)), max(0, tlen.get(p['tm'], 17) - p['tg']), p['tm'] in due)
+        n += p['cut'] > 0
+    return n
+
+
 def build_nfl():
     import nfl_war as W
     games = list(W.rows(W.get('games.csv', W.GAMES)))
@@ -1144,6 +1175,7 @@ def build_nfl():
                     'miss': max(0, (tg.get(p['tm'], 0) - tgp.get(p['tm'], 0)) - (p['g'] - prev.get(pid, {}).get('g', 0))),
                     'x': dict(p['x']), 'pos': site.get(pid, {}).get('pos', p['grp'])}
         val[pid] = (p['war'], p['sn'])
+    print('pctl nfl:', nfl_cuts(y, games, cur, tlen), 'players ruled out of games still to come')
     rows, targets = project('nfl', y, cur, dict(tlen), val)
     for r in rows:
         q = site.get(r['id'], {})
@@ -1171,6 +1203,9 @@ def _test():
     assert V and all(L[S][p]['x']['war'] == v[0] for p, v in V.items())
     sk = [v for v in V.values() if v[2] in ('F', 'D')]
     assert sum(v[3] is not None for v in sk) >= .9 * len(sk), 'the season file has lost pWAR'
+    # a player ruled out plays none of the games he is out of (McCaffrey, out for week 17, was still given two full games)
+    assert nfl_ruled_out('Out', 2, True) == 1 and nfl_ruled_out('Out', 2, False) == 0 and nfl_ruled_out('Out (season)', 2, True) == 2
+    assert nfl_ruled_out('Questionable', 2, True) == nfl_ruled_out(None, 2, True) == 0
     print('player_pctl: tests pass')
 
 

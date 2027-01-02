@@ -533,6 +533,17 @@ def nfl_status(seasons_paid):
     return 'ERFA' if seasons_paid <= 2 else 'RFA' if seasons_paid == 3 else 'UFA'
 
 
+def nfl_deal_key(r):
+    """which of a player's deals is his own now: the active one, then the newest. The year alone kept the first of two
+    deals signed in one year (Daniel Jones at the Colts' terminated $44.0M while he is on a Falcons minimum deal)"""
+    return r.get('is_active') in (True, 'TRUE'), r['year_signed'] or 0
+
+
+def nfl_value(X, r, tm, pos, PFR):
+    """the value board's row for an OverTheCap deal, {} when he has none"""
+    return X.find(r['player'], tm, pos, id=PFR.get(r.get('gsis_id') or ''), cross_team='none')[0] or {}
+
+
 def nfl():
     L = NFL
     import pyarrow.parquet as pq
@@ -543,7 +554,7 @@ def nfl():
     by = {}
     for r in T:
         k = r['otc_id']
-        if k not in by or (r['year_signed'] or 0) > (by[k]['year_signed'] or 0):
+        if k not in by or nfl_deal_key(r) > nfl_deal_key(by[k]):
             by[k] = r
     try:
         xa = json.load(open(os.path.join(ROOT, 'static', 'data', 'xaav-nfl.json')))['players']
@@ -554,12 +565,13 @@ def nfl():
     # fills only those (the WAR board's season age stays first for the rest)
     try:
         import csv
-        DOB = {r['gsis_id']: r['birth_date'] for r in csv.DictReader(io.StringIO(get(NFL_PLAYERS, 'nfl_players.csv', age_h=72)))
-               if r.get('gsis_id') and r.get('birth_date')}
+        pf = list(csv.DictReader(io.StringIO(get(NFL_PLAYERS, 'nfl_players.csv', age_h=72))))
+        DOB = {r['gsis_id']: r['birth_date'] for r in pf if r.get('gsis_id') and r.get('birth_date')}
+        PFR = {r['gsis_id']: r['pfr_id'] for r in pf if r.get('gsis_id') and r.get('pfr_id')}
     except Exception as e:  # noqa: BLE001
-        print('payrolls nfl: player file unavailable:', e); DOB = {}
+        print('payrolls nfl: player file unavailable:', e); DOB, PFR = {}, {}
     XT = {'LA': 'LAR', 'WAS': 'WSH'}             # the board's team codes where they differ from the ones here
-    X = NM.Matcher([dict(p, tm=XT.get(p['tm'], p['tm'])) for p in xa], name='n', team='tm', pos='pos', team_eq=lambda a, b: a == b)
+    X = NM.Matcher([dict(p, tm=XT.get(p['tm'], p['tm'])) for p in xa], name='n', team='tm', pos='pos', id='id', team_eq=lambda a, b: a == b)
     y0 = L['season']
     players = []
     for r in by.values():
@@ -584,7 +596,9 @@ def nfl():
         paid = len({x['year'] for x in sh if x['year'].isdigit() and int(x['year']) <= y0 and (x['cap_number'] or 0) > 0})
         fa = thru == y0
         pos = OTC_POS.get(r['position'], r['position'])
-        q = X.find(r['player'], tm, pos)[0] or {}      # a nickname (Matt / Matthew Stafford) only on his own team
+        # by Pro Football Reference id, which the value board is keyed on; a deal with no id only by name on his own team
+        # (by name alone the rookie cornerback DeVonta Smith carried the receiver's value, Jan 2 2027)
+        q = nfl_value(X, r, tm, pos, PFR)
         age = None                            # OverTheCap's date, else the WAR board's age (what the age curve was fit on), else nflverse's
         for raw, fmt, t in ((r.get('date_of_birth'), '%B %d, %Y', dt.date.today()),
                             # the WAR board's age is his age on Sep 1 of the season (90% of its rows), so the fallback is too
@@ -766,6 +780,14 @@ def soccer():
 
 
 def test():
+    # NFL: the active deal over a terminated one of the same year, and value joined on the player, not on his name
+    a, b = ({'is_active': x, 'year_signed': 2026, 'apy': y} for x, y in ((False, 44.0), (True, 1.3)))
+    assert max((a, b), key=nfl_deal_key) is b and nfl_deal_key(dict(b, year_signed=2025)) > nfl_deal_key(a)
+    X = NM.Matcher([{'id': 'SmitDe07', 'n': 'DeVonta Smith', 'tm': 'PHI', 'pos': 'WR', 'war': .47}], name='n', team='tm', pos='pos', id='id',
+                   team_eq=lambda a, b: a == b)
+    dl = lambda g: {'player': 'DeVonta Smith', 'gsis_id': g}
+    assert nfl_value(X, dl('g1'), 'PHI', 'WR', {'g1': 'SmitDe07'})['war'] == .47 and nfl_value(X, dl('g1'), 'CAR', 'WR', {'g1': 'SmitDe07'})
+    assert not nfl_value(X, dl('g2'), 'CAR', 'CB', {'g2': 'SmitDe99'}) and not nfl_value(X, dl('g2'), 'CAR', 'CB', {})
     h = open(os.path.join(CACHE, 'bbref_BOS.html')).read() if os.path.exists(os.path.join(CACHE, 'bbref_BOS.html')) else None
     if h:
         rows = nba_parse(h)

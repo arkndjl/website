@@ -99,7 +99,7 @@ def cards(h):
         fit = J('data/nfl_games_fit.json')
         hk = next(k for k in fit['test'] if 'held' in k)
         mk, ij = fit['mktTest'][hk], fit['injTest'][hk.split(' ')[0]]
-        lab = {'elo': 'Elo', 'qb': 'starting QB', 'rest': 'rest', 'home': 'home', 'inj': 'injuries', 'mkt': 'market rating', 'ret': 'return game', 'ir': 'injured reserve'}
+        lab = {'elo': 'Elo', 'qb': 'starting QB', 'rest': 'rest', 'home': 'home', 'inj': 'injuries', 'mkt': 'market rating', 'mv': 'market rating, QB in', 'ret': 'return game', 'ir': 'injured reserve'}
         top = sorted(nfl['power'], key=lambda p: -p['rating'])[:10]
         return {
             'stands': 'team rating · NFL',

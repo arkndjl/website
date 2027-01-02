@@ -4,7 +4,7 @@
 Rows = the game model's QB list (data/nfl_games.json qbs: 60+ plays this season or a listed start), with
   pts, val       game model QB term (Pts/G over a replacement QB, shrunk EPA/play rating), role, status
   war, waa       two-way WAR / WAA from static/data/nfl-war.json (scripts/nfl_war.py)
-and this season's play-by-play line (nflverse pbp, regular season + playoffs, two-point tries left out):
+and this season's play-by-play line (nflverse pbp, regular season as WAR beside it, two-point tries left out):
   db    dropbacks (passes, sacks, scrambles)
   epa   EPA per dropback (qb_epa: the passer keeps the EPA of a catch-and-fumble)
   sr    success rate on dropbacks (EPA > 0)
@@ -73,7 +73,7 @@ def pbp_lines(y, fresh=True):
         h = next(rd); I = {k: i for i, k in enumerate(h)}
         g = lambda r, k: r[I[k]]  # noqa: E731
         for r in rd:
-            if g(r, 'two_point_attempt') == '1' or g(r, 'season_type') not in ('REG', 'POST'):
+            if g(r, 'two_point_attempt') == '1' or g(r, 'season_type') != 'REG':
                 continue
             db = g(r, 'qb_dropback') == '1'
             run = g(r, 'play_type') == 'run' and not db and g(r, 'qb_kneel') != '1'
