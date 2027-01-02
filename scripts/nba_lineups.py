@@ -367,6 +367,8 @@ def build(S=None):
     S = S or N_current()
     gs, res = season(S)
     gs = regular(gs)
+    if not any(res.get(g['id']) for g in gs):          # August to opening night: last season's tables stay up
+        print('lineups', S, 'kept: no game played yet'); return
     names = player_names(res)
     U, T, ON = agg_season(gs, res)
     out = {'season': S, 'label': f'{S - 1}-{S % 100:02d}', 'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),

@@ -14,9 +14,9 @@ scripts/nba_inseason.py), where team ratings and the line already carry it.
 
 Contract surplus: the minimum salary + projected VORA x $ per win, minus salary (his live deal on
 the payroll page, data/payrolls/nba.json, y1 = this season; what a former club still owes him is that club's dead money).
-  season VORA = VORA to date + rest of season at ARKPM (proj) x his minutes per game x his share of games played
+  season VORA = VORA to date + rest of season at ARKPM (proj) x his minutes per game x his share of this season's games
   $ per win   = league payroll above the minimum / league projected VORA (the market's going rate this season)
-  later years = ARKPM (proj) aged on the game model's aging curve (nba_games.aging_curve), same minutes and games share,
+  later years = ARKPM (proj) aged on the game model's aging curve (nba_games.aging_curve), the same minutes at last season's games share,
                 $ per win grown CAP_G a year with the cap. A player option is a year he takes only when it pays him more
                 than he is worth (team surplus min(0, value - salary)); a team option one the team takes only when he
                 is worth more (max(0, value - salary)).
@@ -45,6 +45,7 @@ CLUB = {'BKN': 'BRK', 'CHA': 'CHO', 'GS': 'GSW', 'NO': 'NOP', 'NY': 'NYK', 'PHX'
 Z80 = 1.2816
 VET_MP = 500                       # minutes over the two seasons before that make a veteran
 G0 = 15                            # games of last season's minutes per game the current pace is blended with
+SHARE_K = 10                       # club games at a .8 share his own are blended with (scripts/research/audit_jan02/nba/share.py)
 CAP_G = 0.07                       # yearly growth of $ per win in later contract years (the cap's recent growth)
 FIT3 = os.path.join(ROOT, 'data', 'nba_proj3y_fit.json')
 
@@ -198,13 +199,16 @@ def project():
         if mpg is None: continue
         share = ((l['g'] if l else 0) + 0.8 * 20) / ((last['games'] if l else 0) + 20)
         share = min(1.0, share)
+        # what is left of this season: his share of his club's games so far, over SHARE_K games at .8 (Jan 2 2027; held out
+        # 2013-14 to 2025-26 the miss on minutes a club game went 6.05 to 5.36, t -15.6; last season's share adds nothing past it)
+        now = min(1.0, (cg + 0.8 * SHARE_K) / (max(gp, cg) + SHARE_K))
         vorx0 = c['vorx'] if mp else 0.0
-        vrest = X.VORX_K * (pv[0] - X.VORX_REP) * mpg * share * left / 48
+        vrest = X.VORX_K * (pv[0] - X.VORX_REP) * mpg * now * left / 48
         r = {'id': pid, 'n': (c or l)['n'], 'tm': (c['tm'] if mp and '/' not in c['tm'] else None) or (con.get(pid) or {}).get('tm') or (c or l)['tm'], 'pos': (c or l)['pos'],
              'age': (c['age'] if c else (l['age'] or 0) + 1 if l else None), 'mp': mp, 'xpm': x,
              'prior': round(q[0], 1), 'pxpm': round(pv[0], 1), 'poxpm': round(pv[1], 1), 'pdxpm': round(pv[2], 1),
              'lo': round(pv[0] - Z80 * sd, 1), 'hi': round(pv[0] + Z80 * sd, 1), 'w': round(w, 2),
-             'pmp': round(mp + mpg * share * left), 'pvorx': round(vorx0 + vrest, 2),
+             'pmp': round(mp + mpg * now * left), 'pvorx': round(vorx0 + vrest, 2),
              'mpg82': mpg * share * 82}
         if p3 and r['age']:
             h1, h2 = hist[0].get(pid), hist[1].get(pid)
