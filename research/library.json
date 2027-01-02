@@ -1707,7 +1707,7 @@
       "The contender line is the league's top seed group: the CFP field in football, the top four seed lines in college basketball, and the top four seeds in each conference in the NBA, NFL and NHL (CFB 12 of 138, CBB 16 of 362, NFL 8 of 32, NBA 8 of 30, NHL 8 of 32). The floor is the bottom third of the league.",
       "CONTENDER is inside the line the first two seasons. LAST CALL is inside it the first season only. ASCENDING is outside it the first season and inside it in season two or three, or up a sixth of the league or more into the top half by season three. REBUILD is in the bottom third all three seasons, and HOLDING is everything else.",
       "It reads projections that passed their own held-out tests (the roster chain, value under contract), so it has no test of its own.",
-      "Now: CFB 9 contender, 3 last call, 7 ascending, 73 holding, 46 rebuild; CBB 15 contender, 1 last call, 2 ascending, 230 holding, 114 rebuild; NFL 7 contender, 1 last call, 1 ascending, 16 holding, 7 rebuild; NBA 7 contender, 1 last call, 2 ascending, 11 holding, 9 rebuild; NHL 5 contender, 3 last call, 6 ascending, 12 holding, 6 rebuild."
+      "Now: CFB 9 contender, 3 last call, 7 ascending, 73 holding, 46 rebuild; CBB 15 contender, 1 last call, 2 ascending, 230 holding, 114 rebuild; NFL 7 contender, 1 last call, 2 ascending, 15 holding, 7 rebuild; NBA 7 contender, 1 last call, 2 ascending, 11 holding, 9 rebuild; NHL 5 contender, 3 last call, 6 ascending, 12 holding, 6 rebuild."
      ],
      "where": "team builder GFX cards: CFB, CBB, NFL, NBA, NHL",
      "sports": [
@@ -2077,7 +2077,6 @@
      "short": "Expected margin against an average team on a neutral field, with this week's QB and injuries.",
      "body": [
       "The fitted terms are Elo, starting QB, rest, home, injuries, a market rating from earlier closes, and the return game.",
-      "A second market rating reads each earlier close as a club and a quarterback, and the quarterback keeps what the lines have said of him when he changes clubs, so a line set with the backup in moves the backup. On 1,424 held-out games margin MAE goes from 9.988 to 9.888 (the close is 9.762).",
       "Injury cost = WAR a game × 36 points a win × P(miss), where questionable is .25 and doubtful is .98.",
       "In the last week of the regular season, a club whose playoff seed cannot change has its usual quarterback at 29% to start (6 of 22 started from 2015 to 2025) until a report says he plays or sits. In 17 held-out games it moved the margin 2.25 points closer to the closing line (t = -7.57).",
       "The playoff sim rates each club by round, so an injured player is charged only in the rounds he is expected to miss."
@@ -2714,7 +2713,7 @@
       "It was formerly Dengler Units (DU), where 1 DU = 1% of bankroll. A pick qualifies where its edge at the price is above 0.",
       "The cap is 5% a bet (tennis 2%). A joint slate Kelly gave the same growth as per-pick (rho about 0).",
       "Walk-forward, 1× Kelly had the most log growth at the backtest edge and at half of it.",
-      "The stake multiplier r is close value per point of staked edge on the book's live picks, a normal update around .5 (sd .25), clipped 0-1. Walk-forward by game day it beat the posted stakes at the close (all books from +63.8% to +34.0% log growth, NBA from +0.72% to +1.02%)."
+      "The stake multiplier r is close value per point of staked edge on the book's live picks, a normal update around .5 (sd .25), clipped 0-1. Walk-forward by game day it beat the posted stakes at the close (all books from +63.7% to +34.0% log growth, NBA from +0.72% to +1.02%)."
      ],
      "where": "Predictions picks, game table, paper book",
      "sports": [
