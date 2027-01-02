@@ -6981,6 +6981,57 @@
    "trigger": "an open source that posts CBB starting lineups at least 45 minutes before tip",
    "gate": "the same read on that source's dated lineups, held lined MAE at the ship bar with the tune sign",
    "run_hint": "python3 scripts/research/cbb_starters_jan02/rows.py, then score.py with the source's lineups in place of the game's minutes"
+  },
+  {
+   "key": "nhl_sim_lineup_arm",
+   "t": "NHL season sims: the lineup term at its last-ten or season mean",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "game",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Jan 2 2027: 2021-26 later games log loss .66455 as served, .66465 on the last-ten mean (t .80), .66478 on the season mean (t 1.17), .66478 with no term (t .33)",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "held log loss of games 20+ ahead better at the bar, tune the same sign",
+   "run_hint": "python3 scripts/research/hockey_jan02/sims.py"
+  },
+  {
+   "key": "nhl_newcomer_lineup",
+   "t": "NHL game model: newcomers in the lineup term by games dressed",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "game",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Jan 2 2027: n / (n + 20) of the games he has dressed, summed over newcomers, made lined games worse on both reads (tune t .42, held t 2.12)",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "tune and held log loss better at the bar on lined games",
+   "run_hint": "python3 scripts/research/hockey_jan02/sims.py"
+  },
+  {
+   "key": "nhl_exit_goalies_played",
+   "t": "NHL goalies: 3Y and IN 3Y on earlier minutes",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Jan 2 2027: IN 3Y held t -1.15 to -1.34, 3Y t .02 to .49; the skaters passed on the same terms",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished, one more class of three-year outcomes",
+   "gate": "held 3Y squared error and IN 3Y log loss better at the bar",
+   "run_hint": "python3 scripts/research/hockey_jan02/hurdle_b.py goalies"
   }
  ]
 }

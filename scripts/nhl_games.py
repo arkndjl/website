@@ -1512,7 +1512,8 @@ def nhl_bracket(BK, tal, sims, ps=None):
 
 
 def injuries():
-    """{team: [{name, status, war (WAR a full season: this season and the two before, weighted 1, .5, .25 by games)}]}
+    """{team: [{name, status, war (WAR a full season: this season and the two before, weighted 1, .5, .25 by games; a goalie at
+    his largest share of the club's games in those seasons)}]}
     from ESPN's NHL injury list, best players first. Shown on the cards; not a model input (no injury history to test
     it on, and the market prices the night's scratches)"""
     import names as NM
@@ -1524,11 +1525,18 @@ def injuries():
     FULL = D.season_len(D.current_season())       # a full season: 84 games from 2026-27
     acc = {}
     for y, w in zip(seasons, (1.0, 0.5, 0.25)):
-        for p in json.load(open(os.path.join(W, f'{y}.json')))['players']:
-            a = acc.setdefault(p['id'], {'n': p['n'], 'tm': p['tm'], 'num': 0.0, 'gp': 0.0})
+        d_ = json.load(open(os.path.join(W, f'{y}.json')))
+        for p in d_['players']:
+            a = acc.setdefault(p['id'], {'n': p['n'], 'tm': p['tm'], 'num': 0.0, 'gp': 0.0, 'sh': None if p['grp'] == 'G' else 1.0})
             if y == seasons[0]:
                 a['tm'] = p['tm']
             a['num'] += w * (p.get('war') or 0); a['gp'] += w * (p.get('gp') or 0)
+            tg = (d_.get('tg') or {}).get(p['tm'].split('/')[-1]) or d_['games']
+            if p['grp'] == 'G' and tg >= 30:          # a goalie's season is his share of the net, the largest of the three seasons
+                a['sh'] = max(a['sh'] or 0.0, min(1.0, (p.get('gp') or 0) / tg))
+
+    def full(p):
+        return round(FULL * p['num'] / p['gp'] * (p['sh'] if p['sh'] is not None else 0.5), 1) if p and p['gp'] >= 5 else None
     M = NM.Matcher(list(acc.values()), name='n', team='tm', pos=None)
     out = {}
     for t in d.get('injuries') or []:
@@ -1541,7 +1549,7 @@ def injuries():
             tm = tm or (p['tm'] if p else None)
             if tm not in TEAMS:
                 continue
-            war = round(FULL * p['num'] / p['gp'], 1) if p and p['gp'] >= 5 else None
+            war = full(p)
             ts = 0.0
             try:
                 ts = dt.datetime.fromisoformat((i.get('date') or '').replace('Z', '+00:00')).timestamp()
@@ -1568,7 +1576,7 @@ def injuries():
             if cur:
                 lst.remove(cur)
             if st != 'Active':
-                war = round(FULL * p['num'] / p['gp'], 1) if p and p['gp'] >= 5 else None
+                war = full(p)
                 lst.append({'name': it['player'], 'status': st, 'war': war, 'ts': it['ts'], 'p': p})
         # out for weeks or the season by his RotoWire injury card (scripts/rotowire_history.py), when no one lists him
         for v in RW.long_term('hockey'):
@@ -1576,7 +1584,7 @@ def injuries():
             if tm not in TEAMS or any(NM.same(r['name'], v['player']) for r in out.get(tm, [])):
                 continue
             p, _ = M.find(v['player'], team=tm)
-            war = round(FULL * p['num'] / p['gp'], 1) if p and p['gp'] >= 5 else None
+            war = full(p)
             c = (v['status'] or '').upper()
             st = 'Out (season)' if v['season'] else 'LTIR' if 'LTIR' in c else 'Injured Reserve' if c.startswith('IR') else 'Out'
             out.setdefault(tm, []).append({'name': v['player'], 'status': st, 'war': war, 'ts': 0, 'p': p})

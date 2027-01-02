@@ -1,6 +1,6 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """S2b of prereg.md: the stay chance and 3Y on the games a player has really played by each point of the season.
-    python3 scripts/research/hockey_jan02/hurdle_b.py [--write]     # --write: data/nhl_exit_fit.json (the arm that passed)
+    python3 scripts/research/hockey_jan02/hurdle_b.py [skaters|goalies]     # the passed arm's grid goes to /tmp/hurdle_grid_<group>.json
 Needs the MoneyPuck summaries in scripts/.cache/nhl/mp (nhl_players.mp_file pulls them)."""
 import json
 import math

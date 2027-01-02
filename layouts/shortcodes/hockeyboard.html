@@ -89,7 +89,7 @@
     {{- $ln := "" }}{{ with .etoi }}{{ $ln = printf "%s: %.1f min TOI" $r.league (float .) }}{{ with $r.esog }}{{ $ln = printf "%s, %.1f shots on goal a game" $ln (float .) }}{{ end }}{{ end }}
     {{ partial "hknhle.html" (dict "r" . "line" $ln) }}
     <td>{{ .year }}</td>
-    <td class="cfb__num hk__x">{{ .pick }}</td>
+    <td class="cfb__num hk__x"{{ with .by }} title="drafted by {{ . }}"{{ end }}>{{ .pick }}</td>
     <td class="cfb__num hk__x">{{ .fv0 }}</td>
   </tr>
   {{- end }}

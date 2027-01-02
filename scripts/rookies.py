@@ -14,7 +14,7 @@ Who counts as a rookie / first-year
              slot from scripts/nba_draft.json, pre-draft FV = the CBB board's draft-year FV joined by class + pick
              (static/data/cbb-past.json); current season adds ARKPM (proj) and contract surplus (static/data/nba-proj.json);
              aARKPM = ARKPM + k (age - A0), k from data/nba_rookie_age_research.json; 3Y = data/nba_rookie_proj_fit.json
-    nhl      the Calder rule: under 25 NHL games in any one prior season, not 6+ in each of two prior seasons, under 26 on
+    nhl      the Calder rule: 25 NHL games or fewer in any one prior season, not 6+ in each of two prior seasons, under 26 on
              Sep 15 (2011-12 on, the WAR tables start 2009-10); slot from scripts/data/hockey_rows.json.gz, draft FV
              from data/hockey.json (pipeline fv0 by id, past classes by name + class)
     soccer   first big-five season on the GAR board (2015-16 on); prospect FV from data/soccer_prospects.json (board by
@@ -37,6 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import names as NM
+import nhl_data as HD
 import nba_xpm as XP         # role_sxpm: the shrink the rookie 3Y / aARKPM fits were trained on
 
 OUT = os.path.join(ROOT, 'static', 'data', 'rookies')
@@ -354,7 +355,7 @@ def nhl():
     write_ids('nhl', ids)
     write('nhl', {
         'asof': json.load(open(os.path.join(SD, 'nhl-war', f'{files[-1]}.json'))).get('asof'), 'title': 'rookies', 'key': 'war',
-        'def': 'rookies: the Calder rule (under 25 NHL games in any prior season, not 6+ in two, under 26 on Sep 15). draft FV = the hockey prospects board\'s grade at the draft.',
+        'def': 'rookies: the Calder rule (25 NHL games or fewer in any prior season, not 6+ in two, under 26 on Sep 15). draft FV = the hockey prospects board\'s grade at the draft.',
         'views': [['war', 'WAR', 'WAR: wins over replacement this season, what happened'], ['pwar', 'pWAR', 'projected WAR: what this play is worth going forward'],
                   ['hpm', 'ARKHPM', 'ARKHPM: projected goals a 60 over an average player']],
         'cols': [col('war', 'WAR', 'wins over replacement this season', '1'), col('pwar', 'pWAR', 'projected WAR', '1'),
