@@ -31,3 +31,16 @@ As in October, honors lift honored older players over younger, higher-pedigree o
 grade already carry what an honor says. PFN's own all-conference teams start this season, so they have no history to test. The FWAA
 freshman All-America team is on sportswriters.net but its lists are not in the announcement pages' text; it goes with the retest.
 Retest `cfb_fv_honors`.
+
+## Draft stock (Noah, Jan 1: do honors move where a player is picked?)
+
+`node scripts/cfb_fv_refit.mjs --honordump`, then `python3 scripts/research/fv_honors_jan01/stock.py` (stock.json): last seasons
+2019-22 (drafts 2020-23, 3,211 players), outcome draft capital with the undrafted at 0, one draft held out, the gain the drop in
+held-out squared error.
+
+Honors go with draft stock: all-conference players this season were drafted 52% of the time against 7% for the rest, and 77% were on
+the final DraftTek board against 22%. Once the final board is known they add nothing to where a player goes. Past the board alone,
+the All-Americans section read +.41% (t 2.22, 3 of 4), Heisman points +.95% (t 1.50), all-conference +.16% (t 1.23), the All-America
+selectors +.07% (t 1.80); players of the week lost (-.27%, t -2.64) and so did preseason honors (-.20%, t -1.58). With the served FV
+beside the board, All-Americans fell to t 1.65 and Heisman points stayed at 1.50. None reaches the ship bar, so the board already
+holds what the honors say about the pick.

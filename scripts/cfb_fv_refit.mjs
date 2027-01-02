@@ -1850,6 +1850,14 @@ if (BOX || process.argv.includes('--eval')) {
   console.log('wide done', ((Date.now() - t0) / 1000).toFixed(0) + 's');
   process.exit(0);
 }
+// --honordump: last seasons with the shipped grade, the final board, the draft outcome and the honor terms, for the draft
+// stock test (scripts/research/fv_honors_jan01/stock.py)
+if (process.argv.includes('--honordump')) {
+  const G = grade({ ...ONE, ...SHIP }), HK = ['acf', 'acfB', 'acfY', 'aaB', ...H_KEYS];
+  const out = finals.filter(p => G.has(p)).map(p => ({ s: p.s, g: p.g, name: p.name, pick: p.pick, cap: p.cap, av: p.av, dt: p.dt ?? null, fm: G.get(p).fm, fc: G.get(p).fc,
+    ...Object.fromEntries(HK.map(k => [k, p.cr?.[k] ?? null])) }));
+  fs.writeFileSync(path.join(C, 'honor_rows.json'), JSON.stringify(out)); console.log('honordump', out.length); process.exit(0);
+}
 if (process.argv.includes('--quick')) { const M = arg('ship').length ? Object.fromEntries(arg('ship').map(x => x.split('=')).map(([k, v]) => [k, +v])) : SHIP; console.log(JSON.stringify(shipped(M))); process.exit(0); }
 out.screen = screen(arg('screen').length ? arg('screen') : KEYS.filter(k => k !== 'age'));
 out.joint = cv(KEYS.filter(k => k !== 'ageY' && k !== 'ageO'));
