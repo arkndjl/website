@@ -477,28 +477,117 @@ class Table:
         return self.order(EAST, w, lead, elig), self.order(WEST, w, lead, elig)
 
 
-def nba_bracket(BK, tal, sims):
+def post_state(cur):
+    """the postseason on file: {'pi': {pair: winner} of finished play-in games, 'w': {pair: {team: wins}} of every series with a
+    finished game, 'sc': {pair: {team: points}} of finished play-in games, 'r1' / 'p10': {conference: first-round pairs / the first
+    two play-in pairs, (higher seed, lower seed)} once every one of them is on the schedule (the host of the first game is the
+    higher seed)}. Until Jan 2 2027 the sims replayed both rounds from the standings whatever had been played."""
+    pair = lambda g: frozenset((g['h'], g['a']))
+    out = {'pi': {}, 'sc': {}, 'w': {}, 'r1': {}, 'p10': {}}
+    for t, key, need in ((5, 'p10', 2), (3, 'r1', 4)):
+        gs = sorted((g for g in cur if g['t'] == t and DIV.get(g['h']) and DIV.get(g['a'])), key=lambda g: g['tip'])
+        for name, conf in (('East', EAST), ('West', WEST)):
+            seen, pairs = set(), []
+            for g in gs:
+                if g['h'] in conf and g['a'] in conf and not {g['h'], g['a']} & seen:
+                    seen |= {g['h'], g['a']}; pairs.append((g['h'], g['a']))
+            if len(pairs) >= need:
+                out[key][name] = pairs[:need]
+        for g in gs:
+            if not g['fin'] or g.get('hs') is None:
+                continue
+            won = g['h'] if g['hs'] > g['as'] else g['a']
+            if t == 5:
+                out['pi'][pair(g)] = won; out['sc'][pair(g)] = {g['h']: g['hs'], g['a']: g['as']}
+            else:
+                w = out['w'].setdefault(pair(g), {g['h']: 0, g['a']: 0}); w[won] += 1
+    return out
+
+
+def post_order(order, name, st):
+    """a conference's standings with the play-in seeds as the league set them (ties the table can only flip a coin on)"""
+    ps = st['p10'].get(name)
+    if not ps:
+        return order
+    rk = {t: i for i, t in enumerate(order)}
+    a, b = sorted(ps, key=lambda p: min(rk[p[0]], rk[p[1]]))
+    four = [*a, *b]
+    return [t for t in order[:10] if t not in four] + four + [t for t in order[10:] if t not in four] if len(set(order[:10]) - set(four)) == 6 else order
+
+
+def post_seeds(seeds, name, st):
+    """seeds 1-8 with the first round as the league drew it once its four series are on the schedule"""
+    ps = st['r1'].get(name)
+    if not ps or {t for p in ps for t in p} != set(seeds):
+        return seeds
+    ps = sorted(ps, key=lambda p: seeds.index(p[0]))
+    return [p[0] for p in ps] + [p[1] for p in reversed(ps)]
+
+
+def play_series(hi, lo, won, home_wins, need=4):
+    """the rest of a best of seven from the games already won ({team: wins} or None), the higher seed at home in games 1, 2,
+    5, 7; home_wins(home, away) plays one game"""
+    w = {hi: 0, lo: 0, **(won or {})}
+    while max(w.values()) < need:
+        home, away = (hi, lo) if sum(w.values()) in (0, 1, 4, 6) else (lo, hi)
+        w[home if home_wins(home, away) else away] += 1
+    return hi if w[hi] >= need else lo
+
+
+def _test():
+    import gzip
+    H = json.load(gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nba_games_hist.json.gz')))['games']
+    G = [g for g in H if g['S'] == 2026]
+    st = post_state(G)
+    assert len(st['w']) == 15 and all(sorted(w.values())[1] == 4 for w in st['w'].values()), st['w']
+    assert len(st['pi']) == 6 and all(len(st['r1'][c]) == 4 for c in ('East', 'West')), st
+    for p, w in st['w'].items():                                  # a finished series is never replayed
+        a, b = p
+        assert play_series(a, b, w, lambda h, x: 1 / 0) == max(w, key=w.get)
+    assert play_series('A', 'B', {'A': 3, 'B': 0}, lambda h, x: True) == 'A'       # 3-0, home sides win: over in game 5
+    part = post_state([dict(g, fin=0) if g['t'] == 3 else g for g in G])              # before game 1: pairings, no wins
+    assert part['r1'] == st['r1'] and not part['w']
+    for c in ('East', 'West'):                                    # two seeds the table had the wrong way round are put right
+        hi, lo = zip(*st['r1'][c]); sd = list(hi) + list(lo)[::-1]
+        assert post_seeds(sd[:6] + [sd[7], sd[6]], c, st) == sd or post_seeds(sd, c, st) == sd
+    assert post_seeds(list('ABCDEFGH'), 'East', {'r1': {}}) == list('ABCDEFGH')
+    print('nba_games_build --test ok: 15 series and 6 play-in games of 2025-26 read back')
+
+
+def nba_bracket(BK, tal, sims, st=None):
     """data/brackets/nba.json: seed odds 1-10 and the projected bracket: the play-in (7 v 8, 9 v 10, the 7-8 loser v the
-    9-10 winner), then 1-8 2-7 3-6 4-5, fixed bracket, best of seven"""
+    9-10 winner), then 1-8 2-7 3-6 4-5, fixed bracket, best of seven. st (post_state): a play-in game already played carries its score
+    ('sc'), a series under way each side's wins ('g'), a decided one 'done': 1 and its real winner"""
     proj, odds, sd = tal.project()
     secs, champ = [], {}
+    st = st or {'pi': {}, 'sc': {}, 'w': {}, 'r1': {}}
+
+    def game(a, b, sds, od, k, kn):
+        gm = BK.game(a, b, sds, od, k, kn)
+        p = frozenset((a, b)); s = st['sc'].get(p) if k == 'top10' else st['w'].get(p)
+        if a and b and s:
+            f = 'sc' if k == 'top10' else 'g'
+            gm['a'][f], gm['b'][f] = s[a], s[b]
+            if k == 'top10' or max(s.values()) >= 4:
+                gm['w'], gm['done'] = max(s, key=s.get), 1
+        return gm
     for cn in ('East', 'West'):
         s10 = [r['t'] for r in proj[cn]]
         seed = {t: i + 1 for i, t in enumerate(s10)}
-        g78 = BK.game(s10[6], s10[7], seed, odds, 'top10', 'playoff')
-        g910 = BK.game(s10[8], s10[9], seed, odds, 'top10', 'playoff')
+        g78 = game(s10[6], s10[7], seed, odds, 'top10', 'playoff')
+        g910 = game(s10[8], s10[9], seed, odds, 'top10', 'playoff')
         l78 = s10[7] if g78['w'] == s10[6] else s10[6]
-        g8 = BK.game(l78, g910['w'], seed, odds, 'top10', 'playoff')
-        sds = s10[:6] + [g78['w'], g8['w']]
+        g8 = game(l78, g910['w'], seed, odds, 'top10', 'playoff')
+        sds = post_seeds(s10[:6] + [g78['w'], g8['w']], cn, st)
         ps = {t: i + 1 for i, t in enumerate(sds)}
-        r1 = [BK.game(sds[i], sds[7 - i], ps, odds, 'playoff', 'r2') for i in range(4)]
+        r1 = [game(sds[i], sds[7 - i], ps, odds, 'playoff', 'r2') for i in range(4)]
         w = [g['w'] for g in r1]
-        r2 = [BK.game(*sorted((w[0], w[3]), key=ps.get), ps, odds, 'r2', 'cf'), BK.game(*sorted((w[1], w[2]), key=ps.get), ps, odds, 'r2', 'cf')]
-        cf = BK.game(*sorted([g['w'] for g in r2], key=ps.get), ps, odds, 'cf', 'conf')
+        r2 = [game(*sorted((w[0], w[3]), key=ps.get), ps, odds, 'r2', 'cf'), game(*sorted((w[1], w[2]), key=ps.get), ps, odds, 'r2', 'cf')]
+        cf = game(*sorted([g['w'] for g in r2], key=ps.get), ps, odds, 'cf', 'conf')
         champ[cn] = cf['w']
         secs.append({'name': cn, 'rounds': [{'name': 'Play-in', 'games': [g78, g910, g8]}, {'name': 'First round', 'games': r1},
                                            {'name': 'Semifinals', 'games': r2}, {'name': 'Conf finals', 'games': [cf]}]})
-    fg = BK.game(champ['East'], champ['West'], {}, odds, 'conf', 'title')
+    fg = game(champ['East'], champ['West'], {}, odds, 'conf', 'title')
     secs.append({'name': 'Finals', 'rounds': [{'name': 'Finals', 'games': [fg]}], 'champ': {'t': fg['w'], 'p': odds.get(fg['w'], {}).get('title', 0.0)}})
     pay = BK.payload(dt.date.today().isoformat(), sims, tal, proj, odds, sd, secs,
                      [['top10', 'Top 10'], ['playoff', 'Playoff'], ['r2', 'Round 2'], ['cf', 'Conf finals'], ['conf', 'Finals'], ['title', 'Title']],
@@ -555,25 +644,16 @@ def season_views(m, F, cur, rec, proj, S, slate, tstat=None):
     # seeds 1-10 by the standings (7-10 into the play-in), then the playoff seeds 7 and 8 out of the play-in
     tal = BK.Tally({'East': 10, 'West': 10}, ['top10', 'playoff', 'r2', 'cf', 'conf', 'title'])
 
-    def series(hi, lo, shock, need=4):
-        """best of seven, the higher seed at home in games 1, 2, 5, 7"""
-        wh = wl = 0
-        for i in range(7):
-            home = hi if i in (0, 1, 4, 6) else lo
-            away = lo if home == hi else hi
-            mu = RL[home] - RL[away] + shock[home] - shock[away] + hfa + EP[home] - EP[away]
-            if rng.gauss(mu, sd) > 0:
-                if home == hi: wh += 1
-                else: wl += 1
-            else:
-                if away == hi: wh += 1
-                else: wl += 1
-            if wh == need or wl == need:
-                break
-        return hi if wh == need else lo
+    POST = post_state(cur)                           # play-in games and series games already played stand
+    fresh = {'pi': {}, 'w': {}}
 
-    def one(h, a, shock):
-        return h if rng.gauss(RL[h] - RL[a] + shock[h] - shock[a] + hfa, sd) > 0 else a
+    def series(hi, lo, shock, st=None):
+        def home_wins(h, a):
+            return rng.gauss(RL[h] - RL[a] + shock[h] - shock[a] + hfa + EP[h] - EP[a], sd) > 0
+        return play_series(hi, lo, (st or POST)['w'].get(frozenset((hi, lo))), home_wins)
+
+    def one(h, a, shock, st=None):
+        return (st or POST)['pi'].get(frozenset((h, a))) or (h if rng.gauss(RL[h] - RL[a] + shock[h] - shock[a] + hfa, sd) > 0 else a)
     M0 = T.M
     # the draft order in each simulated season (scripts/nba_lottery.py): the lottery on the non-playoff teams, its own
     # random stream so the season odds don't move; every DRAFT_EVERY-th order is kept for the CBB mock's pick ranges
@@ -599,6 +679,7 @@ def season_views(m, F, cur, rec, proj, S, slate, tstat=None):
         for conf in (EAST, WEST):
             order = seeded[conf is WEST]
             cn = 'West' if conf is WEST else 'East'
+            order = post_order(order, cn, POST)
             tal.seeds(cn, order[:10])
             for t in order[:10]:
                 tal.reached(t, 'top10')
@@ -611,7 +692,7 @@ def season_views(m, F, cur, rec, proj, S, slate, tstat=None):
             w78 = one(s7, s8, shock); l78 = s8 if w78 == s7 else s7
             w910 = one(s9, s10, shock)
             eighth = one(l78, w910, shock)
-            seeds = order[:6] + [w78, eighth]
+            seeds = post_seeds(order[:6] + [w78, eighth], cn, POST)
             for t in seeds:
                 cnt[t]['playoff'] += 1
                 po.add(t)
@@ -638,11 +719,11 @@ def season_views(m, F, cur, rec, proj, S, slate, tstat=None):
         n, wn = 3000, 0
         for _ in range(n):
             sh = {x: rng.gauss(0, rsd), y: rng.gauss(0, rsd)}
-            wn += (one(x, y, sh) if k == 'top10' else series(x, y, sh)) == x
+            wn += (one(x, y, sh, fresh) if k == 'top10' else series(x, y, sh)) == x
         return wn / n
     BK.PW = _pw
     try:
-        nba_bracket(BK, tal, SIMS)
+        nba_bracket(BK, tal, SIMS, POST)
     except Exception as e:                           # the bracket keeps its last file rather than stop the build
         print('nba bracket failed:', repr(e), flush=True)
     BK.PW = None

@@ -12,7 +12,8 @@ veterans (500+ MP in the two seasons before) and newcomers. Held out one season 
 season's ARKPM covers 80% (see --fit). Display only: the same posterior failed as a game model input (Oct 23,
 scripts/nba_inseason.py), where team ratings and the line already carry it.
 
-Contract surplus: the minimum salary + projected VORA x $ per win, minus salary (Basketball-Reference contracts, y1 = this season).
+Contract surplus: the minimum salary + projected VORA x $ per win, minus salary (his live deal on
+the payroll page, data/payrolls/nba.json, y1 = this season; what a former club still owes him is that club's dead money).
   season VORA = VORA to date + rest of season at ARKPM (proj) x his minutes per game x his share of games played
   $ per win   = league payroll above the minimum / league projected VORA (the market's going rate this season)
   later years = ARKPM (proj) aged on the game model's aging curve (nba_games.aging_curve), same minutes and games share,
@@ -30,7 +31,7 @@ Contract surplus: the minimum salary + projected VORA x $ per win, minus salary 
   the contract years below still age ARKPM (proj) on the curve (the 3Y form did not beat that on VORA early in a season).
 
   python3 scripts/nba_proj.py --fit     # refit tau / sigma (data/nba_proj_fit.json) with the held-out coverage check
-  python3 scripts/nba_proj.py           # this season's projections and surplus (refetches the contracts page)
+  python3 scripts/nba_proj.py           # this season's projections and surplus (after scripts/payrolls.py nba)
 Stdlib only."""
 import datetime as dt, json, math, os, re, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -39,7 +40,8 @@ import nba_xpm as X
 ROOT = X.ROOT
 FIT = os.path.join(ROOT, 'data', 'nba_proj_fit.json')
 OUT = os.path.join(ROOT, 'static', 'data', 'nba-proj.json')
-CONTRACTS = os.path.join(X.CACHE, 'contracts.html')
+PAY = os.path.join(ROOT, 'data', 'payrolls', 'nba.json')
+CLUB = {'BKN': 'BRK', 'CHA': 'CHO', 'GS': 'GSW', 'NO': 'NOP', 'NY': 'NYK', 'PHX': 'PHO', 'SA': 'SAS', 'UTAH': 'UTA', 'WSH': 'WAS'}   # the logo codes -> Basketball-Reference's
 Z80 = 1.2816
 VET_MP = 500                       # minutes over the two seasons before that make a veteran
 G0 = 15                            # games of last season's minutes per game the current pace is blended with
@@ -125,32 +127,36 @@ def fit(lo=2012, hi=2026):
     json.dump(out, open(FIT, 'w'), indent=1)
 
 
-def contracts(fresh=True):
-    if fresh or not os.path.exists(CONTRACTS):
-        req = urllib.request.Request('https://www.basketball-reference.com/contracts/players.html', headers={'User-Agent': X.UA})
-        for attempt in range(4):
-            try:
-                open(CONTRACTS, 'w', encoding='utf-8').write(urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace'))
-                break
-            except Exception as e:
-                print('contracts', e, flush=True); time.sleep(20 * (attempt + 1))
-    h = open(CONTRACTS, encoding='utf-8').read()
-    tb = re.search(r'<table[^>]*id="player-contracts"[^>]*>(.*?)</table>', h, re.S)
+def contracts():
+    """live contracts by Basketball-Reference id from the payroll file (scripts/payrolls.py, the club pages). Until Jan 2 2027
+    this read contracts/players.html, whose one row a player adds what former clubs still owe him to his salary (Lillard $35.9M
+    on a $13.4M deal) and leaves a waived player on his old contract"""
+    d = json.load(open(PAY))
+    if d['season'] != json.load(open(X.INDEX))['current']: print('contracts: the payroll file is for', d['season'], flush=True)
+    return live_deals(d['players'])
+
+
+def live_deals(players):
     out = {}
-    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', tb.group(1) if tb else h, re.S):
-        pid = re.search(r'data-append-csv="(\w+)"', tr)
-        if not pid or pid.group(1) in out: continue
+    for p in players:
+        if p.get('dead') or p['h'][0] is None: continue
         yrs = []
-        for i in range(1, 7):
-            c = re.search(r'<td class="right ([a-z-]*)\s*" data-stat="y%d"[^>]*?(?:csk="(\d+)")?\s*>' % i, tr)
-            if not c or not c.group(2): break
-            yrs.append((int(c.group(2)), {'salary-pl': 'P', 'salary-tm': 'T'}.get(c.group(1), '')))
-        tm = re.search(r'data-stat="team_id"[^>]*>(?:<a[^>]*>)?([A-Z]{3})', tr)
-        if yrs: out[pid.group(1)] = {'tm': tm and tm.group(1), 'yrs': yrs}
+        y6 = p.get('y6') or [None, None]
+        for h, o in zip(p['h'] + y6[:1], p['o'] + y6[1:]):
+            if h is None: break
+            yrs.append((round(h * 1e6), {'PO': 'P', 'ETO': 'P', 'TO': 'T'}.get(o or '', '')))
+        out[p['id']] = {'tm': CLUB.get(p['tm'], p['tm']), 'yrs': yrs}
     return out
 
 
-def project(fresh=True):
+def test():
+    d = live_deals([{'id': 'a', 'tm': 'PHX', 'h': [13.4, 14.0, None], 'o': [None, 'PO', None]}, {'id': 'a', 'tm': 'MIL', 'dead': 1, 'h': [22.5, 22.5]},
+                    {'id': 'b', 'tm': 'MIL', 'dead': 1, 'h': [3.0]}, {'id': 'c', 'tm': 'LAL', 'h': [None, 5.0], 'o': [None, None]}])
+    assert d == {'a': {'tm': 'PHO', 'yrs': [(13400000, ''), (14000000, 'P')]}}, d     # dead money is not his salary
+    print('nba_proj --test ok')
+
+
+def project():
     f = json.load(open(FIT))
     idx = json.load(open(X.INDEX)); season = idx['current']
     cur, last = load(season), load(season - 1)
@@ -159,7 +165,7 @@ def project(fresh=True):
     gp = cur['games'] if cur else 0                         # team games played so far (the most by any player)
     left = max(0, 82 - gp)
     curp = {p['id']: p for p in (cur['players'] if cur else [])}
-    con = contracts(fresh)
+    con = contracts()
     lastn = {}
     if last:
         for p in last['players']: lastn[p['id']] = p
@@ -194,7 +200,7 @@ def project(fresh=True):
         share = min(1.0, share)
         vorx0 = c['vorx'] if mp else 0.0
         vrest = X.VORX_K * (pv[0] - X.VORX_REP) * mpg * share * left / 48
-        r = {'id': pid, 'n': (c or l)['n'], 'tm': (con.get(pid) or {}).get('tm') or (c or l)['tm'], 'pos': (c or l)['pos'],
+        r = {'id': pid, 'n': (c or l)['n'], 'tm': (c['tm'] if mp and '/' not in c['tm'] else None) or (con.get(pid) or {}).get('tm') or (c or l)['tm'], 'pos': (c or l)['pos'],
              'age': (c['age'] if c else (l['age'] or 0) + 1 if l else None), 'mp': mp, 'xpm': x,
              'prior': round(q[0], 1), 'pxpm': round(pv[0], 1), 'poxpm': round(pv[1], 1), 'pdxpm': round(pv[2], 1),
              'lo': round(pv[0] - Z80 * sd, 1), 'hi': round(pv[0] + Z80 * sd, 1), 'w': round(w, 2),
@@ -215,6 +221,13 @@ def project(fresh=True):
             r['p1'], r['p3'] = round(y1 + g1, 1), round(y3, 1)
         if pid in con: r['sal'] = con[pid]['yrs']
         rows.append(r)
+    try:   # today's club from RotoWire's transaction news; released or retired reads FA (Nov 5 2026)
+        import rotowire_moves
+        rotowire_moves.retag('nba', rows, club='tm', released=True, label='proj')
+    except ImportError:
+        pass
+    for r in rows:                                          # waived since the payroll pull: no contract to value
+        if r['tm'] == 'FA': r.pop('sal', None)
     # the market's $ per win this season: payroll above the minimum over the projected wins it buys
     paid = [r for r in rows if r.get('sal')]
     sal1 = sorted(r['sal'][0][0] for r in paid)
@@ -243,11 +256,6 @@ def project(fresh=True):
     except Exception as e:
         print('faces skipped', e)
     rows.sort(key=lambda r: -r['pxpm'])
-    try:   # today's club from RotoWire's transaction news; released or retired reads FA (Nov 5 2026)
-        import rotowire_moves
-        rotowire_moves.retag('nba', rows, club='tm', released=True, label='proj')
-    except ImportError:
-        pass
     out = {'season': season, 'label': f'{season - 1}-{str(season)[2:]}',
            'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'games': gp,
            'dpw': round(dpw / 1e6, 2), 'min': round(mn / 1e6, 2), 'capG': CAP_G,
@@ -261,4 +269,5 @@ def project(fresh=True):
 
 if __name__ == '__main__':
     if '--fit' in sys.argv: fit()
-    else: project(fresh='--cached' not in sys.argv)
+    elif '--test' in sys.argv: test()
+    else: project()

@@ -1668,6 +1668,8 @@ if __name__ == '__main__':
         write_hist(int(a[1]) if len(a) > 1 else FIRST, int(a[2]) if len(a) > 2 else 2026)
     elif a and a[0] == '--test':
         _test()
+        import nba_games_build
+        nba_games_build._test()
     elif a and a[0] == '--boxcheck':
         bad = new_box_gaps(load_hist()[0])
         print('nba history: team-seasons short of box scores:', ', '.join(bad) if bad else 'none past the known ones')
