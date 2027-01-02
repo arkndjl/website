@@ -6501,6 +6501,23 @@
    "run_hint": "python3 scripts/research/flagship_dec23/soccer.py"
   },
   {
+   "key": "soccer_inj_value_3yr",
+   "t": "Soccer injury term on three seasons of value instead of last season's",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Jan 2 2027: failed held out. GAR a 90 over three seasons (5 / 4 / 3) with 1,800 minutes of .05 added, weight .5: log loss x 10,000 -1.08 on 2013-22 (t -2.14), -1.82 on 2022-23 to 2025-26 (t -1.64), better in 10 of 11 seasons from 2015-16 on",
+   "after": "soccer:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "the same arm (K 1,800, weight .5) on 2022-23 to 2026-27: t <= -bar.t in data/gate_bar_research.json, and not worse on 2026-27 alone",
+   "run_hint": "python3 scripts/research/audit_jan02/soccer/inj_value.py with LAST = 2027 and the pick held"
+  },
+  {
    "key": "soccer_p90_onpitch_split",
    "t": "Soccer p/90: on-pitch xGD moved inside the club",
    "sp": [
@@ -7000,21 +7017,55 @@
    "run_hint": "python3 scripts/nba_lineups.py --pull 2013 2027, then python3 scripts/research/audit_jan02/nba/centre.py"
   },
   {
-   "key": "soccer_inj_value_3yr",
-   "t": "Soccer injury term on three seasons of value instead of last season's",
+   "key": "nhl_sim_lineup_arm",
+   "t": "NHL season sims: the lineup term at its last-ten or season mean",
    "sp": [
-    "Soccer"
+    "NHL"
    ],
-   "ar": "games",
-   "kind": "retest",
+   "ar": "game",
+   "kind": "failed",
    "how": "hand",
-   "was": "Jan 2 2027: failed held out. GAR a 90 over three seasons (5 / 4 / 3) with 1,800 minutes of .05 added, weight .5: log loss x 10,000 -1.08 on 2013-22 (t -2.14), -1.82 on 2022-23 to 2025-26 (t -1.64), better in 10 of 11 seasons from 2015-16 on",
-   "after": "soccer:champ:2027",
-   "lag": 30,
+   "was": "Jan 2 2027: 2021-26 later games log loss .66455 as served, .66465 on the last-ten mean (t .80), .66478 on the season mean (t 1.17), .66478 with no term (t .33)",
+   "after": "nhl:champ:2027",
+   "lag": 14,
    "est": 1,
    "trigger": "2026-27 finished",
-   "gate": "the same arm (K 1,800, weight .5) on 2022-23 to 2026-27: t <= -bar.t in data/gate_bar_research.json, and not worse on 2026-27 alone",
-   "run_hint": "python3 scripts/research/audit_jan02/soccer/inj_value.py with LAST = 2027 and the pick held"
+   "gate": "held log loss of games 20+ ahead better at the bar, tune the same sign",
+   "run_hint": "python3 scripts/research/hockey_jan02/sims.py"
+  },
+  {
+   "key": "nhl_newcomer_lineup",
+   "t": "NHL game model: newcomers in the lineup term by games dressed",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "game",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Jan 2 2027: n / (n + 20) of the games he has dressed, summed over newcomers, made lined games worse on both reads (tune t .42, held t 2.12)",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "tune and held log loss better at the bar on lined games",
+   "run_hint": "python3 scripts/research/hockey_jan02/sims.py"
+  },
+  {
+   "key": "nhl_exit_goalies_played",
+   "t": "NHL goalies: 3Y and IN 3Y on earlier minutes",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Jan 2 2027: IN 3Y held t -1.15 to -1.34, 3Y t .02 to .49; the skaters passed on the same terms",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished, one more class of three-year outcomes",
+   "gate": "held 3Y squared error and IN 3Y log loss better at the bar",
+   "run_hint": "python3 scripts/research/hockey_jan02/hurdle_b.py goalies"
   }
  ]
 }

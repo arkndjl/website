@@ -1104,6 +1104,22 @@
   right axis), `pair` names a metric's projection (ARKPM / pARKPM, WAR / pWAR, GAR/90 / p/90), the default second line.
   The qualified line is each board's own. Hockey, soccer and tennis prospects have no charts tab yet.
 
+## Hockey pass (Jan 2 2027; scripts/research/hockey_jan02/, `prereg.md` first)
+
+- 3Y and IN 3Y for skaters read the minutes of his two seasons before and his own club's games (`hist`, `played` in
+  data/nhl_exit_fit.json; `club_games()` and `proj3()` in nhl_players.py): held 2018-23, 3Y squared error 8.143 to 7.609 (t -4.07), IN 3Y log
+  loss .441 to .422 (t -5.08). Goalies failed on the same terms and keep the earlier form (retest `nhl_exit_goalies_played`). A hurt regular's 3Y
+  still runs low (given .96, became 1.61). Past seasons' files keep the 3Y they were written with, and xAAV is fit on those.
+- Club games: nhl-war/<season>.json carries `tg` (games by club). The qualified line, WAR/84, the charts and the all-time pace read a player's own
+  club, never the league's most games. The Calder rule is `rookie()` in nhl_data.py, one copy for the rookies tab, R tags, awards and percentiles.
+- A units column never uses the key `pct`: the badge step writes the tier's percentile there, and PP% / PK% had shown it.
+- Season sims: nhl_sim_backtest.py now tunes the shrink and the rating sd with the lineup term in, as the sims are served: .4 and .1 to .5 and 0
+  (summed Brier of playoffs, division and Cup .2340 to .2327, the same pooled pick as before, no test of its own).
+- Failed: the lineup term in the season sims at its last-ten or season mean, newcomers' lineup value by games dressed (retests `nhl_sim_lineup_arm`,
+  `nhl_newcomer_lineup`).
+- Tankathon's robots.txt bars AI readers, so nobody runs hockey_prospects.py or hockey_mock.py from a Claude session; the workflow does.
+  A board of under 50 players stops the run and the last file stays.
+
 ## Site search
 
 - Header bar on every page + `/search/` results page (`assets/js/search.js`, `layouts/partials/search-bar.html`,

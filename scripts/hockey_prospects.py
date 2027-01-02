@@ -355,6 +355,11 @@ def war_tables():
     return W
 
 
+def club_of(W, pid, cur):
+    """the club he last played for, this season or last; None when he has played in neither (the club that drafted him stands)"""
+    return next((W[S][pid]['tm'].split('/')[-1] for S in (cur, cur - 1) if pid and pid in W.get(S, {})), None)
+
+
 def landing(pid):
     fn = os.path.join(CACHE, 'landing', f'{pid}.json')
     return json.load(open(fn)) if pid and os.path.exists(fn) else None
@@ -1155,6 +1160,8 @@ def build():
     r2s, ns = fitd['rank2slot'], fitd['nhleSlot']
     # 1. the coming draft class
     year, tk = tankathon()
+    if len(tk or []) < 50:      # the page did not load or changed its shape: the last file stays and the run fails where a person sees it
+        raise SystemExit(f'hockey prospects: {len(tk or [])} players read from the big board, the last file is kept')
     board = []
     seen = set(); tk = [t for t in tk or [] if not ((t['rk'], t['name']) in seen or seen.add((t['rk'], t['name'])))]
     # an overall board: the June slot regresses toward the board's middle at the in-season rate (b), centred on it
@@ -1253,10 +1260,10 @@ def build():
                 if qq and qq.get('nhle') is not None:
                     nest = {'nhle': round(qq['nhle'], 1), 'nhleEst': 1, 'nhleOf': f"{se - 1}-{se % 100:02d}: {qq['lg']}, {qq['gp']} games"}
                     break
-        tm = W.get(cur, {}).get(r['id'], {}).get('tm') if r['id'] else None
+        tm = club_of(W, r['id'], cur)
         etoi, esog = euro_line(r, r['year'] + k, (q or {}).get('lg'))
         exg, chip = ncaa_extra(r, r['year'] + k, (q or {}).get('lg'))
-        pipe.append({'name': r['name'], 'id': r['id'], 'year': r['year'], 'pick': r['pick'], 'team': r['team'], 'pos': r['pos'],
+        pipe.append({'name': r['name'], 'id': r['id'], 'year': r['year'], 'pick': r['pick'], 'team': tm or r['team'], **({'by': r['team']} if tm and tm != r['team'] else {}), 'pos': r['pos'],
                      'nat': nat(r.get('country')),
                      'age': round(age_at(r['birth'], cur - 1), 2) if r['birth'] else None, 'k': k,
                      'league': (q or {}).get('lg'), 'gp': (q or {}).get('gp'),
