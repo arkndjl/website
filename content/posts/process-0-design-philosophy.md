@@ -22,7 +22,6 @@ keys = [
   "predictive, descriptive, luck, context-aware, rate-based, cumulative, XPM, VORX",
   "Future Value, 20 to 80, absolute, team fit, context, held out, failed",
   "skin in the game, sports betting, gambling, non-predatory, free",
-  "December 1st, ARKLOG, eephus.io, playslugger.com, ST. CLAIRE, 1NT, LAURSEN_111, Your Team Should Tank",
 ]
 +++
 
@@ -89,7 +88,3 @@ Every change to a model or metric is tested held out, on seasons or games that i
 I think sports betting is bad for people, but I recognize that people are expressing a market desire for "skin in the game" in sports. People just want sports and their favorite teams and players to actually matter to them and to affect their lives tangibly, and I think my generation has lost that a bit with the slow death of the communal nature of sports, and they have nowhere to turn to fill the desire to have sports matter to them in the modern world other than gambling. I am actively working at my job and seeking out new opportunities to further contribute to making sports matter to people in non-predatory contexts, and that is also why everything on this site is free and why the news feed never posts betting lines.
 
 25% of people with gambling addictions commit suicide. I lost my best friend to suicide, I've had a gambling addiction in the past, and I love sports and want them to matter, so the societal issue of unregulated sports betting and prediction markets that has run rampant through my generation is incredibly personal to me.
-
-## PROCESS #1
-
-PROCESS #1 comes out on December 1st, and it will go through everything that happened in November. That includes ARKLOG, which is now part of Process and keeps a dated record of every change and test on the site, as well as every video, stream, match, and article, along with every model and metric that shipped or failed this month, the new features, and the bug fixes. It will also cover the work I did outside of this site, including eephus.io, where my webmaster is porting the local build over to the live site, and playslugger.com, the baseball trivia game that I built and launched for Agentiq Sports and did the voicelines for, along with how I built it. The rest of it goes over ST. CLAIRE, since I have started making music again, 1NT's playoff run and the LAURSEN_111 streams, and Your Team Should Tank, since the podcast is back.
