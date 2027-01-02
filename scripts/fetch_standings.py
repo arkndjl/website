@@ -344,7 +344,37 @@ def soccer_leaders(lg):
 
 
 # ---------------------------------------------------------------- polls and rankings
-def polls(path):
+CORE = 'https://sports.core.api.espn.com/v2/sports/'
+
+
+def core_polls(path, have, old):
+    """AP and Coaches polls the site feed leaves out, at their newest week in ESPN's core API (the AP poll was missing
+    from the CBB feed from Dec 28 2026, a week ESPN had not loaded). Its rows carry team ids only, so names are read
+    once a poll: the same release already on file is used again."""
+    sport, lg = path.split('/')
+    out = []
+    for it in get(f'{CORE}{sport}/leagues/{lg}/rankings').get('items', []):
+        m = re.search(r'/rankings/([12])\b', it.get('$ref') or '')
+        name = m and {'1': 'AP', '2': 'Coaches'}[m.group(1)]
+        if not name or name in have:
+            continue
+        r = get(it['$ref'].replace('http://', 'https://'))
+        prev = next((p for p in old or [] if p['name'] == name and p.get('released') == r.get('date')), None)
+        if prev:
+            out.append(prev)
+            continue
+        rows = []
+        for x in r.get('ranks', []):
+            t = get(x['team']['$ref'].replace('http://', 'https://'))
+            rows.append({'rk': x.get('current'), 'prev': x.get('previous'), 'n': t.get('location') or t.get('nickname'),
+                         'logo': logo(t), 'rec': (x.get('record') or {}).get('summary') or '',
+                         'pts': int(num(x.get('points'))) or None, 'fpv': x.get('firstPlaceVotes') or None})
+        if rows:
+            out.append({'name': name, 'date': r.get('headline') or '', 'released': r.get('date') or '', 'rows': rows})
+    return out
+
+
+def polls(path, old=None):
     d = get(SITE + path + '/rankings')
     out = []
     for r in d.get('rankings', []):
@@ -358,9 +388,16 @@ def polls(path):
             rows.append({'rk': x.get('current'), 'prev': x.get('previous'), 'n': t.get('location') or t.get('nickname'),
                          'logo': logo(t), 'rec': rec, 'pts': int(num(x.get('points'))) or None,
                          'fpv': x.get('firstPlaceVotes') or None})
-        lbl = 'CFP ranking' if 'Playoff' in name else 'AP' if 'AP' in name else 'Coaches'
+        lbl = 'CFP seedings' if 'Seeding' in name else 'CFP ranking' if 'Playoff' in name else 'AP' if 'AP' in name else 'Coaches'
         out.append({'name': lbl, 'date': (r.get('headline') or r.get('shortHeadline') or ''), 'released': r.get('date') or '', 'rows': rows})
-    order = {'CFP ranking': 0, 'AP': 1, 'Coaches': 2}
+    have = {p['name'] for p in out}
+    if not {'AP', 'Coaches'} <= have:
+        try:
+            out += core_polls(path, have, old)
+        except Exception as ex:
+            print(f'WARN {path} core polls: {ex}', file=sys.stderr)
+            out += [p for p in old or [] if p['name'] not in have and p['name'] in ('AP', 'Coaches')]
+    order = {'CFP ranking': 0, 'CFP seedings': 1, 'AP': 2, 'Coaches': 3}
     return sorted(out, key=lambda p: order.get(p['name'], 9))
 
 
@@ -545,8 +582,8 @@ def main():
         keep('leaders', key, lambda key=key, path=path, q=q, cats=cats: leaders(key, path, q, cats))
     keep('titles', 'cfb', lambda: titles_cfb(new['tables'].get('cfb')))
     keep('titles', 'cbb', lambda: titles_cbb(new['tables'].get('cbb'), (old.get('titles') or {}).get('cbb')))
-    keep('polls', 'cfb', lambda: polls('football/college-football'))
-    keep('polls', 'cbb', lambda: polls('basketball/mens-college-basketball'))
+    keep('polls', 'cfb', lambda: polls('football/college-football', (old.get('polls') or {}).get('cfb')))
+    keep('polls', 'cbb', lambda: polls('basketball/mens-college-basketball', (old.get('polls') or {}).get('cbb')))
     keep('rankings', 'atp', lambda: tennis('atp'))
     keep('rankings', 'wta', lambda: tennis('wta'))
     for key, path, q, back, ahead in SCORES:

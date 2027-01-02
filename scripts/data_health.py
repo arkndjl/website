@@ -7,6 +7,7 @@ check in ops/odds-cron/worker.js (same issue titles, so the two can coexist).
     python3 scripts/data_health.py stale [--dry]     # every feed in data/freshness.json against its limit
     python3 scripts/data_health.py run NAME CONCLUSION URL [--dry]   # a failed data workflow (workflow_run)
     python3 scripts/data_health.py runs [--dry]      # every watched workflow's latest run: close recovered red runs
+    python3 scripts/data_health.py quiet [--dry]     # code errors inside the latest green run of every watched workflow
     python3 scripts/data_health.py deploy [--dry]    # is arkndjl.net serving main? (Cloudflare stuck or failing)
     python3 scripts/data_health.py report            # print every feed's age and limit (no GitHub calls)
     python3 scripts/data_health.py rollover [--dry]  # season calendar steps past their date and not done (season_roll.py)
@@ -23,6 +24,10 @@ Alerts are GitHub issues (label data-alert), which notify the repo owner by mail
                           (`runs`) closes it once the workflow's latest run is green, and opens one for a run a job
                           time limit cancelled (GitHub reports those as cancelled, like a replaced pending run, so the
                           check reads the run's jobs). The workflow_run job only starts for a failed run.
+  "quiet failure: <workflow>"  the workflow's latest run is green and its log still holds a code error: a step that may
+                          fail (continue-on-error, `|| echo`) or a caught exception skipped a product. Label needs-fix;
+                          closes once the latest green run has none. (The CFB ranking stood still from Dec 23 2026 to
+                          Jan 2 2027 on a ReferenceError that every green run printed.)
   "stale injuries: <sport>"  in season, RotoWire's injury news for the sport, the model's injury snapshot or one of
                           its sources has gone quiet (INJ). Dispatches odds-snap (news) or the sport's workflow.
   "deploy stuck"          main has a commit older than 90 minutes that the live site still doesn't serve.
@@ -635,6 +640,87 @@ def cmd_runs():
     print(f'{red} workflow(s) with a red latest run')
 
 
+QUIET_SKIP = ('build gate', 'deploy check')      # their errors are their result
+ERR_LINE = r'^(?:[\w .()/|-]{0,60}: )?(?:Uncaught )?((?:[A-Za-z_]\w*\.)*[A-Z]\w*(?:Error|Exception))\b(?:: (.*))?$'
+
+
+def quiet_errors(text):
+    """the code errors in a green run's log: {error line: the line of ours it came from, or None}. Echoed commands,
+    indented source lines and network errors (the sources' own trouble, kept on the last good file) are passed over"""
+    import re
+    out, at = {}, None
+    for ln in (text or '').splitlines():
+        ln = re.sub(r'^\ufeff?\d{4}-\d\d-\d\dT[\d:.]+Z ?', '', ln)
+        ln = re.sub(r'\x1b\[[0-9;]*m', '', ln).rstrip()
+        f = re.search(r'scripts/([\w/.-]+\.(?:py|mjs|js))(?:", line |:)(\d+)', ln)
+        if ln.startswith((' ', '\t')):
+            if f:
+                at = f'scripts/{f.group(1)}:{f.group(2)}'
+                last = next(reversed(out), None)      # a Node trace names the line after the error
+                if last and out[last] is None and ln.lstrip().startswith('at '):
+                    out[last] = at
+            continue
+        m = re.match(ERR_LINE, ln)
+        if m and not any(n in m.group(1) for n in NET) and not any(t in ln for t in NET_TEXT) and ln not in out:
+            out[ln] = at if 'py:' in (at or '') else None
+        if not m and not ln.startswith('Traceback'):
+            at = None
+    return out
+
+
+def run_log(run_id):
+    """a run's whole log as text (one file a job at the top of the archive), or None"""
+    import io
+    import zipfile
+    tok = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+    req = urllib.request.Request(f'https://api.github.com/repos/{REPO}/actions/runs/{run_id}/logs', headers={'User-Agent': 'arkboard-data-health'})
+    if tok:      # not sent on to the storage host the API redirects to, which refuses it
+        req.add_unredirected_header('Authorization', f'Bearer {tok}')
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            z = zipfile.ZipFile(io.BytesIO(r.read()))
+        return '\n'.join(z.read(n).decode('utf8', 'replace') for n in z.namelist() if '/' not in n)
+    except (OSError, http.client.HTTPException, zipfile.BadZipFile) as e:
+        print(f'log of run {run_id} not read: {type(e).__name__} {e}')
+        return None
+
+
+def cmd_quiet():
+    """a code error in the log of each watched workflow's latest run, when that run is green"""
+    issues = open_issues()
+    wfs = gh('/actions/workflows?per_page=100')
+    wfs = {w['name']: w for w in (wfs.get('workflows', []) if isinstance(wfs, dict) else [])}
+    n = 0
+    for name in WATCH:
+        if name in QUIET_SKIP or name not in wfs:
+            continue
+        rs = gh(f'/actions/workflows/{wfs[name]["id"]}/runs?branch=main&status=completed&per_page=20')
+        c, r = verdict(rs.get('workflow_runs', []) if isinstance(rs, dict) else [])
+        title = f'quiet failure: {name}'
+        i = find(issues, title)
+        if c != 'success' or (not i and hours_since(r.get('updated_at')) > 24 * 8):
+            continue      # red runs have their own issue
+        log = run_log(r['id'])
+        if log is None:
+            continue
+        errs = quiet_errors(log)
+        if errs:
+            n += 1
+            rows = '\n'.join(f'- `{e[:220]}`' + (f' at `{w}`' if w else '') for e, w in list(errs.items())[:8])
+            print(f'{name}: {len(errs)} code error(s) in a green run {r["html_url"]}\n{rows}')
+            if not i:
+                x = open_issue(title, f'The latest `{name}` run is green and its log holds a code error: {r["html_url"]}\n\n{rows}\n\n'
+                                      'The step that raised it kept its last good file, so that product stands still while the run reads '
+                                      'as a success. This issue closes once a green run has no such error (scripts/data_health.py quiet, '
+                                      'every 3 hours).')
+                if isinstance(x, dict) and x.get('number'):
+                    label_fix(x['number'])
+        elif i:
+            close_issue(i, f'No code error in the latest run: {r["html_url"]}')
+            print(f'{name}: clean, issue #{i["number"]} closed')
+    print(f'{n} workflow(s) with a code error inside a green run')
+
+
 def cmd_test():
     """Self-check with GitHub stubbed: the workflow list against data-health.yml, each conclusion's handling, the
     3-hourly pass (close on green, open on a job time limit, leave replaced pending runs alone), rollover rules."""
@@ -712,6 +798,14 @@ def cmd_test():
     assert classify(' ! [rejected]        main -> main (fetch first)\nerror: failed to push some refs')[0] == 'transient'
     assert classify('KeyError: \'games\'')[0] == 'code'
     assert classify('') == ('unknown', None)
+    T = '2027-01-02T10:00:00.0000000Z '
+    Q = lambda *ls: quiet_errors('\n'.join(T + x for x in ls))
+    assert Q('rankings: ReferenceError: GROUPS is not defined', '    at teamRankings (file:///home/runner/work/website/website/scripts/cfb_rank.mjs:105:18)') == \
+        {'rankings: ReferenceError: GROUPS is not defined': 'scripts/cfb_rank.mjs:105'}
+    assert Q('Traceback (most recent call last):', '  File "/home/runner/work/website/website/scripts/charts_build.py", line 371, in check',
+             "AssertionError: ('cs2', 0)", 'charts skipped') == {"AssertionError: ('cs2', 0)": 'scripts/charts_build.py:371'}
+    assert not Q('urllib.error.HTTPError: HTTP Error 503: Service Unavailable', '  except (OSError, ValueError, KeyError):',
+                 '(node:2068) [DEP0040] DeprecationWarning: punycode', 'retests: 3 done, 15 failed', 'error: failed to push some refs')
     calls.clear(); state['issues'] = []
     gh = lambda path, method='GET', body=None: (calls.append((method, path)) or {}) if method != 'GET' else []
     assert cmd_run('soccer', 'failure', 'u', run_id=5, attempt=1, log=soccer) is None
@@ -793,6 +887,8 @@ if __name__ == '__main__':
                 log=open(lp, errors='replace').read() if lp and os.path.exists(lp) else None)
     elif c == 'runs':
         cmd_runs()
+    elif c == 'quiet':
+        cmd_quiet()
     elif c == 'test':
         cmd_test()
     elif c == 'deploy':

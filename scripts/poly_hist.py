@@ -7,15 +7,14 @@
 
 One file an event: scripts/data/poly_hist/<sport>_<kind>_<season>.json.gz
   {slug, title, sport, kind, season, start, closed, markets: [{name, won, vol, start, closed, h: [[unix, price], ...]}]}
-h = the Yes token's daily price (clob prices-history, fidelity 1440). interval=max can return only the last months of
-a long market, so the days before its first point are walked in 14-day windows (the longest the API takes); a
-market with no point at all never traded.
+h = the Yes token's daily price (scripts/poly_prices.py, 14-day pages of 3-hour windows; files written before 2027 came
+from the clob address Polymarket has since retired). A market with no point at all never traded.
 
 Readers: load(sport, kind, season) and asof(event, day) -> {name: price} (last point at or before `day` 00:00 UTC,
 markets not yet listed or already closed left out; prices are raw Yes prices, not renormalised).
 
 Research and benchmarks only: closed events of finished seasons, never an open market, never a sport page.
-Hosts: gamma-api.polymarket.com (event -> markets, tokens, resolution) and clob.polymarket.com (history). Read only.
+Hosts: gamma-api.polymarket.com (event -> markets, tokens, resolution) and data-api.polymarket.com (history). Read only.
 Fetches go through curl (the hosts refuse Python's urllib from some runners)."""
 import datetime as dt, gzip, json, os, subprocess, sys, time
 
@@ -23,7 +22,6 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DIR = os.path.join(ROOT, 'scripts', 'data', 'poly_hist')
 UA = 'arkndjl.net-arkboard/1.0 (https://arkndjl.net)'
 PAUSE = .35
-WIN = 14 * 86400
 
 # (sport, kind, season end year) -> gamma event slug. Closed events only.
 EVENTS = {
@@ -75,23 +73,13 @@ def ts(s):
 
 
 def history(token, start, end):
-    """daily [[unix, price]] of one token from its listing to its close"""
-    d = curl(f'https://clob.polymarket.com/prices-history?market={token}&interval=max&fidelity=1440') or {}
-    h = [(int(x['t']), float(x['p'])) for x in d.get('history') or []]
-    if not h: return []                                           # never traded
-    first = h[0][0]
-    lo = start
-    while lo is not None and lo < first - 86400:                 # days the max interval left out
-        hi = min(lo + WIN, first)
-        d = curl(f'https://clob.polymarket.com/prices-history?market={token}&startTs={lo}&endTs={hi}&fidelity=1440') or {}
-        h += [(int(x['t']), float(x['p'])) for x in d.get('history') or []]
-        lo = hi
-    seen, out = set(), []
-    for t, p in sorted(h):
-        day = t // 86400
-        if day in seen: continue
-        seen.add(day); out.append([t, round(p, 4)])
-    return out
+    """daily [[unix, price]] of one token from its listing to its close: the first point of each UTC day"""
+    import poly_prices
+    if start is None or end is None: return []
+    out = {}
+    for t, p in poly_prices.series(token, start, end, 10800):
+        out.setdefault(t // 86400, [t, round(p, 4)])
+    return [out[d] for d in sorted(out)]
 
 
 def path(key):

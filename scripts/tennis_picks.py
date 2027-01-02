@@ -430,7 +430,11 @@ def live():
             # judged at the venue's price an hour before the start (one request a pick, once)
             if e.get('close') is None and e['kick'] <= stamp and not e.get('noClose'):
                 import polymarket_global as PG
-                pcl = PG.close(e['tok'], e.get('pmgStart') or e['kick'])
+                try:
+                    pcl = PG.close(e['tok'], e.get('pmgStart') or e['kick'])
+                except Exception as ex:  # noqa: BLE001  (asked again next run)
+                    print(f'::error::tennis close not read: {ex}')
+                    continue
                 if pcl is None:
                     e['noClose'] = True
                 else:

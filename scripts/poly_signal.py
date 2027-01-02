@@ -6,7 +6,7 @@ about the pick's value at the close that our model and the Novig line did not? R
     python3 scripts/poly_signal.py        # pulls Polymarket histories (cached in scripts/.cache/poly_signal)
 
 Pre-registered before the first run (Nov 13 2026). For every judged live game pick (NBA, CBB, CFB, NFL; spread, total,
-moneyline) matched to the Polymarket (polymarket.com, gamma-api + clob prices-history) market at the SAME team, side
+moneyline) matched to the Polymarket (polymarket.com, gamma-api + poly_prices.py) market at the SAME team, side
 and line, s = Polymarket's chance of our side at the flag time minus the chance the posted price implies (1 / decimal).
   T1  clvRet on s (day-clustered slope, t >= 2): Polymarket carries information the pick's price did not.
   T2  the filter "skip a pick when s < 0": kept picks' clvRet > all picks' (day-clustered paired t >= 2 on the dropped
@@ -35,7 +35,6 @@ import rule_monitor as RM  # noqa: E402
 OUT = os.path.join(ROOT, 'data', 'poly_signal.json')
 CACHE = os.path.join(HERE, '.cache', 'poly_signal')
 GAMMA = 'https://gamma-api.polymarket.com/events'
-CLOB = 'https://clob.polymarket.com/prices-history'
 TAG = {'nba': 'nba', 'cbb': 'ncaa-basketball', 'cfb': 'cfb', 'nfl': 'nfl'}
 ESPN = {'cfb': 'football/college-football', 'nfl': 'football/nfl', 'cbb': 'basketball/mens-college-basketball', 'nba': 'basketball/nba'}
 EQ = {'cfb': '&groups=80&limit=400', 'nfl': '&limit=100', 'cbb': '&groups=50&limit=500', 'nba': '&limit=100'}
@@ -165,10 +164,9 @@ def token(pick, e, th, ta):
 
 def price_at(tok, t, back=6 * 3600):
     """the last Polymarket price at or before t (within `back` seconds)"""
-    j = get(f'{CLOB}?market={tok}&startTs={t - back}&endTs={t}&fidelity=5')
-    hs = (j or {}).get('history') or []
-    hs = [h for h in hs if h.get('t', 0) <= t and 0.02 <= float(h.get('p', 0)) <= 0.98]
-    return float(hs[-1]['p']) if hs else None
+    import poly_prices
+    p = poly_prices.at(tok, t, back)
+    return p if p is not None and .02 <= p <= .98 else None
 
 
 def books():

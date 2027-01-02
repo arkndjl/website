@@ -83,6 +83,15 @@ def sec(ts):
     return ts[:-1] + ':00Z' if len(ts) == 17 else ts
 
 
+MAIN = .25      # a prop's main line has a no-vig chance of .25 to .75 on each side (about +300, the books' price cap)
+
+
+def main_line(oO, oU):
+    """is this pair of prices a main line? A venue with one thin rung open serves it as the main one: receptions over 3.5
+    at +4413 on Dec 26 2026 carried the whole NFL props record until Jan 2 2027"""
+    return oO is not None and oU is not None and MAIN <= nv(oO, oU) <= 1 - MAIN
+
+
 def entry(snaps):
     """the bet a prop's first snapshot with our number makes, or None"""
     for r in snaps:
@@ -215,5 +224,12 @@ def main():
     print('props paper:', len(bets), 'bets,', len(graded), 'graded,', len(cl), 'with a close')
 
 
+def test():
+    assert main_line(-115, -105) and main_line(250, -320) and not main_line(4413, -20000) and not main_line(None, -110)
+    row = {'t': '2027-01-01T00:00:00Z', 'k': '2027-01-02T00:00:00Z', 'm': None, 'sd': 1, 'oO': -110, 'oU': -110}
+    assert entry([row]) is None
+    print('props_paper: self-test ok')
+
+
 if __name__ == '__main__':
-    main()
+    test() if '--test' in sys.argv else main()

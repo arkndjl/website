@@ -1228,7 +1228,7 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
       ['The committee is fit on the 2015-26 fields from rating and wins above bubble (the 45th team), and gets 91% of at-large picks.',
        'The conference tournaments and the bracket are played out with the game model.'],
       'CBB tournament odds tab', ['CBB']),
-    E('Futures', 'The title, playoff, conference and division sims against the market consensus, with the vig removed.',
+    E('Futures', 'The title, playoff, conference and division sims against the market, with the vig removed.',
       ['They are display only. The win-total backtests found no proven edge (NBA b .22, t = 3.0 in sample and t = 1.5 held out).'],
       'Predictions futures tab; title odds on Rank / Standings', ['NFL', 'NBA', 'CFB', 'CBB']),
     E('Team badges', 'Team trait medals, each on one stat, shrunk by games to a reliability of .5.',

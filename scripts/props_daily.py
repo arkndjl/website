@@ -37,7 +37,7 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from props_paper import dec, nv, sec  # noqa: E402
+from props_paper import dec, main_line, nv, sec  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 PROPS = os.path.join(HERE, 'data', 'props')
@@ -133,6 +133,8 @@ def entry(F, R, snaps, since):
             if r.get('m') is not None and r.get('oO') is not None:
                 return None                          # its first priced row with our number didn't qualify
             continue
+        if not main_line(r['oO'], r['oU']):
+            return None                             # a stray rung, priced as nothing like a main line
         side, p, o = x
         ch = .5 + R['c'] * (p - .5)
         if kelly(R, ch, o) <= 0:
@@ -299,7 +301,7 @@ def teams(sport):
 
 def write(sport, R, rid, F, bets, now, out_fn, old):
     graded = [b for b in bets if b.get('res') in ('w', 'l', 'push')]
-    cm, ct = clustered([(b['id'], b['clv']) for b in bets if 'clv' in b])
+    cm, ct = clustered([(b['id'], b['clv']) for b in bets if 'clv' in b and b.get('res') != 'void'])
     rm, rt = clustered([(b['id'], b['ret']) for b in graded])
     tm = teams(sport)
     if old:
@@ -342,7 +344,7 @@ def write(sport, R, rid, F, bets, now, out_fn, old):
     out = {'sport': f'{sport}props', 'name': SP[sport]['name'], 'asof': now, 'rule': dict(R, id=rid),
            'backtest': F.get('backtest'), 'picks': picks, 'withdrawn': [], 'board': [],
            'record': {'n': len(graded), 'w': sum(b['res'] == 'w' for b in graded), 'l': sum(b['res'] == 'l' for b in graded),
-                      'clvN': sum('clv' in b for b in bets), 'clvRet': None if cm is None else round(cm, 4),
+                      'clvN': sum('clv' in b and b.get('res') != 'void' for b in bets), 'clvRet': None if cm is None else round(cm, 4),
                       'clvT': None if ct is None else round(ct, 2),
                       'sized': {'units': round(sum(b['u'] * b['ret'] for b in graded), 2), 'roi': None if rm is None else round(rm, 4)}},
            'log': log[-1500:]}

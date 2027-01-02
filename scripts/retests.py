@@ -228,6 +228,9 @@ def check(reg, prev, on, issues=None):
                 n = issues.ensure(t, d)
                 if n:
                     row['issue'] = n
+        if st in ('waiting', 'data') and issues is not None:
+            issues.close(t, f'Not due now: {"its data is not ready" if st == "data" else "the date moved to " + d.isoformat()}. '
+                            'A new issue opens when it is.')
         row['state'] = st
         rows.append(row)
     rows.sort(key=lambda r: (r['due'], r['t']))

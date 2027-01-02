@@ -88,6 +88,14 @@ def season_of(sport, kick):
     return d.year + 1 if d.month >= 7 else d.year
 
 
+def current(sport, kick, season, now):
+    """does a logged game count in the sport's record now? Its season; for tennis and CS2, which play through the new
+    year, the year up to now (the CS2 alarm of December 2026 had read as "collecting" from January 1)"""
+    if sport in OWN:
+        return iso(kick) > now - dt.timedelta(days=365)
+    return season_of(sport, kick) == season
+
+
 def clip(p):
     return min(max(p, 1e-4), 1 - 1e-4)
 
@@ -361,7 +369,7 @@ def report(sport, log, season, now, E=None, seasons=None):
         E, seasons = {}, None
     elif E is None:
         E, seasons = expectation(sport, season)
-    games = sorted([dict(e, id=gid) for gid, e in log.items() if e.get('res') is not None and season_of(sport, e['k']) == season
+    games = sorted([dict(e, id=gid) for gid, e in log.items() if e.get('res') is not None and current(sport, e['k'], season, now)
                     and (sport != 'soccer' or e.get('lg') in SOCCER_LGS and not e.get('et'))],
                    key=lambda e: e['k'])
     if E.get('lined'):
@@ -384,7 +392,7 @@ def report(sport, log, season, now, E=None, seasons=None):
     P = RM.params()
     D = RM.decide(rows, sd=1.0, P=P) if rows else None
     n = len(rows)
-    out = {'asof': stamp(now), 'sport': sport, 'season': season, 'loss': LOSS[sport], 'n': n, 'logged': sum(1 for e in log.values() if season_of(sport, e['k']) == season),
+    out = {'asof': stamp(now), 'sport': sport, 'season': season, 'loss': LOSS[sport], 'n': n, 'logged': sum(1 for e in log.values() if current(sport, e['k'], season, now)),
            'expectFrom': "the model's own chances" if sport in OWN else
            f"walk-forward {seasons[0]}-{seasons[-1]}, same calendar month{', lined games' if E.get('lined') else ''}" if seasons else None}
     if n:
@@ -526,6 +534,10 @@ def test():
     assert ok['status'] == 'ok', ok
     assert bad['status'] == 'alarm' and 'CUSUM' in bad['why'], bad
     assert few['status'] == 'collecting', few
+    # tennis and CS2 carry their record through January 1; the others count their season alone
+    jan = dt.datetime(2027, 1, 2, tzinfo=dt.timezone.utc)
+    assert current('cs2', '2026-12-01T00:00:00Z', 2027, jan) and not current('cs2', '2025-12-01T00:00:00Z', 2027, jan)
+    assert not current('nba', '2026-04-01T00:00:00Z', 2027, jan) and current('nba', '2026-12-01T00:00:00Z', 2027, jan)
     # merge keeps the last projection before the kick and never one made after it
     log = {}
     merge(log, {'a': {'k': '2026-10-01T23:00:00Z', 'm': 1.0}}, '2026-10-01T10:00:00Z')

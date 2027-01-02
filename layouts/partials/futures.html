@@ -49,7 +49,7 @@
 {{- $tf := cond (eq $sp "nfl") "sb" "title" }}{{ $pf := index (dict "nfl" "playoff" "nba" "playoff" "cfb" "cfp" "cbb" "bid") $sp }}{{ $pro := in (slice "nfl" "nba") $sp }}
 {{- range .rows }}{{ $t := index . $tf }}{{ $td := index . (printf "%sDk" $tf) }}{{ $p := index . $pf }}{{ $pd := index . (printf "%sDk" $pf) }}
 {{- if or $pro (ne $td nil) (ne $pd nil) (ne .confDk nil) }}{{ $rows = $rows | append (dict "sp" $sp "r" . "title" (or $t 0) "t" $t "td" $td "p" $p "pd" $pd) }}{{ end }}{{ end }}{{ end }}{{ end }}
-{{- define "futpair" }}{{ if eq .o nil }}<span class="cfb__dim">-</span>{{ else }}{{ if lt .o 0.005 }}&lt;1%{{ else }}{{ partial "num.html" (slice "%.0f%%" (mul .o 100)) }}{{ end }} <span class="cfb__dim">/ {{ with .d }}{{ if lt . 0.005 }}&lt;1%{{ else }}{{ partial "num.html" (slice "%.0f%%" (mul . 100)) }}{{ end }}{{ else }}-{{ end }}</span>{{ end }}{{ end }}
+{{- define "futpair" }}{{ if eq .o nil }}<span class="cfb__dim">-</span>{{ else }}{{ partial "oddspct.html" .o }} <span class="cfb__dim">/ {{ with .d }}{{ partial "oddspct.html" . }}{{ else }}-{{ end }}</span>{{ end }}{{ end }}
 {{- $book := delimit $books ", " }}
 {{- if $rows }}
 {{- partial "wintable-open.html" (dict "title" "futures" "icon" "football" "filter" "Lg" "gfxCols" "Lg,Team,xW,Title ours / mkt=Title,Playoff ours / mkt=Playoff,Conf ours / mkt=Conf,Div ours / mkt=Div" "gfxMax" "30") -}}
@@ -57,7 +57,7 @@
   <thead><tr>
     <th>Lg</th><th>Team</th>
     <th title="our expected regular-season wins (wins so far + simulated rest of season)">xW</th>
-    <th title="league or national title: our sim's chance / the market's price as a chance, vig removed (one consensus of Polymarket US, Kalshi, Novig and DraftKings; see the note)">Title ours / mkt</th>
+    <th title="league or national title: our sim's chance / the market's price as a chance, vig removed (DraftKings; see the note)">Title ours / mkt</th>
     <th title="make the playoffs (NFL, NBA), the 12-team playoff (CFB), the tournament field (CBB): our sim / the market">Playoff ours / mkt</th>
     <th title="conference title (CBB: regular season): our sim / the market, vig removed">Conf ours / mkt</th>
     <th title="division title (NFL): our sim / the market, vig removed">Div ours / mkt</th>
@@ -76,7 +76,7 @@
   {{- end }}
   </tbody>
 </table>
-{{- $about := "Display only: no bets, no positions. Our season sims next to the market's futures prices: one consensus of Polymarket US, Kalshi, Novig and DraftKings (through ESPN), each market's vig removed and summed to its slots; a team no venue prices shows no market number. College teams are listed when a venue prices them. The backtest above found no proven edge against the line, so a gap here is a disagreement, not a pick." }}
+{{- $about := "Display only: no bets, no positions. Our season sims next to the market's futures prices: DraftKings through ESPN, each market's vig removed and summed to its slots; a team it does not price shows no market number. Polymarket US, Kalshi and Novig are read and logged every day for the next test. College teams are listed when DraftKings prices them. The backtest above found no proven edge against the line, so a gap here is a disagreement, not a pick." }}
 {{- partial "wintable-close.html" (dict "fresh" $fresh "rows" (len $rows) "note" (printf "%s, %s" $book (substr $asof 0 10)) "about" $about) -}}
 {{- end }}
 {{- with site.Data.futures_blend }}
@@ -105,5 +105,5 @@
   </tbody>
 </table>
 {{- $c := .consensus.all }}{{ $nb := 0 }}{{ range .markets }}{{ $nb = add $nb (len .) }}{{ end }}
-{{- partial "wintable-close.html" (dict "rows" $nb "note" (printf "consensus %.4f, Polymarket %.4f, t %.2f, n %d" (float $c.llConsensus) (float $c.llPolymarket) (float $c.t) (int $c.n)) "about" "The weight on our season sim against the futures market on finished seasons (scripts/research/futures_blend_dec01): walk-forward sims at dated checkpoints beside that day's Polymarket and Kalshi prices. Nothing here is proven at t -2, so no blended number is shown anywhere. The status bar is the consensus of the two venues against Polymarket alone, log loss on rows with both.") -}}
+{{- partial "wintable-close.html" (dict "rows" $nb "note" (printf "consensus %.4f, Polymarket %.4f, t %.2f, n %d" (float $c.llConsensus) (float $c.llPolymarket) (float $c.t) (int $c.n)) "about" "The weight on our season sim against the futures market on finished seasons (scripts/research/futures_blend_dec01): walk-forward sims at dated checkpoints beside that day's Polymarket and Kalshi prices. Nothing here is proven at the ship bar, so no blended number is shown anywhere. The status bar is the consensus of the two venues against Polymarket alone, log loss on rows with both.") -}}
 {{- end -}}

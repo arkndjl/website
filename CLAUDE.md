@@ -1391,6 +1391,12 @@
   never a switch-off; `expect` there lists what must hold in season (records and FV that vary). data_health.py `sanity`
   (3-hourly) opens "implausible data: <sport>" with needs-fix, so the daily fix task takes it, and dispatches the sport's
   workflow (fallback inputs first). `python3 scripts/sanity.py --test`; `backtest <date>` replays bot commits.
+- A caught error counts too (Jan 2 2027, after the CFB ranking stood still for ten days behind a printed message): `data_health.py quiet` reads the
+  log of each data workflow's latest green run and opens "quiet failure: <workflow>" on a traceback, a ReferenceError or an `::error` line. A step that
+  carries on after a failure prints `::error::<what>`, never a plain line. The build gate fails on an undefined name in any script (`scripts/names_lint.config.mjs`).
+- Outside sources that change their address: a reader raises on an error body. `.get('history') or []` took Polymarket's retired price history for a market
+  that never traded; `scripts/poly_prices.py` is its one reader now. A prop's price enters the paper book only as a main line (`main_line()` in
+  scripts/props_paper.py, a no-vig chance of .25 to .75; a stray rung at +4413 had carried the NFL props record).
 - Season states read the calendar: a new phase, season-year or window rule reads `scripts/season.py` / `season.mjs`
   (`covered()` keeps an old rule for dates the calendar does not reach), and workflow windows read `season.py --get`.
 
