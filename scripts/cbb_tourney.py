@@ -761,7 +761,22 @@ def wins_in(ncaa):
 def f4_pairs(ncaa, field):
     semi = [g for g in ncaa if re.search(r'final four|national semifinal', g['note'], re.I)]
     pr = [(field[g['home']][1], field[g['away']][1]) for g in semi if g['home'] in field and g['away'] in field]
+    if len(pr) == 1:                # one semifinal set: the other two regions meet in the other
+        rest = tuple(sorted({v[1] for v in field.values()} - set(pr[0])))
+        pr += [rest] if len(rest) == 2 else []
     return pr if len(pr) == 2 and len({x for p in pr for x in p}) == 4 else None
+
+
+PAIRS = os.path.join(C.ROOT, 'data', 'cbb_f4_pairs.json')
+
+
+def live_pairs(tg, sr, season):
+    """which regions meet in the semifinals: the semifinals once ESPN lists them, else the committee's pairings typed in on
+    Selection Sunday (data/cbb_f4_pairs.json, {season: [[region, region], [region, region]]}), else None (by rating)"""
+    try: hand = [tuple(p) for p in json.load(open(PAIRS)).get(str(season)) or []]
+    except (OSError, ValueError): hand = []
+    have = {v[1] for v in sr.values()}
+    return f4_pairs(tg, sr) or (hand if len(hand) == 2 and {x for p in hand for x in p} == have else None)
 
 
 def fit():
@@ -1014,7 +1029,7 @@ def live(rows, d1, confs, net, T, tau, elo, ng, coef, sd, season, nsim=5000, gm=
                 sdv = g.get(k[0] + 'ap')
                 if sdv and m and g[k] in SS.ti:
                     sr[g[k]] = (sdv, m[1].title())
-        slots = actual_bracket(tg, sr, None, rating) if len(sr) >= 64 else None
+        slots = actual_bracket(tg, sr, live_pairs(tg, sr, season), rating) if len(sr) >= 64 else None
         if slots:
             actual = slots
             fdone = [(SS.ti[g['home']], SS.ti[g['away']]) if g['hs'] > g['as'] else (SS.ti[g['away']], SS.ti[g['home']])
@@ -1055,6 +1070,8 @@ def live(rows, d1, confs, net, T, tau, elo, ng, coef, sd, season, nsim=5000, gm=
         meta['proj'] = project_bracket(SS, teams, o, ctinfo, confs, actual, sr if actual else None, nsim, n_field)
         # the bracket's percent is the sim's own game: strength gap over the game sd and both teams' strength sd
         meta['proj']['pw'] = {'sd': float(sd), 'r': {t: [float(SS.r[SS.ti[t]]), float(tsd[SS.ti[t]])] for t in meta['proj']['seed'] if t in SS.ti}}
+        if actual:
+            meta['proj']['fin'] = {(g['home'], g['away']): (g['hs'], g['as']) for g in tg if g.get('hs') is not None}
     except Exception as e:            # the projected bracket sits out rather than stop the odds
         print('projected bracket failed:', repr(e), flush=True)
     return out, meta
@@ -1077,6 +1094,17 @@ def field_lines(sd, field):
     return {field[j]: slots_l[r] + 1 for r, j in enumerate(pick)}
 
 
+def settle(g, fin):
+    """a bracket game (scripts/bracket.py game()) that has been played: the real winner goes on, both scores on the card.
+    Without it an upset left the favourite by rating in the next round"""
+    a, b = (g.get('a') or {}).get('t'), (g.get('b') or {}).get('t')
+    r = fin.get((a, b)) or (fin[(b, a)][::-1] if (b, a) in fin else None)
+    if not a or not b or not r:
+        return g
+    g['a']['sc'], g['b']['sc'] = r
+    return dict(g, w=a if r[0] > r[1] else b, done=1)
+
+
 def _test():
     """field_lines on a toy 76-team field: 44 at-large teams on lines 1-12, 32 automatic bids whose conferences spread
     the 15 and 16 lines over members left out of the field. No team is put on a line the sims never gave it"""
@@ -1095,6 +1123,12 @@ def _test():
     sd = np.array(sd)
     line = field_lines(sd, field)
     assert len(line) == 76 and all(sd[i, line[i] - 1] > 0 for i in field), [(i, line[i]) for i in field if sd[i, line[i] - 1] == 0]
+    g = lambda: {'a': {'t': '1', 'p': .9}, 'b': {'t': '2', 'p': .1}, 'w': '1'}
+    u = settle(g(), {('2', '1'): (71, 64)})
+    assert u['w'] == '2' and u['done'] and (u['a']['sc'], u['b']['sc']) == (64, 71) and settle(g(), {('1', '3'): (5, 4)}) == g()
+    F = {'1': (1, 'East'), '2': (1, 'West'), '3': (1, 'South'), '4': (1, 'Midwest')}
+    sg = [{'home': '1', 'away': '3', 'note': 'X - Final Four'}]
+    assert f4_pairs(sg, F) == [('East', 'South'), ('Midwest', 'West')] and f4_pairs([], F) is None
     print('cbb_tourney test ok')
 
 

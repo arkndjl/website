@@ -7049,6 +7049,22 @@
    "trigger": "2026-27 finished, one more class of three-year outcomes",
    "gate": "held 3Y squared error and IN 3Y log loss better at the bar",
    "run_hint": "python3 scripts/research/hockey_jan02/hurdle_b.py goalies"
+  },
+  {
+   "key": "cbb_xnil_minutes_now",
+   "t": "CBB xNIL on minutes to date",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "players",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Jan 2 2027 (scripts/research/cbb_audit_jan02): a player's share of his team's minutes to date reads the full season's share at r .938 against .528 for the November projection, so Transfer%, open minutes and the builder's rotation read it now. xNIL priced on the same minutes moved away from On3's reported values (log sd .406 to .608), so it stays on the projection.",
+   "due": "2027-04-20",
+   "est": 1,
+   "trigger": "the first On3 NIL values read after the season ends",
+   "gate": "log error against On3's values on players not used to set the scale, lower at the ship bar",
+   "run_hint": "cbb_market.py with minNow in place of min in xNIL, against the On3 values on file that week"
   }
  ]
 }

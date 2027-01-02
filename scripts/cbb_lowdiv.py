@@ -607,6 +607,28 @@ def pool(a, b, wb):
     return r
 
 
+NCLS = {'Fr': ('Fr', 1), 'So': ('So', 2), 'Ju': ('Jr', 3), 'Se': ('Sr', 4)}
+
+
+def class_of(espn, ra, rb):
+    """(class, year): the NCAA's box scores this season first, since ESPN's D-II / D-III rosters still carry last season's
+    class for a third of the players with both (Jan 2 2027: 367 of ESPN's freshmen are sophomores in the box scores, 47
+    the other way); ESPN's where he has no line yet, a listed freshman with a line last season a sophomore at least"""
+    c = CLS.get(espn, ('', 0))
+    if c[1] >= 5: return c
+    if ra and ra.get('yr') in NCLS: return NCLS[ra['yr']]
+    return ('So', 2) if c[1] == 1 and rb else c
+
+
+def moved_line(key, tid, cls, claims, home, lines_prev):
+    """last season's line of a player new to this team, by name alone, so only when it can be his: one player of that
+    name last season, one claimant on this season's rosters, nobody of that name still at the old school, and no
+    freshman. A name shared by two players put one man's season on both (Jan 2 2027: 86 lines on two or more rows)."""
+    L = lines_prev.get(key) or []
+    if len(L) != 1 or cls == 1 or claims.get(key, 0) != 1 or (L[0]['team'], key) in home: return []
+    return L
+
+
 def grade():
     fit = json.load(open(FIT))
     keep, beta, mu, sd = fit['kept'], np.array(fit['beta']), np.array(fit['mu']), np.array(fit['sd'])
@@ -632,20 +654,26 @@ def grade():
     for (d, tid, key), r in prev.items(): lines_prev[key].append(r)
     rows = []
     seen = set()
+    home = {(r['team'], k) for L in (lines_now,) for k, v in L.items() for r in v} | {(tid, N.key(p[1] or '')) for tid, eid in espn_of.items() for p in ros[eid]['players']}
+    was = {(r['team'], k) for k, v in lines_prev.items() for r in v}
+    claims = Counter(k for t, k in home if (t, k) not in was)      # names on a roster or in a box score this season at a school they had no line for last season
     for tid, eid in espn_of.items():
         e = ros[eid]; t = teams[tid]
         for aid, name, pos, cls, ht, wt, photo in e['players']:
             key = N.key(name or '')
             if not key or key in d1 or (tid, key) in seen: continue
             a_ = [r for r in lines_now[key] if r['team'] == tid]
-            b_ = [r for r in lines_prev[key] if r['team'] == tid] or (lines_prev[key] if len(lines_prev[key]) == 1 else [])
+            b_ = [r for r in lines_prev[key] if r['team'] == tid]
+            same = bool(b_)
+            b_ = b_ or moved_line(key, tid, class_of(cls, a_[0] if a_ else None, None)[1], claims, home, lines_prev)
             if not a_ and not b_: continue
-            if CLS.get(cls, ('', 0))[1] >= 5: continue                 # out of eligibility after this season
+            c = class_of(cls, a_[0] if a_ else None, b_[0] if b_ else None)
+            if c[1] >= 5: continue                 # out of eligibility after this season
             seen.add((tid, key))
             ra = a_[0] if a_ else None; rb = b_[0] if b_ else None
             r = pool(ra, rb, PRIOR_W)
-            r['div'] = t['div']
-            if ra is None:     # last season's line, this season's team
+            r['div'] = t['div'] if ra or same else rb['div']     # a line earned in D-III is graded as one, wherever he plays now
+            if ra is None and same:     # last season's line, this season's team
                 r['srs'] = t['srs'] if tid in tnow and tnow[tid]['g'] >= 8 else rb['srs']
             f = features(r, nm if ra else nm_prev)
             x = (np.array([f[k] for k in keep]) - mu) / sd
@@ -654,7 +682,6 @@ def grade():
             lns = [line_of(x_, teams.get(x_['team'], {}).get('name') or x_['tname'], s_) for x_, s_ in ((ra, LIVE), (rb, LIVE - 1)) if x_]
             rep = {'plus': [l for l, v in sorted(parts, key=lambda t: -t[1]) if v >= 0.15][:4], 'minus': [l for l, v in sorted(parts, key=lambda t: t[1]) if v <= -0.15][:4]}
             arr = fit['arrivals']
-            c = CLS.get(cls, ('', 0))
             hti = ht_of(ht) or 78
             if AV and TR:
                 # his first D-I season if he moves up (the translation, over its out-of-time spread), then what such a
@@ -754,6 +781,25 @@ def line_of(r, team, s):
             'ft': round(100 * r['ft'] / r['fta'], 1) if r['fta'] else None}
 
 
+def _test():
+    A = {'team': '1', 'yr': '', 'div': 'd3'}
+    lp = {'jacob cook': [A], 'tyler williams': [A, dict(A, team='2')]}
+    assert moved_line('jacob cook', '9', 3, {'jacob cook': 1}, set(), lp) == [A]
+    assert not moved_line('jacob cook', '9', 3, {'jacob cook': 2}, set(), lp), 'two players of one name'
+    assert not moved_line('jacob cook', '9', 1, {'jacob cook': 1}, set(), lp), 'a freshman has no last season'
+    assert not moved_line('jacob cook', '9', 3, {'jacob cook': 1}, {('1', 'jacob cook')}, lp), 'he is still at the old school'
+    assert not moved_line('tyler williams', '9', 3, {'tyler williams': 1}, set(), lp)
+    assert class_of('FR', {'yr': 'So'}, A) == ('So', 2) and class_of('FR', None, A) == ('So', 2) and class_of('FR', None, None) == ('Fr', 1)
+    assert class_of('GR', {'yr': 'Se'}, A)[1] == 5 and class_of('JR', {'yr': ''}, None) == ('Jr', 3)
+    o = json.load(open(OUT)); ci = {k: j for j, k in enumerate(o['cols'])}; n = Counter()
+    for r in o['rows']:
+        for x in r[ci['last']] or []: n[(r[0], x['season'], x['team'], x['gp'], x['ppg'], x['mpg'])] += 1
+    d = [k for k, v in n.items() if v > 1]
+    if d: sys.exit(f'one season line on two D-II / D-III players: {len(d)}, {d[:4]}')
+    print('cbb lowdiv: one owner a line, classes from the box scores')
+
+
 if __name__ == '__main__':
+    if '--test' in sys.argv: _test(); sys.exit()
     if '--fit' in sys.argv: fit()
     grade()

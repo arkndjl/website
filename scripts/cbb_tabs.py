@@ -335,6 +335,12 @@ def main():
         for l in F['lines']:
             l['s']['war'] = rewar(l['s'].get('war'), l['s'].get('mp'), l['pos'], LAST)
             if l.get('prev'): l['prev']['war'] = rewar(l['prev'].get('war'), l['prev'].get('mp'), l['pos'], LAST - 1)
+    # last season's ARKPM on the footing of this season's column: every line carries the low-minute mean (rxpm_stab). The freeze
+    # kept the raw lines, where a 10-minute season reads +68 (VORA was frozen from those and does not move)
+    XP.rxpm_stab([(l['s'], l['s'].get('mp')) for l in F['lines']])
+    for l in F['lines']:
+        for k in ('xpm', 'oxpm', 'dxpm'): l['s'][k] = r1(l['s'].get(k))
+    norms = pos_norms([{**l['s'], 'mp': l['s']['mpg'], 'pos': l['pos'], 'min_per': l['min_per']} for l in F['lines']], key='pos')
     B = board()
     pre, pidof, bt = prior()
     by_pid = {}
@@ -517,7 +523,7 @@ def main():
         s = l['s']
         brk_last.append({'n': l['n'], 'tm': tm, 'pos': r['pos'] if r else l['pos'], 'age': None, 'sub': ('from ' + p['team'] if p['team'] != l['bt'] else 'So'),
                          'ph': r.get('photo') if r else None, 'lo': lo, 'xup': None, 'over': None, 'bpm': r1(xnow(s)), 'xb0': None,
-                         'bup': r1(xnow(s) - xnow(p)), 'minup': r1(s['mpg'] - p['mpg']), 'usgup': r1(s['usg'] - p['usg']),
+                         'bup': r1(s.get('xpm0', xnow(s)) - xnow(p)), 'minup': r1(s['mpg'] - p['mpg']), 'usgup': r1(s['usg'] - p['usg']),
                          'warup': r1(s['war'] - p['war'], 2), 'fvup': None, 'fv': r['fv'] if r else None, 'mp': s['mp'], 'pre': None, 'preL': ''})
     write('breakouts', {
         # standouts is a descriptive tab: it opens on what he has done (ARKPM to date against the preseason line), the
@@ -574,13 +580,14 @@ def main():
     drows = []
     # DECT (scripts/dect.py): college players with a year left, a consensus rank and a yNIL
     import dect as DECT
+    import cbb_mock as MK
     try:
         dfit = json.load(open(DECT.OUT)); mk = json.load(open(os.path.join(ROOT, 'data', 'cbb_market.json'))); nilby = {(p['name'], p['team']): p for p in mk['nil'] + (mk.get('nilDraft') or [])}
         payk = {t['team']: max(0.4, min(2.0, t['y'] / t['x'])) for t in mk['teamsNil'] if t.get('x') and t.get('y')}      # school pay per market dollar
     except (OSError, ValueError, KeyError): dfit, nilby, payk = None, {}, {}
     def dect_of(m, a):
         n = nilby.get((m['name'], m['school'])) or {}
-        if not dfit or 'gap' not in dfit or (m.get('cls') or '') not in ('Fr', 'So', 'Jr') or (m.get('declare') or 0) >= 1 or a is None: return {}
+        if not dfit or 'gap' not in dfit or (m.get('cls') or '') not in ('Fr', 'So', 'Jr') or (m.get('declare') or 0) >= 1 or m.get('young') or a is None: return {}
         v = DECT.nba_dect(m.get('cons'), a, n.get('y'), n.get('x'), dfit, payk.get(m['school']))      # a = age on draft night
         mpg = ((fvby.get((m['name'], m['school'])) or {}).get('now') or {}).get('mpg')      # share of a 40-minute game, for the hover
         return {**dict(zip(('dect', 'dectD', 'dectM', 'dectL', 'dectP', 'dectT'), v)), 'dectS': round(mpg / 40 * 100) if mpg is not None else None} if v else {}
@@ -593,11 +600,10 @@ def main():
                       'rng': f"{sim['lo']}-{sim['hi']}" if sim.get('lo') else '', 'conv': (m.get('slots') or {}).get('conv')})
     for s in M.get('staying') or []:
         r = fvby.get((s['name'], s['school'])) or {}
-        drows.append({'n': s['name'], 'tm': s['school'], 'pos': r.get('pos') or '', 'age': age(r) if r else None, 'ph': r.get('photo'), 'lo': r.get('logo'),
-                      'sub': (s.get('cls') or '') + ' · stays', 'slot': None, 'cons': s.get('cons'), 'ret': r1((1 - (s.get('declare') or 0)) * 100, 0), 'fv': r.get('fv'), **dect_of(s, age(r) + 0.7 if r and age(r) is not None else None),      # board age is at the season's start
-                      
+        drows.append({'n': s['name'], 'tm': s['school'], 'pos': r.get('pos') or '', 'age': MK.age_draft(r) if r else None, 'ph': r.get('photo'), 'lo': r.get('logo'),      # draft night, as the mocks' rows
+                      'sub': (s.get('cls') or '') + ' · stays', 'slot': None, 'cons': s.get('cons'), 'ret': r1((1 - (s.get('declare') or 0)) * 100, 0), 'fv': r.get('fv'), **dect_of(s, MK.age_draft(r) if r else None),
                       'nbaP': r1(r['nbaP'] * 100, 0) if r.get('nbaP') is not None else None, 'xbpm': r.get('xbpm'), 'rng': '', 'conv': None})
-    seasons = [{'s': SEASON, 'l': '2027 draft', 'rows': drows}] + past_drafts(esp)
+    seasons = [{'s': SEASON, 'l': f'{SEASON} draft', 'rows': drows}] + past_drafts(esp)
     for se in seasons: drk(se['rows'])
     write('draft', {
         'title': 'draft board', 'key': 'slot',
@@ -683,7 +689,7 @@ def teams(B, F, by_pid, pidof, bt, t2e, asof):
         top8 = fvs[:8]
         tal_rows.append({**base, 'tal': round(sum(top8) / len(top8), 1) if top8 else None, 'top': fvs[0] if fvs else None,
                          'n45': sum(1 for f in fvs if f >= 45), 'xnba': round(sum((r.get('nbaP') or 0) for r in rs), 1),
-                         'xb': round(sum(sorted([r.get('xbpm') or -5 for r in rs], reverse=True)[:8]) / 8, 1),
+                         'xb': round(sum(sorted([r.get('xbpm') if r.get('xbpm') is not None else -5 for r in rs], reverse=True)[:8]) / 8, 1),
                          'ark': P.get('rating'), 'rk': P.get('rk')})
     # TvE: ARK rank minus talent rank (+ = rated above the talent)
     for k in ('tal',):
