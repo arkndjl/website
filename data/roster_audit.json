@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-02T18:56Z",
+ "asof": "2027-01-02T20:54Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -29,13 +29,13 @@
     }
    ],
    "joined": 0,
-   "players": 1261,
+   "players": 1276,
    "rows": 5308
   },
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 52,
+     "flags": 51,
      "rows": 16746
     }
    },
@@ -563,24 +563,6 @@
      "site": "North Carolina"
     },
     {
-     "d": "2026-12-26",
-     "field": "depth",
-     "file": "static/data/depth/cfb.json",
-     "flag": "exit",
-     "head": "Plans to enter portal",
-     "kind": "exit",
-     "move": {
-      "d": "2026-12-26",
-      "head": "Plans to enter portal",
-      "kind": "exit"
-     },
-     "pid": "46502",
-     "player": "Riley Neer",
-     "pos": "WR",
-     "rotowire": "Ohio",
-     "site": "Ohio"
-    },
-    {
      "d": "2026-12-15",
      "field": "depth",
      "file": "static/data/depth/cfb.json",
@@ -978,7 +960,7 @@
     }
    ],
    "joined": 0,
-   "players": 2843,
+   "players": 2847,
    "rows": 16746
   },
   "nba": {
@@ -6352,7 +6334,7 @@
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 0,
+     "flags": 1,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -6373,6 +6355,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2027-01-02",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "minors",
+     "head": "Sent to minors",
+     "kind": "down",
+     "move": {
+      "d": "2027-01-02",
+      "head": "Sent to minors",
+      "kind": "down"
+     },
+     "pid": "5219",
+     "player": "Tanner Laczynski",
+     "pos": "LW",
+     "rotowire": "VGK",
+     "site": "VGK"
+    },
     {
      "d": "2026-12-07",
      "field": "tm",

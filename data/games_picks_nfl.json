@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2027-01-02T20:47:57Z",
+ "asof": "2027-01-02T20:56:47Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2027-01-02T17:31:40Z",
-  "ageH": 3.3,
+  "ageH": 3.4,
   "stale": false
  },
  "picks": [],
@@ -68,7 +68,7 @@
    "mk": "total",
    "side": "over",
    "line": 38.5,
-   "price": -105.0,
+   "price": -103.0,
    "edge": 7.4,
    "x": null,
    "why": "total market off",
@@ -100,7 +100,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -107.0,
+   "price": -105.0,
    "edge": 4.1,
    "x": null,
    "why": "spread market off",
@@ -204,6 +204,22 @@
    "tm": 43.1
   },
   {
+   "id": "2026_17_WAS_JAX",
+   "sport": "nfl",
+   "kick": "2027-01-02T21:30:00Z",
+   "home": "JAX",
+   "away": "WAS",
+   "mk": "total",
+   "side": "over",
+   "line": 42.5,
+   "price": -123.0,
+   "edge": 2.0,
+   "x": null,
+   "why": "total market off",
+   "m": 7.3,
+   "tm": 44.5
+  },
+  {
    "id": "2026_17_KC_LAC",
    "sport": "nfl",
    "kick": "2027-01-03T01:00:00Z",
@@ -252,22 +268,6 @@
    "tm": 45.0
   },
   {
-   "id": "2026_17_WAS_JAX",
-   "sport": "nfl",
-   "kick": "2027-01-02T21:30:00Z",
-   "home": "JAX",
-   "away": "WAS",
-   "mk": "total",
-   "side": "over",
-   "line": 43.5,
-   "price": -105.0,
-   "edge": 1.0,
-   "x": null,
-   "why": "total market off",
-   "m": 7.3,
-   "tm": 44.5
-  },
-  {
    "id": "2026_17_LV_ARI",
    "sport": "nfl",
    "kick": "2027-01-03T21:05:00Z",
@@ -304,9 +304,9 @@
   "2026_17_WAS_JAX": {
    "mk": "total",
    "side": "over",
-   "line": 43.5,
-   "price": -105.0,
-   "edge": 1.0,
+   "line": 42.5,
+   "price": -123.0,
+   "edge": 2.0,
    "ev": null,
    "units": 0.0,
    "home": "JAX",
@@ -377,7 +377,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -107.0,
+   "price": -105.0,
    "edge": 4.1,
    "ev": null,
    "units": 0.0,
@@ -449,7 +449,7 @@
    "mk": "total",
    "side": "over",
    "line": 38.5,
-   "price": -105.0,
+   "price": -103.0,
    "edge": 7.4,
    "ev": null,
    "units": 0.0,
@@ -534,7 +534,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 13098,
+  "snapshots": 13101,
   "buckets": [
    {
     "when": "24h+",
@@ -547,12 +547,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 809,
-    "clvRet": -0.0438,
-    "clvT": -17.09,
+    "clvN": 811,
+    "clvRet": -0.0439,
+    "clvT": -17.17,
     "clv": 0.16,
     "beat": 0.237,
-    "still": 0.664
+    "still": 0.665
    },
    {
     "when": "1-6h",
@@ -2950,7 +2950,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T20:47:57Z",
+ "checked": "2027-01-02T20:56:47Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
