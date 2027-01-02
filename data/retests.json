@@ -6998,6 +6998,22 @@
    "trigger": "2026-27 finished",
    "gate": "centre.py with 2026-27 added: pARKPM's t at the ship bar over all stints and next-season team net R2 not worse; ARKPM's layer the same on its own",
    "run_hint": "python3 scripts/nba_lineups.py --pull 2013 2027, then python3 scripts/research/audit_jan02/nba/centre.py"
+  },
+  {
+   "key": "cfb_portal_back_player",
+   "t": "A CFB portal entrant's own chance of playing for his old school again, against the flat rate",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "players",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Jan 2 2027 (scripts/research/audit_jan02/cfb): 4,022 entrants 2021-25, log loss a player .1973 to .1745 held out by season (t -4.46, 4 of 5), all of it from whether 247 rated him (unrated came back 11.0%, rated 1.6%); without the rating t -.66. The ratings on file were pulled after each cycle ended, so a player who went back may never have been rated. Flat .049 kept",
+   "after": "cfb:champ:2028",
+   "lag": 14,
+   "trigger": "the 2027 season's box scores are on file; each 2027 entrant's rating is read as it stood while he was in the portal (the dated versions of scripts/data/cfb_portal_next.json)",
+   "gate": "scripts/research/audit_jan02/cfb/prereg.md's fit on 2021-25, scored once on the 2027 class: log loss a player against the flat rate at the ship bar",
+   "run_hint": "python3 scripts/cfb_roster_hist.py 2020 2027; python3 scripts/research/audit_jan02/cfb/portal_back.py"
   }
  ]
 }
