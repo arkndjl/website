@@ -12,11 +12,12 @@ page labels these as not beating the line yet.
 
 Markets (MK): NFL Super Bowl, conference, division, playoffs; NBA title, conference, playoffs; CFB national title,
 the 12-team playoff, conference title; CBB national title, tournament bid, Final Four, conference regular season
-(conf) and conference tournament (conft). The market side is one consensus of Polymarket US, Kalshi, Novig and
-DraftKings through ESPN (scripts/futures_markets.py: weighted log-odds mean, then each market summed to its slots).
+(conf) and conference tournament (conft). The market side is DraftKings through ESPN alone since Dec 26 2026
+(SERVED in scripts/futures_markets.py; the consensus with Polymarket US, Kalshi and Novig missed the ship bar). Each market
+is summed to its slots, and every venue is still read and logged.
 
 A row: the team (college: id = its ESPN id, cn = its conference), then for each market f our sim's chance (f), the market's chance with the vig out (f + 'Dk', the
-name kept from when the market was DraftKings alone; null where no venue lists the team, never 0) and the venues
+name kept from the first board; null where no served venue lists the team, never 0) and the venues
 behind it (f + 'Src': DK, K, N, PM joined by +). Top level: books (venues a market), read (when each market's
 prices were read, UTC), slots (what each market sums to), priced (teams with a market number), raw (markets left
 unsummed: a qualifier market that lists too little of its field, so its tight exchange mids stand as they are).

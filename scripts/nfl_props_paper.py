@@ -40,7 +40,7 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from props_paper import dec, nv, sec  # noqa: E402
+from props_paper import MAIN, dec, main_line, nv, sec  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 PROPS = os.path.join(HERE, 'data', 'props')
@@ -137,6 +137,8 @@ def entry(F, R, snaps):
             return None
         if r.get('m') is None or r.get('oO') is None or r.get('oU') is None:
             continue
+        if not main_line(r['oO'], r['oU']):
+            return None                             # the first priced snapshot is a stray rung: no bet on this prop
         po = p_over(F, r['s'], r['m'], r['L'])
         if po is None:
             return None
@@ -205,6 +207,10 @@ def main():
         was_pass = {(b['id'], b['a'], b['s']) for b in old.get('bets', []) if b.get('pass')} if old.get('ruleId') == rid else set()
     except (OSError, ValueError):
         old, done, posted, was_pass = None, {}, {}, set()
+    for b in done.values():                       # booked off a stray rung before main_line(): void, out of the record
+        if not MAIN <= b['mkt'] <= 1 - MAIN:
+            b.update(res='void', off=1)
+            b.pop('ret', None)
     # the stake a started prop went off at is the one the nightly cap (scripts/night_cap.py) left in the picks log, not
     # the budget stake posted here (Nov 4 2026 audit: every run rewrote started props at their uncapped stake, so a
     # capped night's props graded, and counted toward the night, at their pre-cap size)
@@ -225,7 +231,7 @@ def main():
         if not b:
             continue
         b.update({'id': gid, 'a': a, 's': s, 'k': lst[0]['k'], 'n': next((r['n'] for r in lst if r.get('n')), None)})
-        pre = [r for r in lst if r['t'] < r['k'] and r['t'] >= b['t'] and r.get('oO') is not None and r.get('oU') is not None]
+        pre = [r for r in lst if r['t'] < r['k'] and r['t'] >= b['t'] and main_line(r.get('oO'), r.get('oU'))]
         if pre and b['k'] > now:
             c = pre[-1]
             pn = p_over(F, s, c['m'] if c.get('m') is not None else b['m'], c['L'])
@@ -304,7 +310,7 @@ def main():
             b['res'], b['ret'] = ('w' if win else 'l'), round(dec(b['o']) - 1 if win else -1.0, 4)
     bets.sort(key=lambda b: (b['k'], b['id'], -b['p']))
     graded = [b for b in bets if b.get('res') in ('w', 'l', 'push') and not b.get('pass')]
-    cl = [b for b in bets if 'clv' in b and not b.get('pass')]
+    cl = [b for b in bets if 'clv' in b and not b.get('pass') and b.get('res') != 'void']
 
     def clustered(xs):
         if len(xs) < 2:

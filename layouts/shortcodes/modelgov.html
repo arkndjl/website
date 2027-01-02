@@ -62,10 +62,10 @@
   {{- end }}
   {{- else }}{{ $M := site.Data.model_monitor }}
     <div class="wintable__scroll wts--in"><table class="cfb__table cfbm__t tstick" title="collecting = under 50 games scored · watch = CUSUM past half the alarm line or t below 0 · Line is the market's error at the line we logged, for scale (the close itself is on the picks backtest tab)">
-      <thead><tr><th>Model</th><th>Games</th><th title="the model's mean loss this season">Loss</th><th title="what the walk-forward lost on the same months (tennis, CS2: the loss the model's own chances imply)">Expected</th><th title="the market's loss at our logged line: mean |result - line| (margin models), log loss of the no-vig price (chance models)">Line</th><th title="last 300 games, clustered by game day (negative = worse than the backtest)">t</th><th title="CUSUM now / alarm at">CUSUM</th><th>Status</th></tr></thead>
+      <thead><tr><th>Model</th><th>Games</th><th title="the model's mean loss this season (tennis, CS2: the last 365 days)">Loss</th><th title="what the walk-forward lost on the same months (tennis, CS2: the loss the model's own chances imply)">Expected</th><th title="the market's loss at our logged line: mean |result - line| (margin models), log loss of the no-vig price (chance models)">Line</th><th title="last 300 games, clustered by game day (negative = worse than the backtest)">t</th><th title="CUSUM now / alarm at">CUSUM</th><th>Status</th></tr></thead>
       <tbody>
       {{- range $s := slice "cfb" "nfl" "cbb" "nba" "nhl" "soccer" "tennis" "cs2" }}{{ with index $M $s }}
-      <tr><td>{{ index $lab $s }} <span class="cfb__dim">{{ .season }}</span></td><td class="cfb__num">{{ .n }}</td>
+      <tr><td>{{ index $lab $s }} <span class="cfb__dim">{{ if in (slice "tennis" "cs2") $s }}365 days{{ else }}{{ .season }}{{ end }}</span></td><td class="cfb__num">{{ .n }}</td>
         <td class="cfb__num">{{ with .model }}{{ partial "num.html" (slice "%.3f" .) }}{{ else }}-{{ end }}</td><td class="cfb__num">{{ with .expected }}{{ partial "num.html" (slice "%.3f" .) }}{{ else }}-{{ end }}</td>
         <td class="cfb__num">{{ with .line }}{{ partial "num.html" (slice (cond (lt . 2.0) "%.3f" "%.2f") .) }}{{ else }}-{{ end }}</td>
         <td class="cfb__num">{{ with .test }}{{ with .t }}{{ partial "num.html" (slice "%+.1f" .) }}{{ else }}-{{ end }}{{ else }}-{{ end }}</td>

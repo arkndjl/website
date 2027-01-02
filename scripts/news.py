@@ -639,6 +639,16 @@ def roundup(day_items, n=10, floor=50, per_cat=3, per_tag=4):
     return out
 
 
+def one_way(items):
+    """ids of a board's FV moves on a day when it moved as a whole: 12 or more moves with 90% of them in one direction.
+    That is a refit, a rescaled map or a new year's ages, never news about the players (all 31 tennis moves of
+    Jan 1 2027 were drops with no match played; 279 CS2 rises on the Dec 7 refit)."""
+    by = {}
+    for i in items:
+        if i['cat'] == 'fv': by.setdefault((i['d'], i['sp']), []).append(i)
+    return {i['id'] for v in by.values() if len(v) >= 12 and not .1 < sum('+' in i['s'] for i in v) / len(v) < .9 for i in v}
+
+
 # ---- build --------------------------------------------------------------------------------------------------------
 def build(state, plays='fetch'):
     now = int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
@@ -686,6 +696,8 @@ def build(state, plays='fetch'):
         if o['cat'] == 'recruit':
             o['s'] = o.get('s', '').replace('recruit · cb', 'recruit · crystal ball').replace('recruit · fp', 'recruit · flip pick')
     items = [i for i in new + keep if i['d'] >= since and i['d'] <= today]
+    whole = one_way(items)
+    items = [i for i in items if i['id'] not in whole]
     items.sort(key=lambda i: (i['d'], i['w'] >= MAJOR, i['at']), reverse=True)
     days = []
     for i in items:
@@ -785,6 +797,8 @@ def _test():
     tp = ticker_pool([{'id': str(k), 'w': 90, 'at': 100 * H, 'd': '1970-01-05', 't': str(k)} for k in range(30)] +
                      [{'id': 'p%d' % k, 'w': 62, 'at': k * H, 'd': '1970-01-01', 't': 'p%d' % k, 'cat': 'portal'} for k in range(6)], 100 * H)
     assert len(tp) == TICKER_N and [x for x in tp if x[0] == 'p'] == ['p5', 'p4', 'p3', 'p2'] and tp[2] == 'p5', tp
+    fv = lambda n, up: [{'id': '%d' % k, 'cat': 'fv', 'd': 'x', 'sp': 't', 's': 'FV +3' if k < up else 'FV −3'} for k in range(n)]
+    assert len(one_way(fv(31, 0))) == 31 and len(one_way(fv(20, 19))) == 20 and not one_way(fv(20, 12)) and not one_way(fv(8, 8))
     assert portal_w(47, 2e5) == 78 and portal_w(39, 6e5) == 62 and portal_w(None, None) == 42 and portal_w(44, 0) == 62
     pt = portal('2026-12-01', {'cycle': 2027, 'players': [
         {'name': 'A B', 'from': 'Troy', 'pos': 'LB', 'fv': 47, 'st': 'done', 'to': 'Utah', 'd': '2026-11-20', 'cd': '2026-12-06'},

@@ -24,6 +24,10 @@ jobs:
           echo "HUGO=/tmp/hugo" >> "$GITHUB_ENV"
       - name: Strict JSON, file sizes, Hugo build
         run: python3 scripts/check_build.py --hugo
+      - name: No undefined name in any script (scripts/names_lint.config.mjs; a missing constant froze the CFB ranking for ten days)
+        run: |
+          npx --yes eslint@9.39.5 -c scripts/names_lint.config.mjs --no-inline-config 'scripts/*.mjs' 'worker/*.js' 'assets/js/*.js'
+          pipx run ruff==0.16.9 check --select F821,F823 --exclude scripts/research scripts
       - name: CBB availability snapshot on a runner's mixed player ids (Barttorvik blocked, ESPN fill)
         run: |
           python3 -m venv /tmp/gv && /tmp/gv/bin/pip install -q numpy
@@ -36,6 +40,12 @@ jobs:
           /tmp/gv/bin/python scripts/nba_credit.py --test
       - name: ARKRANK world rating self-test (scripts/esea_world.py, scripts/esea_rate.py)
         run: /tmp/gv/bin/python scripts/esea_world.py --test
+      - name: Polymarket price history, the paper book's main line guard and the model monitor
+        run: |
+          python3 scripts/poly_prices.py --test
+          python3 scripts/polymarket_global.py --test
+          python3 scripts/props_paper.py --test
+          python3 scripts/model_monitor.py --test
       - name: Futures boards and the market consensus (scripts/futures_board.py, scripts/futures_markets.py)
         run: python3 scripts/futures_board.py --test
       - name: Move headlines, flip origins and the news feed (scripts/rotowire_moves.py, recruit_news.py, news.py)

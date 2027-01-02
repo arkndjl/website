@@ -1,6 +1,7 @@
 # ARKBOARD data health (scripts/data_health.py, Nov 2 2026). Opens a GitHub issue (label data-alert) when
 #   - a data workflow ends red ("red run: <workflow>"; the job below starts only for a failed run, and the 3-hourly
 #     check closes the issue once the workflow's latest run is green),
+#   - a green run's log holds a code error ("quiet failure: <workflow>"; Jan 2 2027, after ten days of a frozen CFB ranking),
 #   - any feed in data/freshness.json passes its limit ("stale data: <sport>"; the sport's workflow is dispatched
 #     on open and at most once a day after), or
 #   - arkndjl.net still serves an older build 90 minutes after a commit to main ("deploy stuck"), or
@@ -94,6 +95,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/data_health.py runs
+      # a green run whose log holds a code error: a step allowed to fail, or a caught exception, skipped its product
+      # ("quiet failure: <workflow>", label needs-fix)
+      - name: Quiet failures
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/data_health.py quiet
       # a green run that wrote nonsense: files scripts/sanity.py held back in a bot run, and live files that break
       # data/sanity.json in season ("implausible data: <sport>", label needs-fix, the sport's workflow dispatched)
       - name: Implausible data

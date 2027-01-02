@@ -6,7 +6,7 @@
     python3 scripts/polymarket_global.py --test
 
 Public reads only, no account and no orders: open events from the gamma API (series ATP 10365, WTA 10366) and, for a
-pick's closing price, the clob's price history. polymarket.com's robots.txt allows every agent; the two API hosts
+pick's closing price, the price history (scripts/poly_prices.py). polymarket.com's robots.txt allows every agent; the two API hosts
 publish none. One request a series a run, one a graded pick.
 
 h2h() rows: {id, slug, lg 'ATP' | 'WTA', ev (the listing's event), a, b, start (ISO Z), bid, ask (of a, shares 0-1),
@@ -19,7 +19,6 @@ import sys
 
 UA = 'arkndjl.net-arkboard/1.0 (https://arkndjl.net)'
 GAMMA = 'https://gamma-api.polymarket.com/events'
-CLOB = 'https://clob.polymarket.com/prices-history'
 SERIES = {'ATP': 10365, 'WTA': 10366}
 FEE = 0.03                # the sports taker fee: FEE x p x (1 - p) a share
 
@@ -78,15 +77,11 @@ def cost(p):
 
 
 def close(tok, start, lead=3600):
-    """the token's last price at or before `lead` seconds ahead of the start (ISO Z), or None"""
+    """the token's last price at or before `lead` seconds ahead of the start (ISO Z), None when it had none that day;
+    raises when the price history cannot be read, so a pick is asked again on the next run"""
+    import poly_prices
     t1 = int(datetime.datetime.strptime(start, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc).timestamp()) - lead
-    try:
-        h = get(f'{CLOB}?market={tok}&startTs={t1 - 86400}&endTs={t1}&fidelity=10').get('history') or []
-    except Exception as ex:  # noqa: BLE001
-        print(f'polymarket global close: failed ({ex})')
-        return None
-    h = [x for x in h if x.get('t', 0) <= t1]
-    return float(h[-1]['p']) if h else None
+    return poly_prices.at(tok, t1)
 
 
 def self_test():
