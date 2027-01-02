@@ -248,12 +248,15 @@ def add_avz(rows, live=False, until=None, e2t=None):
         except Exception as e:  # noqa: BLE001
             print('injuries: RotoWire news unavailable:', e)
 
+    # RotoWire names the club, the rows carry ESPN's id (compared as it stood until Jan 2 2027, so no item ever matched)
+    club_nm = {t: n for r in rows for t, n in ((r['h'], r.get('hn')), (r['a'], r.get('an'))) if n} if live else {}
+
     def rw_spell(t, p, day):
         if not rw:
             return []
         k = NM.key(nm.get(p, ''))
         for (tk, pk), d in rw.items():
-            if pk == k and d < day and NM.same_team(tk, t):
+            if pk == k and d < day and club_nm.get(t) and NM.same_team(tk, club_nm[t]):
                 return [(d, None, 'inj', None, None, None)]
         return []
 

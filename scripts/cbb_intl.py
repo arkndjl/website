@@ -42,6 +42,7 @@ FV: an international's E[FV] sits on the same scale as a D-I player's, so he get
 that E[FV] (the preseason board's E[FV] -> FV curve, scripts/cbb_prior.json.gz). The college grades don't move.
 """
 import csv, html, json, math, os, re, subprocess, sys, time, difflib
+import datetime as dt
 from collections import defaultdict
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -956,6 +957,7 @@ def grade_live(fit, L):
     cols = ['name', 'team', 'logo', 'conf', 'pos', 'role', 'ovr', 'posRank', 'fv', 'plus', 'fvx', 'nbaP', 'xbpm', 'cls', 'elig', 'age', 'ageEst',
             'ht', 'wt', 'photo', 'new', 'last', 'rec', 'parts', 'report', 'links', 'intl', 'cons', 'boards', 'e', 'fvg']
     rows = []
+    to_draft = (dt.date(SEASON, 6, 25) - dt.date.today()).days / 365.25      # the model's age is draft night's, the board's is today's
     for p, f, e, pn, parts, fvx, lines in out:
         info = p['info'] or {}
         age = D.age_on(info['dob'], *time.gmtime()[:3]) if info.get('dob') else None
@@ -978,7 +980,7 @@ def grade_live(fit, L):
         fm = at_mean('cbb', fvx, cbb_z(None, True, pos_of(p['pos']), fvx))
         rows.append([p['name'], CLUB.get(p['school'], p['school']), None, lastd['lg'] if lastd else 'Intl', pos_of(p['pos']), None, 0, 0,
                      FS.fv_of('cbb', fm), False, round(fm, 2), round(pn, 4), None, 'Intl', 0,
-                     round(age, 1) if age else None, None if age else round(f['age'] - 0.7, 1), ht_str(info.get('hti')), None, None, 0,
+                     round(age, 2) if age else None, None if age else round(f['age'] - to_draft, 1), ht_str(info.get('hti')), None, None, 0,
                      lastd, None, lab, report(p, f, parts, lastd, fit), ({'bbref': f"{BBREF}/players/{p['slug']}.html"} if p['slug'] else {}),
                      1, p['cons'], p['nb'], round(e, 3), round(fvx, 2)])
     if os.path.exists(OUT) and DAILY and json.load(open(OUT)).get('rows') == json.loads(json.dumps(rows)):

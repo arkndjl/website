@@ -549,6 +549,11 @@
 - xHold / xBreak take a slope a side (`data/tennis_xhold.json`, `scripts/research/audit_jan02/tennis/xhold.py --ship`; t -6.41, 12 of 12).
   Failed beside the match blend: ace rate, points by certainty, home country (retest `tennis_match_ace_home`); the January prospect grade averaged
   with October's (t 2.0, worse). A year's turn moves prospects about .5 down on past seasons by design.
+## Soccer seasons turning over (Jan 2 2027)
+
+- ESPN moves MLS, Norway and Sweden to the new year weeks or months before a match: the odds (`build()` in soccer_games.py) and the tables
+  (`not_started()` in fetch_standings.py) keep last season until the new one has clubs or matches. A league's format lives in `SPRINT` / `SPLIT` /
+  `REL`, its tiebreak in `first_tie()`. `python3 scripts/soccer_selftest.py` after a change (build gate); ids and ties are in docs/rules/metrics.md.
 
 ## Market value and lineup credit in the player metrics (Dec 23; `scripts/research/flagship_dec23/`, `prereg.md` first)
 
@@ -670,6 +675,19 @@
   from a team's last game passed, tune t -2.77, held -1.83). NHL has no injury term.
 - Short-window form (5 / 10 game ratings beside the shipped one, cover form against the close) failed in NBA, NHL, CBB
   and NFL (retest `form_short_window`); the stale-injury horizon is retest `rank_injuries_stale`.
+
+## CBB sweep (Jan 2 2027; scripts/research/cbb_audit_jan02/, `prereg.md` first)
+
+- Minutes in the CBB market tools are his minutes to date (`min_now()` in cbb_market.py, `minNow`): a player's share of his team's minutes so far
+  reads the full season's share at r .938 against .528 for the November projection (t -80.4). Transfer%, open minutes and the builder's rotation read it;
+  xNIL stays on the projection (`min`), which sits closer to On3's values (retest `cbb_xnil_minutes_now`).
+- Mock: nobody too young for the draft is in it (`too_young()` in cbb_mock.py: under 19 at the end of its calendar year, never on an estimated age),
+  a prospect on two lists is one prospect (`one_name()`), and an age is his age on draft night.
+- The preseason board file lacks schools ESPN lists (`repair_teams()` in cbb_live.py adds them each run; `check_teams()` warns when one is short).
+- An NCAA play-by-play team is read as a school by `scripts/data/cbb_ncaa_ids.json` (written from this season), never by shared player names in a past
+  season. D-II / D-III class year is the NCAA box's, and a line found by name alone counts only with one owner (`moved_line()` in cbb_lowdiv.py).
+- The real bracket (from Selection Sunday): finished games are settled (`settle()` in cbb_tourney.py) and the semifinal region pairs come from
+  `data/cbb_f4_pairs.json`, typed in that night (season roll alert `cbb-f4-pairs-2027`), since ESPN shows them only once the semifinals are set.
 
 ## CBB live FV maps (Dec 2)
 

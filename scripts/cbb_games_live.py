@@ -563,6 +563,8 @@ def cbb_bracket(pj, nc, names, abbr, logo, confs, sims):
     """data/brackets/cbb.json: the projected NCAA bracket (scripts/cbb_tourney.py project_bracket), four regions of
     16 lines with the opening round (First Four to 2026, Opening Round from 2027), each game to the side more likely to reach the next round"""
     import bracket as BK
+    import cbb_tourney
+    gm = lambda *x: cbb_tourney.settle(BK.game(*x), pj.get('fin') or {})      # a played game keeps its result
     rk = ['bid', 'r32', 's16', 'e8', 'f4', 'final', 'champ']
     odds = {t: {k: v.get(k, 0.0) for k in rk} for t, v in nc.items() if v.get('bid', 0) >= 0.005 or t in pj['seed']}
     seed = pj['seed']
@@ -570,17 +572,17 @@ def cbb_bracket(pj, nc, names, abbr, logo, confs, sims):
     rn = ['First round', 'Second round', 'Sweet 16', 'Elite 8']
     for r in range(4):
         sl = pj['slots'][r * 16:(r + 1) * 16]
-        ff = [BK.game(a, b, seed, odds, 'bid', 'r32') for a, b in sl if b]
-        cur = [BK.game(a, b, seed, odds, 'bid', 'r32')['w'] if b else a for a, b in sl]
+        ff = [gm(a, b, seed, odds, 'bid', 'r32') for a, b in sl if b]
+        cur = [gm(a, b, seed, odds, 'bid', 'r32')['w'] if b else a for a, b in sl]
         rounds = ([{'name': pj.get('open', 'First Four'), 'games': ff}] if ff else [])
         for k in range(4):
-            gs = [BK.game(cur[i], cur[i + 1], seed, odds, rk[k] if k else 'bid', rk[k + 1]) for i in range(0, len(cur), 2)]
+            gs = [gm(cur[i], cur[i + 1], seed, odds, rk[k] if k else 'bid', rk[k + 1]) for i in range(0, len(cur), 2)]
             rounds.append({'name': rn[k], 'games': gs})
             cur = [g['w'] for g in gs]
         alive.append(cur[0])
         secs.append({'name': pj['regions'][r], 'rounds': rounds})
-    f4 = [BK.game(alive[0], alive[1], seed, odds, 'f4', 'final'), BK.game(alive[2], alive[3], seed, odds, 'f4', 'final')]
-    fg = BK.game(f4[0]['w'], f4[1]['w'], seed, odds, 'final', 'champ')
+    f4 = [gm(alive[0], alive[1], seed, odds, 'f4', 'final'), gm(alive[2], alive[3], seed, odds, 'f4', 'final')]
+    fg = gm(f4[0]['w'], f4[1]['w'], seed, odds, 'final', 'champ')
     secs.append({'name': 'Final Four', 'rounds': [{'name': 'Semifinals', 'games': f4}, {'name': 'Final', 'games': [fg]}],
                  'champ': {'t': fg['w'], 'p': odds.get(fg['w'], {}).get('champ', 0.0)}})
     lines = sorted(seed, key=lambda t: (seed[t], -odds.get(t, {}).get('bid', 0)))

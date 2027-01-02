@@ -401,6 +401,49 @@ def _spread(o, delta):
         o[k] = round(o[k] + sh[k] * delta, 2)
 
 
+def known_ids(S, mv_link=None, mv_cur=None, files=None):
+    """FotMob row -> the Understat id he already has: resolve(fm row) or None. First by the Transfermarkt id both his
+    FotMob id (scripts/data/soccer_mv_cur.json.gz link, from the last run of soccer_mv.py) and an Understat id carry,
+    then by a full name that one Understat id alone had in the last three seasons. Before Jan 2 2027 a player Understat
+    had not seen this season always got a new id: 148 of 201 had one already (Saliba, de Ligt), so they lost their
+    earlier seasons in the projections and sat on the rookies tab."""
+    import soccer_players as P
+    try:
+        link = (mv_link or D.load(P.MV_LINK))['p']
+    except OSError:
+        link = {}
+    try:
+        cur = (mv_cur or D.load(os.path.join(HERE, 'data', 'soccer_mv_cur.json.gz'))).get('link') or {}
+    except OSError:
+        cur = {}
+    tm = defaultdict(set)
+    for u, t in list(link.items()) + [(u, t) for u, t in cur.items() if not u.startswith('fm')]:
+        tm[int(t)].add(u)
+    names, clubs = defaultdict(set), defaultdict(set)
+    for y in range(S - 3, S):
+        try:
+            rows = files[y] if files is not None else json.load(open(os.path.join(P.SDIR, f'{y}.json')))['players']
+        except (OSError, KeyError):
+            continue
+        for o in rows:
+            if not o['p'].startswith('fm'):
+                names[NM.key(o['n'])].add(o['p'])
+                clubs[o['team']].add((o['n'], o['p']))
+    linked = {u for c in tm.values() for u in c}          # an id whose own page is known is nobody else
+
+    def resolve(o):
+        t = cur.get(o['p'])
+        c = tm.get(int(t), ()) if t is not None else ()
+        if c:                                 # his Transfermarkt page decides
+            return next(iter(c)) if len(c) == 1 else None
+        k, free = NM.key(o['n'] or ''), (lambda p: t is None or p not in linked)
+        c = {p for p in names.get(k, ()) if free(p)} if ' ' in k else set()
+        if not c:                             # his old club's rows by the shared rules (Daniel Burn / Dan Burn)
+            c = {p for n, p in clubs.get(o['team'], ()) if NM.strength(n, o['n'] or '') >= 1 and free(p)}
+        return next(iter(c)) if len(c) == 1 else None
+    return resolve
+
+
 def overlay(S, out, stale, F, FS, LS):
     """the season file's rows (Understat's, as far as it got) moved onto FotMob for each league in `stale`
     (soccer_players.staleness): minutes and counting stats to date, GAR and ARKSV at the blended rate. Players Understat
@@ -416,6 +459,7 @@ def overlay(S, out, stale, F, FS, LS):
                 prev[r['p']] = r
     except OSError:
         pass
+    known = known_ids(S)
     moved = {}
     for lg in sorted({x['lg'] for x in stale}):
         try:
@@ -435,6 +479,14 @@ def overlay(S, out, stale, F, FS, LS):
         # come from the table's own rows (before Dec 7 they were read off the rates: xG 0 for most players)
         tot = {o['p']: o for o in tab['players']}
         L = link(fr, us, ahead=fmg - usg)
+        ids, taken = {}, {id(r) for r in L.values()}     # players link() left: the Understat id they already have
+        for o in sorted((o for o in fr if o['p'] not in L), key=lambda o: -o['min']):
+            p = known(o)
+            mine = [r for r in us if r['p'] == p and id(r) not in taken] if p else []
+            if len(mine) == 1 and o['min'] >= mine[0]['min'] - 200:
+                L[o['p']] = mine[0]; taken.add(id(mine[0]))
+            elif p and not any(r['p'] == p for r in us) and p not in ids.values():
+                ids[o['p']] = p
         depth = usg / fmg
         (ag, kg), (as_, ks) = blend_at(G, 'gar', depth), blend_at(G, 'sv', depth)
         title = defaultdict(lambda: defaultdict(int))
@@ -448,7 +500,7 @@ def overlay(S, out, stale, F, FS, LS):
         for o in fr:
             u = L.get(o['p'])
             pos = u['pos'] if u else o['pos']
-            o['pv'], o['pn'] = prior_of(prev, u['p']) if u else (0.0, 1.0)
+            o['pv'], o['pn'] = prior_of(prev, u['p'] if u else ids.get(o['p']))
             eg = predict(o, G['co']['gar'], True) + lg_g(F, LS, lg, S) - F['repl'][pos]
             es = predict(o, G['co']['sv'], False) + lg_s(FS, LS, lg, S) - FS['repl'][pos]
             c = tot.get(o['p'], {})
@@ -459,7 +511,7 @@ def overlay(S, out, stale, F, FS, LS):
                 if o['min'] < 90:
                     continue
                 t = title.get(o['tid'])
-                row = {'p': o['p'], 'n': o['n'], 'team': max(t, key=t.get) if t else o['team'], 'lg': lg, 'pos': pos,
+                row = {'p': ids.get(o['p'], o['p']), 'n': o['n'], 'team': max(t, key=t.get) if t else o['team'], 'lg': lg, 'pos': pos,
                        'mp': o['mp'], 'min': o['min'], 'g': fm['g'], 'a': fm['a'], 'npxg': round(fm['npxg'], 2),
                        'xa': round(fm['xa'], 2), 'xg': round(fm['xg'], 2), 'sh': round(fm['sh'] or 0), 'kp': fm['kp'],
                        'ch': 0.0, 'bu': 0.0, 'st': min(o['mp'], round(o['min'] / 90)), 'onxgd': 0.0, 'off': 0.0, 'def': 0.0, 'oth': 0.0, 'fph': o['p'][2:]}
@@ -485,6 +537,7 @@ def overlay(S, out, stale, F, FS, LS):
                     u['sh'] = round(u['sh'] * x)
                 u['ch'], u['bu'], u['st'] = round(u['ch'] * x, 2), round(u['bu'] * x, 2), round(u['st'] * x)
                 u['mp'] = max(u['mp'], o['mp'] - sum(q['mp'] for q in oth))
+                u['st'] = min(u['st'], u['mp'])
                 u['min'] = nmin
                 n += 1
             m90 = u['min'] / 90

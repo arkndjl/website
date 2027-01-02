@@ -574,7 +574,7 @@ def main():
                   f"held-out log loss vs the base rate {g['base']:.4f} -> {g['cand']:.4f} (t {g['t']}, {g['won']}/{g['seasons']} seasons), "
                   f"top decile {round(100 * ff['top_decile_share'])}% of freshman breakouts")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({'sport': 'cbb', 'season': '2026-27', 'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+    json.dump({'sport': 'cbb', 'season': f'{BASE_YEAR}-{(BASE_YEAR + 1) % 100}', 'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
                'base': label, 'u': {'lab': 'USG', 'dec': 1},
                'tiers': [{'k': k, 'lab': f'USG {k}'} for k in TIERS],
                'stat': {'lab': 'PTS/40', 'eff': 'TS%', 'dec': 1, 'edec': 1},

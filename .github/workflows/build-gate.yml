@@ -29,6 +29,11 @@ jobs:
           python3 -m venv /tmp/gv && /tmp/gv/bin/pip install -q numpy
           /tmp/gv/bin/python scripts/cbb_games.py --smoke
           /tmp/gv/bin/python scripts/cbb_tourney.py --test
+          /tmp/gv/bin/python scripts/cbb_mock.py --test
+          /tmp/gv/bin/python scripts/cbb_market.py --test
+          /tmp/gv/bin/python scripts/cbb_lowdiv.py --test
+          /tmp/gv/bin/python scripts/cbb_lineups.py --test
+          /tmp/gv/bin/python scripts/cbb_recruit_fit.py --test
       - name: NBA game model self-tests (season rosters, box score coverage, the market filter, live inputs)
         run: |
           python3 scripts/nba_games.py --test
@@ -61,6 +66,10 @@ jobs:
           python3 scripts/transactions.py --test
           /tmp/gv/bin/python scripts/nhl_games.py --test
           python3 scripts/rotowire.py --test
+      - name: Soccer seasons turning over, second sources and source checks
+        run: |
+          /tmp/gv/bin/python scripts/soccer_selftest.py
+          python3 scripts/soccer_data.py --test-inputs
       - name: NFL postseason sims and last week, CFB bowl opt-outs and known plans
         run: |
           python3 scripts/nfl_games.py --test

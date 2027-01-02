@@ -54,6 +54,10 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
 ## Hockey and soccer
 
 - **NHL WAR** descriptive, **pWAR** projection.
+- **Soccer ids and ties (Jan 2 2027)**: a player Understat has not posted this season takes the Understat id he already has (`known_ids()` in
+  soccer_fm_gar.py: Transfermarkt page, full name, then the name rules at his club), never a new one. Simulated tables break ties the way the
+  league does (`first_tie()` in soccer_games.py: head to head in La Liga, Serie A, Portugal and Turkey, wins in MLS). MLS 2027 is a 14-match
+  sprint season with 8 playoff seats (`SPRINT`). `soccer_selftest.py` is in the build gate.
 - **Soccer ARKSV / ARKSVAR**: goals over replacement; the Ballon d'Or model runs on ARKSVAR.
 
 ## All-time lists

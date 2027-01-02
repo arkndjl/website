@@ -715,6 +715,8 @@ def model_inputs(g):
     if av and av[1] >= AVZ_MIN_N and av[0] == 0:
         bad.append(f'soccer game model: injury term 0 on all {av[1]} scored matches to play (line-ups stale: Understat'
                    + (', and FotMob behind it' if fb else '') + ')')
+    if cov.get('noMap'):
+        bad.append('soccer game model: no Transfermarkt id for ' + ', '.join(cov['noMap']) + ' (soccer_games.E2T_ADD), squad value edge 0')
     return bad
 
 
@@ -729,6 +731,7 @@ def _inputs_test():
     fm = {'inputs': {'days': 30, 'xg': {'eng.1': [40, 40, '2026-12-14']}, 'avz': [9, 40],
                      'standin': {'eng.1': {'last': '2026-10-24', 'behind': 80, 'fm': 80}}}}
     assert model_inputs(fm) == []
+    assert len(model_inputs({'inputs': {'xg': {}, 'avz': None, 'noMap': ['1 Le Mans']}})) == 1
     fm['inputs']['xg']['eng.1'] = [40, 10, '2026-11-20']
     b = model_inputs(fm)
     assert len(b) == 1 and 'FotMob, Understat behind' in b[0], b
@@ -761,6 +764,10 @@ def check(max_h=30):
         bad.append('soccer GAR: Understat behind in ' + ', '.join(x['lg'] for x in w['stale'])
                    + ' and the FotMob stand-in is off')
     bad += model_inputs(load(os.path.join(ROOT, 'data/soccer_games.json')) if os.path.exists(os.path.join(ROOT, 'data/soccer_games.json')) else None)
+    lu, _ = age('static/data/lineups/soccer.json')
+    for lg, (k, n) in sorted(((lu or {}).get('cov') or {}).items()):
+        if n >= 20 and k < .9 * n:
+            bad.append(f'soccer lineups: {lg} line-ups on {k} of {n} matches')
     for b in bad:
         print('::error::' + b)
     print('soccer sources:', 'ok' if not bad else f'{len(bad)} problem(s)')

@@ -235,6 +235,14 @@
    "key": "class"
   },
   {
+   "id": "cbb-f4-pairs-2027",
+   "on": "2027-03-14",
+   "do": "alert",
+   "t": "Final Four region pairs for the real bracket",
+   "lead": 1,
+   "body": "On Selection Sunday write the two region pairs the committee announces to data/cbb_f4_pairs.json, {\"2027\": [[\"East\", \"West\"], [\"South\", \"Midwest\"]]} with that year's pairs; ESPN's games show them only once the semifinals are set."
+  },
+  {
    "id": "cbb-freeze-2027",
    "on": "2027-04-07",
    "do": "alert",
@@ -407,6 +415,15 @@
    "off": 0,
    "auto": 1,
    "mode": "int"
+  },
+  {
+   "key": "season",
+   "file": "scripts/cbb_tabs.py",
+   "rx": "^SEASON, LAST = (\\d{4}), \\d{4}",
+   "off": 0,
+   "auto": 0,
+   "mode": "shift-line",
+   "why": "after the 2026-27 freeze (cbb-freeze alert)"
   }
  ]
 }
