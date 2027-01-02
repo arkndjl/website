@@ -1301,6 +1301,10 @@ SPLIT = {'den.1': (22, [(6, 10), (6, 10)]), 'aut.1': (22, [(6, 10), (6, 10)], 'h
 MLS = 'usa.1'
 NOLINK = {MLS}
 GP = {MLS: 34}                                      # matches a club plays where it isn't a double round robin
+# the 2027 sprint season (Feb to May, before MLS moves to July-May): 14 matches a club inside its conference, then the
+# top 8 a conference in a single-elimination bracket, the side higher in the Shield table at home
+# (https://www.mlssoccer.com/2027mlssprintseason/faq)
+SPRINT = {(MLS, 2027): 14}
 LEAGUES_SHOWN = D.BIG5 + D.SHOWN + [MLS]
 UEFA = ['uefa.champions', 'uefa.europa', 'uefa.europa.conf']
 GPM = 1.4                                           # goals a side a match: margin error -> log-rate shift
@@ -1436,7 +1440,8 @@ def season_rows(L, lg, S, groups=None):
     play-offs"""
     return [r for r in L.rows if r['lg'] == lg and D.season_of(r['day'], lg) == S
             and (r.get('hs') is not None or r['st'] not in ('abandoned', 'canceled', 'cancelled'))
-            and (groups is None or r['h'] in groups and r['a'] in groups and r.get('slug') in (None, 'regular-season'))]
+            and (groups is None or r['h'] in groups and r['a'] in groups
+                 and r.get('slug') in (None, 'regular-season', 'sprint-season'))]
 
 
 def split_phase(rs, G):
@@ -1454,7 +1459,9 @@ def league_odds(L, lg, S, rng, n=SIMS):
     rs = season_rows(L, lg, S, groups)
     teams = sorted({r['h'] for r in rs} | {r['a'] for r in rs})
     nt = len(teams)
-    gpc = GP.get(lg, 2 * (nt - 1))
+    if not teams:                       # a season listed without a league match this reader knows: the caller falls back
+        return None
+    gpc = SPRINT.get((lg, S)) or GP.get(lg, 2 * (nt - 1))
     sp = SPLIT.get(lg)
     reg, post = split_phase(rs, sp[0]) if sp else (rs, [])
     played = [r for r in rs if r.get('hs') is not None]
@@ -1519,17 +1526,18 @@ def league_odds(L, lg, S, rng, n=SIMS):
     if groups:
         por = [r for r in L.rows if r['lg'] == lg and D.season_of(r['day'], lg) == S and 'playoff' in (r.get('slug') or '')
               or r['lg'] == lg and D.season_of(r['day'], lg) == S and r.get('slug') == 'mls-cup']
-        mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, por, out)
+        mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, por, out, sprint=(lg, S) in SPRINT)
     return out, left, total, teams
 
 
-def mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, po, out):
+def mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, po, out, sprint=False):
     """MLS play-offs (2024+ format) on each simulated final table: the top 9 in each conference; 8 v 9 wild card at
     8; round one best of three (1 v wild card, 2 v 7, 3 v 6, 4 v 5; the better seed hosts games 1 and 3); then one
     match a round, the better seed at home (1/WC v 4/5, 2/7 v 3/6, conference final); MLS Cup at the club with more
     points. Wild card and round one level after 90 go straight to penalties; later rounds play 30 minutes of extra
     time first. Penalties are a coin flip. Play-off matches already played are kept (po). Adds conf, cpos (mean
-    conference place), po (top 9), r1 (top 7: straight to round one), cf (conference title), cup (MLS Cup)."""
+    conference place), po (top 9), r1 (top 7: straight to round one), cf (conference title), cup (MLS Cup).
+    sprint (2027): the top 8, no wild card, one match a round (1 v 8, 4 v 5, 2 v 7, 3 v 6), so r1 is po."""
     n, nt = pts.shape
     ar = np.arange(n)
     ix = {t: i for i, t in enumerate(teams)}
@@ -1572,6 +1580,7 @@ def mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, po, o
         w1, w2 = game(x, y, False, 0), game(y, x, False, 1)
         w3 = game(x, y, False, 2)
         return np.where(w1 == w2, w1, w3)
+    seats = 8 if sprint else 9
     key = pts * 1e6 + (gd + 500) * 1e3 + gf + rng.random(pts.shape)
     seed = np.zeros((n, nt), int)
     champ = {}
@@ -1581,22 +1590,23 @@ def mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, po, o
         cols = np.array([ix[t] for t in teams if groups[t] == c])
         order = cols[np.argsort(-key[:, cols], axis=1)]          # n x conference size: seed k's club
         seed[ar[:, None], order] = np.arange(len(cols))[None, :]
-        S_ = [order[:, k] for k in range(min(9, len(cols)))]
-        wc = game(S_[7], S_[8], False)
-        a, b, c_, d_ = bo3(S_[0], wc), bo3(S_[3], S_[4]), bo3(S_[1], S_[6]), bo3(S_[2], S_[5])
+        S_ = [order[:, k] for k in range(min(seats, len(cols)))]
 
         def single(x, y):
             hx = seed[ar, x] < seed[ar, y]
             return game(np.where(hx, x, y), np.where(hx, y, x), True)
+        r1 = single if sprint else bo3
+        wc = S_[7] if sprint else game(S_[7], S_[8], False)
+        a, b, c_, d_ = r1(S_[0], wc), r1(S_[3], S_[4]), r1(S_[1], S_[6]), r1(S_[2], S_[5])
         for x in (a, b, c_, d_):
             res['sf'][ar, x] = 1
         f1, f2 = single(a, b), single(c_, d_)
         res['cfin'][ar, f1] = 1; res['cfin'][ar, f2] = 1
         champ[c] = single(f1, f2)
         sdk[c] = np.stack(S_, 1)
-        for k in range(9):
+        for k in range(len(S_)):
             res['po'][ar, S_[k]] = 1
-            if k < 7:
+            if k < 7 or sprint:
                 res['r1'][ar, S_[k]] = 1
         res['cf'][ar, champ[c]] = 1
     cs = list(champ.values())
@@ -1614,9 +1624,9 @@ def mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, po, o
     def _pw(a, b, kk, seed):                          # the bracket's percent: this game or series through the sim's own game()
         xa, xb = ix[a], ix[b]
         X, Y = np.full(n, xa), np.full(n, xb)
-        if kk == 'po' and seed.get(a) == 8:
+        if kk == 'po' and seed.get(a) == 8 and not sprint:
             w = game(X, Y, False)
-        elif kk == 'po':
+        elif kk == 'po' and not sprint:
             w = bo3(X, Y)
         elif seed.get(a, 99) <= seed.get(b, 99):
             w = game(X, Y, True)
@@ -1625,13 +1635,13 @@ def mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, po, o
         return float((w == xa).mean())
     BK_.PW = _pw
     try:
-        mls_bracket(L, teams, sdk, res, cup, n, po)
+        mls_bracket(L, teams, sdk, res, cup, n, po, sprint)
     except Exception as e:            # the bracket keeps its last file rather than stop the build
         print('mls bracket failed:', repr(e), flush=True)
     BK_.PW = None
 
 
-def mls_bracket(L, teams, sdk, res, cup, n, po=None):
+def mls_bracket(L, teams, sdk, res, cup, n, po=None, sprint=False):
     """data/brackets/soccer.json: MLS seed odds 1-9 a conference and the projected bracket (scripts/bracket.py). po: the
     play-off rows; a match already played carries done and each side's goals (sc), a round-one series each side's wins
     (g) and done once one side has two"""
@@ -1659,13 +1669,14 @@ def mls_bracket(L, teams, sdk, res, cup, n, po=None):
             g['w'], g['done'] = w, 1
             a['sc'], b['sc'] = int(sc[a['t']]), int(sc[b['t']])
         return g
-    tal = BK.Tally({c: 9 for c in sdk}, ['po'])
+    seats = 8 if sprint else 9
+    tal = BK.Tally({c: seats for c in sdk}, ['po'])
     tal.n = n
     for c, M in sdk.items():
         for k in range(M.shape[1]):
             ids, cnt = np.unique(M[:, k], return_counts=True)
             for i, m in zip(ids, cnt):
-                tal.seed[c].setdefault(teams[i], [0] * 9)[k] += int(m)
+                tal.seed[c].setdefault(teams[i], [0] * seats)[k] += int(m)
     proj, _, sd = tal.project()
     odds = {t: {'po': round(float(res['po'][:, i].mean()), 3), 'sf': round(float(res['sf'][:, i].mean()), 3),
                 'cfin': round(float(res['cfin'][:, i].mean()), 3), 'cf': round(float(res['cf'][:, i].mean()), 3),
@@ -1676,13 +1687,13 @@ def mls_bracket(L, teams, sdk, res, cup, n, po=None):
     for c in sdk:
         S_ = [r['t'] for r in proj[c]]
         seed = {t: i + 1 for i, t in enumerate(S_)}
-        wc = mark(BK.game(S_[7], S_[8], seed, odds, 'po', 'sf'))
-        r1 = [mark(BK.game(S_[0], wc['w'], seed, odds, 'po', 'sf'), True), mark(BK.game(S_[3], S_[4], seed, odds, 'po', 'sf'), True),
-              mark(BK.game(S_[1], S_[6], seed, odds, 'po', 'sf'), True), mark(BK.game(S_[2], S_[5], seed, odds, 'po', 'sf'), True)]
+        wc = None if sprint else mark(BK.game(S_[7], S_[8], seed, odds, 'po', 'sf'))
+        r1 = [mark(BK.game(a, b, seed, odds, 'po', 'sf'), not sprint)
+              for a, b in ((S_[0], wc['w'] if wc else S_[7]), (S_[3], S_[4]), (S_[1], S_[6]), (S_[2], S_[5]))]
         sf = [mark(BK.game(r1[0]['w'], r1[1]['w'], seed, odds, 'sf', 'cfin')), mark(BK.game(r1[2]['w'], r1[3]['w'], seed, odds, 'sf', 'cfin'))]
         cfg = mark(BK.game(sf[0]['w'], sf[1]['w'], seed, odds, 'cfin', 'cf'))
         champ[c] = cfg['w']
-        secs.append({'name': c, 'rounds': [{'name': 'Wild card', 'games': [wc]}, {'name': 'Round one', 'games': r1},
+        secs.append({'name': c, 'rounds': ([{'name': 'Wild card', 'games': [wc]}] if wc else []) + [{'name': 'Round one', 'games': r1},
                                           {'name': 'Conf semis', 'games': sf}, {'name': 'Conf final', 'games': [cfg]}]})
     cs = list(champ.values())
     if len(cs) == 2:
@@ -2275,7 +2286,14 @@ def build(days_ahead=4):
             S_lg -= 1                       # spring-to-autumn leagues show last season's final table in the winter
         if not any(r['lg'] == lg and D.season_of(r['day'], lg) == S_lg for r in rows):
             continue
-        o, nl, ng, teams = league_odds(L, lg, S_lg, rng)
+        lo = league_odds(L, lg, S_lg, rng)
+        if lo is None and lg in D.CAL:      # the new season is listed under a name season_rows does not know
+            print(f'{lg}: no league match read for {S_lg}, last season kept', flush=True)
+            S_lg -= 1
+            lo = league_odds(L, lg, S_lg, rng)
+        if lo is None:
+            continue
+        o, nl, ng, teams = lo
         leagues[lg] = o; left[lg] = nl; size[lg] = ng; seas[lg] = S_lg
     uefa = {lg: uefa_odds(L, lg, S, rng) for lg in UEFA}
     # power table: every club in a league on the page and every UEFA league-phase club
@@ -2433,6 +2451,7 @@ def build(days_ahead=4):
     strength = {lg: round(R.s[lg], 3) for lg in D.LEAGUES if lg in R.s and lg not in D.EURO and lg not in D.CUPS}
     out = {'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'season': S, 'sims': SIMS,
            'games': games, 'power': pw, 'leagues': {lg: {'name': D.NAME[lg], 'left': left[lg], 'games': size[lg],
+                                                         'season': seas[lg], 'seats': (8 if (lg, seas[lg]) in SPRINT else 9) if lg == MLS else None,
                                                          'rel': REL[lg], 'split': SPLIT[lg][1][0][0] if lg in SPLIT else None,
                                                          'teams': [dict(id=t, n=L.names.get(t, ['?'])[0], ab=L.names.get(t, ['?', '?'])[1], **v) for t, v in sorted(leagues[lg].items(), key=lambda kv: kv[1]['pos'])]}
                                                     for lg in leagues},
