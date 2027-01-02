@@ -3102,7 +3102,30 @@
    "trigger": "a wider grid and one pooled term over the dates (spread x exp(g0 + g1 x minutes weight)), fit with the season held out",
    "gate": "ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
    "run_hint": "scripts/research/cbb_fvdist_dec02/test_c.py",
-   "pr": 1629
+   "pr": 1629,
+   "result": {
+    "d": "2027-01-02",
+    "v": "f",
+    "e": "scripts/research/cbb_fvdist_dec02/test_c2.py: spread x exp(g0 + g1 x minutes weight), g0 -.3 to .3 and g1 -1.5 to .3, picked on the other six seasons pooled over the three dates, top 300 of each 2010-16 board. Ranked probability score better on every date (Dec 1 .10039, -.00034, t -3.75, 7 of 7; Feb 1 .10732, -.00048, t -2.42, 5 of 7; draft week .09684, -.00085, t -4.03, 6 of 7), top 25 P(60+) and P(under 30) closer on every date (draft week P(60+) .265 to .215 against .149 became), forward 2017-20 better on all three (t -2.77, -7.07, -9.09). Failed the registered gate twice: g0 sat at the grid edge (.3, with g1 -.6) in every fold, and Feb 1 read t -2.42 against the bar of 2.45",
+    "tt": -2.42,
+    "pr": null
+   }
+  },
+  {
+   "key": "cbb_odds_minutes_spread_level",
+   "t": "CBB outcome odds: the minutes-weight spread term with its level free",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "players",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Jan 2 2027, retest cbb_odds_minutes_spread: the pooled term spread x exp(g0 + g1 x w) helped on every date and on the forward boards, but g0 sat at the top of its grid (.3, g1 -.6) in every fold and Feb 1 read t -2.42 against the bar of 2.45, so its size is still not found. The 2010-16 boards have been read many times, so the registered read is the forward 2017-20 boards",
+   "due": "2027-03-02",
+   "trigger": "g0 on -.3 to 1.2 and g1 on -1.5 to .3, picked on all seven 2010-16 boards pooled over Dec 1, Feb 1 and draft week, then scored once on the forward 2017-20 boards (six-season outcome) against the shipped odds",
+   "gate": "forward ranked probability score better at t <= -bar by board season and date pooled, 3 of 4 seasons on each date, the pick inside its grid, top 25 reliability of P(60+) and P(under 30) not worse on the 2010-16 boards held out by season; a pass ships in fv_dist for CBB (scale x0 and x) and is tried on the CFB and hockey odds",
+   "run_hint": "scripts/research/cbb_fvdist_dec02/test_c2.py (widen G0, add the forward-first read)",
+   "pr": null
   },
   {
    "key": "cbb_odds_age_class",
