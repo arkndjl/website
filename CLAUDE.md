@@ -1258,6 +1258,13 @@
 - A RotoWire portal exit within 3 days of his own declaration is no move (Charlie Becker, Dec 23: "plans to enter the transfer portal" the day
   ESPN had him declaring): `declared_exit()` in transactions.py drops the row, and news.py posts no RotoWire portal exit for a ledger player
   the tracker leaves off.
+- Sweep of Jan 2 2027: the landing leans and a known status reach every entrant, roster backups and carried players
+  too (`offRows` in fetch_cfb.mjs, `also` in `transferWatch`); transfer watch stays up until the January window closes (data/seasons). An ESPN roster backup
+  (`src: 'espn'`) has no snaps, so cfb_recruit.mjs never counts him as on the board: he is a redshirt there, and next season's rosters read him, unless he is in
+  the portal. A date before August on On3's wire or CFBD's list is an earlier cycle's. A return lock reported on two days backs itself (`held()`).
+  Season records on the odds table count bowls and playoff games, and a team file prices a slate game at the game model's own number.
+- `node scripts/cfb_rank.mjs --test` (build gate) runs the whole ranking on a made-up model: a deleted constant had thrown inside fetch_cfb's catch and left the
+  ARK Ranking at Dec 23 for ten days with every run green. After a cut in a .mjs file, look for names still read (eslint `no-undef`).
 - A false commitment or portal headline gets a case in `_test()` of cfb_portal_track.py (or college_returns.py's rules), never a
   hand fix in the data.
 
