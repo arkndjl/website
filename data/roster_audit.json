@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-02T18:01Z",
+ "asof": "2027-01-02T18:56Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -29,13 +29,13 @@
     }
    ],
    "joined": 0,
-   "players": 1259,
+   "players": 1261,
    "rows": 5308
   },
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 51,
+     "flags": 52,
      "rows": 16746
     }
    },
@@ -869,6 +869,24 @@
      "site": "USC"
     },
     {
+     "d": "2027-01-02",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Hitting transfer portal",
+     "kind": "exit",
+     "move": {
+      "d": "2027-01-02",
+      "head": "Hitting transfer portal",
+      "kind": "exit"
+     },
+     "pid": "46366",
+     "player": "Terrell Anderson",
+     "pos": "WR",
+     "rotowire": "USC",
+     "site": "USC"
+    },
+    {
      "d": "2026-12-24",
      "field": "depth",
      "file": "static/data/depth/cfb.json",
@@ -960,7 +978,7 @@
     }
    ],
    "joined": 0,
-   "players": 2841,
+   "players": 2843,
    "rows": 16746
   },
   "nba": {
@@ -1283,15 +1301,15 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 17,
+     "flags": 18,
      "rows": 2219
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 9,
+     "flags": 10,
      "rows": 652
     },
     "static/data/nfl-war.json": {
-     "flags": 105,
+     "flags": 106,
      "rows": 1988
     },
     "static/data/pctl-nfl.json": {
@@ -1537,6 +1555,24 @@
      "pos": "C",
      "rotowire": "DET",
      "site": "NO"
+    },
+    {
+     "d": "2027-01-02",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Cut loose by Giants",
+     "kind": "waived",
+     "move": {
+      "d": "2027-01-02",
+      "head": "Cut loose by Giants",
+      "kind": "waived"
+     },
+     "pid": "18509",
+     "player": "Dominic Zvada",
+     "pos": "K",
+     "rotowire": "FA",
+     "site": "NYG"
     },
     {
      "d": "2026-08-31",
@@ -3481,6 +3517,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "PHI"
+    },
+    {
+     "d": "2027-01-02",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Cut loose by Giants",
+     "kind": "waived",
+     "move": {
+      "d": "2027-01-02",
+      "head": "Cut loose by Giants",
+      "kind": "waived"
+     },
+     "pid": "18509",
+     "player": "Dominic Zvada",
+     "pos": "K",
+     "rotowire": "FA",
+     "site": "NYG"
     },
     {
      "d": "2026-12-28",
@@ -6109,6 +6163,24 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "KC"
+    },
+    {
+     "d": "2027-01-02",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "released",
+     "head": "Cut loose by Giants",
+     "kind": "waived",
+     "move": {
+      "d": "2027-01-02",
+      "head": "Cut loose by Giants",
+      "kind": "waived"
+     },
+     "pid": "18509",
+     "player": "Dominic Zvada",
+     "pos": "K",
+     "rotowire": "FA",
+     "site": "NYG"
     },
     {
      "d": "2026-12-25",
