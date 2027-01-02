@@ -34,7 +34,8 @@ cover = "/og/college-basketball.png"
 {{< awards sport="cbb" tab="predictive awards" >}}
 {{< awards sport="cbb" tab="conviction awards" view="conv" >}}
 {{< /wintabs >}}
-{{< arklist sport="college-basketball" title="ARKLIST" tab="ARKLIST" >}}
+{{< arklist sport="college-basketball" draft="yes" title="ARKLIST :: draft prospects" tab="ARKLIST" >}}
+{{< arklist sport="college-basketball" draft="no" title="ARKLIST :: not draft eligible" tab="ARKLIST" >}}
 {{< cbbgames title="games" tab="games" >}}
 {{< cbbgametable title="game table" tab="game table" >}}
 {{< lazytab tab="top performers" >}}
