@@ -41,3 +41,11 @@ had really played by that point, skaters from the lineups file and goalies from 
 tune 2012-2017, held 2018-2023, t clustered by player. Gate: held t <= -2.45 on the in-league log loss and on the 3Y squared
 error, same sign on tune, for the arm against `live`; `hist` over `refit` by the same rule against `refit` on either of the two
 with the other not worse at t > 1. Skaters and goalies decide apart. Guard: calibration of the in-league chance, worst tenth no wider than now.
+
+## S2c. Added after S2b was read, before S2c was scored
+S2b: for skaters `refit` passed on both measures, `hist` did not clear the bar against it; goalies read under the bar and keep
+what is live. The group the question started from, regulars hurt early this season, still came out low on 3Y under every arm
+(given .86 to 1.22, became 1.61), because history entered as minutes alone and a star's minutes are worth more than a plug's.
+One more arm, `rate`: the stay chances as `hist`, and in the 3Y line one column more, his Marcel WAR a minute x his minutes a season
+over the two seasons before. Same rows, seasons, gate and clusters, scored against `refit` (skaters) and `live` (goalies), for each
+group held t <= -2.45 on the 3Y squared error with the in-league log loss not worse at t > 1, same sign on tune.
