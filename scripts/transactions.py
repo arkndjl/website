@@ -163,6 +163,18 @@ def _positions(sport, sp):
     return pos
 
 
+def _sides(rows):
+    """a trade row whose item never named the club he left takes it from that day's other rows, when the club that got him
+    dealt with one club only ("Dunn was traded to the Nuggets ... in a multi-player swap")"""
+    for r in rows:
+        if r['k'] == 'trade' and r.get('to') and not r.get('fr'):
+            o = {next(iter({x['fr'], x['to']} - {r['to']})) for x in rows
+                 if x['k'] == 'trade' and x['d'] == r['d'] and x.get('fr') and x.get('to') and r['to'] in (x['fr'], x['to']) and x['fr'] != x['to']}
+            if len(o) == 1:
+                r['fr'] = o.pop()
+    return rows
+
+
 def pro(sport):
     sp = RM.SITE[sport]
     pos_of = _positions(sport, sp)
@@ -189,6 +201,10 @@ def pro(sport):
                 R = RM._clubs_re(sp)
                 x = R.search(m.get('body') or '') if R else None
                 named = RM.club_of(sp, x.group(1)) if x else None
+            if k == 'waived' and not fr and re.search(r'\b(?:sign|join)', m['head'], re.I):
+                # "Set to join Portland after release": RotoWire already shows the next club, the text names the one he left
+                x, y = RM.dest(sp, m['head'], m.get('body'), m['player'])
+                fr = y if x == ab else None
             if k in ('waived', 'exit'):
                 fr, to = fr or ab or named, None
             elif k in ('practice', 'up', 'down'):
@@ -247,6 +263,7 @@ def pro(sport):
         hit.update({'fr': h['frm'], 'to': h['to'],
                     'picks': [[p['y'], p['r'], p['frm'], p['to'], bool(p.get('cond'))] for p in h.get('picks', [])]})
     # deals: trades on one day between one pair of clubs, picks pooled without repeats
+    _sides(rows)
     deals = {}
     for r in rows:
         if r['k'] != 'trade' or not r.get('to'):
@@ -377,7 +394,18 @@ def build(sport):
     print(f'transactions {sport}: {len(rows)} rows, {len(deals)} trades, {dict(Counter(r["k"] for r in rows))}')
 
 
+def _test():
+    T = lambda n, fr, to: {'k': 'trade', 'd': 'x', 'n': n, 'fr': fr, 'to': to}
+    a = _sides([T('Gordon', 'DEN', 'LAC'), T('Hachimura', 'LAC', 'DEN'), T('Dunn', None, 'DEN')])
+    assert a[2]['fr'] == 'LAC', a
+    a = _sides([T('a', 'DEN', 'LAC'), T('b', 'BOS', 'LAC'), T('c', None, 'LAC')])      # two partners that day: left open
+    assert a[2]['fr'] is None, a
+    print('transactions --test ok')
+
+
 if __name__ == '__main__':
+    if '--test' in sys.argv:
+        _test(); sys.exit(0)
     for s in ([a for a in sys.argv[1:] if not a.startswith('--')] or SPORTS):
         try:
             build(s)

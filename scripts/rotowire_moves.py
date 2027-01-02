@@ -49,6 +49,8 @@ _LAND = (r'spain|greece|china|turkey|israel|italy|france|germany|japan|australia
 # in Finland", "Trending up in KHL")
 ABROAD = re.compile(
     r'overseas|\babroad\b|euroleague|'
+    r'\b(?:signs?|signed|signing|joins?|joining|deal|contract) (?:with )?(?:fc )?(?:real madrid|barcelona|olympiacos|panathinaikos|fenerbahce|'
+    r'anadolu efes|maccabi|hapoel|partizan|crvena zvezda|baskonia|virtus bologna|olimpia milano|zalgiris|bayern|monaco|asvel|dubai)\b|'
     r'\b(?:head(?:s|ed|ing)?|sent|bound|off|mov(?:es|ing)|going|goes|returns?|returning|jumps?|bolts?) (?:back )?(?:to|for) (?:%s)\b|'
     r'\b(?:signs?|signed|signing|inks?|finds? work|lands? (?:a )?(?:job|deal|contract|spot|gig)|continu\w+ (?:his )?career|deal|'
     r'contract|pact) in (?:%s)\b|'
@@ -84,7 +86,7 @@ KINDS = [  # (kind, headline pattern), first match wins; 'move' (a club named as
     ('down', r'sent (down|to (the )?(ahl|echl|minors|g league))|\bassigned\b|\breassigned\b|\bdemoted\b|'
              r'to (the )?(ahl|echl|g league|minors)\b|\bloaned\b|optioned'),
     ('sign', r'\bsigns?\b|\bsigned\b|\bsigning\b|\binks?\b|agrees? to|lands? (a )?(deal|contract)|re-signs?|joins\b|'
-             r'two-way (deal|contract|pact)|\bpact\b|camp deal|10-day|exhibit 10|extension|\bpto\b'),
+             r'two-way (deal|contract|pact)|\bpact\b|camp deal|10-day|exhibit 10|\bextension|\bpto\b'),
 ]
 KRE = [(k, re.compile(p, re.I)) for k, p in KINDS]
 NOT = re.compile(r'injur|practice[sd]? (fully|in|on|limited)|full practice|limited practice|game-time call|'
@@ -97,7 +99,7 @@ GUARD = {
     # talk before a release ("Expected to be waived", "Deemed 100 percent ahead of likely release", "Requests release"; "Set
     # to be waived" and "Will be released" stay: RotoWire often writes nothing after them), and the
     # other cuts ("Takes pay cut", "Makes the cut with Giants", "Shut down with cut lip", "Packers cut other kicker")
-    'waived': re.compile(r'\b(?:expected|likely) to be (?:waived|released|cut|placed)|ahead of (?:likely |expected |possible )?release|in danger of|'
+    'waived': re.compile(r'\b(?:expected|likely) to be (?:waived|released|cut|placed|bought out)|ahead of (?:likely |expected |possible )?release|in danger of|'
                          r'requests? (?:his )?release|securing release|\bpay cut\b|makes? the cut|^survives|'
                          r'\bcut (?:lip|hand|finger|eye|chin|foot|on|other|another|fellow)\b', re.I),
     # a role, not a call-up: "Elevated role on tap sans Cooper", "Shines with elevated snaps", "Promoted to starting lineup",
@@ -164,6 +166,8 @@ def kind(head, sp=None):
     h = head or ''
     if MAYBE.search(h) and _exit(h):
         return None           # "Retired, but likely to remain on roster", "Mulling retirement"
+    if re.search(r'\b10-day\b.*\bexpir', h, re.I):
+        return 'waived'       # "Second 10-day contract expires": he is off the club until a new deal is reported
     if re.search(r'\b(shipped|sent|sends?) (back )?down\b', h, re.I):
         return 'down'
     if re.search(r'trade|\bdeal', h, re.I) and RUMOR.search(h):
@@ -243,7 +247,7 @@ def _clubs_re(sp):
     return _NAMES[sp]
 
 
-def dest(sp, head, body):
+def dest(sp, head, body, player=''):
     """(to, frm): RotoWire abbrs of the club a trade / claim / signing sends him to and the one he leaves, read from
     the headline then the item text ("traded to the Jaguars", "Bound for Jacksonville", "The Vikings acquired Cousins
     from the Raiders", "claimed off waivers by Miami"); None where the text doesn't say"""
@@ -260,6 +264,9 @@ def dest(sp, head, body):
     if m:
         to = club_of(sp, m.group(1))
     b = body or ''
+    last = (player or '').split()[-1:]
+    if last and club_of(sp, last[0]):        # "Boston signed a training camp contract with the Bulls": Brandon Boston, no club
+        b = re.sub(r'\b%s\b(?! [A-Z])' % re.escape(last[0]), '', b)
     if not to:
         m = re.search(r'\b(?:to|by|with|for|joins?|joining) (?:the )?' + R.pattern, b)
         to = club_of(sp, m.group(1)) if m else None
@@ -416,7 +423,7 @@ def _add(S, items, fetched):
         k = kind(it['head'], sp)
         to = frm = None
         if k in ('trade', 'claim', 'sign', 'move'):
-            to, frm = dest(sp, it['head'], it.get('body'))
+            to, frm = dest(sp, it['head'], it.get('body'), it.get('player'))
         t = S['teams'].get(it['pid'])
         # the feed is newest first: the first item a run sees for a player is his newest; a later run's same-day
         # item is newer than an earlier run's
@@ -508,7 +515,7 @@ def moves(sp):
         if k:
             m = dict(m, kind=k)
             if k in ('trade', 'claim', 'sign', 'move') and 'to' not in m:
-                to, frm = dest(sp, m['head'], m.get('body'))
+                to, frm = dest(sp, m['head'], m.get('body'), m.get('player'))
                 m.update({x: v for x, v in (('to', to), ('frm', frm)) if v})
             out.append(m)
     return sorted(out, key=lambda m: m['d'])
@@ -693,6 +700,8 @@ def _test():
            'million contract with the 76ers, Shams Charania of ESPN reports.')
     assert dest('basketball', 'Plans to sign with Philadelphia', kcp) == ('PHI', 'MEM'), dest('basketball', 'Plans to sign with Philadelphia', kcp)
     assert dest('basketball', 'Inks deal with Brooklyn', '')[0] == 'BKN'
+    assert dest('basketball', 'Lands camp deal with Chicago', 'Boston signed a training camp contract with the Bulls on Friday.', 'Brandon Boston') == ('CHI', None)
+    assert dest('basketball', 'Traded', 'Smith was traded to the Bulls from the Boston Celtics.', 'X Smith') == ('CHI', 'BOS')
     F, B, H, C = 'football', 'basketball', 'hockey', 'cfootball'
     cases = [
         # not a departure: a player leaving a game, an international game, an injury list, a court case
@@ -739,6 +748,11 @@ def _test():
         (F, 'Gets cut by Bills', 'waived'), (F, "Doesn't survive roster cut", 'waived'), (F, 'Cut by Philly, likely bound for PS', 'waived'),
         (F, 'Not claimed off waivers', 'waived'), (F, "Let go from Baltimore's practice squad", 'waived'), (H, 'Dropped from PTO', 'waived'),
         (F, 'Waived from IR by Browns', 'waived'),
+        # a knee, a contract run out, a buyout still to come, a club abroad
+        (B, 'Suffers knee hyperextension', None), (B, '10-day contract expires', 'waived'), (B, 'Second 10-day contract expires', 'waived'),
+        (B, 'Signs second 10-day contract', 'sign'), (B, 'Inks 10-day deal', 'sign'), (B, 'Inks extension with New York', 'sign'),
+        (B, 'Expected to be bought out by Wizards', None), (B, 'Bought out by Wizards', 'waived'), (B, 'Signing with Real Madrid', 'exit'),
+        (B, 'Signs with FC Barcelona', 'exit'),
         # the rest
         (F, "Signs with Miami's practice sqaud", 'practice'), (F, 'Reverts to practice squad after starting', 'practice'),
         (H, 'Dealt loss in growing rivalry', None), (C, 'Dealt with cramps in Week 1', None), (H, 'Dealt Thursday', 'trade'),

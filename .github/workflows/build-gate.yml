@@ -57,6 +57,8 @@ jobs:
           python3 scripts/nhl_data.py --test
           python3 scripts/player_pctl.py --test
           python3 scripts/payrolls.py --test
+          python3 scripts/nba_proj.py --test
+          python3 scripts/transactions.py --test
           /tmp/gv/bin/python scripts/nhl_games.py --test
           python3 scripts/rotowire.py --test
       - name: Soccer seasons turning over, second sources and source checks
@@ -67,6 +69,7 @@ jobs:
         run: |
           python3 scripts/nfl_games.py --test
           node scripts/cfb_bowl_out.mjs --test
+          node scripts/cfb_rank.mjs --test
       - name: Series MVP rule and half scores
         run: node scripts/series_mvp.mjs --test
       - name: 1NT next events self-test (scripts/next_events.mjs)
