@@ -1,9 +1,8 @@
 # Rebuilds the COUNTER-STRIKE ARKBOARD (scripts/cs2_data.py + scripts/cs2_model.py: data/cs2.json; scripts/cs2_pstats.py +
 # scripts/cs2_players.py: data/cs2_players.json, the players / prospects / transfer values tabs; scripts/cs2_events.py:
 # data/cs2_events.json, the event odds tab; scripts/cs2_pickem.py: data/cs2_pickem.json, the pick'em tab; team icons in
-# static/img/cs2) from Valve's Regional Standings repo (monthly snapshots, shallow clone, cached) and Liquipedia's
-# match ticker (one API call a run; finished series accumulate in scripts/data/cs2_lp_results.json.gz, so the ticker
-# must run often enough to catch each result before it drops off, about a day), and commits it; the push triggers
+# static/img/cs2) from Valve's Regional Standings repo (monthly snapshots, shallow clone, cached) and bo3.gg
+# (schedule, results, maps, player stats), and commits it; the push triggers
 # the Cloudflare build. Every four hours, and by hand from the Actions tab. The model's settings and blend weights
 # come from data/cs2_fit.json (re-run `python3 scripts/cs2_model.py --fit` after each VRS month or two).
 name: cs2
@@ -35,21 +34,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q numpy
+      - run: pip install -q numpy pillow   # pillow: team logos
       # Valve's repo (~300 MB shallow): one cache entry, saved once; cs2_data.py fetches the new snapshots into it
       - uses: actions/cache@v4
         with:
           path: scripts/.cache/cs
           key: cs2-vrs-v1
-      - name: Series history (Valve VRS + Liquipedia ticker)
+      - name: Series history (Valve VRS)
         run: python3 scripts/cs2_data.py
       # bo3.gg map results, last 14 days (a failed pull keeps the committed file)
       - name: Map results (bo3.gg)
         run: python3 scripts/cs2_bo3.py || echo "bo3.gg pull failed; using the committed map results"
       # per-map player stats for the players section (new maps only); bo3.gg's player directory once a day
+      # (scripts/cs2_due.py)
       - name: Player stats (bo3.gg)
         run: |
-          if [ "$(date -u +%H)" = "00" ] || [ ! -e scripts/data/cs2_pdir.json.gz ]; then python3 scripts/cs2_pstats.py --players || echo "player directory pull failed"; fi
+          if python3 scripts/cs2_due.py pdir; then python3 scripts/cs2_pstats.py --players || echo "player directory pull failed"; fi
           python3 scripts/cs2_pstats.py || echo "player stats pull failed; using the committed stats"
       # round-by-round rows for the same maps (side, pistol, equipment, first kill): the rounds tab and the ratings' map filter
       - name: Round data (bo3.gg)
@@ -66,27 +66,15 @@ jobs:
       - name: Major pre-stage ledger
         continue-on-error: true
         run: python3 scripts/cs2_ledger.py
-      # the monthly refits are due when the event backtest's fit is 28+ days old, on the first run of a UTC day (hours
-      # 0-3). The old gate (date +%d%H = 0100) needed the 00:25 cron of the 1st to start inside its hour; GitHub drops or
-      # delays most scheduled runs, so the Nov 1 and Dec 1 refits never ran and data health flagged the fits as stale.
+      # the monthly refits are due when the event backtest's fit is 28+ days old (scripts/cs2_due.py)
       - name: Monthly refit due?
-        run: |
-          python3 - <<'PY' >> "$GITHUB_ENV"
-          import datetime as dt, json
-          now = dt.datetime.now(dt.timezone.utc)
-          try:
-              a = dt.datetime.fromisoformat(json.load(open('data/cs2_events_fit.json'))['asof'].replace('Z', '+00:00'))
-              due = (now - a).days >= 28 and now.hour < 4
-          except (OSError, ValueError, KeyError):
-              due = True
-          print('CS2_MONTHLY=' + ('1' if due else '0'))
-          PY
+        run: if python3 scripts/cs2_due.py refit; then echo "CS2_MONTHLY=1"; else echo "CS2_MONTHLY=0"; fi >> "$GITHUB_ENV"
       # player ratings, prospects, transfer values; the backtests refit monthly (above)
       - name: Players, prospects, transfer values
         run: |
           if [ "$CS2_MONTHLY" = "1" ] || [ "${{ inputs.fit }}" = "true" ] || [ ! -e data/cs2_players_fit.json ]; then python3 scripts/cs2_players.py --fit; python3 scripts/cs2_proj_research.py || echo "6-month projection refit failed; keeping the committed fit"; fi
           python3 scripts/cs2_players.py
-          python3 scripts/charts_build.py cs2 --stale || echo "charts skipped"   # players > charts (needs numpy, so CS2 is built here)
+          python3 scripts/charts_build.py cs2 --stale || echo "CS2_RED=charts" >> "$GITHUB_ENV"   # players > charts (needs numpy, so CS2 is built here)
       # team values, signings, one transfer value for every player (prize ledger from the VRS clone); refit monthly (CS2_MONTHLY)
       - name: Team values (prize money + reported fees)
         run: |
@@ -119,7 +107,7 @@ jobs:
         run: python3 scripts/board_moves.py cs2
       - name: Commit if anything changed
         run: |
-          files="scripts/data/sanity static/data/charts/cs2.json static/data/cs2teams data/cs2_teamcards.json scripts/data/cs2_tourn.json.gz scripts/data/moves scripts/data/ledger/cs2 data/cs2.json data/cs2_econ.json data/cs2_events.json data/cs2_events_fit.json data/cs2_pickem.json data/cs2_pickem_fit.json scripts/data/cs2_pickem_prep.json.gz scripts/data/cs2_events.json.gz data/cs2_players.json data/cs2_players_fit.json data/cs2_value.json data/cs2_value_fit.json scripts/data/cs2_prizes.json.gz data/cs2_proj_fit.json scripts/data/cs2_pstats scripts/data/cs2_rounds scripts/data/cs2_pdir.json.gz scripts/data/cs2_history.json.gz scripts/data/cs2_lp_results.json.gz scripts/data/cs2_bo3.json.gz scripts/data/cs2odds_closes.json.gz data/cs2_picks_fit.json static/img/cs2 data/model_monitor/cs2.json scripts/data/model_monitor/cs2.json"
+          files="scripts/data/sanity scripts/data/cs2_due.json static/data/charts/cs2.json static/data/cs2teams data/cs2_teamcards.json scripts/data/cs2_tourn.json.gz scripts/data/moves scripts/data/ledger/cs2 data/cs2.json data/cs2_econ.json data/cs2_events.json data/cs2_events_fit.json data/cs2_pickem.json data/cs2_pickem_fit.json scripts/data/cs2_pickem_prep.json.gz scripts/data/cs2_events.json.gz data/cs2_players.json data/cs2_players_fit.json data/cs2_value.json data/cs2_value_fit.json scripts/data/cs2_prizes.json.gz data/cs2_proj_fit.json scripts/data/cs2_pstats scripts/data/cs2_rounds scripts/data/cs2_pdir.json.gz scripts/data/cs2_history.json.gz scripts/data/cs2_bo3.json.gz scripts/data/cs2odds_closes.json.gz data/cs2_picks_fit.json static/img/cs2 data/model_monitor/cs2.json scripts/data/model_monitor/cs2.json"
           for f in $files; do if [ -e "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git config user.name "arkboard-bot"; git config user.email "actions@users.noreply.github.com"
@@ -137,3 +125,7 @@ jobs:
             git commit -q -m "Update the Counter-Strike ratings ($(date -u +%Y-%m-%d))"
           done
           exit 1
+      # a step that failed without stopping the rest turns the run red once the good files are in
+      - name: Failed steps
+        if: env.CS2_RED != ''
+        run: echo "failed - $CS2_RED"; exit 1

@@ -401,9 +401,10 @@ def tstat(d):
 
 
 def scores(rows):
+    from cs2_players import LOCK   # nothing past the lockbox date is scored
     out = {}
     pols = [("ARK", "tier"), ("ARK", "ev"), ("ARK", "chalk"), ("VRS", "tier"), ("VRS", "ev")]
-    for win, f in (("held", lambda r: r["date"] >= SPLIT), ("tune", lambda r: r["date"] < SPLIT),
+    for win, f in (("held", lambda r: SPLIT <= r["date"] <= LOCK), ("tune", lambda r: r["date"] < SPLIT),
                    ("all", lambda r: True)):
         sw = [r for r in rows if r["kind"] == "swiss" and f(r)]
         if sw:
@@ -599,3 +600,6 @@ if __name__ == "__main__":
         prep()
     elif "--fit" in sys.argv:
         fit()
+    elif "--score" in sys.argv:   # the stored stage rows scored again (a changed window), nothing rerun
+        f = json.loads(FIT.read_text())
+        FIT.write_text(json.dumps(dict(f, score=scores(f["stages"])), indent=1))

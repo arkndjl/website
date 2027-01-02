@@ -279,8 +279,15 @@ def fit(nsim=3000):
         res.append(row)
         print(f"{d} {s['kind']:5s} {s['event'][:40]:40s} ARK0 {row['m']['ARK 0.0']['ll']:.3f} ARK.3 "
               f"{row['m']['ARK 0.3']['ll']:.3f} VRS0 {row['m']['VRS 0.0']['ll']:.3f} ({time.time() - t0:.0f}s)")
+    return summary(res, nsim, cs2_players.cs2_sig.on(1, 1))
+
+
+def summary(res, nsim, on, asof=None):
+    """The scores of the backtest's stage rows -> data/cs2_events_fit.json (--score: again on the stored rows)."""
+    from cs2_players import LOCK
+    variants = ("ARK", "VRS")
     tune = [r for r in res if r["date"] < SPLIT]
-    held = [r for r in res if r["date"] >= SPLIT]
+    held = [r for r in res if SPLIT <= r["date"] <= LOCK]   # nothing past the lockbox date is scored
 
     def total(rr, k):  # per kind mean, summed so Swiss (16 outcomes) and brackets (1) both count
         return sum(np.mean([r["m"][k]["ll"] for r in rr if r["kind"] == kind]) for kind in ("swiss", "se"))
@@ -313,7 +320,7 @@ def fit(nsim=3000):
                         "obs": round(float(ys[m].mean()), 3)})
     hs, he = score.get("held/swiss/all", {}), score.get("held/se/all", {})
     ok = bool(hs and he and hs["vsVrs"] < 0 and he["vsVrs"] < 0)
-    out = {"asof": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "on": cs2_players.cs2_sig.on(1, 1),
+    out = {"asof": asof or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "on": on, "lock": LOCK,
            "nsim": nsim, "split": SPLIT, "sd": pick["ARK"],
            "sdVrs": pick["VRS"], "pass": ok, "score": score, "grid": grid, "calibration": cal, "stages": res}
     try:
@@ -333,7 +340,7 @@ POLY = {"Perfect World Shanghai Major 2024": "15148", "StarLadder Budapest Major
 
 
 def poly_compare(fj):
-    """Data only (never a venue): Polymarket's Major winner prices at the playoff start (last hourly price before
+    """Data only (never a venue): Polymarket's Major winner prices at the playoff start (last price before
     00:00 UTC that day, normalised over the eight teams left) against the backtest's title chances."""
     import cs2_poly
     out = []
@@ -352,10 +359,9 @@ def poly_compare(fj):
             if not k:
                 continue
             tok = json.loads(m["clobTokenIds"])[0]
-            h = cs2_poly.get(f"{cs2_poly.CLOB}?market={tok}&startTs={t0 - 3 * 86400}&endTs={t0}&fidelity=60") or {}
-            hs = [x for x in h.get("history", []) if x["t"] <= t0]
+            hs = cs2_poly.before(tok, t0)
             if hs:
-                px[k] = hs[-1]["p"]
+                px[k] = hs[-1][1]
         if len(px) < len(ours):
             continue
         tot = sum(px.values())
@@ -664,6 +670,9 @@ if __name__ == "__main__":
         pull()
     elif "--fit" in sys.argv:
         fit()
+    elif "--score" in sys.argv:   # the stored stage rows scored again (a changed window), nothing rerun
+        f = json.loads(FIT.read_text())
+        summary(f["stages"], f["nsim"], f.get("on"), f["asof"])
     elif "--poly" in sys.argv:
         f = json.loads(FIT.read_text())
         f["poly"] = poly_compare(f)

@@ -6,13 +6,16 @@
     python3 scripts/cs2_poly.py          # live: today's open Polymarket CS2 moneylines (what cs2_model.build() reads)
 
 Polymarket lists most pro and tier-2 CS2 series (series_id 10310 on gamma-api, Sep 2025 on; earlier ones under the
-counter-strike / cs2 tags). The price an hour before the start, against our held-out chance (cs2_model, Jul 2025 on):
-our model alone is the better forecast, but the price carries what the model lacks (stand-ins, roster news), mostly
-outside the VRS top 50. The blend is a logistic on logit(model) and the price's gap from it, weights by tier, fit on
-the first half of the joined series in time and scored on the second half (paired, clustered by day).
+counter-strike / cs2 tags). The price an hour before
+the start, against the chance the site serves on series after its weights were fit (Jul 2025 to Nov 10 2026): the price
+carries what the model lacks (stand-ins, roster news). The blend is a logistic on logit(model) and the price's gap from
+it, weights by tier, fit on the first half of the joined series in time and scored on the second half (paired, clustered
+by day); a tier whose blend misses the ship bar gets no weights. Rerun after a change to the series chance (the weights
+follow the chance they were fit on; `on` holds its settings and cs2_sig.py checks them).
 
 Endpoints (public, no key): gamma-api.polymarket.com/events (listing, outcomes, token ids, gameStartTime),
-clob.polymarket.com/prices-history (hourly, a few days' window per call). Thin books spike to .5 or 0/1 when empty,
+data-api.polymarket.com/v2/prices-history (the clob address was retired by Jan 2 2027 and answers with an error; asOf
+returns the last price known by a time, on a 3-hour grid once a match is some months old). Thin books spike to .5 or 0/1 when empty,
 so prices outside .02-.98 are dropped.
 """
 import datetime as dt
@@ -23,6 +26,7 @@ import subprocess
 import sys
 import time
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +36,7 @@ from cs2_data import key  # noqa: E402
 OUT = ROOT / "data" / "cs2_poly.json"
 CACHE = ROOT / "scripts" / ".cache" / "cs2_poly"
 GAMMA = "https://gamma-api.polymarket.com/events"
-CLOB = "https://clob.polymarket.com/prices-history"
+HISTORY = "https://data-api.polymarket.com/v2/prices-history"
 SERIES = "10310"
 TAGS = ("counter-strike", "cs2")       # listings before the CS2 series existed
 LEAD = 3600                            # the price an hour before the start
@@ -47,6 +51,15 @@ def get(u, tries=4):
         except (ValueError, subprocess.TimeoutExpired):
             time.sleep(2 * (k + 1))
     return None
+
+
+def before(tok, ts):
+    """[[unix, price]] of a token as it stood at ts (one point, [] = never traded); a failed call raises, never reads as no price"""
+    d = get(f"{HISTORY}?token_id={tok}&asOf={int(ts)}")
+    if d is None or "data" not in d:
+        raise RuntimeError(f"Polymarket price history: {d}")
+    return [[x["timestamp"], float(x["price"])] for x in d["data"]
+            if x["timestamp"] <= ts and (x["resolution_seconds"] or 0.005 < float(x["price"]) < 0.995)]  # 0 = a single tick, at .0 / 1. the settled price
 
 
 def moneylines(events):
@@ -131,6 +144,8 @@ def fit():
     import numpy as np
     import cs2_bo3
     import cs2_model as M
+    import cs2_players as P
+    import cs2_sig
     CACHE.mkdir(parents=True, exist_ok=True)
     lp = CACHE / "listing.json.gz"
     if lp.exists():
@@ -142,53 +157,55 @@ def fit():
             ev += listing(f"tag_slug={t}&closed=true", dt.date(2024, 8, 1), dt.date(2025, 11, 1))
         json.dump(ev, gzip.open(lp, "wt"))
     ml = {m["tok"]: m for m in moneylines(ev) if m["res"] in (["1", "0"], ["0", "1"])}
-    hp = CACHE / "prices.jsonl"
+    # the chance the site serves (player Elo, VRS points, team map rating, ARKRWA, round share) at its tune-window weights. Until
+    # Jan 2 2027 this read the three-term chance of October, and the stored weights were fit on a chance no page showed
+    H = json.load(gzip.open(M.HIST))
+    series = [r for r in H["series"] if r[6] == "vrs" and r[0] <= P.LOCK]
+    bo3 = cs2_bo3.Bo3()
+    rows, _ = M.replay(series, M.Vrs(H["vrs"]), json.loads(M.FIT.read_text())["params"], bo3=bo3)
+    he = [r for r in rows if M.HELD[0] <= r["d"] <= P.LOCK]
+    snaps, wt = P.Live(bo3), json.loads(P.FIT.read_text())["game"]["w"]
+    q = []
+    for r in he:
+        f = [r["x"], r["v"], r["t"], *snaps.terms(r["r"][4], r["a"], r["r"][5], r["b"], r["d"])]
+        q.append(1 / (1 + math.exp(-sum(a * b for a, b in zip(wt["top" if r["top"] else "rest"], f)))))
+    snaps.snaps.save()
+    idx = defaultdict(list)
+    for r, x in zip(he, q):
+        idx[(r["d"], r["a"], r["b"])].append((r, float(x)))
+
+    def match(m):
+        """(row and our chance, the price's side) of a listed moneyline, or None"""
+        ka, kb = key(m["a"]), key(m["b"])
+        d0 = dt.datetime.fromtimestamp(m["t0"], dt.timezone.utc).date()
+        for dd in (0, -1, 1, 2):
+            d = (d0 + dt.timedelta(days=dd)).isoformat()
+            if idx.get((d, ka, kb)):
+                return idx[(d, ka, kb)][0], 1
+            if idx.get((d, kb, ka)):
+                return idx[(d, kb, ka)][0], -1
+        return None
+
+    hits = {t: x for t, x in ((t, match(m)) for t, m in ml.items()) if x}
+    hp = CACHE / "asof.jsonl"
     have = {}
     if hp.exists():
         for line in open(hp):
             r = json.loads(line)
             have[r["tok"]] = r["h"]
-    todo = [m for t, m in ml.items() if t not in have]
-    print(f"{len(ml)} moneylines, {len(todo)} price histories to pull")
-    with open(hp, "a") as f:
-        for i, m in enumerate(todo):
-            d = get(f"{CLOB}?market={m['tok']}&startTs={m['t0'] - 3 * 86400}&endTs={m['t0']}&fidelity=60")
-            h = [[x["t"], x["p"]] for x in (d or {}).get("history", [])]
-            have[m["tok"]] = h
-            f.write(json.dumps({"tok": m["tok"], "h": h}) + "\n")
-            if i % 500 == 0:
-                print(i, flush=True)
-    # our held-out chances, exactly as cs2_model --fit scores them
-    H = json.load(gzip.open(M.HIST))
-    series = [r for r in H["series"] if r[6] == "vrs"]
-    rows, _ = M.replay(series, M.Vrs(H["vrs"]), dict(M.DEF), bo3=cs2_bo3.Bo3())
-    win = lambda rs, w: [r for r in rs if w[0] <= r["d"] <= w[1]]  # noqa: E731
-    he = win(rows, M.HELD)
-    q, _ = M.tiered(win(rows, M.TUNE), he, "blend")
-    idx = defaultdict(list)
-    for r, x in zip(he, q):
-        idx[(r["d"], r["a"], r["b"])].append((r, float(x)))
+    todo = [t for t in hits if t not in have]
+    print(f"{len(ml)} moneylines, {len(hits)} on our rows, {len(todo)} prices to pull", flush=True)
+    with open(hp, "a") as f, ThreadPoolExecutor(8) as ex:
+        for t, h in zip(todo, ex.map(lambda t: before(t, ml[t]["t0"] - LEAD), todo)):
+            have[t] = h
+            f.write(json.dumps({"tok": t, "h": h}) + "\n")
     J, seen = [], set()
-    for t, m in ml.items():
-        h = have.get(t) or []
-        v = [p for ts, p in h if ts <= m["t0"] - LEAD]
-        if not v or not 0.02 < v[-1] < 0.98 or m["ev"] in seen:
+    for t, ((r, qa), side) in hits.items():
+        v = have.get(t)
+        if not v or not 0.02 < v[-1][1] < 0.98 or ml[t]["ev"] in seen:
             continue
-        ka, kb = key(m["a"]), key(m["b"])
-        d0 = dt.datetime.fromtimestamp(m["t0"], dt.timezone.utc).date()
-        hit = None
-        for dd in (0, -1, 1, 2):
-            d = (d0 + dt.timedelta(days=dd)).isoformat()
-            if idx.get((d, ka, kb)):
-                hit = (idx[(d, ka, kb)][0], v[-1])
-            elif idx.get((d, kb, ka)):
-                hit = (idx[(d, kb, ka)][0], 1 - v[-1])
-            if hit:
-                break
-        if not hit:
-            continue
-        seen.add(m["ev"])
-        (r, qa), pa = hit
+        seen.add(ml[t]["ev"])
+        pa = v[-1][1] if side == 1 else 1 - v[-1][1]
         J.append({"d": r["d"], "s": r["s"], "q": qa, "p": pa, "top": bool(r["top"])})
     J.sort(key=lambda r: r["d"])
     h = len(J) // 2
@@ -212,7 +229,8 @@ def fit():
     X = lambda rs: np.array([[lg(r["q"]), lg(r["p"]) - lg(r["q"])] for r in rs])  # noqa: E731
     X1 = lambda rs: np.array([[lg(r["q"])] for r in rs])  # noqa: E731
     out = {"asof": dt.date.today().isoformat(), "n": len(J), "split": [J[0]["d"], J[h]["d"], J[-1]["d"]],
-           "lead": "price 1 hour before the start", "tiers": {}, "weights": {}, "weightsTune": {}}
+           "lead": "price 1 hour before the start", "on": cs2_sig.on(True, True), "tiers": {}, "weights": {}, "weightsTune": {}}
+    bar = json.loads((ROOT / "data" / "gate_bar_research.json").read_text())["bar"]["t"]
     for tier, sel in (("top", lambda r: r["top"]), ("rest", lambda r: not r["top"])):
         tr = [r for r in J[:h] if sel(r)]
         te = [r for r in J[h:] if sel(r)]
@@ -227,17 +245,17 @@ def fit():
         l1 = np.array([ll(a, b) for a, b in zip(z1, y(te))])
         lq = np.array([ll(r["q"], r["s"]) for r in te])
         lpm = np.array([ll(r["p"], r["s"]) for r in te])
-        out["tiers"][tier] = {"nTune": len(tr), "nHeld": len(te), "llModel": round(float(lq.mean()), 4),
+        out["tiers"][tier] = {"nTune": len(tr), "nHeld": len(te), "llModel": round(float(lq.mean()), 4), "llRecal": round(float(l1.mean()), 4),
                               "llPoly": round(float(lpm.mean()), 4), "llBlend": round(float(lb.mean()), 4),
                               "blendVsModel": round(float((lb - l1).mean()), 4), "t": tclust(lb - l1, te),
                               "modelVsPoly": round(float((lq - lpm).mean()), 4), "tModelVsPoly": tclust(lq - lpm, te)}
         out["weightsTune"][tier] = [round(float(x), 3) for x in w]
-        # live weights on every joined series, kept only when the held-out blend beat the recalibrated model (t <= -2)
-        if out["tiers"][tier]["t"] <= -2:
+        # live weights on every joined series, kept only when the held-out blend beat the recalibrated model (the ship bar)
+        if out["tiers"][tier]["t"] <= -bar:
             wa = fitlog(X([r for r in J if sel(r)]), y([r for r in J if sel(r)]))
             out["weights"][tier] = [round(float(x), 3) for x in wa]
         print(tier, out["tiers"][tier])
-    OUT.write_text(json.dumps(out, indent=1))
+    OUT.write_text(json.dumps(out, indent=1) + "\n")
     print("weights", out["weights"])
 
 

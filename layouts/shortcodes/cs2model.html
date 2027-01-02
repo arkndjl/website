@@ -3,7 +3,7 @@
        weights tuned on Aug 2024 - Jun 2025, scored on Jul 2025 on against Valve's VRS points, the Oct 26 series-level
        model and a team-name Elo. Map-level updates and the team map rating come from bo3.gg (scripts/cs2_bo3.py). */ -}}
 {{- with site.Data.cs2 -}}
-{{- $f := .fit }}{{ $p := $f.params -}}
+{{- $f := .fit }}{{ $p := $f.params }}{{ $g := site.Data.cs2_players_fit.game -}}
 <div class="win cfbk"{{ with $.Get "tab" }} data-tab="{{ . }}"{{ end }}>
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-cs"/></svg>{{ $.Get "title" | default "model backtest" }}<span class="win__cursor" aria-hidden="true">_</span></span>
@@ -14,14 +14,23 @@
       <li><b>Player Elo, map by map</b>: bo3.gg series ({{ $f.nJoined }} of {{ $f.nSeriesFit }}) per map on round share, x{{ $p.kmap }} of the series K a map; others on the series result · K {{ $p.K }} new, toward {{ $p.Kmin }} over ~{{ $p.n0 }} series · new after Mar 2024 start -{{ sub 0 $p.mu_new }} · seeded from Valve's 2022-23 sample season</li>
       <li><b>Region offsets</b> (Europe, Americas, Asia), inter-region series only, K {{ $p.Kr }}: {{ range $k, $v := .roff }}{{ $k }} {{ printf "%+d" (int $v) }} · {{ end }}Elo points</li>
       <li><b>Team map rating</b>: bo3.gg maps since Jun 2020, team Elo on round share + team x map offset · veto: each side bans its worst map, picks its best, both orders averaged</li>
-      <li><b>Valve's VRS points</b>, snapshot before each day, blended in log-odds (player rating / VRS / team map rating): both VRS top 50 x{{ index $f.weights.top 0 }} / x{{ index $f.weights.top 1 }} / x{{ index $f.weights.top 2 }} · otherwise x{{ index $f.weights.rest 0 }} / x{{ index $f.weights.rest 1 }} / x{{ index $f.weights.rest 2 }}</li>
+      <li><b>Valve's VRS points</b>, snapshot before each day</li>
+      <li><b>The five's ARKRWA</b>, and their round share beyond it</li>
+      <li><b>Series chance</b>, log-odds weights (player Elo / VRS / team map rating / ARKRWA / round share): both VRS top 50 {{ range $i, $v := $g.w.top }}{{ if $i }} / {{ end }}x{{ $v }}{{ end }} · otherwise {{ range $i, $v := $g.w.rest }}{{ if $i }} / {{ end }}x{{ $v }}{{ end }}</li>
     </ul>
+    {{- with $g.share }}
+    <div class="wintable__scroll wts--in"><table class="cfb__table cfbm__t tstick">
+      <thead><tr><th>Held out {{ index $f.held 0 }} to {{ $g.to }}: the live chance</th><th>Series</th><th title="log loss (lower is better): player Elo + VRS + team map rating">Elo + VRS + maps</th><th title="log loss with the five's ARKRWA added">+ ARKRWA</th><th title="log loss with the five's round share added: the chance the games tab shows before any market price">+ round share (live)</th></tr></thead>
+      <tbody>{{ range $s := slice (slice "all" "every series") (slice "top50" "both teams VRS top 50") }}{{ $b := index $g (index $s 0) }}{{ $c := index $g.share (index $s 0) }}
+      <tr><td>{{ index $s 1 }}</td><td class="cfb__num">{{ $b.n }}</td><td class="cfb__num">{{ printf "%.4f" (float $b.ll0) }}</td><td class="cfb__num">{{ printf "%.4f" (float $b.ll1) }} <span class="cfb__dim">t {{ printf "%+.1f" (float $b.tM) }}</span></td><td class="cfb__num"><b>{{ printf "%.4f" (float $c.ll1) }}</b> <span class="cfb__dim">t {{ printf "%+.1f" (float $c.tM) }}</span></td></tr>{{ end }}</tbody>
+    </table></div>
+    {{- end }}
     {{- range $sub := slice (slice "all" "every series") (slice "joined" "series found on bo3.gg") (slice "top50" "both teams VRS top 50") (slice "top20" "both teams VRS top 20") }}{{ with index $f.score (index $sub 0) }}
     <div class="wintable__scroll wts--in"><table class="cfb__table cfbm__t tstick">
       <thead><tr><th>Held out {{ index $f.held 0 }} to {{ index $f.held 1 }}: {{ index $sub 1 }} ({{ .n }})</th><th title="log loss (lower is better)">Log loss</th><th title="the favourite won">Hit</th><th title="log loss minus Valve's VRS points, paired t">vs VRS</th></tr></thead>
       <tbody>
       {{- range .models }}
-      <tr><td>{{ if eq .name "ARK + VRS" }}<b>ARK + VRS (live)</b>{{ else }}{{ .name }}{{ end }}</td><td class="cfb__num">{{ partial "num.html" (slice "%.4f" (float .ll)) }}</td><td class="cfb__num">{{ partial "num.html" (slice "%.1f%%" (mul .acc 100)) }}</td><td class="cfb__num">{{ partial "num.html" (slice "%+.4f" (float .vsVrs)) }} <span class="cfb__dim">t {{ partial "num.html" (slice "%+.1f" (float .tVrs)) }}</span></td></tr>
+      <tr><td>{{ if eq .name "ARK + VRS" }}ARK + VRS + maps{{ else }}{{ .name }}{{ end }}</td><td class="cfb__num">{{ partial "num.html" (slice "%.4f" (float .ll)) }}</td><td class="cfb__num">{{ partial "num.html" (slice "%.1f%%" (mul .acc 100)) }}</td><td class="cfb__num">{{ partial "num.html" (slice "%+.4f" (float .vsVrs)) }} <span class="cfb__dim">t {{ partial "num.html" (slice "%+.1f" (float .tVrs)) }}</span></td></tr>
       {{- end }}
       </tbody>
     </table></div>
@@ -39,6 +48,6 @@
     </table></div>
     {{- end }}
   </div>
-  <div class="win__status" title="Data: Valve's Counter-Strike Regional Standings (github.com/ValveSoftware/counter-strike_regional_standings), bo3.gg for map results, Liquipedia (CC BY-SA 3.0) for the schedule, results since Valve's latest snapshot, and team icons. HLTV blocks automated access."><span>walk-forward since {{ (time .first).Format "Jan 2006" }} · {{ .nSeries }} series</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status" title="Data: Valve's Counter-Strike Regional Standings (github.com/ValveSoftware/counter-strike_regional_standings), bo3.gg for map results, the schedule, results since Valve's latest snapshot and team icons (the older icons: Liquipedia, CC BY-SA 3.0). HLTV blocks automated access."><span>walk-forward since {{ (time .first).Format "Jan 2006" }} · {{ .nSeries }} series</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 {{- end -}}

@@ -9,7 +9,7 @@
 
 Sources, all official matches (league, cup and qualifier series under a team name; no pugs, no scrims):
   ARK teams   data/cs2.json (rank, ARK, Elo, ARKRWA, map ratings, form), scripts/data/cs2_history.json.gz (Valve's series
-              lists and Liquipedia's ticker: every series with both fives, and Valve's standings by snapshot),
+              lists: every series with both fives, and Valve's standings by snapshot),
               scripts/data/cs2_tourn.json.gz (bo3.gg: each event's tier, prize pool and placements with prize money;
               matches with their event, 240 days back and what is scheduled), data/cs2_value.json (transactions).
   ESEA fives  research/esea_regions.json.gz (every league match of every region since S53 with both fives and the
@@ -238,13 +238,21 @@ def build():
         ACC = None
     # ESEA fives that cs2_model.py seats on the ARK board (divisions promoted by scripts/esea_board_research.py, keys
     # "esea-<id>") get their pack from the ESEA side below, keyed by FACEIT team id as the board's rows are, so the ARK
-    # packs and the bo3.gg join count pro teams (and 1NT) only; N stays the whole ladder
-    N = len(C["teams"])
+    # packs and the bo3.gg join count pro teams (and 1NT) only
     teams = [t for t in C["teams"] if not t["k"].startswith("esea-")]
+    # the card's second rank: a pro team's place among pro teams, an ESEA five's among them (`a` in data/esea_world.json)
+    place = {t["k"]: i for i, t in enumerate((t for t in teams if t["k"] != "1nt"), 1)}
+    N = len(place)
     by = {t["k"]: t for t in teams}
     T, M = B["t"], B["m"]
 
-    # bo3.gg team ids for each ARK team: the name's key, and among several ids the exact name, else the busiest id
+    # bo3.gg team ids for each ARK team: the key cs2_bo3.Bo3 knows the id by (the name it has carried longest, or the one
+    # learned from series that join), and among several ids the exact name, else the busiest id. On the latest name alone
+    # 1win's card was empty from Nov 28 2026 on, the day bo3.gg renamed it "1w Team"
+    import cs2_bo3
+    from cs2_data import nation
+    bo3 = cs2_bo3.Bo3()
+    bo3.join(H["series"])
     names, busy = {}, Counter()
     for m in M:
         for i, n in ((m[2], m[4]), (m[3], m[5])):
@@ -257,7 +265,8 @@ def build():
                 names.setdefault(p[0], p[1])
     cand = defaultdict(list)
     for i, n in names.items():
-        cand[key(n)].append(i)
+        if not nation(n):
+            cand[bo3.k(i) or key(n)].append(i)
     tid = {}
     for k, t in by.items():
         ids = cand.get(k) or []
@@ -284,6 +293,14 @@ def build():
         ka, kb = key(s[1]), key(s[2])
         ser[ka].append((s[0], kb, s[2], 1 if s[3] == 0 else 0, s[4]))
         ser[kb].append((s[0], ka, s[1], 1 if s[3] == 1 else 0, s[5]))
+    # S and A-tier matches of the last 90 days that Valve's lists do not have (the same rows the board's form adds), so the
+    # record, the streak and the months run to today
+    d90, used = (today - dt.timedelta(days=90)).isoformat(), {m[0] for m in bo3.joined.values()}
+    for m in M:
+        if m[12] == "finished" and m[6] and m[10] in ("s", "a") and m[1][:10] >= d90 and m[0] not in used and not (nation(m[4]) or nation(m[5])):
+            ka, kb = idk.get(m[2]) or bo3.k(m[2]), idk.get(m[3]) or bo3.k(m[3])
+            ser[ka].append((m[1][:10], kb, m[5], 1 if m[6] == m[2] else 0, None))
+            ser[kb].append((m[1][:10], ka, m[4], 1 if m[6] == m[3] else 0, None))
     prw = {}
     for p in PB:
         prw.setdefault((p.get("tk"), (p.get("n") or "").lower()), p)
@@ -319,7 +336,7 @@ def build():
     for k, t in by.items():
         i = tid.get(k)
         P = {"k": k, "n": t["n"], "kind": "ark", "fl": t.get("fl"), "rg": t.get("rg"), "logo": bool(t.get("logo")),
-             "tier": t.get("tier") or 4, "rk": t["rk"], "of": N, "prev": t.get("prev"), "ark": t.get("ark"), "elo": t.get("elo"),
+             "tier": t.get("tier") or 4, "rk": place.get(k) or t["rk"], "of": N, "ark": t.get("ark"), "elo": t.get("elo"),
              "rwa": t.get("rwa"), "rec": [t.get("w90"), t.get("l90")],
              "form": t.get("form") or "", "d30": t.get("d30"), "last": t.get("last")}
         rg = rgs[t.get("rg") or ""]
@@ -631,7 +648,7 @@ def build():
                     hon.append((h["r"], {"v": "#" + str(h["r"]), "l": "%s · %s · S%s %s" % (pl.get("name"), h["k"], h.get("s"), h.get("div") or "")}))
             P["acc"] = (acc + keep + [h for _, h in sorted(hon, key=lambda x: x[0])[:4]])[:8]
         if b:
-            P.update({"rk": b["rk"], "prev": b.get("prev"), "ark": b.get("ark"), "elo": b.get("elo")})
+            P.update({"ark": b.get("ark"), "elo": b.get("elo")})
             packs["1nt"] = P | {"k": "1nt", "eid": ME}
 
     # the merged world ladder (data/esea_world.json "pro", scripts/esea_world.py): a pro team's world rank, and the board's

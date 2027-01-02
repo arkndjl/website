@@ -37,7 +37,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cs2_bo3  # noqa: E402
-from cs2_data import key  # noqa: E402
+from cs2_data import key, nation  # noqa: E402
 import cs2_pstats as PS  # noqa: E402
 import cs2_sig  # noqa: E402
 import names  # noqa: E402
@@ -1007,6 +1007,14 @@ def build():
     lastrow = {}
     for i in order:
         lastrow[M.p[i]] = i
+    # the team a player is shown on: his latest club map (a national squad's maps count for him but are no move; until
+    # Jan 2 2027 the November world championship had 15 players listed on Romania, Denmark and the like)
+    nats = {t for t, n in tname.items() if nation(n)}
+    lastclub = {}
+    for i in order:
+        if int(M.team[i]) not in nats:
+            lastclub[M.p[i]] = i
+    club = lambda i: int(M.team[lastclub[i]]) if i in lastclub else -1  # noqa: E731
     # per-round stat lines over the last year
     w12 = M.R * (M.d >= T - 365)
     agg = {k: np.bincount(M.p, w12 * M.X[:, j], len(M.pids)) / np.maximum(r12, 1) for j, k in enumerate(STATS)}
@@ -1016,7 +1024,7 @@ def build():
     a = p["a"]
     ag = fitj["aging"]
     v = fitj.get("value")
-    t1 = [i for i in np.where(act)[0] if tinfo.get(bo3.k(int(M.team[lastrow[i]])), {}).get("tier") == 1]
+    t1 = [i for i in np.where(act)[0] if tinfo.get(bo3.k(club(i)), {}).get("tier") == 1]
     mu1, sd1 = float(np.mean(th[t1])), float(np.std(th[t1]) or 1)
     # team ARKRWA: the five's ARKRWA summed (5 x the mean of those with stats, 3+ needed) = round win % above 50 against a
     # five of average Tier-1 players. The same five-mean is the model's player term (Live), so this is display only.
@@ -1051,7 +1059,7 @@ def build():
     def row(i):
         pid = int(M.pids[i])
         d = pdir.get(str(pid)) or [None] * 6
-        tid = int(M.team[lastrow[i]])
+        tid = club(i)
         tk = bo3.k(tid)
         ti = tinfo.get(tk, {})
         return {"id": pid, "n": M.nick.get(pid) or d[1], "slug": d[0], "nat": nat_code(d[3]),

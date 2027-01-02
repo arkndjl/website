@@ -28,6 +28,7 @@ BLOCKS = (("cs2_players_fit.json", "mapOffsets", 1, 0, "cs2_players.py --fit"),
           ("cs2_proj_fit.json", None, 1, 0, "cs2_proj_research.py"),
           ("cs2_value_fit.json", None, 1, 0, "cs2_value.py --fit"),
           ("cs2_events_fit.json", None, 1, 1, "cs2_events.py --fit"),
+          ("cs2_poly.json", None, 1, 1, "cs2_poly.py --fit"),
           ("cs2_pickem_fit.json", None, 1, 1, "cs2_pickem.py --prep, then --fit"))
 
 

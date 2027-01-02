@@ -314,6 +314,7 @@ def tennis():
 def cs2():
     import numpy as np
     import cs2_players as cp
+    from cs2_data import nation
     M = [m('rwa', 'ARKRWA', 'round win added at the end of the year, against an average Tier-1 player', 2, 'rwa', 1),
          m('srwa', 'ARKRWA (year)', 'the year alone: no decay, no shrink', 2, 'rwa'), m('kpr', 'KPR', 'kills a round', 3, 'kpr'), m('dpr', 'DPR', 'deaths a round', 3, 'kpr', 0, 1),
          m('adr', 'ADR', 'damage a round', 1), m('kast', 'KAST', 'rounds with a kill, assist, survival or trade, %', 1), m('age', 'Age', 'age', 1),
@@ -331,9 +332,14 @@ def cs2():
     pdir = cp.load_pdir(); bo3 = cp.cs2_bo3.Bo3(); tname = {}
     for r in sorted(bo3.mt.values(), key=lambda r: r[1]):
         tname[r[2]], tname[r[3]] = r[4], r[5]
+    nat = {t for t, n in tname.items() if nation(n)}   # a national squad is no club
     B, S = Book(), {}
     y0 = dt.date.fromordinal(int(Mx.gd.min())).year
-    for y in range(y0, today.year + 1):
+    # a new year joins the charts once 20 players have its 1,000 rounds (until Jan 2 2027 it joined on January 1, the
+    # check under it found nobody qualified, and the file was not written for the rest of the month)
+    first = dt.date(today.year, 1, 1).toordinal()
+    cur = today.year - (int((np.bincount(Mx.p, Mx.R * (Mx.d >= first), len(Mx.pids)) >= 1000).sum()) < 20)
+    for y in range(y0, cur + 1):
         T0, T1 = dt.date(y, 1, 1).toordinal(), min(dt.date(y + 1, 1, 1).toordinal(), Tn)
         th = th_now if y == today.year else cp.ratings(Mx, c, T1, p)[0]
         sm, rr = cp.window_stats(Mx, c, th, T0, T1, p)
@@ -344,7 +350,7 @@ def cs2():
         maps = np.bincount(Mx.p, inw, len(Mx.pids)); age = cp.ages(Mx, pdir, T1)
         lastrow = {}
         for i in np.argsort(Mx.d, kind='stable'):
-            if inw[i]: lastrow[Mx.p[i]] = i
+            if inw[i] and (int(Mx.team[i]) not in nat or Mx.p[i] not in lastrow): lastrow[Mx.p[i]] = i
         S[y] = str(y)
         for i in np.where(rr >= 300)[0]:
             pid = int(Mx.pids[i]); lv = live.get(pid) if y == today.year else None
@@ -355,7 +361,7 @@ def cs2():
                   rwa=lv['rwa'] if lv else float(a / 2 * (th[i] - mu1)), srwa=float(a / 2 * (sm[i] - mu1)),
                   kpr=float(agg['k'][i]), dpr=float(agg['d'][i]), adr=float(agg['adr'][i] * 100), kast=float(agg['kast'][i] * 100),
                   age=float(age[i]) if 14 <= age[i] <= 45 else None, maps=int(maps[i]), rounds=int(rr[i]))
-    return pack('cs2', B, M, S, today.year, {'srwa': 'rwa'}, {'career': ['srwa', 'rwa'], 'scatter': ['age', 'rwa']},
+    return pack('cs2', B, M, S, cur, {'srwa': 'rwa'}, {'career': ['srwa', 'rwa'], 'scatter': ['age', 'rwa']},
                 'qualified: 1,000 rounds in the year; listed from 300', [['tm', 'team']], board['asof'][:10])
 
 

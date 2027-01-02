@@ -11,7 +11,7 @@ Source: bo3.gg's public API (api.bo3.gg/api/v1, no key): /matches (finished, wit
 read or stored.
 
 Used by scripts/cs2_model.py:
-  - join(series): one bo3 match per Valve/Liquipedia series (same team keys, same day or one off, same winner), so a
+  - join(series): one bo3 match per Valve series (same team keys, same day or one off, same winner), so a
     series' player Elo update can run map by map on round share.
   - TeamMaps: team Elo on bo3 team ids, one update per map on round share, plus each team's offset on each map;
     series chance through a greedy veto (each side bans its worst map and picks its best, both orders averaged).
@@ -267,9 +267,9 @@ def map_rosters():
     return _ROS
 
 
-def lowtier(bo3, series, tiers):
+def lowtier(bo3, series, tiers, since="2024-01-01", ids=False):
     """bo3.gg matches that join no Valve series, as extra series rows for the player Elo (scripts/cs2_model.replay):
-    tier in `tiers`, since 2024, 1+ finished map, both sides with 4+ players in the map stats (each side's five = most
+    tier in `tiers`, since `since` (ids: with the match row in front), 1+ finished map, both sides with 4+ players in the map stats (each side's five = most
     maps in the match), nicks in Valve's spelling where names.key agrees. Row source "bo3" (updated, never scored).
     scripts/cs2_lowtier_research.py, Nov 23 2026: held t by month -4.2 with the ARKRWA term, 14/17 months, top 50 even."""
     import names
@@ -284,7 +284,7 @@ def lowtier(bo3, series, tiers):
     used = {m[0] for m in bo3.joined.values()}
     out = []
     for m in bo3.mt.values():
-        if m[0] in used or m[6] is None or m[1][:10] < "2024-01-01" or m[10] not in tiers:
+        if m[0] in used or m[6] is None or m[1][:10] < since or m[10] not in tiers:
             continue
         gs = [g for g in bo3.maps.get(m[0], []) if real_map(g)]
         if not gs:
@@ -298,7 +298,8 @@ def lowtier(bo3, series, tiers):
             side[t] = [vkey.get(names.key(n), n) for n in sorted(c, key=lambda n: -c[n])[:5]]
         if len(side[m[2]]) < 4 or len(side[m[3]]) < 4:
             continue
-        out.append([m[1][:10], m[4], m[5], 0 if m[6] == m[2] else 1, side[m[2]], side[m[3]], "bo3", m[10]])
+        r = [m[1][:10], m[4], m[5], 0 if m[6] == m[2] else 1, side[m[2]], side[m[3]], "bo3", m[10]]
+        out.append((m, r) if ids else r)
     return out
 
 

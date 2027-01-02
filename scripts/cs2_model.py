@@ -17,9 +17,9 @@ The rating (scored against Valve's VRS points and a team-name Elo, out of sample
     series chance through a greedy veto; a third logit term (0 when a series has no bo3 match): .5673 -> .5593.
   - Match chance: logistic on the rating gap plus Valve's VRS points gap (the snapshot before the day) plus the team
     map logit, weights fit separately for series between two VRS top-50 teams and the rest.
-  - Polymarket (scripts/cs2_poly.py, data/cs2_poly.json): where it lists a series outside the VRS top 50, its price is
-    blended in (held out Oct 29 2026: -.013 log loss, t -5.0, n 2,689; our model alone beats the price itself, .562
-    vs .579). The Thunderpick archive's chances (tp) stay model-only: that picks test was pre-registered on them.
+  - Polymarket (scripts/cs2_poly.py, data/cs2_poly.json): where it lists a series its price an hour before the start is
+    blended in, weights by tier (held out Jan 2 2027, by day: .5727 to .5632 outside the VRS top 50, t -5.05; .6530 to
+    .6480 between two top-50 teams, t -3.11). The Thunderpick archive's chances (tp) stay model-only: that picks test was pre-registered on them.
 FAILED (weight 0, numbers in data/cs2_fit.json): team-name Elo beside player Elo, roster continuity, inactivity decay,
 Bo1/Bo3/Bo5 slopes (tested on the 2022-23 sample, the only history with maps), Kalman player ratings.
 Over-confidence in some months (Sep 2025, Jan 2026, Sep-Oct 2026; scripts/cs2_calib_research.py): real, not Valve's
@@ -59,7 +59,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs2_data import LP_RES, UA, VRS, key  # noqa: E402
+from cs2_data import UA, VRS, key, nation  # noqa: E402
 import cs2_bo3  # noqa: E402
 import cs2_poly  # noqa: E402
 
@@ -173,13 +173,16 @@ def repeats_dropped(series):
     return keep
 
 
-def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
+def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None, show=None):
     """Play every series forward. -> (rows: one per series with the pre-series gap, state at the end).
     With bo3 (cs2_bo3.Bo3): a series that joins a bo3.gg match updates the players once per map on round share (K x
     kmap each), and each row carries t, the bo3 team map rating's series logit through the veto (0 if not joined).
+    show: an ISO date; the S and A-tier bo3.gg matches from that day on that join no Valve series (not listed by
+    Valve yet, mostly) come back in state["shown"] with their gaps before the match. They never touch a rating (retest
+    cs2_between_snapshots): the results table, the form and the records read them.
     snaps: ISO dates; the state before the first series on or after each is kept in state["snaps"] (cs2_events)."""
     warm = {} if ignore_warm else warm_start(p)
-    tview, tm = {}, None
+    tview, tm, shown, nshown = {}, None, [], 0
     keep = repeats_dropped(series)
     series = [series[j] for j in keep]
     orig = list(range(len(series)))  # combined index -> index in `series` (None: a bo3.gg-only lower-tier match)
@@ -197,6 +200,10 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
         ask = defaultdict(list)
         for i, m in joined.items():
             ask[m[0]].append(i)
+        for m, r in cs2_bo3.lowtier(bo3, series, {"s", "a"}, since=show, ids=True) if show else ():
+            shown.append({"m": m, "r": r, "d": r[0], "a": bo3.k(m[2]), "b": bo3.k(m[3])})
+            ask[m[0]].append(("show", m[0]))
+        shown.sort(key=lambda x: x["m"][1])
         tm = cs2_bo3.TeamMaps(bo3, p.get("tm") or cs2_bo3.TM)
         tview = tm.play(ask=ask)
     orig = [keep[o] if o is not None else None for o in orig]  # back to the caller's index (repeats dropped)
@@ -204,8 +211,23 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
     hist = defaultdict(list)  # team key -> [(date, rating after)]
     rows, xrows = [], ([] if p.get("xrows") else None)
     want, kept = sorted(snaps or []), {}
+
+    def rate_shown(x):
+        d, a, b, r = x["d"], x["a"], x["b"], x["r"]
+        sx = []
+        for k, ros in ((a, r[4]), (b, r[5])):
+            rg = vrs.region(k, d)
+            sx.append(sum(pl.get(q, warm.get(q, p["mu_new"])) for q in ros) / len(ros) + (roff[rg] if rg else 0))
+        va, vb = vrs.get(a, d), vrs.get(b, d)
+        t, tid = tview.get(("show", x["m"][0]), (0.0, x["m"][2]))
+        x.update({"x": (sx[0] - sx[1]) / 400, "v": ((va[1] if va else 400) - (vb[1] if vb else 400)) / 400,
+                  "t": t if tid == x["m"][2] else -t, "s": 1 - r[3],
+                  "top": bool(va and vb and va[0] <= TOP and vb[0] <= TOP)})
     for i, r in enumerate(series):
         d, a, b, y, ra, rb = r[:6]
+        while nshown < len(shown) and shown[nshown]["d"] <= d:   # before anything of its day is played
+            rate_shown(shown[nshown])
+            nshown += 1
         while want and d >= want[0]:
             kept[want.pop(0)] = {"pl": dict(pl), "pn": dict(pn), "lastros": dict(lastros), "roff": dict(roff), "team": dict(team)}
         ka, kb = key(a), key(b)
@@ -280,13 +302,15 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
         for k, ros, rg in ((ka, ra, rga), (kb, rb, rgb)):
             if orig[i] is not None:
                 hist[k].append((d, tr(ros, k) + (roff[rg] if rg else 0)))
+    for x in shown[nshown:]:
+        rate_shown(x)
     if bo3 is not None:  # joins keyed by the caller's series index, as before
         bo3.joined_all = bo3.joined
         bo3.joined = {orig[i]: m for i, m in bo3.joined.items() if orig[i] is not None}
     for w in want:
         kept[w] = {"pl": dict(pl), "pn": dict(pn), "lastros": dict(lastros), "roff": dict(roff), "team": dict(team)}
     return rows, {"pl": pl, "pn": pn, "lastros": lastros, "roff": dict(roff), "team": team, "hist": hist, "tm": tm,
-                  "snaps": kept, "xrows": xrows}
+                  "snaps": kept, "xrows": xrows, "shown": shown}
 
 
 def fitlog(X, s, l2=1e-3):
@@ -445,26 +469,37 @@ def fair(q):
     return round(-100 * q / (1 - q)) if q >= 0.5 else round(100 * (1 - q) / q)
 
 
-def fetch_logos(keys, logos):
-    """Liquipedia's team icons for the ranked teams, once each (a few a run, 2 s apart)."""
+def fetch_logos(tids):
+    """bo3.gg's team logos for the ranked teams that have none on file, 40 a run ({team key: bo3 team id}), drawn 50 px
+    high like the rest. Needs Pillow; without it the page shows the name alone. Logos already on file are never replaced."""
+    want = {k: t for k, t in tids.items() if t and not (LOGOS / f"{k}.png").exists()}
+    if not want:
+        return
+    import io
+    from PIL import Image
     LOGOS.mkdir(parents=True, exist_ok=True)
+    ids, url = list(want.values()), {}
+    for i in range(0, len(ids), 100):
+        for r in cs2_bo3.get("teams?page[offset]=0&page[limit]=100&filter[teams.id][in]=" + ",".join(map(str, ids[i:i + 100])))["results"]:
+            url[r["id"]] = (r.get("image_versions") or {}).get("150x150")
     got = 0
-    for k in keys:
-        f = LOGOS / f"{k}.png"
-        if f.exists() or k not in logos or got >= 25:
+    for k, t in want.items():
+        if not url.get(t) or got >= 40:
             continue
+        got += 1
         try:
-            req = urllib.request.Request(logos[k], headers={"User-Agent": UA})
+            req = urllib.request.Request(url[t], headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=30) as r:
-                f.write_bytes(r.read())
-            got += 1
-            time.sleep(2)
-        except Exception as e:
+                im = Image.open(io.BytesIO(r.read())).convert("RGBA")
+            im = im.crop(im.getchannel("A").getbbox() or (0, 0, *im.size))
+            im.resize((max(1, round(im.width * 50 / im.height)), 50), Image.LANCZOS).save(LOGOS / f"{k}.png", optimize=True)
+            time.sleep(.3)
+        except Exception as e:  # noqa: BLE001
             print("logo", k, e, file=sys.stderr)
 
 
-def lower_tier(bo3, names, rank, teams, matches, mchance, back=48, ahead=72):
-    """The games tab's lower-tier rows: bo3.gg matches Liquipedia's ticker does not list, and NA ESEA league matches."""
+def lower_tier(bo3, names, rank, teams, matches, mchance, up, back=48, ahead=72):
+    """The games tab's lower-tier rows: bo3.gg's matches outside the S and A tiers (`matches` has those), and NA ESEA league matches."""
     now = time.time()
     tier = {t["k"]: t.get("tier") for t in teams}
     have = {frozenset((m["ka"], m["kb"])) for m in matches}
@@ -488,9 +523,10 @@ def lower_tier(bo3, names, rank, teams, matches, mchance, back=48, ahead=72):
         if live:
             row["live"] = True
         out.append(row | (extra or {}))
-    up = cs2_bo3.upcoming(ahead)
     seen = set()
     for r in up:
+        if iso(r[1]) > now + ahead * 3600:
+            continue
         a, b = side(r[2], r[4]), side(r[3], r[5])
         if frozenset((a[0], b[0])) in have:
             continue
@@ -525,6 +561,30 @@ def lower_tier(bo3, names, rank, teams, matches, mchance, back=48, ahead=72):
             "ESEA NA " + ("Advanced" if x.get("div") == "advanced" else "Main"), lv, None, *(sc if res else (None, None)),
             pa=x.get("p"), extra={"wa": w1.get("w"), "wb": w2.get("w"), "ta": w1.get("t"), "tb": w2.get("t")})
     return sorted(out, key=lambda r: (r["ts"] < now - 3 * 3600, r["ts"] if r["ts"] >= now - 3 * 3600 else -r["ts"]))[:240]
+
+
+def seat_ranks(teams):
+    """Every row's `rk` = its place on the world ladder, the one rank the site shows (Noah, Nov 30). Until Jan 2 2027 `rk` was
+    the place in this file, where only the promoted ESEA divisions are seated (and fives the ladder drops were too), so the
+    games tab, the player boards and the cards named a rank up to 51 places off the ARK Ranking's."""
+    try:
+        ew = json.loads((ROOT / "data" / "esea_world.json").read_text())
+    except (OSError, ValueError):
+        return
+    et = ew.get("teams") or {}
+    seats = sorted(int(t["a"]) for t in et.values() if t.get("on") and t.get("a"))
+    if not seats:
+        return
+    by8 = {i[:8]: t for i, t in et.items()}
+    i = 0
+    for t in teams:
+        if t["k"] == "1nt":
+            t["rk"] = int((ew.get("now") or {}).get("w") or (ew.get("now") or {}).get("vrs") or t["rk"])
+        elif t.get("esea"):
+            t["rk"] = int((by8.get(t["k"][5:]) or {}).get("w") or t["rk"])
+        else:
+            i += 1
+            t["rk"] = i + bisect.bisect_right(seats, i)
 
 
 def world_ranks(out, teams):
@@ -565,7 +625,8 @@ def build():
     W = {k: np.array(v) for k, v in fitj["weights"].items()}
     vrs = Vrs(H["vrs"])
     bo3 = cs2_bo3.Bo3()
-    rows, st = replay(H["series"], vrs, dict(p, xrows=True), bo3=bo3)
+    rows, st = replay(H["series"], vrs, dict(p, xrows=True), bo3=bo3,
+                      show=(dt.date.today() - dt.timedelta(days=90)).isoformat())
     tm = st["tm"]
     today = dt.date.today().isoformat()
     last = vrs.dates[-1]
@@ -671,14 +732,23 @@ def build():
             n[k] += 1
             names.setdefault(k, nm)
             form[k].append((r["d"], won))
+    # S and A-tier matches Valve's lists do not have (yet: a Major shows up a snapshot after the rest of its weeks): form, 90-day record and last date only, never the rating, the 15
+    # series or the idle limit (that one counts back from Valve's last day, see `cut`)
+    shown = [x for x in st["shown"] if not nation(x["r"][1]) and not nation(x["r"][2])]
+    lastf = {}
+    for r in shown:
+        for k, won in ((r["a"], r["s"] == 1), (r["b"], r["s"] == 0)):
+            form[k].append((r["d"], won))
+            lastf[k] = r["d"]
     for k in form:
-        form[k].sort()
+        form[k].sort(key=lambda z: z[0])
     for k, v in vt.items():
         names[k] = v[2]
-    # series stored before the ticker parse dropped it still carry Liquipedia's no-page suffix on the name
+    # old series carry Liquipedia's no-page suffix on the name
     names = {k: (v or "").replace(" (page does not exist)", "") for k, v in names.items()}
     cands = [k for k in lastd if lastd[k] >= cut and n[k] >= 15 and st["lastros"].get(k)]
     # one row per five: a rebrand rated as a listed team (rated()) is that team, not a second entry
+    cands = [k for k in cands if not nation(names.get(k))]   # a country's squad plays one event together: no row of its own
     cset = set(cands)
     cands = [k for k in cands if rated(k) == k or rated(k) not in cset]
     wt = W["top"]
@@ -714,7 +784,7 @@ def build():
                       "pl": round(x_now), "d30": round(m30 - drift) if m30 is not None else None,
                       "vrk": v[0] if v else None, "vpts": round(v[1]) if v else None,
                       "w90": sum(y90), "l90": len(y90) - sum(y90),
-                      "form": "".join("W" if w else "L" for _, w in form[k][-10:]), "last": lastd[k],
+                      "form": "".join("W" if w else "L" for _, w in form[k][-10:]), "last": max(lastd[k], lastf.get(k, "")),
                       "logo": (LOGOS / f"{k}.png").exists()})
     # 1NT (ESEA, no Valve or bo3.gg series): placed at its world rank (scripts/esea_world.py, same pool and sort key),
     # ARK and Elo read off the teams either side
@@ -751,6 +821,8 @@ def build():
         ewj = json.loads((ROOT / "data" / "esea_world.json").read_text())
         placed = [ewj["now"]["s"]] if any(t["k"] == "1nt" for t in teams) else []
         for b in ewj.get("board") or []:
+            if not ((ewj.get("teams") or {}).get(b["id"]) or {}).get("on"):
+                continue   # idle, or the same five as a team above it: the world ladder leaves it out, and so does this
             ba = b.get("a") or b["w"]   # the ARK Ranking equivalent ("w" is the world ladder, ESEA fives counted)
             if ba > ARK_N:
                 continue
@@ -782,7 +854,10 @@ def build():
             t["rk"] = i + 1
     except (OSError, ValueError, KeyError) as ex:
         print("ESEA board placement skipped:", ex)
-    fetch_logos([t["k"] for t in teams], H.get("logos", {}))
+    try:
+        fetch_logos({t["k"]: bo3.team_of(t["k"]) for t in teams if not t.get("esea") and t["k"] != "1nt"})
+    except Exception as ex:  # noqa: BLE001
+        print("cs2 logos skipped:", ex)
     # event-access tiers (Tier 1-4) on the ranked teams' Elo
     tier_fit = cs2_players.tiers(teams, bo3)
     for t in teams:
@@ -790,9 +865,10 @@ def build():
             t["tier"] = t.pop("tierE")
     for t in teams:
         t["logo"] = (LOGOS / f"{t['k']}.png").exists()
+    seat_ranks(teams)
     rank = {t["k"]: t["rk"] for t in teams}
-    # Polymarket's price where it lists the series (scripts/cs2_poly.py): blended in outside the VRS top 50, where it
-    # carries what the ratings lack (held out -.013 log loss, t -5.0); between two top-50 teams it adds nothing
+    # Polymarket's price where it lists the series (scripts/cs2_poly.py), blended in by tier: it carries what the ratings
+    # lack (a tier whose held-out read misses the bar has no weights and keeps our own chance)
     try:
         poly = cs2_poly.live()
     except Exception as ex:  # noqa: BLE001
@@ -837,26 +913,41 @@ def build():
     except Exception as ex:  # noqa: BLE001
         print("thunderpick blend skipped:", ex)
     # market rating (scripts/cs2odds.py): ridge Bradley-Terry on CS2Odds bookmaker closes, as a second-stage term on the
-    # model's logit (research/cs2_market_prereg.md H2, held t -2.7 by day). Matches tab and the Thunderpick archive's
-    # model column; ARK Ranking, event odds and Pick'Em stay on the ratings alone.
+    # model's logit (research/cs2_market_prereg.md H2, held t -2.7 by day on the four-term chance). Out since Jan 2 2027: on
+    # the chance with the round share in it the stored weights made it worse (.6000 to .6039 on the same series) and a refit
+    # missed the ship bar (t -2.01; `now` in the file, scripts/research/audit_jan02/cs2/tests.py b1). `now.w` switches it
+    # back on, and a series with a side no close has priced keeps the model's own chance
     mkw, mkr = None, {}
     try:
         import cs2odds
-        mres = json.loads((ROOT / "data" / "cs2_market_research.json").read_text())["tests"]["H2"]
-        if mres.get("pass"):
+        mres = json.loads((ROOT / "data" / "cs2_market_research.json").read_text()).get("now") or {}
+        if mres.get("w"):
             mkw, mkr = mres["w"], cs2odds.rating()
     except Exception as ex:  # noqa: BLE001
         print("cs2 market rating skipped:", ex)
 
     def mchance(ka, kb, bo=3):
         p = chance(ka, kb, bo)
-        if mkw is None:
+        if mkw is None or ka not in mkr or kb not in mkr:
             return p
-        f = mkr[ka] - mkr[kb] if ka in mkr and kb in mkr else 0.0
+        f = mkr[ka] - mkr[kb]
         return float(1 / (1 + math.exp(-(mkw[0] * cs2_bo3.logit(p) + mkw[1] * f))))
+    # the next 7 days on bo3.gg (any tier): S and A-tier series priced here, the rest in lower_tier(). Until Jan 2 2027
+    # this was Liquipedia's ticker, whose markup changed on Nov 18 2026: every pull after it came back empty
+    try:
+        up = cs2_bo3.upcoming(7 * 24)
+    except Exception as ex:  # noqa: BLE001
+        print("cs2 schedule skipped:", ex)
+        up = []
+    iso = lambda x: dt.datetime.fromisoformat(x.replace("Z", "+00:00")).timestamp()  # noqa: E731
     matches = []
-    for m in H.get("upcoming", []):
-        ka, kb = key(m["a"]), key(m["b"])
+    for q in up:
+        if q[7] not in ("s", "a"):
+            continue
+        m = {"ts": int(iso(q[1])), "a": q[4] or "", "b": q[5] or "", "fmt": f"Bo{q[6] or 3}", "event": q[8] or ""}
+        if q[9] == "current":
+            m.update(live=True, sa=q[10], sb=q[11])
+        ka, kb = bo3.k(q[2]) or key(m["a"]), bo3.k(q[3]) or key(m["b"])
         if ka not in names and kb not in names:
             continue
         bo = int(m["fmt"][2:]) if (m.get("fmt") or "").startswith("Bo") and m["fmt"][2:].isdigit() else 3
@@ -872,7 +963,7 @@ def build():
             m = dict(m, tpp=round(pt, 4))
         if pa != pmod:
             m = dict(m, pmod=round(pmod, 4))
-        matches.append(dict(m, a=names.get(ka, m["a"].replace(" (page does not exist)", "")), b=names.get(kb, m["b"].replace(" (page does not exist)", "")), ka=ka, kb=kb, pa=round(pa, 4), fair=[fair(pa), fair(1 - pa)], rka=rank.get(ka), rkb=rank.get(kb),
+        matches.append(dict(m, a=names.get(ka, m["a"]), b=names.get(kb, m["b"]), ka=ka, kb=kb, pa=round(pa, 4), fair=[fair(pa), fair(1 - pa)], rka=rank.get(ka), rkb=rank.get(kb),
                             la=(LOGOS / f"{ka}.png").exists(), lb=(LOGOS / f"{kb}.png").exists()))
     # map pool (display only): each ranked team's map win chance against the top 20's average on that map, on the
     # map-win scale (TeamMaps' round-share logit x c, scripts/cs2_scale_research.py), and each upcoming series' veto
@@ -937,41 +1028,44 @@ def build():
         nv = novig.h2h_price(nvg, m["a"], m["b"], team=True) if nvg else None
         if nv:
             m["nv"] = nv
-    # lower tiers (Nov 23 2026): bo3.gg's upcoming / live / last-48h matches outside Liquipedia's ticker (any tier, mostly
+    # lower tiers (Nov 23 2026): bo3.gg's upcoming / live / last-48h matches outside the S and A tiers (mostly
     # B-D) and NA ESEA Advanced / Main (Tier 5 / 6 level) from the 1NT league log (scripts/data/esea_league_log.jsonl,
     # priced by the ESEA preview model). Model chance only where both sides are rated.
     lower = []
     try:
-        lower = lower_tier(bo3, names, rank, teams, matches, mchance)
+        lower = lower_tier(bo3, names, rank, teams, matches, mchance, up)
     except Exception as ex:  # noqa: BLE001
         print("cs2 lower tiers skipped:", ex)
-    # results: Liquipedia's finished series (the archive, last 30 days) with the chance the model gave before each.
-    # The pre-series row is found by date (+-1 day) and team keys whichever source it came from: once Valve's next
-    # snapshot lists a series, its row is tagged "vrs" and the Liquipedia copy is dropped from the series list
-    pre = {}
-    for r in rows:
-        pre.setdefault((r["d"], frozenset((r["a"], r["b"]))), r)
-    lpd = json.load(gzip.open(LP_RES)) if LP_RES.exists() else {"results": {}}
-    since = time.time() - 30 * 86400
-    res = []
-    for ts, a, b, sa, sb, fmt, ev in lpd["results"].values():
-        if ts < since:
+    # results: bo3.gg's finished S and A-tier matches of the last 30 days with the chance the model gave before each: off
+    # the Valve series it joins (rated, in `rows`), else off the match as it stood that morning (`shown`, never rated)
+    pre = {bo3.joined[r["i"]][0]: r for r in rows if r.get("i") in bo3.joined}
+    pre.update({x["m"][0]: x for x in shown})
+    try:
+        trn = json.load(gzip.open(ROOT / "scripts" / "data" / "cs2_tourn.json.gz"))
+        evn = {m[0]: (trn["t"].get(str(m[11])) or [""])[0] for m in (trn["m"] if isinstance(trn["m"], list) else trn["m"].values())}
+    except (OSError, ValueError, KeyError):
+        evn = {}
+    since, res, nfin = time.time() - 30 * 86400, [], 0
+    for m in bo3.mt.values():
+        if m[6] is None or m[10] not in ("s", "a") or iso(m[1]) < since or nation(m[4]) or nation(m[5]):
             continue
-        ka, kb = key(a), key(b)
-        d0 = dt.datetime.fromtimestamp(ts, dt.timezone.utc).date()
-        r = next((pre[k] for k in ((str(d0 + dt.timedelta(days=j)), frozenset((ka, kb))) for j in (0, -1, 1))
-                  if k in pre), None)
+        nfin += 1
+        r = pre.get(m[0])
         if r is None:
             continue
+        ka, kb = bo3.k(m[2]), bo3.k(m[3])
         w = W["top"] if r["top"] else W["rest"]
         zz = sum(a * b for a, b in zip(w[3:], pz(r["a"], r["b"], r["r"][4], r["r"][5], r["d"])))
         p0 = 1 / (1 + math.exp(-(w[0] * r["x"] + w[1] * r["v"] + w[2] * r["t"] + zz)))
         pa = p0 if r["a"] == ka else 1 - p0
-        res.append({"ts": ts, "a": names.get(ka, a), "b": names.get(kb, b), "ka": ka, "kb": kb, "sa": sa, "sb": sb,
-                    "fmt": fmt, "event": ev, "pa": round(float(pa), 4), "fair": [fair(pa), fair(1 - pa)],
-                    "rka": rank.get(ka), "rkb": rank.get(kb), "la": (LOGOS / f"{ka}.png").exists(),
-                    "lb": (LOGOS / f"{kb}.png").exists()})
-    res = sorted(res, key=lambda x: -x["ts"])[:60]
+        res.append({"ts": int(iso(m[1])), "a": names.get(ka, m[4]), "b": names.get(kb, m[5]), "ka": ka, "kb": kb,
+                    "sa": m[7], "sb": m[8], "fmt": f"Bo{m[9] or 3}", "event": evn.get(m[0], ""), "pa": round(float(pa), 4),
+                    "fair": [fair(pa), fair(1 - pa)], "rka": rank.get(ka), "rkb": rank.get(kb),
+                    "la": (LOGOS / f"{ka}.png").exists(), "lb": (LOGOS / f"{kb}.png").exists()})
+    # a quiet feed and a broken one look the same on the page: bo3.gg with finished matches and no row here is an error
+    if nfin >= 10 and not res:
+        raise SystemExit(f"cs2: {nfin} finished S and A-tier matches in 30 days and none has a row in the results")
+    res = sorted(res, key=lambda x: -x["ts"])[:120]
     nlp = len(res)
     out = {"asof": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "vrsDate": last, "lastVrs": H["lastVrs"],
            "nSeries": len(rows), "nLp": nlp, "first": rows[0]["d"], "teams": teams,
