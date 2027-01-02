@@ -1100,6 +1100,8 @@
 - Club games: nhl-war/<season>.json carries `tg` (games by club). The qualified line, WAR/84, the charts and the all-time pace read a player's own
   club, never the league's most games. The Calder rule is `rookie()` in nhl_data.py, one copy for the rookies tab, R tags, awards and percentiles.
 - A units column never uses the key `pct`: the badge step writes the tier's percentile there, and PP% / PK% had shown it.
+- Season sims: nhl_sim_backtest.py now tunes the shrink and the rating sd with the lineup term in, as the sims are served: .4 and .1 to .5 and 0
+  (summed Brier of playoffs, division and Cup .2340 to .2327, the same pooled pick as before, no test of its own).
 - Failed: the lineup term in the season sims at its last-ten or season mean, newcomers' lineup value by games dressed (retests `nhl_sim_lineup_arm`,
   `nhl_newcomer_lineup`).
 - Tankathon's robots.txt bars AI readers, so nobody runs hockey_prospects.py or hockey_mock.py from a Claude session; the workflow does.
