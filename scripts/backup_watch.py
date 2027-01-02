@@ -237,6 +237,8 @@ def depth_rows(charts, grade, team_of, skip=lambda chart, slot: False, slot_name
             b = grade(nm, t, **kw)
             if b is None or b['n'] < need or b['g'] <= s['g']:
                 continue
+            if (b.get('mpg') or 0) > (s.get('mpg') or 1e9):      # he already plays more than the man listed ahead of him: no backup
+                continue
             b = {**b, 'age': b.get('age') or espn_age(league, aid)}
             s = {**s, 'age': s.get('age') or espn_age(league, ath[0][1])}
             row = {'name': nm, 'team': t, 'pos': slot_name(slot), 'str': i, 'g': b['g'], 'use': b['n'], 'pos2': b.get('pos'),
@@ -371,7 +373,9 @@ def nba():
             if j < 2 and 'px' not in a and p.get('sxpm') is not None:
                 a['px'] = p['sxpm']                     # the board's pARKPM: this season's row, else last season's (a projection of this one)
     for p in cur['players']:          # this season's team
-        if p['id'] in acc: acc[p['id']]['tm'] = p['tm']
+        if p['id'] in acc:
+            acc[p['id']]['tm'] = p['tm']
+            if p['g'] >= 5 and not p.get('pr'): acc[p['id']]['mpg'] = p['mp'] / p['g']      # ESPN's chart order runs against the minutes at some clubs
     P = list(acc.values())
     M = NM.Matcher(P, name='n', team='tm', pos=None, sport='basketball')
 
@@ -382,7 +386,7 @@ def nba():
         # pARKPM (nba_xpm.pxpm; Nov 27 2026, scripts/research/ctx_nov27/nba: next-season ARKPM RMSE 1.301 -> 1.185, t 13.0,
         # 15/15 seasons; backups t 3.9). No line in the last two seasons: the older seasons shrunk to replacement
         g = p['px'] if 'px' in p else (p['num'] + NBA_K * NBA_REPL) / (p['den'] + NBA_K)
-        return {'g': round(g, 2), 'n': p['mp'], 'age': p['age']}
+        return {'g': round(g, 2), 'n': p['mp'], 'age': p['age'], 'mpg': p.get('mpg')}
     charts = espn_depth('basketball/nba')
     rows, n = depth_rows(charts, grade, lambda a: NBA_TEAM.get(a, a), need=NBA_MIN, league='basketball/nba')
     write_depth('nba', {'season': cur['season'], 'label': cur['label'], 'asof': cur['asof'][:10], 'grade': 'pARKPM', 'use': 'MP',

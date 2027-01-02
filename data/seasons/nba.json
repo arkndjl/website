@@ -170,6 +170,15 @@
    "auto": 0,
    "mode": "int",
    "why": "cap tables end at 2027: add the new cap first"
+  },
+  {
+   "key": "league_year",
+   "file": "scripts/payrolls.py",
+   "rx": "^NBA = \\{'season': (\\d{4})",
+   "off": 0,
+   "auto": 0,
+   "mode": "int",
+   "why": "the cap, tax, aprons and minimum on the same line are the new league year's: type them first"
   }
  ]
 }

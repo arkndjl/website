@@ -154,6 +154,13 @@ def injured(sp):
     return {nkey(k) for k in ((jload(os.path.join(ROOT, 'static', 'data', 'injuries.json'), {}) or {}).get(sp) or {})}
 
 
+def out_club(sp, name):
+    """the club on today's injury list for a player out all season (his row is last season's, with last season's club)"""
+    v = ((jload(os.path.join(ROOT, 'static', 'data', 'injuries.json'), {}) or {}).get(sp) or {})
+    clubs = {os.path.basename(x[2]).split('.')[0].upper() for k, xs in v.items() if nkey(k) == nkey(name) for x in xs if len(x) > 2 and x[2]}
+    return clubs.pop() if len(clubs) == 1 else None
+
+
 def nba_files():
     return {int(os.path.basename(f)[:4]): f for f in glob.glob(os.path.join(ROOT, 'static', 'data', 'nba-xpm', '20*.json'))}
 
@@ -222,7 +229,7 @@ def nba_build(par, K):
         p = r['p']; z = zof(par, r); t = tau(par, r)
         o = zof(par, dict(r, P=r['Po'] + K['dMed'])) if r.get('Po') is not None else None
         d = zof(par, dict(r, P=r['Pd'] + oMed)) if r.get('Pd') is not None else None
-        out.append({'n': p['n'], 'id': p['id'], 'tm': p.get('tm'), 'pos': p.get('pos'), 'pg': r['pos'], 'age': r.get('age'),
+        out.append({'n': p['n'], 'id': p['id'], 'tm': (r.get('out') and out_club('nba', p['n'])) or p.get('tm'), 'pos': p.get('pos'), 'pg': r['pos'], 'age': r.get('age'),
                     'out': r.get('out'), 'rook': 1 if p['id'] in rk else None, 'ovr': gi(z, K), 'o': gi(o, K), 'd': gi(d, K),
                     'lo': gi(z - Z80 * t, K) if t else None, 'hi': gi(z + Z80 * t, K) if t else None,
                     'm': r2(p['sxpm'], 1), 'x': None if r.get('out') else r2(p.get('txpm', p.get('xpm')), 1), 'smp': 0 if r.get('out') else p['mp'],

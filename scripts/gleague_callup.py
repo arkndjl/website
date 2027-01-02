@@ -136,6 +136,8 @@ def status(y, players):
         tws = set(cur['tw']); dph = {str(a['id']): a.get('dob') for a in ros}; dnm = {(names.key(a['name']), a['team']): a.get('dob') for a in ros}
         on = [p for p in players if (p.get('ph') and str(p['ph']) in by_ph) or (p.get('nba') and (names.key(p['n']), p['nba']) in by_nm)]
         cur['nba'] = sorted(p['id'] for p in on if p['id'] not in tws)
+        cph = {str(a['id']): a['team'] for a in ros}      # his NBA club, which is not always his G League club's parent
+        cur['club'] = {str(p['id']): cph.get(str(p.get('ph'))) or p['nba'] for p in on}
         for p in on:      # assigned NBA players are not always on the G League club's roster: ESPN's birth date
             d = dph.get(str(p.get('ph'))) or dnm.get((names.key(p['n']), p.get('nba')))
             if d and str(p['id']) not in cur['dob']: cur['dob'][str(p['id'])] = d
@@ -461,6 +463,7 @@ def build():
         if dob: r['ax'] = round((datetime.date(y, 2, 1) - datetime.date.fromisoformat(dob)).days / 365.25, 1)    # Feb 1, like the ARKPM board
         if r['id'] in tw: r['ct'] = 'TW'
         elif r['id'] in nb: r['ct'] = 'NBA'
+        if r.get('ct') and (stt.get('club') or {}).get(str(r['id'])): r['nba'] = stt['club'][str(r['id'])]
     print('ages', sum('ax' in r for r in players), 'two-way', sum(r.get('ct') == 'TW' for r in players), 'NBA', sum(r.get('ct') == 'NBA' for r in players))
     players.sort(key=lambda r: (-r['p1'], -r['xv']))
     out = {'season': y, 'label': sname(y), 'next': sname(y + 1), 'part': round(part, 2), 'reg': reg,

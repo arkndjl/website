@@ -607,6 +607,13 @@
   the rating studies read: a new team input is added there, never in a copy. The totals copy and the same idea on the CBB market gap
   failed (retests `nba_total_market_filter`, `cbb_market_gap_filter`); 2026-27 confirms or takes it out (`nba_market_filter_confirm`).
 
+## NBA playoffs, lineups and backups (Jan 2 2027)
+
+- The season sims and the projected bracket start from the play-in and playoff games already played (`post_state()`, `play_series()` in
+  nba_games_build.py; `_test` reads 2025-26 back). The lineups tab and its leaders are regular season only (`regular()` in nba_lineups.py).
+- Backup watch leaves out a backup with more minutes a game than the starter ESPN lists. An OUT row on the OVR board shows the club the injury
+  report has him on. A G League row under NBA contract shows his own club, not his G League club's parent.
+
 ## ARK Rankings against the public ratings (NHL, NBA, NFL, CFB; Dec 9)
 
 - `scripts/research/rank_vs_public_dec09/` (`prereg.md` first; `core.py`, then `nhl.py`, `nba.py`, `nfl.py`, `cfb.mjs` + `cfb.py`) ->
@@ -1274,6 +1281,13 @@
 - A RotoWire portal exit within 3 days of his own declaration is no move (Charlie Becker, Dec 23: "plans to enter the transfer portal" the day
   ESPN had him declaring): `declared_exit()` in transactions.py drops the row, and news.py posts no RotoWire portal exit for a ledger player
   the tracker leaves off.
+- Sweep of Jan 2 2027: the landing leans and a known status reach every entrant, roster backups and carried players
+  too (`offRows` in fetch_cfb.mjs, `also` in `transferWatch`); transfer watch stays up until the January window closes (data/seasons). An ESPN roster backup
+  (`src: 'espn'`) has no snaps, so cfb_recruit.mjs never counts him as on the board: he is a redshirt there, and next season's rosters read him, unless he is in
+  the portal. A date before August on On3's wire or CFBD's list is an earlier cycle's. A return lock reported on two days backs itself (`held()`).
+  Season records on the odds table count bowls and playoff games, and a team file prices a slate game at the game model's own number.
+- `node scripts/cfb_rank.mjs --test` (build gate) runs the whole ranking on a made-up model: a deleted constant had thrown inside fetch_cfb's catch and left the
+  ARK Ranking at Dec 23 for ten days with every run green. After a cut in a .mjs file, look for names still read (eslint `no-undef`).
 - A false commitment or portal headline gets a case in `_test()` of cfb_portal_track.py (or college_returns.py's rules), never a
   hand fix in the data.
 
@@ -1322,6 +1336,10 @@
   money), ASA's MLSPA salaries (MLS) and Salary Sport's big five estimates (`scripts/soccer_wages.py`, labelled estimates, no
   efficiency). The board workflows rerun it with `--stale`; `--test` after a change. Tables: `layouts/shortcodes/payrolls.html`,
   `soccerwages.html`; team card `buildPayroll` in gfx.js (4:5).
+- NBA (Jan 2 2027): a club page's parsed salaries must add up to its own Team Totals line or the last file stays (italic cells are not fully
+  guaranteed deals and count); `nba_traded()` moves a contract with a trade in data/transactions/nba.json before Basketball-Reference does.
+  Contract value (`contracts()` in nba_proj.py) reads data/payrolls/nba.json, live deals only, so payrolls run first in nba-xpm.yml. The minutes left
+  of a season read this season's share of his club's games (`SHARE_K` 10; miss on minutes a club game 6.05 to 5.36, t -15.6); 1Y / 3Y and later contract years keep last season's.
 - Surplus / Eff+ (value at the league's $ a win minus pay above the minimum) shows only where it passed held out
   (`research/payroll_efficiency.json`: NBA, NHL; NFL, MLS and wins over payroll failed, in data/retests.json). Surplus on OVR value failed (NBA t -1.27, NHL -1.36; `ovr_value.py`, retest `payroll_ovr_value`). Deal and Risk use the
   age curve in `research/payroll_aging.json` and show only where Surplus passed. Research in `scripts/research/payrolls_nov28/`.

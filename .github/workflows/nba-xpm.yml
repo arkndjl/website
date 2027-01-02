@@ -112,7 +112,13 @@ jobs:
         if: env.FULL == 'true'
         continue-on-error: ${{ github.event_name == 'workflow_run' }}
         run: python3 scripts/nba_xpm.py --current
-      # ARKPM (proj) and contract surplus (scripts/nba_proj.py: static/data/nba-proj.json), Basketball-Reference contracts
+      # market > payrolls, cap space, contracts, free agents (scripts/payrolls.py: Basketball-Reference contract pages, once a day;
+      # the contract value tab below reads his live deal from it)
+      - name: Payrolls
+        if: env.FULL == 'true'
+        continue-on-error: true
+        run: python3 scripts/payrolls.py --stale 20 nba
+      # ARKPM (proj) and contract surplus (scripts/nba_proj.py: static/data/nba-proj.json), contracts from the payroll file
       # G League totals this season (scripts/gleague.py: scripts/data/gleague.json, the 1Y / 3Y G League term); keeps the cache on a miss
       - name: G League totals
         if: env.FULL == 'true'
@@ -127,11 +133,6 @@ jobs:
         if: env.FULL == 'true'
         continue-on-error: true
         run: python3 scripts/xaav.py nba
-      # market > payrolls, cap space, contracts, free agents (scripts/payrolls.py: Basketball-Reference contract pages, once a day)
-      - name: Payrolls
-        if: env.FULL == 'true'
-        continue-on-error: true
-        run: python3 scripts/payrolls.py --stale 20 nba
       # teams > team builder: verdicts, picks and development from the payroll file (scripts/pro_builder.py)
       - name: Team builder
         continue-on-error: true
