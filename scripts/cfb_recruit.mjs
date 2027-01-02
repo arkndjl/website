@@ -320,12 +320,18 @@ async function rank247(y, kind, snap, offline) {
 // age (years), ageRel (years older than the class median) and dob, when On3's listed age or a pin gives them (scripts/recruit_age.py)
 const ageOf = c => ({ ...(c.age != null ? { age: c.age } : {}), ...(c.ageRel != null ? { ageRel: c.ageRel } : {}), ...(c.dob ? { dob: c.dob } : {}) });
 // each recruit's On3 row: name + home state, else a name that is unique in the class (scripts/cfb_recruit_fit.py attach_on3)
+// A reclassified recruit (`reclass` = the class he left, from the recruit news) is looked for in that class's On3 list
+// when On3 has not moved him yet (Jett Harrison, 2028 to 2027 on Jan 2 2027), with the rating as that class lists it.
 function attachOn3(cl, y, asOf) {
-  const o3 = on3Class(y), by = {}, n = {};
-  for (const o of o3) n[norm(o[0])] = (n[norm(o[0])] || 0) + 1;
-  for (const o of o3) { (by[norm(o[0]) + '|' + o[1]] ||= []).push(o); if (n[norm(o[0])] === 1) (by[norm(o[0]) + '|'] ||= []).push(o); }
+  const idx = {}, at = yy => idx[yy] ||= (() => {
+    const o3 = on3Class(yy), by = {}, n = {};
+    for (const o of o3) n[norm(o[0])] = (n[norm(o[0])] || 0) + 1;
+    for (const o of o3) { (by[norm(o[0]) + '|' + o[1]] ||= []).push(o); if (n[norm(o[0])] === 1) (by[norm(o[0]) + '|'] ||= []).push(o); }
+    return by;
+  })();
+  const find = (by, r) => { const m = by[norm(r.name) + '|' + r.state] || by[norm(r.name) + '|'] || []; return m.length === 1 ? m[0] : null; };
   for (const r of cl) {
-    const m = by[norm(r.name) + '|' + r.state] || by[norm(r.name) + '|'] || [], o = m.length === 1 ? m[0] : [];
+    const o = find(at(y), r) || (r.reclass ? find(at(r.reclass), r) : null) || [];
     r.ind = o[2] ?? null; r.indRank = o[3] ?? null; r.g247 = o[5] ?? null; r.gEspn = o[6] ?? null; r.commit = o[7] ?? null; r.rRiv = o[8] ?? null; r.sRiv = o[9] ?? null; r.img = o[10] ?? null; r.age = o[11] ?? null; r.ageRel = o[12] ?? null; r.dob = o[13] ?? null; r.asOf = asOf; r.byRank = byRank(y);
     if (o[4] && !r.r247) r.r247 = o[4];
   }
@@ -539,8 +545,14 @@ export async function recruitBoard({ fit, rows, teams, builder, season, asof, of
     const raw = dedupeClass(await reclassed(y, await espnClass(y, fresh, offline), y2 => espnClass(y2, false, offline))), moved = applyNews(raw, prog);
     if (moved) console.error(`class ${y}: ${moved} commitment changes from recruit news`);
     const cl = enrich(raw, prog, hsN), comp = await rank247(y, 'composite', snap247, offline);
-    if (comp.length) attach247(cl, comp);
-    else for (const r of cl) { r.comp = r.grade >= 60 ? 0.87 + 0.04 * (r.grade - 75) / 5 : null; r.cRank = r.r247 = null; }
+    if (comp.length) {
+      attach247(cl, comp);
+      // a reclassified recruit the composite source still lists in the class he left (see attachOn3)
+      for (const oy of [...new Set(cl.filter(r => r.reclass && r.comp == null).map(r => r.reclass))]) {
+        const rs = cl.filter(r => r.reclass === oy && r.comp == null), c0 = await rank247(oy, 'composite', snap247, offline);
+        if (c0.length) attach247(rs, c0);
+      }
+    } else for (const r of cl) { r.comp = r.grade >= 60 ? 0.87 + 0.04 * (r.grade - 75) / 5 : null; r.cRank = r.r247 = null; }
     attachOn3(cl, y, y === season0);
     const cq = attachCfbd(cl, y); if (cq) cfbdCover[y] = cq;
     return cl;
