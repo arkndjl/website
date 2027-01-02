@@ -52,7 +52,7 @@
       <p class="games__why cfb__dim" title="home win chance by input, percentage points near a coin flip (logit part x 25); |x| &gt;= 1 shown">
         {{- $first := true }}{{ range $k, $v := .parts }}{{ $pp := mul $v 25 }}{{ if or (ge $pp 1.0) (le $pp -1.0) }}{{ if not $first }} · {{ end }}{{ $first = false }}{{ index $names $k | default $k }} {{ if gt $pp 0.0 }}+{{ end }}{{ partial "num.html" (slice "%.0f" $pp) }}{{ end }}{{ end }}</p>
       {{- range $side := slice "away" "home" }}{{ $t := index $g $side }}{{ with index ($g.inj | default dict) $side }}
-      <p class="games__out" title="ESPN injury list; WAR = wins above replacement a full season, this season and the two before (weights 1, .5, .25)">{{ $t }} out: {{ range $i, $p := first 3 . }}{{ if $i }} · {{ end }}{{ $p.name }} <span class="cfb__dim">({{ lower $p.status }})</span>{{ with $p.war }} {{ partial "num.html" (slice "%.1f" (float .)) }} WAR{{ end }}{{ end }}{{ if gt (len .) 3 }} <span class="cfb__dim">+{{ sub (len .) 3 }}</span>{{ end }}</p>
+      <p class="games__out" title="ESPN injury list; WAR = wins above replacement a full season, this season and the two before (weights 1, .5, .25)">{{ $t }} injuries: {{ range $i, $p := first 3 . }}{{ if $i }} · {{ end }}{{ $p.name }} <span class="cfb__dim">({{ lower $p.status }})</span>{{ with $p.war }} {{ partial "num.html" (slice "%.1f" (float .)) }} WAR{{ end }}{{ end }}{{ if gt (len .) 3 }} <span class="cfb__dim">+{{ sub (len .) 3 }}</span>{{ end }}</p>
       {{- end }}{{ end }}
     </div>
   </article>
