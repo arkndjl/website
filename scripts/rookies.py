@@ -325,7 +325,7 @@ def nhl():
         if S >= files[0] + 2:
             for p in d['players']:
                 g = gp.get(p['id'], [])
-                if max(g, default=0) >= 25 or sum(1 for x in g if x >= 6) >= 2 or (p.get('age') or 0) >= 26:
+                if not HD.rookie(g, p.get('age')):
                     continue
                 ids.setdefault(S, []).append(p['id'])
                 r = picks.get(p['id'])

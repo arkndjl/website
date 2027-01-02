@@ -7,6 +7,7 @@ History: Hockey-Reference award voting and standings (scripts/.cache/awards/nhl_
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import names as NM
+import nhl_data as D
 from awards_nba import fetch, table, f, ROOT
 
 WAR = os.path.join(ROOT, 'static', 'data', 'nhl-war')
@@ -63,7 +64,7 @@ def seasons_data():
         for r in W:
             k = NM.key(r['n'])
             past = hist.get(k, [])
-            rookie = (not any(g > 25 for g in past)) and sum(g > 6 for g in past[-2:]) < 2 and (r.get('age') or 30) < 26
+            rookie = D.rookie(past, r.get('age') or 30)
             gp = r.get('gp') or 0
             rows.append({'id': r['id'], 'n': r['n'], 'tm': r['tm'], 'pos': r['pos'], 'grp': r['grp'], 'gp': gp,
                          'toi': r.get('toi') or 0, 'toipg': (r.get('toi') or 0) / max(gp, 1),

@@ -84,6 +84,12 @@ def season_len(S):
     return SHORT.get(S) or (84 if S >= 2027 else 82)
 
 
+def rookie(past, age):
+    """the Calder rule, one copy for every board: past = regular-season games in each earlier season; no season past 25,
+    fewer than two of six or more, under 26 on Sep 15"""
+    return not any((g or 0) > 25 for g in past) and sum((g or 0) >= 6 for g in past) < 2 and (age or 0) < 26
+
+
 def sid(S):
     return f'{S - 1}{S}'
 
