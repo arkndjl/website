@@ -57,6 +57,8 @@ jobs:
           python3 scripts/nhl_data.py --test
           python3 scripts/player_pctl.py --test
           python3 scripts/payrolls.py --test
+          python3 scripts/nba_proj.py --test
+          python3 scripts/transactions.py --test
           /tmp/gv/bin/python scripts/nhl_games.py --test
           python3 scripts/rotowire.py --test
       - name: NFL postseason sims and last week, CFB bowl opt-outs and known plans
