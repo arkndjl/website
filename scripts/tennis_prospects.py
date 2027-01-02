@@ -279,7 +279,11 @@ def drop_underage(L, P):
     if not u.any():
         return L, []
     ids = sorted(set(L.pid[u]))
-    L = L[~u].copy()
+    return rerun_elo(L[~u].copy(), ids), ids
+
+
+def rerun_elo(L, ids):
+    """the Elo of `ids` again from 1500 on their own matches in L, in order (the archive's rule, elo())"""
     for pid in ids:
         e, n = 1500.0, 0
         for i, r in L[L.pid == pid].iterrows():
@@ -289,7 +293,24 @@ def drop_underage(L, P):
                 e += (1.1 if r.tourney_level == 'G' else 1.0) * 250 / (n + 5) ** .4 * (r.won - p)
                 n += 1
             L.at[i, 'elo'] = e
-    return L, ids
+    return L
+
+
+def merge_ids(L, R, P, dup):
+    """one id a player (scripts/tennis_ids.py): the archive files Mensik, Landaluce and some 600 others under two, and a
+    prospect's second id held his rank or half his matches. dup = {id dropped: id kept}, both with the tour letter."""
+    hit = sorted(k for k in dup if k in P.index)
+    if not hit:
+        return L, R, P, 0
+    keep = {k: dup[k] for k in hit}
+    L, R = L.assign(pid=L.pid.replace(keep)), R.assign(pid=R.pid.replace(keep))
+    P = P.rename(index={k: v for k, v in keep.items() if v not in P.index})
+    P = P.drop(index=[k for k in keep if k in P.index])
+    P = P[~P.index.duplicated()]
+    L = L[~L.duplicated(['pid', 'date', 'round', 'won', 'orank', 'gw', 'gl'])].sort_values('date', kind='stable').reset_index(drop=True)
+    R = R.sort_values(['date', 'rank']).drop_duplicates(['date', 'pid'])
+    both = sorted(set(keep.values()) & set(L.pid))
+    return rerun_elo(L, both), R, P, len(keep)
 
 
 def features(R, L, P, D, season, tour, ages=(14, AGE_CUT)):
@@ -1314,6 +1335,7 @@ def build():
     # the tennis section's ratings file (scripts/tennis_model.py, twice a day): names, flags, birth dates, ESPN ids and
     # Tennis Abstract's ranks for everyone with a match in the last year
     pl = json.load(gzip.open(RATINGS, 'rt'))['players']
+    dup = json.load(gzip.open(os.path.join(HERE, 'data', 'tennis_idmap.json.gz'), 'rt')).get('dup', {})
     today = pd.Timestamp(dt.date.today())
     season = today.year
     born = pd.Timestamp(season - AGE_CUT, 7, 2)
@@ -1333,6 +1355,9 @@ def build():
         R['pid'] = pre + R.pid.astype(int).astype(str)
         P = pd.DataFrame.from_dict(z['P'], orient='index', columns=['first', 'last', 'dob', 'hand', 'height', 'ioc', 'wd'])
         P.index = pre + P.index.astype(str)
+        L, R, P, nd = merge_ids(L, R, P, dup)
+        if nd:
+            print(tour, nd, 'second ids merged')
         # the section's player file: names, flags, birth dates and ranks for players the archive lacks or ranks late
         sp = {k: v for k, v in pl.items() if k.startswith(pre) and v.get('dob') and int(v['dob']) >= int(born.strftime('%Y%m%d'))}
         new = {k: [(v.get('n') or '').rsplit(' ', 1)[0], (v.get('n') or '').rsplit(' ', 1)[-1], int(v['dob']), None, None, None, None]

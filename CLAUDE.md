@@ -537,6 +537,19 @@
   (t -.99; `scripts/research/soccer_fmb5_dec15/`). Kept under the ship bar (Dec 26, `FM_STANDIN`): an outage fix on Noah's call, the
   weights were fit with xG on every match, and without it the big five are served with none.
 
+## Tennis: one id a player, the season past the archive, the draw (Jan 2 2027)
+
+- One id a player: `scripts/tennis_ids.py` (`--test` in the build gate) folds the archive's doubles (some 640: Mensik, Landaluce) and the ids
+  Tennis Abstract, the WTA API and the weekly feed open under a second spelling; `dup` in scripts/data/tennis_idmap.json.gz ({dropped:
+  kept}) is read by the prospects board on its frozen base. Twins stay apart (Jia Jing / Jia Xiang Lu). A new tennis source goes through `settle()`.
+- The archive stops in May 2026: seasons from 2026 on are `scripts/tennis_seasons.py` (tennis.yml -> scripts/data/tennis_seasons.json.gz),
+  the same formula as alltime.py (`values()`), read by players > charts and the all-time lists; a year has a value from 10 matches.
+- ESPN lists the whole bracket with TBD under ids -3 / -4, its match ids are not in bracket order, and the two tours share tournament ids
+  (`kind` is keyed `tour:tid`). Event odds read a player against TBD as already through to that round (`entry` in tennis_events.py).
+- xHold / xBreak take a slope a side (`data/tennis_xhold.json`, `scripts/research/audit_jan02/tennis/xhold.py --ship`; t -6.41, 12 of 12).
+  Failed beside the match blend: ace rate, points by certainty, home country (retest `tennis_match_ace_home`); the January prospect grade averaged
+  with October's (t 2.0, worse). A year's turn moves prospects about .5 down on past seasons by design.
+
 ## Market value and lineup credit in the player metrics (Dec 23; `scripts/research/flagship_dec23/`, `prereg.md` first)
 
 - Seven tests on the lead metrics. Shipped: soccer p/90 and 1Y / 3Y GAR read ln of his Transfermarkt value less the season's mean

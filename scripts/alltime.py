@@ -28,6 +28,8 @@ Era adjustment (every sport, teams and players): a season's value is set against
 import gzip, json, math, os, sys, csv, re, glob
 from collections import defaultdict, Counter
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tennis_seasons
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -289,6 +291,11 @@ def player_lists(seasons, key_v, minv=None, per=None, every=False, also=()):
                 n=len(seasons), from_=min(s['y'] for s in seasons), to=max(s['y'] for s in seasons))
 
 
+def dt_year():
+    import datetime
+    return datetime.date.today().year
+
+
 def tennis_players(tour):
     """Elo on every tour-level singles match (FiveThirtyEight K = 250 / (matches + 5)^.4, Slams x1.1), 1968 on.
     Season value (Nov 27 2026 context audit: a descriptive list reads the season alone, and a year-end Elo carries
@@ -305,42 +312,7 @@ def tennis_players(tour):
             if not r['winner_id'] or not r['loser_id'] or 'W/O' in (r.get('score') or '') or r.get('tourney_level') in ('O',): continue
             M.append((r['tourney_date'], ORD.get(r['round'], 5), r['winner_id'], r['loser_id'], r['tourney_level'] == 'G', r['winner_name'], r['loser_name']))
     M.sort(key=lambda m: (m[0], m[1]))
-    E, N, name = defaultdict(lambda: 1500.0), Counter(), {}
-    yr_peak, yr_end, yr_n = {}, {}, Counter()
-    faced = defaultdict(list)       # (player, year) -> [(won, the opponent's Elo before the match)]
-    for d, _, w, l, g, wn, ln in M:
-        y = int(d[:4]); name[w] = wn; name[l] = ln
-        ew, el = E[w], E[l]; pw = 1 / (1 + 10 ** ((el - ew) / 400))
-        faced[(w, y)].append((1, el)); faced[(l, y)].append((0, ew))
-        kw = 250 / (N[w] + 5) ** .4 * (1.1 if g else 1); kl = 250 / (N[l] + 5) ** .4 * (1.1 if g else 1)
-        E[w] = ew + kw * (1 - pw); E[l] = el - kl * (1 - pw); N[w] += 1; N[l] += 1
-        for p in (w, l):
-            yr_n[(p, y)] += 1; yr_end[(p, y)] = E[p]
-            if N[p] >= 40: yr_peak[(p, y)] = max(yr_peak.get((p, y), 0), E[p])
-    by = defaultdict(list)
-    for (p, y), n in yr_n.items():
-        if n >= 20: by[y].append(yr_end[(p, y)])
-    repl, sv, svy = {}, {}, defaultdict(list)
-    lo = defaultdict(list)
-    for (p, y), n in yr_n.items():
-        if n >= 10: lo[y].append(yr_end[(p, y)])
-    for y, L in lo.items():
-        L = sorted(L, reverse=True)
-        repl[y] = float(np.median(L[100:150] if len(L) >= 150 else L[2 * len(L) // 3:]))
-    for (p, y), n in yr_n.items():
-        if n >= 20:
-            sv[(p, y)] = sum(won - 1 / (1 + 10 ** ((eo - repl[y]) / 400)) for won, eo in faced[(p, y)])
-            svy[y].append(sv[(p, y)])
-    out = []
-    for (p, y), e in yr_end.items():
-        L = sorted(by.get(y, []), reverse=True)
-        if len(L) < 50 or yr_n[(p, y)] < 20: continue
-        top = L[:100]; sd = float(np.std(top)); line = L[19]
-        pk = yr_peak.get((p, y))
-        V = sorted(svy[y], reverse=True); z = (sv[(p, y)] - V[19]) / float(np.std(V[:100]))
-        out.append(dict(id=p, n=name[p], y=y, v=z, cv=max(0.0, z), sv=round(sv[(p, y)], 1), raw=round(pk) if pk else None,
-                        ev=(pk - line) / sd if pk else None, ecv=max(0.0, (e - line) / sd)))
-    return out
+    return tennis_seasons.values(M)     # the formula, shared with the seasons past the archive
 
 
 def cbb_players():
@@ -1335,6 +1307,8 @@ def main():
     gsn = defaultdict(int)
     for r in src['nbaT']: gsn[r['y']] = max(gsn[r['y']], sum(r['wl'][:2]))
     # the seasons in progress (Noah, Dec 18): on the peak lists beside the finished seasons, careers counting them to date
+    for t in ('atp', 'wta'):       # the archive stops in May 2026: seasons from 2026 on are the site's own (scripts/tennis_seasons.py)
+        src[t] = [dict(r, live=1) if r['y'] >= dt_year() else r for r in tennis_seasons.join(src[t], t) if r.get('v') is not None]
     LV = dict(nba=nba_live(src), cbb=cbb_live(src), nhl=nhl_live(src), soccer=soccer_live(src))
     if LV['nba']: gsn[LV['nba'][0]] = LV['nba'][1]
     for x in src['nbaS']: x['m82'] = x['mp'] * 82 / gsn[x['y']] if gsn.get(x['y']) else None

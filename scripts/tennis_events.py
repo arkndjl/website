@@ -46,19 +46,22 @@ def round_names(nr):
     return [RNAME.get(nr - k, f'R{k + 1}') for k in range(1, nr)] + ['W']
 
 
-def field(matches, size=None):
+def field(matches, size=None, entry=()):
     """matches: [(round label, a, b, winner or None)] of one main draw -> (nr, level, alive, pending) or None when
     the field is not complete. level[p] = index of the round p plays next (for a player who is out, the round lost);
     pending[r] = listed, unplayed pairs. A player's slots are 2 ** level (a bye into round 2 holds two), and the
     players still in must fill a draw of 2 ** nr: nr is the smallest that fits, or log2(size) when the size is known
-    (early rounds drop off ESPN's listing in the second week)."""
+    (early rounds drop off ESPN's listing in the second week). entry: [(round label, player)] = a player listed
+    against a side not known yet (a seed with a bye, or a winner waiting), in the draw at that round."""
     nums = [int(m[0][1:]) for m in matches if m[0] not in LATE]
     if any(not (m[0] in LATE or (m[0].startswith('R') and m[0][1:].isdigit())) for m in matches) or not matches:
+        return None
+    if any(rd not in LATE and not (rd[:1] == 'R' and rd[1:].isdigit()) for rd, _ in entry):
         return None
     lo = max([3] + [n + (3 if any(m[0] in LATE for m in matches) else 0) for n in nums] + nums)
     for nr in ([int(math.log2(size))] if size else range(lo, 8)):
         idx = lambda rd: nr - LATE[rd] if rd in LATE else int(rd[1:]) - 1  # noqa: E731
-        if any(not 0 <= idx(m[0]) < nr for m in matches):
+        if any(not 0 <= idx(m[0]) < nr for m in list(matches) + list(entry)):
             continue
         level, alive, pending, ok = {}, set(), {}, True
         for rd, a, b, w in sorted(matches, key=lambda m: idx(m[0])):
@@ -73,9 +76,33 @@ def field(matches, size=None):
                 alive.discard(b if w == a else a)
             else:
                 pending.setdefault(r, []).append((a, b))
+        for rd, q in entry:
+            r = idx(rd)
+            if q not in level:
+                level[q] = r
+                alive.add(q)
+            elif q not in alive or level[q] != r:
+                ok = False
         if ok and sum(2 ** level[q] for q in alive) == 2 ** nr:
             return nr, level, alive, pending
     return None
+
+
+def unknown(x):
+    """a side ESPN has not named: it lists the whole bracket with TBD under ids -3 and -4 (since Jan 2027)"""
+    return not x[0] or x[0] == 'None' or not x[0].isdigit() or not x[1] or x[1].strip().upper() == 'TBD'
+
+
+def drawsize(rds):
+    """the draw's size when ESPN lists the whole bracket: one final and every round before it, each at most twice
+    the next, else None"""
+    n = {r: rds.count(r) for r in set(rds)}
+    early = sorted((r for r in n if r not in LATE), key=lambda r: int(r[1:]))
+    if [n.get(r) for r in ('QF', 'SF', 'F')] != [4, 2, 1] or early != [f'R{i + 1}' for i in range(len(early))]:
+        return None
+    nr = len(early) + 3
+    full = all(n[r] == 2 ** (nr - 1 - i) for i, r in enumerate(early) if i)      # round 1 alone is short of the byes
+    return 2 ** nr if full and (not early or n['R1'] <= 2 ** (nr - 1)) else None
 
 
 def simulate(nr, level, alive, pending, win, rank, n=NSIM, seed=3):
@@ -148,31 +175,35 @@ def live():
         pass
     out = []
     for (tour, tid), cs in sorted(ev.items()):
-        lv, sf = kind.get(tid, ('A', 'H'))
+        lv, sf = kind.get(f'{tour}:{tid}', ('A', 'H'))
         name = cs[0][1]['tn']
         if lv not in ('G', 'M', 'A') or any(rd == 'RR' for rd, _ in cs):
             continue
-        names, ms, bad = {}, [], False
+        names, ms, entry, bad = {}, [], [], False
         for rd, c in cs:
             a, b = c['players']
             ids = []
             for x in (a, b):
-                if not x[0] or x[0] == 'None' or not x[1]:
-                    bad = True
+                if unknown(x):
+                    continue
                 pid = eid.get(x[0]) or f'{tour[0]}x{x[0]}'
                 names.setdefault(pid, (x[1], T.iso2(x[2], x[3])))
                 ids.append(pid)
+            if len(ids) < 2:                                   # the bracket ahead: TBD against TBD, or against a player
+                entry += [(rd, q) for q in ids]                # already through to that round
+                bad = bad or c['done']
+                continue
             w = None
             if c['done']:
                 w = ids[0] if a[4] else ids[1] if b[4] else None
                 if w is None:
                     bad = True
             ms.append((rd, ids[0], ids[1], w))
-        hint = sizes.get(f"{tour}:{tid}")
-        if lv == 'M' and not hint and all(x[0] == 'R1' for x in ms):
+        hint = sizes.get(f"{tour}:{tid}") or drawsize([rd for rd, _ in cs])
+        if lv == 'M' and not hint and all(x[0] == 'R1' for x in ms) and not entry:
             print(f'events: {tour} {name}: waiting for the seeds with a bye')    # 1000s: the byes show from round 2
             continue
-        f = None if bad else field(ms, hint)
+        f = None if bad else field(ms, hint, entry)
         if not f:
             print(f'events: {tour} {name}: field not complete ({len(ms)} main-draw matches listed)')
             continue
@@ -348,8 +379,30 @@ def backtest(y0=20230101, y1=20261110):
     return out
 
 
+def _test():
+    w = [(f'a{i}', f'b{i}') for i in range(16)]
+    r1 = [('R1', a, b, None) for a, b in w]
+    seeds = [('R2', f's{i}') for i in range(16)]
+    assert field(r1, 64, seeds)[0] == 6                                   # WTA Brisbane: 32 in round 1, 16 byes
+    assert field(r1, 64) is None, 'a 32 draw read from half of a 64'
+    f = field([('R1', 'a0', 'b0', 'a0')] + r1[1:], 64, seeds)
+    assert f[1]['a0'] == 1 and len(f[2]) == 47
+    f = field([('R1', 'a0', 'b0', 'a0')] + r1[1:] + [('R2', 'a0', 's0', None)], 64, seeds[1:])
+    assert f[3][1] == [('a0', 's0')]
+    assert field(r1, 32)[0] == 5
+    assert drawsize(['R1'] * 16 + ['R2'] * 16 + ['R3'] * 8 + ['QF'] * 4 + ['SF'] * 2 + ['F']) == 64
+    assert drawsize(['R1'] * 12 + ['R2'] * 8 + ['QF'] * 4 + ['SF'] * 2 + ['F']) == 32
+    assert drawsize(['R1'] * 16) is None and drawsize(['QF'] * 4 + ['SF'] * 2) is None
+    assert unknown(['-3', 'TBD']) and unknown(['None', 'x']) and not unknown(['2375', 'A. Z.'])
+    P = simulate(*field(r1, 64, seeds), lambda a, b: .5, {}, n=200)
+    assert abs(sum(v[-1] for v in P.values()) - 1) < 1e-9
+    print('tennis_events.py --test: ok')
+
+
 if __name__ == '__main__':
-    if '--backtest' in sys.argv:
+    if '--test' in sys.argv:
+        _test()
+    elif '--backtest' in sys.argv:
         backtest()
     else:
         live()

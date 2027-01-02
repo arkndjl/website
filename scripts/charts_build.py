@@ -292,15 +292,18 @@ def tennis():
     def birth(pid):
         b = (R.get(pid) or {}).get('dob')
         return dt.date(b // 10000, max(1, b // 100 % 100), max(1, b % 100)) if b else None
+    import tennis_seasons as TS
     for tour, pre in (('atp', 'a'), ('wta', 'w')):
-        for p in T['tours'][tour]['players']:       # this year reads the board first, so its ARKSV is the board's
+        seas = TS.join(src[tour], tour)         # the archive, then the site's own seasons from 2026 on
+        now = {pre + str(r['id']) for r in seas if r['y'] == cur}      # a season has a value from ten matches
+        for p in T['tours'][tour]['players']:       # this year reads the board first; a January with a match or two is no season value
             B.add(p['id'], cur, p['n'], tm=(p.get('nat') or '').upper(), pos=tour.upper(), elo=p.get('elo'), ark=p.get('ark'), hold=p.get('hold'), brk=p.get('brk'),
-                  spw=p.get('spw'), rpw=p.get('rpw'), rank=p.get('rank'), sv=p.get('sv'), age=p.get('age'), pa=p.get('ppa'), rpa=p.get('rpa'), q=True)
+                  spw=p.get('spw'), rpw=p.get('rpw'), rank=p.get('rank'), sv=p.get('sv') if p['id'] in now else None, age=p.get('age'), pa=p.get('ppa'), rpa=p.get('rpa'), q=True)
             S[cur] = str(cur)
-        for r in src[tour]:
+        for r in seas:
             pid = pre + str(r['id']); b = birth(pid)
             B.add(pid, r['y'], r['n'], tm='', pos=tour.upper(), sv=r.get('sv'), pk=r.get('raw'),
-                  age=((dt.date(r['y'], 7, 1) - b).days / 365.25 if b else None), q=r.get('raw') is not None)
+                  age=((dt.date(r['y'], 7, 1) - b).days / 365.25 if b else None), q=r.get('raw') is not None and r.get('m', 20) >= 20)
             S[r['y']] = str(r['y'])
     return pack('tennis', B, M, S, cur, {}, {'career': ['sv', 'pk'], 'scatter': ['age', 'elo']},
                 'qualified: on the ARK board this year; past years a year-end Elo', [['pos', 'tour']], T['asof'][:10])

@@ -44,6 +44,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import names  # noqa: E402
+import tennis_ids  # noqa: E402
 
 CACHE = os.path.join(HERE, '.cache', 'tennis')
 SACK_DIR = os.path.join(CACHE, 'sack')
@@ -287,6 +288,10 @@ def join_mm(sack, mm, bios):
         pool.setdefault(pid[0], []).append(dict(b, id=pid, team=iso2(b['ioc'])))
         if swapped(b): pool[pid[0]].append(dict(b, n=swapped(b), id=pid, team=iso2(b['ioc'])))
     ms = {t: names.Matcher(rows, name='n', team='team', cls='dob') for t, rows in pool.items()}
+    # tennis_ids.feed_find's pool: who played since 2024 (an older player only under his full age)
+    act = {p for r in sack if r[0] >= 20240101 for p in (r[7], r[8])}
+    loose = {t: [(p, tennis_ids.words(b['n']), b.get('ioc') or '', tennis_ids.dob_of(b)) for p, b in bios.items()
+                 if p[0] == t and p in act and len(tennis_ids.words(b['n'])) >= 2] for t in 'aw'}
     for r in mm:
         for side in ('winner', 'loser'):
             fid = r[f'{side}_id']
@@ -300,7 +305,8 @@ def join_mm(sack, mm, bios):
             for team in ([nat] if nat else ['ru', 'by']):        # no country: a neutral (Russian or Belarusian)
                 row, how = ms[t].find(mm_name(r[f'{side}_name']), team=team, cls=fits)
                 if row: break
-            idmap[fid] = row['id'] if row else f'{t}fs{fid}'
+            pid = row['id'] if row else tennis_ids.feed_find(mm_name(r[f'{side}_name']), r.get(f'{side}_ioc') or '', age, d, loose[t])
+            idmap[fid] = pid or f'{t}fs{fid}'
     return idmap, hit
 
 
@@ -349,6 +355,10 @@ def espn_comps(sb, league):
                             'id': str(c.get('id')), 'court': (c.get('venue') or {}).get('court', ''),
                             'city': (c.get('venue') or {}).get('fullName', ''), 'players': ps,
                             'note': ' '.join(n.get('text', '') for n in c.get('notes', []))})
+    # "Qualifying Final" is the last round of a qualifying draw of two or three: numbered by the rounds its event lists
+    deep = {(c['tid'], c['tour']) for c in out if 'qualif' in c['rd'].lower() and '2nd' in c['rd']}
+    for c in out:
+        if c['rd'].lower() == 'qualifying final': c['rd'] = f"Qualifying {'3rd' if (c['tid'], c['tour']) in deep else '2nd'} Round"
     return out
 
 
@@ -390,7 +400,7 @@ def join_espn(comps, hist, bios):
         for a in lasts(bios.get(r[7], {})):
             for b in lasts(bios.get(r[8], {})): idx[(r[1], frozenset((a, b)))].append(r)
     votes = defaultdict(Counter)
-    kind = defaultdict(Counter)       # ESPN tournament id -> (level, surface) of the history rows it matched
+    kind = defaultdict(Counter)       # tour:ESPN tournament id -> (level, surface) of the history rows it matched
     for c in comps:
         if not c['done']: continue
         (i1, n1, *_), (i2, n2, *_) = c['players']
@@ -407,7 +417,7 @@ def join_espn(comps, hist, bios):
         if not (c['players'][0][4] or c['players'][1][4]): continue
         votes[win][r[7]] += 1
         votes[los][r[8]] += 1
-        if r[2] != 'Q': kind[c['tid']][(r[2], r[3])] += 1
+        if r[2] != 'Q': kind[f"{c['tour']}:{c['tid']}"][(r[2], r[3])] += 1     # the tours share ids (Dubai: a 500 and a 1000)
     idmap = {k: v.most_common(1)[0][0] for k, v in votes.items()}
     pool = defaultdict(list)
     active = {r[7] for r in hist if r[0] >= 20230101} | {r[8] for r in hist if r[0] >= 20230101}
@@ -465,7 +475,7 @@ def espn_rows(comps, eid, kind, hist):
         if sc is None: continue
         w, l = eid.get(c['players'][wi][0]), eid.get(c['players'][1 - wi][0])
         if not w or not l: continue
-        lv, sf = kind.get(c['tid'], ('A', 'H'))
+        lv, sf = kind.get(f"{c['tour']}:{c['tid']}", ('A', 'H'))
         rd = espn_round(c['rd'])
         # history rows carry the tournament's start date and the model adds the round's day (tennis_model.RDAY):
         # back the match date off by that offset so the model's day is the day it was played
@@ -530,6 +540,8 @@ def build(refresh=True):
     fetch_sack()
     bios = sack_players()
     sack = sack_rows()
+    dup = tennis_ids.merge_archive(sack, bios)
+    print(f'archive: {len(dup)} players held under two ids, now one')
     mm = mm_rows(refresh)
     idmap, hit = join_mm(sack, mm, bios)
     print(f'archive {len(sack)} matches; feed {len(mm)} matches, {len(hit)} matched to the archive; '
@@ -564,7 +576,7 @@ def build(refresh=True):
     tar = ta_ranks()
     try:
         import tennis_ta
-        ta_all, _ = tennis_ta.refresh(bios, tar, fetch=refresh)
+        ta_all, _ = tennis_ta.refresh(bios, tar, fetch=refresh, known=dup)
         ta_new = tennis_ta.add(hist, ta_all)
         hist += ta_new
         print(f'Tennis Abstract: {len(ta_new)} matches added')
@@ -574,7 +586,7 @@ def build(refresh=True):
     # Tennis Abstract's pages no longer carry
     try:
         import tennis_wta
-        w_all, _ = tennis_wta.refresh(bios, fetch=refresh)
+        w_all, _ = tennis_wta.refresh(bios, fetch=refresh, known=dup)
         w_new = tennis_wta.add(hist, w_all)
         hist += w_new
         print(f'WTA API: {len(w_new)} matches added')
@@ -597,7 +609,7 @@ def build(refresh=True):
         b = bios.get(pid) or {}
         players[pid] = {'n': b.get('n', ''), 'nat': iso2(b.get('ioc')), 'dob': b.get('dob'), 'hand': b.get('hand') or None,
                         'ht': b.get('ht'), 'espn': b.get('espn'), 'wd': b.get('wd')}
-    with gzip.open(IDMAP, 'wt') as fh: json.dump({'mm': idmap, 'espn': eid}, fh, separators=(',', ':'), sort_keys=True)
+    with gzip.open(IDMAP, 'wt') as fh: json.dump({'mm': idmap, 'espn': eid, 'dup': dup}, fh, separators=(',', ':'), sort_keys=True)
     rk = rankings(players, tar)
     for pid, v in rk.items():
         if pid in players: players[pid].update(v)
@@ -616,7 +628,7 @@ def build(refresh=True):
 
 
 def load_espn():
-    """(this fortnight's ESPN singles competitions, ESPN id -> our id, ESPN tournament id -> (level, surface))"""
+    """(this fortnight's ESPN singles competitions, ESPN id -> our id, tour:ESPN tournament id -> (level, surface))"""
     with gzip.open(ESPN_CUR, 'rt') as fh: comps = json.load(fh)
     with gzip.open(IDMAP, 'rt') as fh: eid = json.load(fh)['espn']
     with gzip.open(os.path.join(DATA, 'tennis_espn_kind.json.gz'), 'rt') as fh: kind = json.load(fh)
