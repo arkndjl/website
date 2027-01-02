@@ -26,6 +26,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import names  # noqa: E402
+import tennis_ids  # noqa: E402
 from tennis_data import is_qual  # noqa: E402
 
 CACHE = os.path.join(HERE, '.cache', 'tennis')
@@ -217,21 +218,26 @@ def finder(bios, tour, new):
             last = k.split()[-1]
             c = [p for p in born.get(dob, []) if bios[p].get('ioc') == ioc and names.key(bios[p].get('n', '')).split()[-1:] == [last]]
             if len(c) == 1: return c[0]
+            me = {'n': name, 'dob': dob, 'ioc': ioc}     # the surname short or long, or a letter off (tennis_ids.same)
+            c = [p for p in born.get(dob, []) if tennis_ids.same(me, bios[p])]
+            if len(c) == 1: return c[0]
         pid = f"{t}ta{k.replace(' ', '')}{str(dob)[2:] if dob else ''}"
         b = {'n': name, 'ioc': ioc or '', 'dob': dob, 'hand': (hand or '')[:1].replace('U', ''), 'ht': _int(ht)}
         bios[pid] = new[pid] = b
         put(k, pid, dob)
+        if dob: born.setdefault(dob, []).append(pid)
         return pid
     return find
 
 
-def refresh(bios, ranks, fetch=True, budget=BUDGET):
+def refresh(bios, ranks, fetch=True, budget=BUDGET, known=None):
     """read the stalest pool pages inside the budget, merge their matches into the store; returns (rows, new bios).
     bios (our id -> dict(n, ioc, dob, ...)) gains the players only Tennis Abstract knows; ranks: {tour: {name: rank}}"""
     rows, tb = load()
     # a tour quarterfinal is a main-draw match (left to the feed), never a qualifying row
     rows = {k: r for k, r in rows.items() if not (r[2] == 'Q' and not is_qual(r[4]))}
     for pid, b in tb.items(): bios.setdefault(pid, b)
+    rows, tb = tennis_ids.settle(rows, tb, bios, key, known)
     t0, got, seen = time.time(), 0, 0
     for tour in ('wta', 'atp'):                    # the WTA pages are static files, the ATP ones a CGI: quick ones first
         pool = _pool(bios, ranks.get(tour) or {}, tour)

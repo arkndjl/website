@@ -25,6 +25,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import tennis_ids  # noqa: E402
 import tennis_ta as TA  # noqa: E402
 
 CACHE = os.path.join(HERE, '.cache', 'tennis', 'wta_api')
@@ -138,10 +139,11 @@ def pool(fetch=True):
     return out
 
 
-def refresh(bios, fetch=True, budget=BUDGET):
+def refresh(bios, fetch=True, budget=BUDGET, known=None):
     """read the stalest pool pages inside the budget, merge their matches into the store; returns (rows, new bios)"""
     rows, tb = load()
     for pid, b in tb.items(): bios.setdefault(pid, b)
+    rows, tb = tennis_ids.settle(rows, tb, bios, TA.key, known)
     find = TA.finder(bios, 'wta', tb)
     t0, got, seen = time.time(), 0, 0
     ps = pool(fetch)

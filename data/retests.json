@@ -5389,7 +5389,12 @@
    "due": "2027-03-01",
    "trigger": "none",
    "gate": "next season's hold and break rates (500+ service games): squared error of xHold / xBreak with the fitted slope against the columns as shown, t <= -2 by season, 9+ of 15",
-   "run_hint": "the S1 rows of scripts/research/arkmetrics_dec17/tennis/score.py carry the slopes"
+   "run_hint": "the S1 rows of scripts/research/arkmetrics_dec17/tennis/score.py carry the slopes",
+   "result": {
+    "d": "2027-01-02",
+    "v": "s",
+    "e": "each side times a slope before the game chain (ATP .77 and .80, WTA .73 and .53): squared error on next season's hold and break rates t -6.41 over 12 seasons, 12 of 12 (scripts/research/audit_jan02/tennis/xhold.py)"
+   }
   },
   {
    "key": "cs2_ark_pro_surface",
@@ -7082,6 +7087,22 @@
    "trigger": "the first On3 NIL values read after the season ends",
    "gate": "log error against On3's values on players not used to set the scale, lower at the ship bar",
    "run_hint": "cbb_market.py with minNow in place of min in xNIL, against the On3 values on file that week"
+  },
+  {
+   "key": "tennis_match_ace_home",
+   "t": "Tennis match model: ace rate, points rating by certainty, home country",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Jan 2 2027, beside the live blend, walk-forward: ace rate over 52 weeks tune t -2.36, held t .12 (ATP alone .53); points gap by certainty tune t 1.79, held -.60; home country tune t -1.49, held .12 (the home player won 46% of the 20% of matches with one)",
+   "after": "tennis:champ:2027",
+   "lag": 21,
+   "trigger": "the 2027 season is over",
+   "gate": "held 2026-27 log loss by tournament past the ship bar, the tune sign kept",
+   "run_hint": "python3 scripts/research/audit_jan02/tennis/match_tests.py"
   }
  ]
 }

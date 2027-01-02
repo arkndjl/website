@@ -953,6 +953,7 @@ def rate(a, b):
 def faces(ids, wds=()):
     """headshots: whether ESPN has one, per ESPN id (HEAD request), and for the players it lacks the Wikidata
     portrait (P18, a Wikimedia Commons file name), both cached 30 days. Returns (espn id -> bool, Q id -> file)."""
+    import urllib.error
     import urllib.request
     from concurrent.futures import ThreadPoolExecutor
     try:
@@ -968,10 +969,13 @@ def faces(ids, wds=()):
             req = urllib.request.Request(HS.format(i), method='HEAD', headers={'User-Agent': 'arkboard (arkndjl.net)'})
             with urllib.request.urlopen(req, timeout=20) as r:
                 return i, r.status == 200
+        except urllib.error.HTTPError as e:
+            return i, False if e.code == 404 else None
         except Exception:  # noqa: BLE001
-            return i, False
+            return i, None                  # not reached: asked again next run, never filed as no photo
     with ThreadPoolExecutor(12) as ex:
-        for i, ok in ex.map(one, todo): F[i] = [ok, today]
+        for i, ok in ex.map(one, todo):
+            if ok is not None: F[i] = [ok, today]
     wtodo = [q for q in wds if q and ('wd:' + q not in F or F['wd:' + q][1] < lim)]
     for k in range(0, len(wtodo), 50):
         part = wtodo[k:k + 50]
@@ -1073,7 +1077,7 @@ def build(rows, players, tn):
     P = dict(DEFAULT, **fitp.get('params', {}))
     today = dt.date.today()
     tday = (today - DAY0).days
-    recent_from = int((today - dt.timedelta(days=10)).strftime('%Y%m%d'))
+    recent_from = int((today - dt.timedelta(days=26)).strftime('%Y%m%d'))
     since = int((today - dt.timedelta(days=364)).strftime('%Y%m%d'))
     snap_day = int((today - dt.timedelta(days=91)).strftime('%Y%m%d'))
     m = Model(P)
@@ -1084,13 +1088,15 @@ def build(rows, players, tn):
             old = {k: v[0] for k, v in m.elo.items()}          # overall Elo 13 weeks ago
         if r[0] >= recent_from and r[2] != 'S':
             day = dnum(r[0], r[4], r[2], r[6])
-            recent.append((r, m.predict(r[7], r[8], r[1], r[3], day, r[5])[0]))
+            if day >= tday - 10:            # the day it was played: a Slam's second week starts from a row 9 to 13 days old
+                recent.append((r, m.predict(r[7], r[8], r[1], r[3], day, r[5])[0]))
         m.update(r)
     old = old or {}
     raw = raw52(rows, since)
     export_ratings(m, players, tday, raw)
     proj_fit, n52 = proj_inputs(rows, today)
     out = {'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'tours': {}}
+    with open(os.path.join(ROOT, 'data', 'tennis_xhold.json')) as fh: XS = json.load(fh)['slope']
     shown = set()
     allrk = {}
     for tour in ('atp', 'wta'):
@@ -1169,20 +1175,22 @@ def build(rows, players, tn):
         # serve / return against the average top-100 player: the two sides of pARKPA (Model.pside), each over the top
         # 100's mean. The level they sit on is the ratings' serve point between two average top-100 players on a hard
         # court (the Kalman serve and return means), and xHold / xBreak run base + SPW+ and base - RPW+ through the game
-        # chain. rspw / rrpw: the same two sides over the last 52 weeks only (Model.rside), for the descriptive columns
+        # chain, each side times its slope on next season's hold and break rates (data/tennis_xhold.json, Jan 2 2027,
+        # scripts/research/audit_jan02/tennis/xhold.py: squared error t -6.4 over 12 seasons, 12 of 12). rspw / rrpw: the same two sides over the last 52 weeks only (Model.rside), for the descriptive columns
         t100 = rowsout[:100]
         sb, rb = sum(r['_s'] for r in t100) / len(t100), sum(r['_r'] for r in t100) / len(t100)
         base = sig(mu + sb - rb)
         cs, cr_ = (sum(r['_ps'][i] for r in t100) / len(t100) for i in (0, 1))
         rs_ = [r['_rs'] for r in t100 if r['_rs'] is not None]
         ds, dr_ = ((sum(v[i] for v in rs_) / len(rs_) if rs_ else 0.0) for i in (0, 1))
+        ks, kr_ = XS[tour]
         for r in rowsout:
             r.pop('_s'); r.pop('_r')
             ps, v = r.pop('_ps'), r.pop('_rs')
             r['spwp'] = round(ps[0] - cs, 1)
             r['rpwp'] = round(ps[1] - cr_, 1)
-            r['xhold'] = round(100 * p_game(min(max(base + (ps[0] - cs) / 100, 0.01), 0.99)), 1)
-            r['xbrk'] = round(100 * (1 - p_game(min(max(base - (ps[1] - cr_) / 100, 0.01), 0.99))), 1)
+            r['xhold'] = round(100 * p_game(min(max(base + ks * (ps[0] - cs) / 100, 0.01), 0.99)), 1)
+            r['xbrk'] = round(100 * (1 - p_game(min(max(base - kr_ * (ps[1] - cr_) / 100, 0.01), 0.99))), 1)
             r['rspw'] = round(v[0] - ds, 1) if v is not None and r['sm'] else None
             r['rrpw'] = round(v[1] - dr_, 1) if v is not None and r['sm'] else None
         # ARKPA (points added a 100 points) against the average top-100 player by ARK, like serve / return above
@@ -1217,7 +1225,7 @@ def build(rows, players, tn):
         a, b = c['players']
         pa_, pb_ = eid.get(a[0]), eid.get(b[0])
         if not pa_ or not pb_: continue
-        lv, sf = kind.get(c['tid'], ('A', 'H'))
+        lv, sf = kind.get(f"{c['tour']}:{c['tid']}", ('A', 'H'))
         rd = T.espn_round(c['rd'])
         bo = 5 if (lv == 'G' and c['tour'] == 'atp' and not is_qual(rd)) else 3
         if c['done']:
@@ -1268,11 +1276,18 @@ def build(rows, players, tn):
     nophoto = [p for p in shown if not (players.get(p, {}).get('espn') and ok.get(str(players[p]['espn'])))]
     ok, wd = faces(set(), [players.get(p, {}).get('wd') for p in nophoto])
 
+    # the prospects board finds more portraits (by name and birth date, scripts/tennis_prospects.py): the same player here
+    try:
+        with open(os.path.join(ROOT, 'data', 'tennis_prospects.json')) as fh: pb = json.load(fh)
+        pros = {r['id']: r['wph'] for t in ('atp', 'wta') for r in pb[t]['board'] if r.get('wph')}
+    except (OSError, ValueError, KeyError):
+        pros = {}
+
     def photo(o, pid):
         e = o.get('espn')
         o['ph'] = e if e and ok.get(str(e)) else None
-        q = players.get(pid, {}).get('wd')
-        o['wph'] = urllib.parse.quote(wd[q].replace(' ', '_')) if (not o['ph'] and q in wd) else None
+        f = wd.get(players.get(pid, {}).get('wd')) or pros.get(pid)
+        o['wph'] = urllib.parse.quote(f.replace(' ', '_')) if (not o['ph'] and f) else None
     for t in out['tours'].values():
         for r in t['players']: photo(r, r['id'])
     for g in out['matches'] + out['results']:

@@ -85,6 +85,11 @@ jobs:
         run: |
           python3 scripts/cs2_sig.py --test
           /tmp/gv/bin/python scripts/cs2_players.py --test
+      - name: Tennis (one id a player, event draws, season values)
+        run: |
+          /tmp/gv/bin/python scripts/tennis_ids.py --test
+          /tmp/gv/bin/python scripts/tennis_events.py --test
+          /tmp/gv/bin/python scripts/tennis_seasons.py --test
       - name: CS2 team cards self-test (scripts/cs2_teamcards.py)
         run: /tmp/gv/bin/python scripts/cs2_teamcards.py --test
       - name: CATALOGUE cutouts (no knocked-out holes, see-through bleed or loose bits; scripts/catalogue_check.py)
