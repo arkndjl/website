@@ -191,9 +191,26 @@ def college_tables(path, q, key, title):
     return {'title': title, 'cols': ['Conf', 'Overall', 'Home', 'Away', 'vs AP', 'PF', 'PA', 'Strk'], 'groups': groups}
 
 
+# spring-to-autumn leagues: one season a calendar year (soccer_data.CAL)
+CAL = {'nor.1', 'swe.1', 'usa.1'}
+
+
+def not_started(d):
+    """the season's year when every club on the table has played 0, else None"""
+    es = [e for g in groups_of(d, 0) for e in g['standings']['entries']]
+    if es and all(num(stats(e).get('gamesplayed')) == 0 for e in es):
+        return (d.get('season') or {}).get('year')
+    return None
+
+
 def soccer_table(lg, name):
     try:
         d = get(STAND + f'soccer/{lg}/standings')
+        y = not_started(d)
+        if y:                       # ESPN turns to the new season months before it starts: last season's table stays up
+            p = get(STAND + f'soccer/{lg}/standings?season={y - 1}')
+            if groups_of(p, 0) and not not_started(p):
+                d, name = p, f'{name} {y - 1}' if lg in CAL else name
     except Exception:
         d = {}
     if not groups_of(d, 0):
@@ -306,6 +323,9 @@ def leaders(key, path, q, cats):
 
 def soccer_leaders(lg):
     d = get(SITE + f'soccer/{lg}/statistics')
+    if lg in CAL and not any(c.get('leaders') for c in d.get('stats', [])):      # before the first match: last season's
+        y = (d.get('season') or {}).get('year')
+        d = get(SITE + f'soccer/{lg}/statistics?season={y - 1}') if y else d
     out = []
     for c in d.get('stats', []):
         label = {'goalsLeaders': 'Goals', 'assistsLeaders': 'Assists'}.get(c.get('name'))
