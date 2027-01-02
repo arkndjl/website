@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-02T21:06:38Z",
+ "asof": "2027-01-02T21:11:14Z",
  "recenter": {
   "2027-01-02": 0.55
  },
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2027-01-02T14:54:30Z",
-  "ageH": 6.2,
+  "ageH": 6.3,
   "stale": false
  },
  "picks": [],
@@ -2172,10 +2172,10 @@
    "mk": "total",
    "side": "over",
    "line": 163.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 4.0,
    "x": 2.5,
-   "why": "no edge at -116",
+   "why": "no edge at -121",
    "m": 1.1,
    "tm": 167.5
   },
@@ -2484,6 +2484,22 @@
    "tm": 150.1
   },
   {
+   "id": "401911548",
+   "sport": "cbb",
+   "kick": "2027-01-02T21:30:00Z",
+   "home": "Eastern Illinois",
+   "away": "Tennessee State",
+   "mk": "spread",
+   "side": "home",
+   "line": -13.5,
+   "price": -111.0,
+   "edge": 2.5,
+   "x": 4.0,
+   "why": "edge under 4 (game: conference)",
+   "m": -11.0,
+   "tm": 145.6
+  },
+  {
    "id": "401921894",
    "sport": "cbb",
    "kick": "2027-01-02T23:00:00Z",
@@ -2530,22 +2546,6 @@
    "why": "edge under 4 (game: conference)",
    "m": -5.1,
    "tm": 153.0
-  },
-  {
-   "id": "401925929",
-   "sport": "cbb",
-   "kick": "2027-01-02T21:30:00Z",
-   "home": "Howard",
-   "away": "South Carolina State",
-   "mk": "spread",
-   "side": "away",
-   "line": 11.5,
-   "price": -116.0,
-   "edge": 2.4,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": 9.1,
-   "tm": 147.3
   }
  ],
  "games": {
@@ -2589,7 +2589,7 @@
    "mk": "total",
    "side": "over",
    "line": 163.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 4.0,
    "ev": null,
    "units": 0.0,
@@ -2814,11 +2814,11 @@
    "state": "under"
   },
   "401911422": {
-   "mk": "total",
-   "side": "under",
-   "line": 147.5,
-   "price": -116.0,
-   "edge": 0.6,
+   "mk": "spread",
+   "side": "home",
+   "line": 1.5,
+   "price": -126.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "San Jos\u00e9 State",
@@ -2829,7 +2829,7 @@
    "mk": "total",
    "side": "under",
    "line": 143.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2842,7 +2842,7 @@
    "side": "home",
    "line": -6.5,
    "price": -116.0,
-   "edge": 1.3,
+   "edge": 2.0,
    "ev": null,
    "units": 0.0,
    "home": "Jacksonville State",
@@ -2925,7 +2925,7 @@
    "mk": "total",
    "side": "under",
    "line": 159.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -2949,7 +2949,7 @@
    "mk": "total",
    "side": "over",
    "line": 147.5,
-   "price": -121.0,
+   "price": -131.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -3020,9 +3020,9 @@
   "401911548": {
    "mk": "spread",
    "side": "home",
-   "line": -12.5,
-   "price": 108.0,
-   "edge": 1.5,
+   "line": -13.5,
+   "price": -111.0,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "Eastern Illinois",
@@ -3129,7 +3129,7 @@
    "mk": "spread",
    "side": "away",
    "line": 11.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -3286,7 +3286,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 56464,
+  "snapshots": 56478,
   "buckets": [
    {
     "when": "24h+",
@@ -3299,7 +3299,7 @@
    },
    {
     "when": "6-24h",
-    "clvN": 9216,
+    "clvN": 9217,
     "clvRet": -0.005,
     "clvT": -2.88,
     "clv": 0.69,
@@ -3308,9 +3308,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 3358,
+    "clvN": 3360,
     "clvRet": -0.0413,
-    "clvT": -41.85,
+    "clvT": -41.87,
     "clv": 0.07,
     "beat": 0.175,
     "still": 0.692
@@ -23941,7 +23941,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T21:06:38Z",
+ "checked": "2027-01-02T21:11:14Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
