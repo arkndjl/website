@@ -41,18 +41,18 @@ import { backtestRows, keyTable, updateLog, upsetBacktest, liveUpsets, favBackte
 import { writeComps } from './cfb_comps.mjs';
 import { assignBadges, archetypeOf, regressedZ, badgeSnaps, TIERS as BADGE_TIERS } from './cfb_badges.mjs';
 import { teamRankings, readPolls, corePoll } from './cfb_rank.mjs';
-import { loadGeo, pfnIndex, transferOdds, teamBuilder, transferWatch } from './cfb_transfer.mjs';
+import { loadGeo, pfnIndex, knownOdds, transferOdds, teamBuilder, transferWatch } from './cfb_transfer.mjs';
 import { writeRecruits } from './cfb_recruit.mjs';
 import { coachMarket } from './cfb_coach.mjs';
 import { fetchRotoballer, fetchNewsHeadlines, headlineStatus, statusOf, headlineClauses, seasonOut, fetchQbr, topPerformers, TOP_GROUPS } from './cfb_teams.mjs';
 import { fetchBoxes, fetchFullBoxes } from './cfb_box.mjs';
 import { timelines } from './cfb_avail.mjs';
-import { postWd, lastPost, value as seasonValue } from './season.mjs';
+import { calendar, nyDate, postWd, lastPost, value as seasonValue } from './season.mjs';
 import { weekStatuses, loadReports } from './cfb_avail_reports.mjs';
 import { avOf, nameKey } from './cfb_teams.mjs';
 import { seasonAv, SAV_W, SAV_REPL, cwar, nwar, CWAR_PER_AV, specialistWar } from './cfb_av.mjs';
 import { returning, draftsBy } from './cfb_ret_war.mjs';
-import { yardShares, playerRates, fetchGames, fetchInjuries, cfbd, teamModels, gamesModel, staffModels, mockDrafts, mockSims, draftOdds, schoolPayK, RET_FROM, fetchCombine, olSpot, fetchNflOrder, fetchNflNeeds, fetchNflTrades, addCompPicks, applyNflTrades, fetchNflRecentR1, ledgerNflTrades } from './cfb_teams.mjs';
+import { yardShares, playerRates, fetchGames, fetchInjuries, cfbd, teamModels, gamesModel, staffModels, mockDrafts, mockSims, draftOdds, schoolPayK, RET_FROM, PORTAL_LOCK, fetchCombine, olSpot, fetchNflOrder, fetchNflNeeds, fetchNflTrades, addCompPicks, applyNflTrades, fetchNflRecentR1, ledgerNflTrades } from './cfb_teams.mjs';
 import { boxNames, ledger } from './cfb_bowl_out.mjs';
 import { espnBackups, refreshLines } from './cfb_espn_backups.mjs';
 import { readCfbAll, writeCfbAll } from './cfb_all.mjs';
@@ -2786,6 +2786,8 @@ let carriedPros = null;
 const prosOf = () => carriedPros ??= carriedRows(merged()).filter(r => r.draft27 && r.consRk != null && r.fv != null);
 const CARRY_DRAFT = ['draftP', 'retP', 'dect', 'dectL', 'dectD', 'dectM', 'dectP', 'dectT', 'retLock', 'portLock', 'mk'];
 let payK = null;      // school pay per market dollar from the last written roster (bench and carried rows in), for DECT's college side
+let offRows = [];     // the last write's carried rows and ESPN backups: on the board file, outside the graded pool (the portal leans read them)
+const idOfTeam = r => /logos\/(\w+)\.png/.exec(r.logo || '')?.[1] || null;      // the school's ESPN id, from his logo
 const writeAll = () => {
   // a reported return for next season from Nov 20 on (the declare window scripts/return_news.py tested) keeps him in school
   if (tctx?.locks) for (const r of [...out.all, ...outFcs.all]) { const lk = tctx.locks.get(tctx.norm(r.name) + '|' + r.tid); r.retLock = lk && lk.date >= `${SEASON}-${RET_FROM}` ? 1 : null; }
@@ -2800,6 +2802,7 @@ const writeAll = () => {
       if (st === 'R') r.retLock = 1; else if (st === 'D' || st === 'P' || st === 'U') r.retLock = null;
     }
   } catch { /* no tracker file yet */ }
+  let inPortal = null, backAt = null;
   // the declare file lists draft-eligible players only: an underclassman in the portal (data/cfb_portal_track.json, open or
   // committed) is in the portal too. The draft pool is draft-eligible rows, so this moves no draft odds
   try {
@@ -2807,6 +2810,7 @@ const writeAll = () => {
     if (K.cycle === SEASON + 1) {
       const inP = new Set(K.players.filter(x => x.st === 'open' || x.st === 'done').map(x => `${x.name}|${x.from}`));
       for (const r of [...out.all, ...outFcs.all]) if (!r.draft27 && !r.retLock && inP.has(`${r.name}|${r.team}`)) r.portLock = 1;
+      inPortal = inP; backAt = new Set(K.players.filter(x => x.st === 'back').map(x => `${x.name}|${x.from}`));
     }
   } catch { /* no portal tracker file yet */ }
   draftOdds([...out.all, ...outFcs.all, ...prosOf()], { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1, ...(payK ? { payK } : {}) });
@@ -2817,10 +2821,22 @@ const writeAll = () => {
   if (kept.length) console.log(`cfb-all: ${kept.length} players carried over (no longer listed by PFN), ${prosOf().length} of them in the draft pool`);
   { const pk = new Map(prosOf().map(p => [`${p.name}|${p.team}|${p.pos}`, p]));
     for (const r of kept) { const p = pk.get(`${r.name}|${r.team}|${r.pos}`); if (p) for (const c of CARRY_DRAFT) r[c] = p[c] ?? null; } }
+  // a carried row keeps the Transfer% of the last build that graded him, so what is known since then goes over it (knownOdds in
+  // scripts/cfb_transfer.mjs, as for a graded row): in the portal, or back at his school by a report
+  if (tctx && inPortal) for (const r of kept) {
+    const k = `${r.name}|${r.team}`, tid = idOfTeam(r), lk = tid ? tctx.locks?.get(tctx.norm(r.name) + '|' + tid) : null;
+    r.portLock = inPortal.has(k) ? 1 : null;
+    if (r.portLock) { if (r.draftP != null) r.draftP = Math.min(r.draftP, PORTAL_LOCK); }
+    else if (backAt.has(k)) r.retLock = 1;
+    const kn = knownOdds(r, !!lk, tctx.lockP, tctx.stay, (r.snaps ?? 0) > 0);
+    if (kn) { r.transferP = Math.round(kn.transferP * 1000) / 1000; r.stayP = Math.round(kn.stayP * 1000) / 1000; r.tWhy = null; }
+    r.lock = lk && !r.portLock ? [lk.state === 'pending' ? 'pending' : 'signed', lk.amt ?? null, lk.date] : null;
+  }
   // ESPN backups (scripts/cfb_espn_backups.mjs): roster players the board doesn't grade, scored up from the 20 floor
   const extra = espnBackups([...now, ...kept], [{ div: 'FBS', ...espn }, { div: 'FCS', ...espnFcs }],
     { season: SEASON, stars: new Set(ARKLIST['college-football'] || []), recById: recruits, log: s => { if (!(writeAll.logged ||= new Set()).has(s)) console.log(s); writeAll.logged.add(s); } });
   benchNil(now, kept, extra);
+  offRows = [...kept, ...extra];
   // carried players rank in with the rest (board rank and position rank in FV order), in the file only
   // ESPN backups and carried rows: the FV outlook from the board fields they have
   // (from the grade, fvg; a row carried from a file written before the mean headline has its grade in fvx), then the
@@ -3236,6 +3252,13 @@ if (fs.existsSync(TFIT)) {
       }
     } catch (e) { console.log(`portal commitments: ${e.message.slice(0, 160)}`); }
     let dev = null; try { dev = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_dev_fit.json'), 'utf8')); } catch {}   // scripts/cfb_dev_fit.py
+    // the entrants outside the graded pool (ESPN backups and carried rows), copied so that the team builder never sees them: the
+    // transfer model's own inputs (hometown, recruiting grade, playing time) for the leans
+    const ledP = (() => { try { return Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'data', 'cfb_portal_ledger.json'), 'utf8')).players || {}).filter(p => p.st === 'open' && p.bn); } catch { return []; } })();
+    const inLed = new Set(ledP.map(p => p.bn + '|' + p.bt)), off = offRows.filter(r => inLed.has(r.name + '|' + r.team) && idOfTeam(r))
+      .map(r => ({ ...r, tid: idOfTeam(r), pos: r.pos === 'DT' ? 'DL' : r.pos }));
+    for (const r of off) { const id = /\/id\/(\d+)/.exec(r.espnl || '')?.[1], s = id && pastTeams[id]; if (s) { const t = new Set(s); t.delete(r.tid); if (t.size) r._past = t; } }
+    transferOdds(off, tctx);
     // On3's portal profiles (scripts/cfb_on3_portal.mjs --live, then cfb_on3_portal.py --pack): for each entrant the schools
     // that offered him out of high school and the share of experts whose latest pick since he entered names each school,
     // two landing terms (scripts/cfb_landing_fit.py) the team builder's targets and the leans read. A missing or stale file leaves both at zero.
@@ -3243,7 +3266,7 @@ if (fs.existsSync(TFIT)) {
       const pk = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_on3_portal.json'), 'utf8'));
       const sn = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'school_slugs.json'), 'utf8')).cfb;
       const tidOf = slug => slug && sn[slug] ? idxAll.resolve(sn[slug]) : null;
-      const by = new Map(); for (const r of all) if (r.tid) by.set(nameKey(r.name) + '|' + r.tid, r);
+      const by = new Map(); for (const r of [...off, ...all]) if (r.tid) by.set(nameKey(r.name) + '|' + r.tid, r);
       let n = 0, nh = 0, np = 0;
       for (const q of pk.players || []) {
         if (q.to && q.st !== 'None') continue;   // committed: the lean is settled
@@ -3266,10 +3289,9 @@ if (fs.existsSync(TFIT)) {
       // the players already in the portal (scripts/data/cfb_portal_ledger.json, scripts/cfb_portal_track.py): the same landing
       // model for each, read by the portal leaderboard
       try {
-        const led = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'data', 'cfb_portal_ledger.json'), 'utf8'));
-        const inP = new Set(Object.values(led.players || {}).filter(p => p.st === 'open' && p.bn).map(p => p.bn + '|' + p.bt));
+        const inP = inLed;
         if (inP.size) {
-          const e = transferWatch(all, teamList, { fit: tctx.fit, geo, coachFlows: coachMkt?.flows || [], coachOpen: Object.fromEntries((coachMkt?.teams || []).map(t => [t.tid, t.open ?? 0])), pick: r => inP.has(r.name + '|' + r.team) });
+          const e = transferWatch(all, teamList, { fit: tctx.fit, geo, coachFlows: coachMkt?.flows || [], coachOpen: Object.fromEntries((coachMkt?.teams || []).map(t => [t.tid, t.open ?? 0])), also: off, pick: r => inP.has(r.name + '|' + r.team) });
           if (e) { writeWatch({ entered: e.map(({ name, team, dest }) => ({ name, team, dest })) }); console.log(`portal leans: ${e.length} of ${inP.size} players in the portal`); }
         }
       } catch (e) { if (e.code !== 'ENOENT') console.log(`portal leans: ${e.message.slice(0, 200)}`); }
@@ -3301,7 +3323,7 @@ try {
     coach: Object.fromEntries(Object.entries(espn?.teams || {}).filter(([, t]) => t.coach).map(([id, t]) => [id, t.coach])),
     start: hs.season === SEASON ? hs.coaches : {} };
 } catch (e) { console.log(`bowl opt-outs: ${e.message.slice(0, 200)}`); }
-const slate = nextWeek ? gamesModel(games.filter(g => g.week === nextWeek && !g.done), teamList, out.all, injuries || {},
+const slate = nextWeek ? gamesModel(games.filter(g => g.week === nextWeek && !g.done && +g.home > 0 && +g.away > 0), teamList, out.all, injuries || {},
   { adv: byEspn(advanced, x => x), rates: playerRates(pstats, n => idxTeams.resolve(n), gpAll), ppg: ppgAll, gp, model, kickers: kp.byTeam, avail, optout: nextWeek === 17 ? optout : null }) : [];
 fs.writeFileSync(GAMES_OUT, JSON.stringify({ asof: out.asof, week: nextWeek, injuriesAsof: injuries ? out.asof : null, games: slate }, FVR, 1) + '\n');
 // bowls (data/cfb_bowls.json, layouts/shortcodes/cfbbowls.html): every postseason game ESPN lists, bowls and the CFP, as
@@ -3401,7 +3423,7 @@ try {
     if (gs.length < 4) continue;
     const last = (gs.at(-1) + gs.at(-2)) / 2, before = gs.slice(0, -2).reduce((s, n) => s + n, 0) / (gs.length - 2);
     if (last >= 6 && last - before >= 4 && last >= 1.5 * Math.max(1, before) && gs.at(-1) > before)
-      list.push({ name: r.name, pos: r.pos, team: r.team, logo: r.logo, photo: r.photo || null, cls: r.cls, fv: r.fv, star: r.star || null, games: gs, before: r1(before), last: r1(last), jump: r1(last - before) });
+      list.push({ name: r.name, pos: r.pos, team: r.team, logo: r.logo, photo: r.photo || null, cls: r.cls, fv: r.fv, fvx: r.fvx, star: r.star || null, games: gs, before: r1(before), last: r1(last), jump: r1(last - before) });
   }
   list.sort((a, b) => b.jump - a.jump);
   fs.writeFileSync(path.join(ROOT, 'data', 'cfb_breakout.json'), JSON.stringify({ asof: out.asof, players: list.slice(0, 60) }, FVR, 1) + '\n');
@@ -3553,11 +3575,13 @@ for (const c of coaches) { const x = scheme?.[c.tid]; if (!x) continue;
 // public pay, the chance each job opens after the season, likely hires, and where coaches go; the moves
 // (data/cfb_coach_market.json) are what the team builder reads for players following a coach
 // transfer + coaching watch (data/cfb_watch.json, the portal and coaching jobs tabs in season): players from the
-// transfer block, coaches from the coach market; each part replaces its own key. Live from August through January 1
-// (the January window); off season the tabs show the portal moves
+// transfer block, coaches from the coach market; each part replaces its own key. Live from August until the January
+// portal window closes; off season the tabs show the portal moves
 function writeWatch(part) {
   const F = path.join(ROOT, 'data', 'cfb_watch.json'); let cur = {}; try { cur = JSON.parse(fs.readFileSync(F, 'utf8')); } catch {}
-  const now = new Date(), m = now.getUTCMonth() + 1, live = m >= 8 || (m === 1 && now.getUTCDate() <= 1);
+  const day = nyDate(), m = +day.slice(5, 7);      // January: until the portal window closes by the calendar (data/seasons/cfb.json)
+  const shut = calendar('cfb').events.filter(e => e.k === 'portal' && e.d.slice(0, 4) === day.slice(0, 4)).map(e => e.to || e.d).sort().at(-1);
+  const live = m >= 8 || (m === 1 && day <= (shut || `${day.slice(0, 4)}-01-16`));
   fs.writeFileSync(F, JSON.stringify({ ...cur, ...part, live }, null, 0) + '\n');
 }
 // each FBS head coach: P(out: fired, retired, NFL), P(hired to another FBS head job) and the jobs he'd likeliest take
@@ -3623,7 +3647,7 @@ if (model && teamList.length) {
     const ev = R.evidence;
     console.log(`rankings: ${R.teams.length} teams · polls ${Object.keys(R.polls).join(', ')} · ` +
       (ev.vsPolls || []).map(v => `${v.season} ${v.poll} ${v.pollPct} vs ours ${v.oursPct} (n ${v.n})`).join(' · '));
-  } catch (e) { console.log(`rankings: ${e.stack?.slice(0, 400)}`); }
+  } catch (e) { console.log(`::error title=CFB ranking not written::rankings: ${e.stack?.slice(0, 400).replace(/\n/g, ' ')}`); }
 }
 // Kalshi's round 1 and top 10 draft markets for the predictive mock (kalshiSlots in cfb_teams.mjs, used only in the
 // last 30 days before the draft): { [nameKey]: { 32: mid, 10: mid } }, an open market's mid when both sides quote inside

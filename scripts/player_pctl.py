@@ -1122,7 +1122,7 @@ def build_nhl():
         if cur[r['id']].get('ph'):
             r['ph'] = cur[r['id']]['ph']
         g, (a, ax) = gp.get(r['id'], []), age.get(r['id'], (None, None))
-        tag(r, a, max(g, default=0) < 25 and sum(1 for x in g if x >= 6) < 2 and (a or 0) < 26, ax)
+        tag(r, a, D.rookie(g, a), ax)
     write('nhl', S, rows, targets, {'games': max(tg.values())})
 
 

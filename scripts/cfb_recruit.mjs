@@ -493,7 +493,7 @@ async function rosters(tids, season, offline) {
 
 // ---- the build ---------------------------------------------------------------------------------------------
 // rows: the board (FBS + FCS); teams: cfb_teams.json teams (FBS, with Elo); builder: cfb-builder.json (returners)
-export async function recruitBoard({ fit, rows, teams, builder, season, asof, offline = false, snap247 = null }) {
+export async function recruitBoard({ fit, rows, teams, builder, season, asof, offline = false, snap247 = null, left = new Set() }) {
   season0 = season + 1;
   const elo = teams.map(t => t.elo), em = elo.reduce((a, x) => a + x, 0) / elo.length, es = Math.sqrt(elo.reduce((a, x) => a + (x - em) ** 2, 0) / elo.length) || 1;
   const prog = {};
@@ -503,6 +503,7 @@ export async function recruitBoard({ fit, rows, teams, builder, season, asof, of
     if (r.pos === 'K' || r.pos === 'P' || r.fv == null) continue;
     const id = /\/id\/(\d+)/.exec(r.espnl || '')?.[1], tid = r.tid || /\/logos\/(\d+)\.png/.exec(r.logo || '')?.[1];
     if (tid && r.div === 'FCS' && !prog[tid]) prog[tid] = { level: 'FCS', eloZ: 0, team: r.team, logo: r.logo, conf: r.conf };
+    if (r.src === 'espn') continue;      // a roster backup the board grades from size and recruiting: he has no snaps, so he is a redshirt below
     const x = { ...r, tid };
     if (id) byId[id] = x;
     byNT[norm(r.name) + '|' + tid] = x; (byN[norm(r.name)] ||= []).push(x); (byN[short(r.name)] ||= []).push(x);
@@ -531,7 +532,7 @@ export async function recruitBoard({ fit, rows, teams, builder, season, asof, of
   const headOf = (r, p) => { const x = fit.index ? indexScore(fit, r) : null; return r1(x ?? p.xfv); };
   // where FV if on sits on this season's board (percentile), and the P10-P90 range of FV if on at year k:
   // the fit's out-of-sample miss at that year, widened by a mapped grade's own miss when ESPN has no grade yet
-  const boardFv = rows.filter(r => r.fv != null && r.pos !== 'K' && r.pos !== 'P').map(r => r.fv).sort((a, b) => a - b);
+  const boardFv = rows.filter(r => r.src !== 'espn' && r.fv != null && r.pos !== 'K' && r.pos !== 'P').map(r => r.fv).sort((a, b) => a - b);
   const pct = fv => { let lo = 0, hi = boardFv.length; while (lo < hi) { const m = (lo + hi) >> 1; if (boardFv[m] < fv) lo = m + 1; else hi = m; } return Math.round(100 * lo / boardFv.length); };
   const gCoef = fit.model.fv.coef[fit.model.fv.names.indexOf('g')] || 0;
   // the grade's range (the fit's miss is on the grade), each end put at its mean outcome
@@ -593,6 +594,7 @@ export async function recruitBoard({ fit, rows, teams, builder, season, asof, of
   const redshirts = [], seen = new Set();
   for (const [tid, list] of Object.entries(ros)) for (const a of list) {
     if (byId[a.id] || byNT[norm(a.name) + '|' + tid]) continue;   // on the board: he has snaps
+    if (left.has(norm(a.name) + '|' + tid)) continue;              // in the portal: not on this roster next season
     // last name + first initial only for a recruit who signed with this school ("K. Russell" once matched the #2 QB at Alabama to an NDSU walk-on)
     const cs = recByN[short(a.name)], c = recById[a.id] || recByNT[norm(a.name) + '|' + tid] || recByN[norm(a.name)] || (cs && cs.tid === tid ? cs : null);
     if (!c || seen.has(c.rid)) continue;
@@ -845,7 +847,13 @@ export async function writeRecruits(root = ROOT, { offline = false } = {}) {
   const teams = JSON.parse(fs.readFileSync(path.join(root, 'data', 'cfb_teams.json'), 'utf8')).teams;
   const bp = path.join(root, 'static', 'data', 'cfb-builder.json'), builder = fs.existsSync(bp) ? JSON.parse(fs.readFileSync(bp, 'utf8')) : null;
   const sp = path.join(root, 'scripts', 'cfb_recruit_247.json'), snap247 = fs.existsSync(sp) ? JSON.parse(fs.readFileSync(sp, 'utf8')) : null;
-  const out = await recruitBoard({ fit, rows, teams, builder, season: seasonAt('cfb', all.asof), asof: all.asof, offline, snap247 });
+  // players who have left through the portal this cycle (data/cfb_portal_track.json), by name and the school they left
+  const left = new Set();
+  try {
+    const K = JSON.parse(fs.readFileSync(path.join(root, 'data', 'cfb_portal_track.json'), 'utf8')), at = Object.fromEntries(teams.map(t => [t.team, t.tid]));
+    if (K.cycle === seasonAt('cfb', all.asof) + 1) for (const x of K.players) if ((x.st === 'open' || x.st === 'done') && at[x.from]) left.add(norm(x.name) + '|' + at[x.from]);
+  } catch { /* no tracker file yet */ }
+  const out = await recruitBoard({ fit, left, rows, teams, builder, season: seasonAt('cfb', all.asof), asof: all.asof, offline, snap247 });
   // every board program in each class's rankings, with every commit On3's team lists name (data/class_offboard.json)
   const op = path.join(root, 'data', 'class_offboard.json'), ob = fs.existsSync(op) ? JSON.parse(fs.readFileSync(op, 'utf8')).cfb || {} : {};
   const progs = {};

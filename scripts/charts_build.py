@@ -119,7 +119,7 @@ def nba():
 # ---------- NHL ----------
 def nhl():
     M = [m('war', 'WAR', 'wins above replacement', 2, 'war'), m('pwar', 'pWAR', 'projected WAR, next season', 2, 'war', 1),
-         m('w84', 'WAR/84', 'WAR a full season of his games', 2, 'war'), m('gar', 'GAR', 'goals above replacement', 1),
+         m('w84', 'WAR/84', "WAR at a full-season pace, by his team's games", 2, 'war'), m('gar', 'GAR', 'goals above replacement', 1),
          m('hpm', 'ARKHPM', 'hockey plus-minus, goals a 60', 2, 'hpm'), m('o', 'Off', 'offense part of ARKHPM', 2, 'hpm'), m('d', 'Def', 'defense part of ARKHPM', 2, 'hpm'),
          m('pts', 'Pts', 'points', 0, 'pts'), m('gl', 'G', 'goals', 0, 'pts'), m('gsax', 'GSAx', 'goals saved above expected', 1),
          m('age', 'Age', 'age', 1), m('gp', 'GP', 'games', 0), m('toi', 'TOI', 'minutes on ice', 0)]
@@ -127,11 +127,15 @@ def nhl():
     for f in sorted(glob.glob(os.path.join(ROOT, 'static', 'data', 'nhl-war', '[12]*.json'))):
         d = json.load(open(f)); y = d['season']; S[y] = d['label']; cur = max(cur, y); asof = max(asof, d['asof'])
         full = {2013: 48, 2020: 70, 2021: 56}.get(y) or (84 if y >= 2027 else 82)
+        club = lambda p: (p.get('tm') or '').split('/')[-1]
+        tgs = d.get('tg') or {}
+        if not tgs:          # a finished season's file has no club games: the most any of its players dressed for, as the board reads it
+            for p in d['players']: tgs[club(p)] = max(tgs.get(club(p), 0), p.get('gp') or 0)
         need = 400 * min(d['games'], full) / 82
         for p in d['players']:
-            gp = p.get('gp')
-            B.add(p['id'], y, p['n'], p.get('ph'), tm=p['tm'], pos=p.get('grp') or p['pos'], q=(p.get('toi') or 0) >= need,
-                  war=p.get('war'), pwar=p.get('pwar'), w84=(p['war'] * 84 / gp if gp and gp >= 10 and p.get('war') is not None else None), gar=p.get('gar'),
+            gp, tg = p.get('gp'), tgs.get(club(p)) or d['games']      # his club's games
+            B.add(p['id'], y, p['n'], p.get('ph'), tm=p['tm'], pos=p.get('grp') or p['pos'], q=(p.get('toi') or 0) >= (400 * tg / 82 if d.get('tg') else need),
+                  war=p.get('war'), pwar=p.get('pwar'), w84=(p['war'] * 84 / tg if gp and gp >= 10 and p.get('war') is not None else None), gar=p.get('gar'),
                   hpm=p.get('hpm'), o=p.get('o') if p.get('grp') != 'G' else None, d=p.get('d') if p.get('grp') != 'G' else None,
                   pts=p.get('pts'), gl=p.get('g'), gsax=p.get('gsax'), age=p.get('ax') or p.get('age'), gp=gp, toi=p.get('toi'))
     return pack('nhl', B, M, S, cur, {'war': 'pwar'}, {'career': ['war', 'pwar'], 'scatter': ['age', 'war']},

@@ -916,9 +916,9 @@ def nhl_live(src):
     for q in d['players']:
         if q.get('war') is None: continue
         pos = 'G' if q.get('grp') == 'G' or q.get('pos') == 'G' else (q.get('grp') or q.get('pos') or '')[:1]
-        i = ids.get((NM.key(q['n']), pos == 'G'), ())
-        src['nhlS'].append(dict(id=next(iter(i)) if len(i) == 1 else 'nhl' + q['id'], n=q['n'], y=y, tm=q.get('tm'), pos=pos, v=q['war'] * 82 / gs, raw=q['war'],
-                                ph=q.get('ph'), reg=(q.get('gp') or 0) >= gs / 2, live=1, cf=gs / 82))
+        i, tg = ids.get((NM.key(q['n']), pos == 'G'), ()), (d.get('tg') or {}).get((q.get('tm') or '').split('/')[-1]) or gs      # his club's games
+        src['nhlS'].append(dict(id=next(iter(i)) if len(i) == 1 else 'nhl' + q['id'], n=q['n'], y=y, tm=q.get('tm'), pos=pos, v=q['war'] * 82 / tg, raw=q['war'],
+                                ph=q.get('ph'), reg=(q.get('gp') or 0) >= tg / 2, live=1, cf=tg / 82))
     return y, gs
 
 

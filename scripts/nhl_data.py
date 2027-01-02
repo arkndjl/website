@@ -84,6 +84,12 @@ def season_len(S):
     return SHORT.get(S) or (84 if S >= 2027 else 82)
 
 
+def rookie(past, age):
+    """the Calder rule, one copy for every board: past = regular-season games in each earlier season; no season past 25,
+    fewer than two of six or more, under 26 on Sep 15"""
+    return not any((g or 0) > 25 for g in past) and sum((g or 0) >= 6 for g in past) < 2 and (age or 0) < 26
+
+
 def sid(S):
     return f'{S - 1}{S}'
 
@@ -448,6 +454,9 @@ def odds_for(gs, fresh=False, workers=8):
 def _test():
     """report() asks in the site's own range form, pages to the total, and raises on a refused or short answer"""
     global get
+    # the Calder rule: 25 games is still a rookie, 26 is not, nor are two seasons of six or 26 years of age
+    assert rookie([], 19) and rookie([1, 5, 25], 21) and rookie([6, 5], 20)
+    assert not rookie([26], 20) and not rookie([7, 6, 1], 22) and not rookie([3], 26)
     live, asked = get, []
     try:
         def two(url, **k):
