@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01",
+ "asof": "2027-01-02",
  "season": 2026,
  "games": [
   {
@@ -162,7 +162,7 @@
     "id": "252",
     "name": "BYU",
     "logo": "/img/cfb/logos/252.png",
-    "rec": "11-2",
+    "rec": "11-3",
     "rank": 8
    },
    "score": {
@@ -183,7 +183,7 @@
     "id": "2294",
     "name": "Iowa",
     "logo": "/img/cfb/logos/2294.png",
-    "rec": "11-2",
+    "rec": "11-3",
     "rank": 11
    },
    "home": {
@@ -1046,28 +1046,24 @@
    "venue": "AT&T Stadium",
    "city": "Arlington, TX",
    "tv": "TNT",
-   "done": false,
+   "done": true,
    "away": {
     "id": "2294",
     "name": "Iowa",
     "logo": "/img/cfb/logos/2294.png",
-    "rec": "11-2",
+    "rec": "11-3",
     "rank": 11
    },
    "home": {
     "id": "87",
     "name": "Notre Dame",
     "logo": "/img/cfb/logos/87.png",
-    "rec": "11-1",
+    "rec": "12-1",
     "rank": 3
    },
-   "score": null,
-   "pHome": 0.76,
-   "spread": -10,
-   "total": 44.9,
-   "proj": {
-    "home": 27,
-    "away": 18
+   "score": {
+    "away": 21,
+    "home": 34
    }
   },
   {
@@ -1078,28 +1074,24 @@
    "venue": "Mercedes-Benz Stadium",
    "city": "Atlanta, GA",
    "tv": "ABC",
-   "done": false,
+   "done": true,
    "away": {
     "id": "252",
     "name": "BYU",
     "logo": "/img/cfb/logos/252.png",
-    "rec": "11-2",
+    "rec": "11-3",
     "rank": 8
    },
    "home": {
     "id": "61",
     "name": "Georgia",
     "logo": "/img/cfb/logos/61.png",
-    "rec": "12-1",
+    "rec": "13-1",
     "rank": 1
    },
-   "score": null,
-   "pHome": 0.81,
-   "spread": -12,
-   "total": 49.1,
-   "proj": {
-    "home": 31,
-    "away": 18
+   "score": {
+    "away": 15,
+    "home": 31
    }
   },
   {
@@ -1127,7 +1119,7 @@
    },
    "score": null,
    "pHome": 0.38,
-   "spread": 4,
+   "spread": 4.5,
    "total": 37.5,
    "proj": {
     "home": 17,
@@ -1135,13 +1127,45 @@
    }
   },
   {
+   "id": "401874321",
+   "date": "2027-01-02T21:00:00.000Z",
+   "bowl": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
+   "cfp": true,
+   "venue": "Rose Bowl",
+   "city": "Pasadena, CA",
+   "tv": "ABC",
+   "done": false,
+   "away": {
+    "id": "251",
+    "name": "Texas",
+    "logo": "/img/cfb/logos/251.png",
+    "rec": "11-3",
+    "rank": 5
+   },
+   "home": {
+    "id": "154",
+    "name": "Wake Forest",
+    "logo": "/img/cfb/logos/154.png",
+    "rec": "12-1",
+    "rank": 4
+   },
+   "score": null,
+   "pHome": 0.37,
+   "spread": 5,
+   "total": 50,
+   "proj": {
+    "home": 23,
+    "away": 27
+   }
+  },
+  {
    "id": "401874433",
-   "date": "2027-01-02T20:30:00.000Z",
+   "date": "2027-01-02T21:00:00.000Z",
    "bowl": "SERVPRO First Responder Bowl",
    "cfp": false,
    "venue": "Gerald J. Ford Stadium",
    "city": "Dallas, TX",
-   "tv": "ABC",
+   "tv": "ESPN",
    "done": false,
    "away": {
     "id": "235",
@@ -1164,38 +1188,6 @@
    "proj": {
     "home": 29,
     "away": 31
-   }
-  },
-  {
-   "id": "401874321",
-   "date": "2027-01-02T21:00:00.000Z",
-   "bowl": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
-   "cfp": true,
-   "venue": "Rose Bowl",
-   "city": "Pasadena, CA",
-   "tv": "ESPN",
-   "done": false,
-   "away": {
-    "id": "251",
-    "name": "Texas",
-    "logo": "/img/cfb/logos/251.png",
-    "rec": "11-3",
-    "rank": 5
-   },
-   "home": {
-    "id": "154",
-    "name": "Wake Forest",
-    "logo": "/img/cfb/logos/154.png",
-    "rec": "12-1",
-    "rank": 4
-   },
-   "score": null,
-   "pHome": 0.37,
-   "spread": 4.5,
-   "total": 50,
-   "proj": {
-    "home": 23,
-    "away": 27
    }
   },
   {
@@ -1254,8 +1246,8 @@
     "rank": null
    },
    "score": null,
-   "pHome": 0.82,
-   "spread": -13,
+   "pHome": 0.83,
+   "spread": -13.5,
    "total": 51.4,
    "proj": {
     "home": 32,
@@ -1272,7 +1264,13 @@
    "tv": "TNT",
    "done": false,
    "away": null,
-   "home": null,
+   "home": {
+    "id": "61",
+    "name": "Georgia",
+    "logo": "/img/cfb/logos/61.png",
+    "rec": "13-1",
+    "rank": 1
+   },
    "score": null
   },
   {
@@ -1284,7 +1282,13 @@
    "city": "New Orleans, LA",
    "tv": "ABC",
    "done": false,
-   "away": null,
+   "away": {
+    "id": "87",
+    "name": "Notre Dame",
+    "logo": "/img/cfb/logos/87.png",
+    "rec": "12-1",
+    "rank": 3
+   },
    "home": {
     "id": "254",
     "name": "Utah",
@@ -1292,7 +1296,14 @@
     "rec": "14-0",
     "rank": 2
    },
-   "score": null
+   "score": null,
+   "pHome": 0.41,
+   "spread": 3,
+   "total": 54.9,
+   "proj": {
+    "home": 26,
+    "away": 29
+   }
   },
   {
    "id": "401874322",
