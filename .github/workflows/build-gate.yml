@@ -79,6 +79,8 @@ jobs:
       - name: CS2 rating pass and fit settings self-tests
         run: |
           python3 scripts/cs2_sig.py --test
+          python3 scripts/cs2_data.py --test
+          python3 scripts/cs2_due.py --test
           /tmp/gv/bin/python scripts/cs2_players.py --test
       - name: CS2 team cards self-test (scripts/cs2_teamcards.py)
         run: /tmp/gv/bin/python scripts/cs2_teamcards.py --test

@@ -320,7 +320,7 @@ def main():
         s = val[tid]
         teams[tid] = {"w": world(s), "a": 1 + sum(v > arkz(s) for v in lad1), "t": tier(s, rg), "s": round(s, 1),
                       "n": tname.get(tid) or "", "rg": rg, "d": dv}
-        if f"{rg} {dv}" in promo and tid != ME:
+        if f"{rg} {dv}" in promo and tid != ME and tid in on:
             board.append({"w": teams[tid]["w"], "a": teams[tid]["a"], "t": teams[tid]["t"], "s": teams[tid]["s"], "id": tid,
                           "n": tname.get(tid) or tid, "rg": rg, "div": dv, "ros": [q[1] for q in ros]})
     # the whole ladder for the CS2 ARK Ranking board (Noah, Nov 30): every ESEA five on it carries its roster, last

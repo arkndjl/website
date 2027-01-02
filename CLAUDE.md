@@ -474,6 +474,16 @@
 - No fit reads an outcome after Nov 10 2026 (`LOCK`). Tests and failures: `scripts/research/audit_dec21/cs2/` (`prereg.md` first;
   retests `cs2_weights_by_known`, `cs2_repeat_series_copy`, `cs2_between_snapshots`, `cs2_esea_start_level`, `cs2_dec21_confirm`).
   The event odds and Pick'Em read the same chance: Swiss stages 9.645 to 8.928 held (t -3.07), bracket titles 1.586 to 1.629 (t 1.25).
+- Jan 2 2027 sweep (`scripts/research/audit_jan02/cs2/`, `prereg.md` first). bo3.gg is the whole schedule and results feed (Liquipedia's
+  had been dead since Nov 18 and its robots.txt closes the API to us): S and A-tier matches Valve has not listed yet show with their
+  chance (`shown` in cs2_model.replay) and never move a rating; no result out of ten or more finished matches stops the run. A country squad is
+  no club (`nation()` in cs2_data.py): out of the ranking, a player's team, moves and team cards. `rk` is the world rank everywhere; a card's
+  ARK line is the place among pro teams. `scripts/cs2_due.py` says when the monthly refits and the player directory are due.
+- The Polymarket blend is fit on the chance as served and covers top-50 series too (held .6530 to .6480, t -3.11; the rest .5727 to .5632, t -5.05;
+  `cs2_poly.py --fit`, in cs2_sig.py's list, prices from `before()`: clob.polymarket.com/prices-history was retired). The bookmaker rating
+  came out of the chance: its stored weights had made it worse (.60001 to .60394), the refit read t -2.01 (`now` in data/cs2_market_research.json,
+  retest `cs2_market_rating_refit`). Failed: the map rating following the five (t -2.16), player map offsets, VRS age, the last
+  14 days (retests `cs2_map_rating_carry`, `cs2_player_map_offsets_series`, `cs2_vrs_age`, `cs2_recent_residual`).
 
 ## CS2 team cards (ARK Ranking dropdown and teamGFX; Noah, Nov 30)
 

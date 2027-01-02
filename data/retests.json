@@ -4280,11 +4280,11 @@
    "ar": "fv",
    "kind": "retest",
    "how": "hand",
-   "was": "Dec 7 2026: the stored reach line was fit on ratings with 6 opponent passes and read 32-pass ratings: mean T1% .777 over 416 prospects against a held rate of 5.5%. The refit gives about .20. The reach line still reads the raw rating, whose level moved 2.58 to 2.94 across the file.",
+   "was": "Dec 7 2026: the stored reach line was fit on ratings with 6 opponent passes and read 32-pass ratings: mean T1% .777 over 416 prospects against a held rate of 5.5%. The refit gives about .20. The reach line still reads the raw rating, whose level moved 2.58 to 2.94 across the file.. Jan 2 2027, run: held log loss .15501 to .14552 (t -3.39, n 1,603), mean given .0895 to .0672 against a rate of .0549, which is 2.16 standard errors from it where the gate asks for 2",
    "trigger": "Next CS2 player fit.",
    "gate": "Held log loss t <= -2 against the raw-rating reach line, mean given inside 2 standard errors of the rate.",
-   "run_hint": "reach_fit in scripts/cs2_players.py prospect_fit",
-   "due": "2027-01-05",
+   "run_hint": "python3 scripts/research/audit_jan02/cs2/reach.py",
+   "due": "2027-02-02",
    "est": 1
   },
   {
@@ -7066,6 +7066,86 @@
    "trigger": "2026-27 finished, one more class of three-year outcomes",
    "gate": "held 3Y squared error and IN 3Y log loss better at the bar",
    "run_hint": "python3 scripts/research/hockey_jan02/hurdle_b.py goalies"
+  },
+  {
+   "key": "cs2_map_rating_carry",
+   "t": "CS2 series chance: the team map rating follows the five to a new name",
+   "was": "Jan 2 2027: 373 map teams inherited the rating of the team three or more of their five came from. Held .58871 to .58842 (t by month -2.16, 14 of 17 months), top 50 .6442 to .6436 (t -1.65), under the 2.45 bar",
+   "gate": "held log loss lower at t by month <= -bar.t (data/gate_bar_research.json), top 50 no worse than +.0005",
+   "run_hint": "python3 scripts/research/audit_jan02/cs2/rows.py, then tests.py a1",
+   "sp": [
+    "CS2"
+   ],
+   "how": "hand",
+   "est": 1,
+   "ar": "games",
+   "kind": "retest",
+   "due": "2027-11-11",
+   "trigger": "the lockbox year is over: the held months are new"
+  },
+  {
+   "key": "cs2_player_map_offsets_series",
+   "t": "CS2 series chance: the five's own map offsets",
+   "was": "Jan 2 2027: each player's map offset (shrunk by 1,000 rounds) as a sixth term, held .58871 to .58863 (t by month -1.33), top 50 t -1.22",
+   "gate": "held log loss lower at t by month <= -bar.t (data/gate_bar_research.json), top 50 no worse than +.0005",
+   "run_hint": "python3 scripts/research/audit_jan02/cs2/rows.py, then tests.py a2",
+   "sp": [
+    "CS2"
+   ],
+   "how": "hand",
+   "est": 1,
+   "ar": "games",
+   "kind": "retest",
+   "due": "2027-11-11",
+   "trigger": "the lockbox year is over: the held months are new"
+  },
+  {
+   "key": "cs2_vrs_age",
+   "t": "CS2 series chance: the VRS points' age",
+   "was": "Jan 2 2027: the points term faded by days since Valve's snapshot, held .58871 to .58873 (t by month -.35), top 50 t -1.42",
+   "gate": "held log loss lower at t by month <= -bar.t (data/gate_bar_research.json), top 50 no worse than +.0005",
+   "run_hint": "python3 scripts/research/audit_jan02/cs2/rows.py, then tests.py a3",
+   "sp": [
+    "CS2"
+   ],
+   "how": "hand",
+   "est": 1,
+   "ar": "games",
+   "kind": "retest",
+   "due": "2027-11-11",
+   "trigger": "the lockbox year is over: the held months are new"
+  },
+  {
+   "key": "cs2_recent_residual",
+   "t": "CS2 series chance: results of the last 14 days against the chance given",
+   "was": "Jan 2 2027: held .58871 to .58852 (t by month -.40), top 50 worse by .00066 (t 1.44)",
+   "gate": "held log loss lower at t by month <= -bar.t (data/gate_bar_research.json), top 50 no worse than +.0005",
+   "run_hint": "python3 scripts/research/audit_jan02/cs2/rows.py, then tests.py a4",
+   "sp": [
+    "CS2"
+   ],
+   "how": "hand",
+   "est": 1,
+   "ar": "games",
+   "kind": "retest",
+   "due": "2027-11-11",
+   "trigger": "the lockbox year is over: the held months are new"
+  },
+  {
+   "key": "cs2_market_rating_refit",
+   "t": "CS2 series chance: the bookmaker rating as a sixth term",
+   "was": "Jan 2 2027: the stored weights, fit on the four-term chance, had made the served chance worse on 1,528 series from Oct 1 to Nov 10 2026 (.60001 to .60394, t by day 1.19; 2.71 on series with an unpriced side). Refit on series with both sides priced it read -.0030 (t -2.01, n 872), under the bar, so the rating came out of the chance",
+   "gate": "leave one day out on series with both sides priced: log loss below the recalibrated five-term chance at t by day <= -bar.t, top 50 not worse",
+   "run_hint": "python3 scripts/research/audit_jan02/cs2/rows.py, then tests.py b1",
+   "sp": [
+    "CS2"
+   ],
+   "how": "hand",
+   "est": 1,
+   "ar": "games",
+   "kind": "retest",
+   "due": "2027-11-11",
+   "trigger": "the lockbox year is over: the held months are new"
   }
  ]
 }

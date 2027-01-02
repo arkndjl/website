@@ -1,50 +1,60 @@
 {
- "asof": "2026-10-29",
- "n": 6506,
+ "asof": "2027-01-02",
+ "n": 4821,
  "split": [
-  "2025-07-15",
-  "2026-04-16",
-  "2026-10-04"
+  "2025-07-16",
+  "2026-06-06",
+  "2026-11-10"
  ],
  "lead": "price 1 hour before the start",
+ "on": {
+  "rating": "h=180 k=25 opp=1 prior=0 it=32 pm=0.5 ssg=0.75 tp=1",
+  "elo": "K=384 Kmin=144 n0=100 mu_new=-100 Kr=8 warm=1 kmap=0.6 span=0.3 valid=1 kx=0.5 xt=bcd"
+ },
  "tiers": {
   "top": {
-   "nTune": 719,
-   "nHeld": 564,
-   "llModel": 0.6347,
-   "llPoly": 0.6361,
-   "llBlend": 0.6312,
-   "blendVsModel": -0.0026,
-   "t": -0.84,
-   "modelVsPoly": -0.0014,
-   "tModelVsPoly": -0.18
+   "nTune": 654,
+   "nHeld": 528,
+   "llModel": 0.6549,
+   "llRecal": 0.653,
+   "llPoly": 0.6411,
+   "llBlend": 0.648,
+   "blendVsModel": -0.005,
+   "t": -3.23,
+   "modelVsPoly": 0.0137,
+   "tModelVsPoly": 2.49
   },
   "rest": {
-   "nTune": 2534,
-   "nHeld": 2689,
-   "llModel": 0.5624,
-   "llPoly": 0.5794,
-   "llBlend": 0.5494,
-   "blendVsModel": -0.013,
-   "t": -4.97,
-   "modelVsPoly": -0.0169,
-   "tModelVsPoly": -2.35
+   "nTune": 1756,
+   "nHeld": 1883,
+   "llModel": 0.5725,
+   "llRecal": 0.5727,
+   "llPoly": 0.5689,
+   "llBlend": 0.5631,
+   "blendVsModel": -0.0096,
+   "t": -5.5,
+   "modelVsPoly": 0.0036,
+   "tModelVsPoly": 0.82
   }
  },
  "weights": {
+  "top": [
+   0.918,
+   0.614
+  ],
   "rest": [
-   1.279,
-   0.547
+   1.189,
+   0.571
   ]
  },
  "weightsTune": {
   "top": [
-   0.94,
-   0.478
+   0.962,
+   0.294
   ],
   "rest": [
-   1.287,
-   0.489
+   1.141,
+   0.421
   ]
  }
 }

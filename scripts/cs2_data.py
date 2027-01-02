@@ -3,7 +3,7 @@
 """Counter-Strike data layer (the COUNTER-STRIKE ARKBOARD): every pro CS2 series between ranked rosters since early
 2024, from free sources.
 
-    python3 scripts/cs2_data.py          # sync Valve's standings repo + Liquipedia's match ticker, rebuild the history
+    python3 scripts/cs2_data.py          # sync Valve's standings repo, rebuild the history
 
 Sources (free, no key):
   - Valve's Regional Standings (github.com/ValveSoftware/counter-strike_regional_standings, the VRS that seeds Major
@@ -11,13 +11,12 @@ Sources (free, no key):
     the six months before it: date, opponent, win/loss, the five players, and the roster's VRS points. The union of
     all snapshots is the series history (Feb 2024 on); each snapshot's points are VRS as it stood that day, the
     baseline our ratings are scored against. Shallow clone in scripts/.cache/cs/vrs (~300 MB, not committed).
-  - Liquipedia (liquipedia.net/counterstrike, CC BY-SA 3.0), one API call per run (Liquipedia:Matches, under the
-    API terms: gzip, our user agent, one parse a run): series about to start and just finished, with the format (Bo1,
-    Bo3, Bo5), the score and the event. Finished series accumulate in scripts/data/cs2_lp_results.json.gz, so the
-    ratings keep moving between Valve's monthly snapshots.
+  - Between Valve's monthly snapshots the schedule and the results come from bo3.gg (scripts/cs2_bo3.py, read by
+    scripts/cs2_model.py). Liquipedia's match ticker did that until Jan 2 2027: its page changed on Nov 18 2026 and the
+    parse returned nothing for six weeks without an error, and its robots.txt closes /counterstrike/api.php.
 
 Writes scripts/data/cs2_history.json.gz (committed): {"series": [[date, teamA, teamB, winner 0/1, rosterA, rosterB, src,
-fmt (+ ts, scoreA, scoreB, event from Liquipedia)]], "vrs": {snapshot date: [[rank, name, points, roster, region]]}, "upcoming": [...], "logos": {...}}.
+fmt]], "vrs": {snapshot date: [[rank, name, points, roster, region]]}}.
 """
 import gzip
 import html
@@ -25,8 +24,6 @@ import json
 import re
 import subprocess
 import sys
-import time
-import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
@@ -35,11 +32,9 @@ CACHE = ROOT / "scripts" / ".cache" / "cs"
 VRS = CACHE / "vrs"
 VRS_GIT = "https://github.com/ValveSoftware/counter-strike_regional_standings"
 OUT = ROOT / "scripts" / "data" / "cs2_history.json.gz"
-LP_RES = ROOT / "scripts" / "data" / "cs2_lp_results.json.gz"
 UA = "arkndjl.net-arkboard/1.0 (https://arkndjl.net; https://arkndjl.net)"
-LP_API = "https://liquipedia.net/counterstrike/api.php?action=parse&page=Liquipedia:Matches&format=json&prop=text"
 
-# Liquipedia's short names that differ from Valve's (after key()); extend when a ticker team fails to join
+# Liquipedia's short names that differ from Valve's (after key()); the same spellings on other feeds
 ALIAS = {"navi": "natusvincere", "mongolz": "themongolz", "nip": "ninjasinpyjamas", "fazeclan": "faze"}
 
 
@@ -143,55 +138,21 @@ def vrs_series(snaps):
     return [r[:8] for r in out]            # snapshot, so approximate across copies)
 
 
-def lp_fetch():
-    req = urllib.request.Request(LP_API, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        raw = r.read()
-        if r.headers.get("Content-Encoding") == "gzip":
-            raw = gzip.decompress(raw)
-    return json.loads(raw)["parse"]["text"]["*"]
+COUNTRIES = frozenset("""afghanistan albania algeria argentina armenia australia austria azerbaijan bahrain bangladesh belarus belgium bolivia
+bosnia bosniaandherzegovina brazil bulgaria cambodia cameroon canada chile china colombia costarica croatia cyprus czechia czechrepublic denmark
+ecuador egypt elsalvador england estonia finland france georgia germany greatbritain greece guatemala honduras hongkong hungary iceland
+india indonesia iran iraq ireland israel italy japan jordan kazakhstan kenya kosovo kuwait kyrgyzstan laos latvia lebanon libya lithuania
+luxembourg macau malaysia maldives malta mexico moldova mongolia montenegro morocco nepal netherlands newzealand nigeria northmacedonia
+norway pakistan palestine panama paraguay peru philippines poland portugal puertorico qatar romania russia saudiarabia scotland serbia
+singapore slovakia slovenia southafrica southkorea spain srilanka sweden switzerland syria taiwan tajikistan thailand tunisia turkey turkiye
+turkmenistan ukraine unitedarabemirates unitedkingdom unitedstates uruguay usa uzbekistan venezuela vietnam wales""".split())
 
 
-def lp_parse(t):
-    """Liquipedia:Matches -> [{ts, a, b, sa, sb, fmt, event, done, logoA, logoB}]"""
-    out = []
-    for blk in t.split('<div class="match-info">')[1:]:
-        ts = re.search(r'data-timestamp="(\d+)"', blk)
-        if not ts:
-            continue
-        done = 'data-finished="finished"' in blk[:600]
-        names = re.findall(r'<span class="name"[^>]*>(?:<a [^>]*title="([^"]*)"[^>]*>)?([^<]*)', blk)
-        if len(names) < 2:
-            continue
-        logos = []
-        for side in re.split(r'match-info-header-scoreholder"', blk, maxsplit=1):
-            m = re.search(r'team-template-image-icon(?: team-template-darkmode)?"><a [^>]*><img alt="[^"]*" src="([^"]+)"',
-                          side.replace("team-template-lightmode", "x"))
-            logos.append(m.group(1) if m else None)
-        sc = re.findall(r'match-info-header-scoreholder-score(?: match-info-header-winner)?">([^<]*)<', blk)
-        fmt = re.search(r'scoreholder-lower">\((Bo\d)\)', blk)
-        ev = re.search(r'match-info-tournament-name"><a [^>]*title="([^"]*)"[^>]*>(?:<span>)?([^<]*)', blk)
-        # the link title is the team's page ("BetBoom Team"); the text is a ticker abbreviation ("BB")
-        # a team with no Liquipedia page: its link title ends " (page does not exist)", which is not part of the name
-        a, b = (re.sub(r"\s*\(page does not exist\)", "", html.unescape(n[0].strip() or n[1].strip()), flags=re.I).strip()
-                for n in names[:2])
-        if not a or not b or a.upper() == "TBD" or b.upper() == "TBD":
-            continue
-        sa = sb = None
-        if len(sc) >= 2 and sc[0].strip().isdigit() and sc[1].strip().isdigit():
-            sa, sb = int(sc[0]), int(sc[1])
-        out.append({"ts": int(ts.group(1)), "a": a, "b": b, "sa": sa, "sb": sb, "fmt": fmt.group(1) if fmt else None,
-                    "event": html.unescape(ev.group(2).strip() or ev.group(1)) if ev else "", "done": done,
-                    "logoA": logos[0] if logos else None, "logoB": logos[1] if len(logos) > 1 else None})
-    return out
-
-
-def load_gz(p, default):
-    try:
-        with gzip.open(p, "rt") as f:
-            return json.load(f)
-    except (FileNotFoundError, OSError, ValueError):
-        return default
+def nation(name):
+    """A national squad (IESF worlds, the Nations Cup): its name is a country's, alone or with "Team" / "fe". Its maps count for the
+    players, but it is no club: never a player's team, a transfer, or a row of the ARK Ranking."""
+    k = re.sub(r"[^a-z]", "", re.sub(r"^team\s+|\s+(fe|female|women)$", "", (name or "").strip().lower()))
+    return k in COUNTRIES
 
 
 def main():
@@ -199,41 +160,18 @@ def main():
     snaps, stand = parse_snapshots()
     series = vrs_series(snaps)
     last_vrs = max(r[0] for r in series)
-    lp = load_gz(LP_RES, {"results": {}, "logos": {}})
-    upcoming = []
-    try:
-        ticker = lp_parse(lp_fetch())
-    except Exception as e:  # the ticker is a bonus; the ratings still build from Valve's snapshots
-        print("liquipedia ticker failed:", e, file=sys.stderr)
-        ticker = None
-    now = time.time()
-    if ticker is None:  # keep the last run's schedule for the matches still ahead
-        upcoming = [m for m in load_gz(OUT, {}).get("upcoming", []) if m["ts"] > now - 3 * 3600]
-        ticker = []
-    for m in ticker:
-        for side, logo in (("a", m["logoA"]), ("b", m["logoB"])):
-            if logo:
-                lp["logos"][key(m[side])] = "https://liquipedia.net" + logo if logo.startswith("/") else logo
-        if m["done"] and m["sa"] is not None and m["sa"] != m["sb"]:
-            k = f'{m["ts"]}|{key(m["a"])}|{key(m["b"])}'
-            lp["results"][k] = [m["ts"], m["a"], m["b"], m["sa"], m["sb"], m["fmt"], m["event"]]
-        elif not m["done"] and m["ts"] > now - 6 * 3600:
-            upcoming.append({k: m[k] for k in ("ts", "a", "b", "sa", "sb", "fmt", "event")})
-    # Liquipedia results after Valve's last listed day join the series (names mapped onto Valve's by key)
-    for ts, a, b, sa, sb, fmt, ev in sorted(lp["results"].values()):
-        d = time.strftime("%Y-%m-%d", time.gmtime(ts))
-        if d > last_vrs:
-            series.append([d, a, b, 0 if sa > sb else 1, None, None, "lp", fmt, ts, sa, sb, ev])
     series.sort(key=lambda r: r[0])
-    LP_RES.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(LP_RES, "wt") as f:
-        json.dump(lp, f, separators=(",", ":"), sort_keys=True)
     with gzip.open(OUT, "wt") as f:
-        json.dump({"series": series, "vrs": stand, "upcoming": upcoming, "logos": lp["logos"], "lastVrs": last_vrs},
+        json.dump({"series": series, "vrs": stand, "lastVrs": last_vrs},
                   f, separators=(",", ":"))
-    print(f"{len(series)} series ({sum(r[6] == 'lp' for r in series)} from Liquipedia), {len(stand)} VRS snapshots, "
-          f"last VRS series {last_vrs}, {len(upcoming)} upcoming")
+    print(f"{len(series)} series, {len(stand)} VRS snapshots, last VRS series {last_vrs}")
+
+
+def _test():
+    assert all(nation(x) for x in ("Romania", "Team Denmark", "Argentina", "Brazil fe")), "a country squad read as a club"
+    assert not any(nation(x) for x in ("Kingdom", "Legacy", "Team Liquid", "Vitality", "", None)), "a club read as a country squad"
+    print("cs2_data: ok")
 
 
 if __name__ == "__main__":
-    main()
+    _test() if "--test" in sys.argv else main()

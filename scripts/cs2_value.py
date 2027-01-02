@@ -39,7 +39,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cs2_bo3  # noqa: E402
 import cs2_players as P  # noqa: E402
-from cs2_data import VRS, key  # noqa: E402
+from cs2_data import VRS, key, nation  # noqa: E402
 import names  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -370,15 +370,22 @@ def fit():
 
 
 # ---------------------------------------------------------------- live
+def national(bo3):
+    """bo3.gg ids of national squads (cs2_data.nation): no club, so no stint, move or exit is read from their maps."""
+    if not hasattr(bo3, "_nat"):
+        bo3._nat = {t for r in bo3.mt.values() for t, n in ((r[2], r[4]), (r[3], r[5])) if nation(n)}
+    return bo3._nat
+
+
 def stint_start(C, pi, tk):
-    """First map of the player's current run with team tk (a map for another team ends a run)."""
+    """First map of the player's current run with team tk (a map for another club ends a run, a national squad's does not)."""
     rows = np.where(C.M.p == pi)[0]
     rows = rows[np.argsort(C.M.d[rows], kind="stable")]
     start = None
     for i in rows[::-1]:
         if C.bo3.k(int(C.M.team[i])) == tk:
             start = int(C.M.d[i])
-        else:
+        elif int(C.M.team[i]) not in national(C.bo3):
             break
     return start
 
@@ -400,7 +407,10 @@ def transactions(C, price, T, days=183, min_maps=20, standin=5):
     tlast = defaultdict(int)
     tmaps = defaultdict(list)
     ttier = defaultdict(list)
+    nat = national(bo3)
     for i in order:
+        if int(M.team[i]) in nat:
+            continue
         pi, d, tk = int(M.p[i]), int(M.d[i]), bo3.k(int(M.team[i]))
         if d >= t0 - 365:
             ttier[tk].append(int(M.tier[i]))
@@ -445,6 +455,8 @@ def transactions(C, price, T, days=183, min_maps=20, standin=5):
     for r in sorted(bo3.mt.values(), key=lambda r: r[1]):
         d = P.ordd(r[1])
         for tid, nm in ((r[2], r[4]), (r[3], r[5])):
+            if tid in nat:
+                continue
             k = key(nm)
             if tid in seen and seen[tid][0] != k and d >= t0:
                 org.append({"d": d, "k": "rebrand", "fr": seen[tid][0], "to": k, "frn": seen[tid][1], "ton": nm})
