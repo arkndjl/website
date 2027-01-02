@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-02T17:52:28Z",
+ "asof": "2027-01-02T17:57:51Z",
  "recenter": {
-  "2027-01-02": 0.32
+  "2027-01-02": 0.34
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2027-01-02T14:54:30Z",
-  "ageH": 3.0,
+  "ageH": 3.1,
   "stale": false
  },
  "picks": [],
@@ -1991,15 +1991,8 @@
    "flagged": "2027-01-02T16:22:05Z",
    "paper": true,
    "betTo": 135.5,
-   "close": 142.5,
-   "now": {
-    "mk": "total",
-    "side": "under",
-    "line": 142.5,
-    "price": -103.0,
-    "ev": 0.116,
-    "units": 0.25
-   }
+   "close": 144.5,
+   "now": null
   },
   {
    "id": "401927637",
@@ -2148,7 +2141,7 @@
    "flagged": "2027-01-02T06:33:12Z",
    "paper": true,
    "betTo": 155.0,
-   "close": 153.5,
+   "close": 152.5,
    "now": null
   },
   {
@@ -2221,6 +2214,22 @@
  ],
  "withdrawn": [],
  "board": [
+  {
+   "id": "401918104",
+   "sport": "cbb",
+   "kick": "2027-01-02T18:00:00Z",
+   "home": "NC State",
+   "away": "Clemson",
+   "mk": "total",
+   "side": "under",
+   "line": 144.5,
+   "price": -126.0,
+   "edge": 5.6,
+   "x": 2.5,
+   "why": "no edge at -126",
+   "m": 8.6,
+   "tm": 138.9
+  },
   {
    "id": "401922773",
    "sport": "cbb",
@@ -2350,6 +2359,22 @@
    "tm": 162.2
   },
   {
+   "id": "401917598",
+   "sport": "cbb",
+   "kick": "2027-01-03T01:00:00Z",
+   "home": "Portland",
+   "away": "Pepperdine",
+   "mk": "total",
+   "side": "over",
+   "line": 152.5,
+   "price": -121.0,
+   "edge": 2.9,
+   "x": 2.0,
+   "why": "no edge at -121",
+   "m": -5.8,
+   "tm": 155.4
+  },
+  {
    "id": "401913433",
    "sport": "cbb",
    "kick": "2027-01-02T23:00:00Z",
@@ -2366,6 +2391,22 @@
    "tm": 147.2
   },
   {
+   "id": "401902310",
+   "sport": "cbb",
+   "kick": "2027-01-02T23:00:00Z",
+   "home": "Texas",
+   "away": "Florida",
+   "mk": "total",
+   "side": "over",
+   "line": 151.5,
+   "price": -126.0,
+   "edge": 3.3,
+   "x": 2.5,
+   "why": "no edge at -126",
+   "m": -0.2,
+   "tm": 154.8
+  },
+  {
    "id": "401911968",
    "sport": "cbb",
    "kick": "2027-01-02T19:00:00Z",
@@ -2374,10 +2415,10 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -103.0,
+   "price": 101.0,
    "edge": 4.4,
    "x": 3.5,
-   "why": "no edge at -103",
+   "why": "no edge at +101",
    "m": 13.9,
    "tm": 146.8
   },
@@ -2390,10 +2431,10 @@
    "mk": "total",
    "side": "over",
    "line": 145.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.1,
    "x": 2.5,
-   "why": "no edge at -116",
+   "why": "no edge at -112",
    "m": -1.1,
    "tm": 148.6
   },
@@ -2502,10 +2543,10 @@
    "mk": "spread",
    "side": "away",
    "line": 3.5,
-   "price": -111.0,
+   "price": -142.0,
    "edge": 4.1,
    "x": 4.0,
-   "why": "no edge at -111",
+   "why": "no edge at -142",
    "m": -0.6,
    "tm": 160.0
   },
@@ -2534,7 +2575,7 @@
    "mk": "total",
    "side": "over",
    "line": 133.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 4.9,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
@@ -2572,63 +2613,15 @@
    "why": "edge under 2.5 (conf: ACC)",
    "m": 19.7,
    "tm": 144.1
-  },
-  {
-   "id": "401927219",
-   "sport": "cbb",
-   "kick": "2027-01-02T21:30:00Z",
-   "home": "Rhode Island",
-   "away": "George Mason",
-   "mk": "total",
-   "side": "over",
-   "line": 136.5,
-   "price": -126.0,
-   "edge": 1.9,
-   "x": 2.0,
-   "why": "edge under 2 (conf: A10)",
-   "m": -4.2,
-   "tm": 138.4
-  },
-  {
-   "id": "401917598",
-   "sport": "cbb",
-   "kick": "2027-01-03T01:00:00Z",
-   "home": "Portland",
-   "away": "Pepperdine",
-   "mk": "total",
-   "side": "over",
-   "line": 153.5,
-   "price": -112.0,
-   "edge": 1.9,
-   "x": 2.0,
-   "why": "edge under 2 (conf: WCC)",
-   "m": -5.8,
-   "tm": 155.4
-  },
-  {
-   "id": "401921292",
-   "sport": "cbb",
-   "kick": "2027-01-02T19:00:00Z",
-   "home": "American University",
-   "away": "Holy Cross",
-   "mk": "total",
-   "side": "under",
-   "line": 143.5,
-   "price": -121.0,
-   "edge": 5.2,
-   "x": 5.5,
-   "why": "edge under 5.5 (game: conference)",
-   "m": 16.0,
-   "tm": 138.3
   }
  ],
  "games": {
   "401902310": {
    "mk": "total",
    "side": "over",
-   "line": 152.5,
-   "price": -107.0,
-   "edge": 2.3,
+   "line": 151.5,
+   "price": -126.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Texas",
@@ -2639,7 +2632,7 @@
    "mk": "total",
    "side": "over",
    "line": 145.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -2891,15 +2884,14 @@
   "401918104": {
    "mk": "total",
    "side": "under",
-   "line": 140.5,
-   "price": 124,
-   "ev": 0.076,
-   "edge": 3.6,
-   "units": 0.5,
-   "bk": "poly",
+   "line": 144.5,
+   "price": -126.0,
+   "edge": 5.6,
+   "ev": null,
+   "units": 0.0,
    "home": "NC State",
    "away": "Clemson",
-   "state": "paper"
+   "state": "under"
   },
   "401921895": {
    "mk": "total",
@@ -2953,7 +2945,7 @@
    "mk": "total",
    "side": "over",
    "line": 150.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -3034,11 +3026,11 @@
    "state": "under"
   },
   "401927219": {
-   "mk": "total",
-   "side": "over",
-   "line": 136.5,
-   "price": -126.0,
-   "edge": 1.9,
+   "mk": "spread",
+   "side": "home",
+   "line": -5.5,
+   "price": -112.0,
+   "edge": 1.3,
    "ev": null,
    "units": 0.0,
    "home": "Rhode Island",
@@ -3085,7 +3077,7 @@
    "mk": "total",
    "side": "under",
    "line": 150.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.4,
    "ev": null,
    "units": 0.0,
@@ -3109,7 +3101,7 @@
    "mk": "total",
    "side": "under",
    "line": 159.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -3181,7 +3173,7 @@
    "mk": "total",
    "side": "under",
    "line": 169.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -3190,11 +3182,11 @@
    "state": "under"
   },
   "401911422": {
-   "mk": "spread",
-   "side": "home",
-   "line": 1.5,
-   "price": -126.0,
-   "edge": 1.5,
+   "mk": "total",
+   "side": "over",
+   "line": 146.5,
+   "price": -116.0,
+   "edge": 0.6,
    "ev": null,
    "units": 0.0,
    "home": "San Jos\u00e9 State",
@@ -3264,9 +3256,9 @@
   "401905607": {
    "mk": "total",
    "side": "over",
-   "line": 143.5,
-   "price": -112.0,
-   "edge": 0.6,
+   "line": 142.5,
+   "price": -126.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "Liberty",
@@ -3301,7 +3293,7 @@
    "mk": "spread",
    "side": "away",
    "line": 8.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 0.3,
    "ev": null,
    "units": 0.0,
@@ -3336,9 +3328,9 @@
   "401917598": {
    "mk": "total",
    "side": "over",
-   "line": 153.5,
-   "price": -112.0,
-   "edge": 1.9,
+   "line": 152.5,
+   "price": -121.0,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "Portland",
@@ -3406,11 +3398,11 @@
    "state": "under"
   },
   "401924917": {
-   "mk": "total",
-   "side": "under",
-   "line": 159.5,
-   "price": -126.0,
-   "edge": 1.4,
+   "mk": "spread",
+   "side": "away",
+   "line": 15.5,
+   "price": -112.0,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "UNLV",
@@ -3420,9 +3412,9 @@
   "401925103": {
    "mk": "total",
    "side": "over",
-   "line": 140.5,
-   "price": -126.0,
-   "edge": 1.7,
+   "line": 141.5,
+   "price": -107.0,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "UT Rio Grande Valley",
@@ -3446,7 +3438,7 @@
    "side": "over",
    "line": 149.5,
    "price": 124,
-   "ev": 0.02,
+   "ev": 0.019,
    "edge": 3.5,
    "units": 0.25,
    "bk": "poly",
@@ -3470,7 +3462,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -103.0,
+   "price": 101.0,
    "edge": 4.4,
    "ev": null,
    "units": 0.0,
@@ -3494,7 +3486,7 @@
    "mk": "total",
    "side": "under",
    "line": 158.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -3639,7 +3631,7 @@
    "mk": "total",
    "side": "over",
    "line": 143.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -3663,7 +3655,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.4,
    "ev": null,
    "units": 0.0,
@@ -3720,11 +3712,11 @@
    "state": "under"
   },
   "401911839": {
-   "mk": "total",
-   "side": "over",
-   "line": 142.5,
-   "price": -126.0,
-   "edge": 1.2,
+   "mk": "spread",
+   "side": "home",
+   "line": -6.5,
+   "price": -112.0,
+   "edge": 1.1,
    "ev": null,
    "units": 0.0,
    "home": "The Citadel",
@@ -3771,7 +3763,7 @@
    "mk": "total",
    "side": "under",
    "line": 143.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 5.2,
    "ev": null,
    "units": 0.0,
@@ -3878,9 +3870,9 @@
   "401911965": {
    "mk": "total",
    "side": "over",
-   "line": 143.5,
-   "price": -116.0,
-   "edge": 2.0,
+   "line": 142.5,
+   "price": -121.0,
+   "edge": 3.0,
    "ev": null,
    "units": 0.0,
    "home": "Coastal Carolina",
@@ -4044,11 +4036,11 @@
    "state": "under"
   },
   "401919835": {
-   "mk": "total",
-   "side": "under",
-   "line": 128.5,
-   "price": -126.0,
-   "edge": 2.5,
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -116.0,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "New Haven",
@@ -4083,7 +4075,7 @@
    "mk": "spread",
    "side": "away",
    "line": 3.5,
-   "price": -111.0,
+   "price": -142.0,
    "edge": 4.1,
    "ev": null,
    "units": 0.0,
@@ -4131,7 +4123,7 @@
    "mk": "total",
    "side": "over",
    "line": 133.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 4.9,
    "ev": null,
    "units": 0.0,
@@ -4204,7 +4196,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 56201,
+  "snapshots": 56239,
   "buckets": [
    {
     "when": "24h+",
@@ -4226,9 +4218,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 3346,
+    "clvN": 3348,
     "clvRet": -0.0413,
-    "clvT": -41.69,
+    "clvT": -41.72,
     "clv": 0.07,
     "beat": 0.176,
     "still": 0.691
@@ -22613,7 +22605,7 @@
    "flagged": "2027-01-02T06:33:12Z",
    "paper": true,
    "betTo": 155.0,
-   "close": 153.5
+   "close": 152.5
   },
   {
    "id": "401922771",
@@ -22700,7 +22692,7 @@
    "flagged": "2027-01-02T16:22:05Z",
    "paper": true,
    "betTo": 135.5,
-   "close": 142.5
+   "close": 144.5
   },
   {
    "id": "401927637",
@@ -24802,7 +24794,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T17:52:28Z",
+ "checked": "2027-01-02T17:57:51Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
