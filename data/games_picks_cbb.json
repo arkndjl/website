@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2027-01-02T10:46:36Z",
+ "asof": "2027-01-02T10:51:01Z",
  "recenter": {
-  "2027-01-02": 0.29
+  "2027-01-02": 0.28
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2027-01-02T10:29:22Z",
-  "ageH": 0.3,
+  "ageH": 0.4,
   "stale": false
  },
  "picks": [],
@@ -2136,6 +2136,22 @@
    "tm": 142.1
   },
   {
+   "id": "401902309",
+   "sport": "cbb",
+   "kick": "2027-01-03T01:00:00Z",
+   "home": "Tennessee",
+   "away": "Vanderbilt",
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -126.0,
+   "edge": 2.4,
+   "x": 1.5,
+   "why": "no edge at -126",
+   "m": -1.1,
+   "tm": 148.6
+  },
+  {
    "id": "401905608",
    "sport": "cbb",
    "kick": "2027-01-02T20:30:00Z",
@@ -2192,10 +2208,10 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 5.3,
    "x": 3.5,
-   "why": "no edge at -121",
+   "why": "no edge at -116",
    "m": 19.8,
    "tm": 148.6
   },
@@ -2256,10 +2272,10 @@
    "mk": "total",
    "side": "over",
    "line": 149.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 3.3,
    "x": 2.5,
-   "why": "no edge at -116",
+   "why": "no edge at -121",
    "m": 4.0,
    "tm": 152.8
   },
@@ -2470,22 +2486,6 @@
    "why": "edge under 5.5 (game: conference)",
    "m": 16.0,
    "tm": 138.3
-  },
-  {
-   "id": "401902310",
-   "sport": "cbb",
-   "kick": "2027-01-02T23:00:00Z",
-   "home": "Texas",
-   "away": "Florida",
-   "mk": "total",
-   "side": "over",
-   "line": 152.5,
-   "price": -112.0,
-   "edge": 2.3,
-   "x": 2.5,
-   "why": "edge under 2.5 (conf: SEC)",
-   "m": -0.2,
-   "tm": 154.8
   }
  ],
  "games": {
@@ -2517,7 +2517,7 @@
    "mk": "total",
    "side": "over",
    "line": 149.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -2526,11 +2526,11 @@
    "state": "under"
   },
   "401902309": {
-   "mk": "total",
-   "side": "over",
-   "line": 146.5,
-   "price": -121.0,
-   "edge": 2.1,
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -126.0,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "Tennessee",
@@ -3058,7 +3058,7 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 5.3,
    "ev": null,
    "units": 0.0,
@@ -3815,7 +3815,7 @@
    "mk": "total",
    "side": "under",
    "line": 147.5,
-   "price": -135.0,
+   "price": -125.0,
    "edge": 3.5,
    "ev": null,
    "units": 0.0,
@@ -3887,7 +3887,7 @@
    "mk": "spread",
    "side": "away",
    "line": 12.5,
-   "price": -131.0,
+   "price": -137.0,
    "edge": 3.4,
    "ev": null,
    "units": 0.0,
@@ -4031,7 +4031,7 @@
    "mk": "spread",
    "side": "home",
    "line": -3.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -4188,7 +4188,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 55272,
+  "snapshots": 55287,
   "buckets": [
    {
     "when": "24h+",
@@ -4201,9 +4201,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 9156,
+    "clvN": 9161,
     "clvRet": -0.005,
-    "clvT": -2.89,
+    "clvT": -2.9,
     "clv": 0.69,
     "beat": 0.39,
     "still": 0.394
@@ -24670,7 +24670,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T10:46:36Z",
+ "checked": "2027-01-02T10:51:01Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
