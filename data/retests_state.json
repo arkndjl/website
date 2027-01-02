@@ -1,13 +1,13 @@
 {
 "asof":"2027-01-02",
-"n":405,
+"n":406,
 "count":{
 "watching":3,
 "done":3,
 "part shipped":6,
 "failed":15,
 "shipped":13,
-"waiting":365
+"waiting":366
 },
 "next":[
 "understat_return",
@@ -6188,6 +6188,22 @@
 "gate":"t by month <= -2 and top-50 gate",
 "ledger":"tree_stacks",
 "due":"2027-11-11",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_starting_lineups",
+"t":"CBB game model: tonight's starters as an input",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"deferred",
+"how":"hand",
+"was":"Jan 2 2027 (scripts/research/cbb_starters_jan02): with each likely starter read from the game itself, a regular who logged no minutes counted out, margins past the close went 8.9540 to 8.9481 held 2021-26 (t -2.51 by game, -2.62 by season, 5 of 6). No source open to us posts CBB starters before tip: ESPN and NCAA.com showed them within a minute after tip on five of five games watched, StatBroadcast bars ClaudeBot, RotoWire has no college lineups page, and the site's deploy takes 20 to 30 minutes, so no form of it can be served.",
+"trigger":"an open source that posts CBB starting lineups at least 45 minutes before tip",
+"gate":"the same read on that source's dated lineups, held lined MAE at the ship bar with the tune sign",
+"due":"2027-11-15",
 "est":1,
 "state":"waiting"
 },
