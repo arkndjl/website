@@ -21,7 +21,7 @@
        address (#season=2026&lg=eng.1&pos=F). */ -}}
 {{- $idx := site.Data.soccer_war -}}
 {{- $view := .Get "view" | default "value" -}}
-<div class="win cfb nbaxpm soccerpl"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-soccerpl data-view="{{ $view }}" data-src="{{ "data/soccer-war/" | relURL }}" data-more="{{ "data/soccer-more/" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}" data-gfx-cols="{{ if eq $view "stats" }}RK,Player,npxG+xA /90,Pos,Min,G,xG,A,xA,OVR{{ else }}RK,Player,ARKSVAR,Pos,Min,ARKSV,GAR,OVR,xMV,TM{{ end }}">
+<div class="win cfb nbaxpm soccerpl"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-soccerpl data-view="{{ $view }}" data-src="{{ "data/soccer-war/" | relURL }}" data-more="{{ "data/soccer-more/" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}"{{ with $idx }}{{ $nx := add (int .current) 1 }}{{ if fileExists (printf "static/data/soccer-more/%d.json" $nx) }} data-nx="{{ $nx }}"{{ end }}{{ end }} data-gfx-cols="{{ if eq $view "stats" }}RK,Player,npxG+xA /90,Pos,Min,G,xG,A,xA,OVR{{ else }}RK,Player,ARKSVAR,Pos,Min,ARKSV,GAR,OVR,xMV,TM{{ end }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-soccer"/></svg>{{ .Get "title" | default "players" }}<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
@@ -142,13 +142,16 @@
       return d;
     });
     if (!more) return cache[s];
+    var WIN = (document.querySelector('[data-soccerpl]') || { dataset: {} }).dataset;
     function fm(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
     if (!cache['m' + s]) cache['m' + s] = cache[s].then(function (d) {
       // a big-five league Understat trails (d.stale): FotMob's rows for it instead (soccer-more/b<S>.json, scripts/soccer_more.py)
       var lag = {}; (d.stale || []).forEach(function (x) { lag[x.lg] = 1; });
-      return Promise.all([d, fm(more + s + '.json'), Object.keys(lag).length ? fm(more + 'b' + s + '.json') : null, lag, s === (document.querySelector('[data-soccerpl]') || { dataset: {} }).dataset.cur && window.__arkOvr ? window.__arkOvr('soccer') : null]);
+      return Promise.all([d, fm(more + s + '.json'), Object.keys(lag).length ? fm(more + 'b' + s + '.json') : null, lag, s === (document.querySelector('[data-soccerpl]') || { dataset: {} }).dataset.cur && window.__arkOvr ? window.__arkOvr('soccer') : null, WIN.cur === s && WIN.nx ? fm(more + WIN.nx + '.json') : null]);
     }).then(function (x) {
-      var d = x[0], m = x[1], b = x[2], lag = x[3], og = x[4];
+      var d = x[0], m = x[1], b = x[2], lag = x[3], og = x[4], nx = x[5];
+      // Norway and Sweden from their kickoff to Jul 1: the season under way is filed one year on, and replaces last year's rows
+      if (m && nx && nx.players.length) m = { players: m.players.filter(function (p) { return !nx.games[p.lg]; }).concat(nx.players), games: Object.assign({}, m.games, nx.games) };
       function fmrow(p) {
         var n = Math.max(p.min, 1) / 90; p.st = p.st == null ? '' : p.st;
         p.npxg = null; p.ch = null; p.bu = null; p.nx90 = p.xg == null ? null : (p.xg + (p.xa || 0)) / n; p.gx = p.xg == null ? null : p.g - p.xg;

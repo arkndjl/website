@@ -14,6 +14,7 @@ scripts/names.py's rules).
 Each run also writes the big five's FotMob stats for this season (soccer-more/b<S>.json): the player stats view shows
 them in place of Understat's for a league Understat trails (soccer_players.py staleness).
 """
+import datetime as dt
 import json
 import os
 import sys
@@ -166,7 +167,9 @@ def write_stamp(other, big5):
 
 
 if __name__ == '__main__':
-    other = build(None if '--all' in sys.argv else {D.current_season()})
+    # a spring-to-autumn league's 2027 season is filed under 2028 and runs from March: both files are kept
+    cur = D.current_season()
+    other = build(None if '--all' in sys.argv else {cur, cur + 1} if dt.date.today().month < 7 else {cur})
     big5 = {}
     try:                                                 # the big five's backup never stops the run
         big5 = build({D.current_season()}, big5=True)

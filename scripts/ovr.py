@@ -421,8 +421,10 @@ def soccer_fit(par):
 
 
 def soccer_build(par, K):
-    d = jload(os.path.join(ROOT, 'data', 'soccer_war.json'), {}); rows = soccer_rows(d.get('players', [])); out = []
-    cur = d.get('season')
+    # every player of the season file, the pool the fit and the teammates' input read (data/soccer_war.json holds the top
+    # 300 by GAR, which left Musiala and Kvaratskhelia with no OVR until Jan 2 2027)
+    cur = (jload(os.path.join(ROOT, 'data', 'soccer_war.json'), {}) or {}).get('season')
+    d = jload(os.path.join(ROOT, 'static', 'data', 'soccer-war', f'{cur}.json'), {}) or {}; rows = soccer_rows(d.get('players', [])); out = []
     rk = set(str(x) for x in (jload(os.path.join(ROOT, 'static', 'data', 'rookies', 'soccer-ids.json'), {}) or {}).get(str(cur), []))
     for r in rows:
         p = r['p']; z = zof(par, r); t = tau(par, r)

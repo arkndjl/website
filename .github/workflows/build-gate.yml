@@ -61,6 +61,10 @@ jobs:
           python3 scripts/transactions.py --test
           /tmp/gv/bin/python scripts/nhl_games.py --test
           python3 scripts/rotowire.py --test
+      - name: Soccer seasons turning over, second sources and source checks
+        run: |
+          /tmp/gv/bin/python scripts/soccer_selftest.py
+          python3 scripts/soccer_data.py --test-inputs
       - name: NFL postseason sims and last week, CFB bowl opt-outs and known plans
         run: |
           python3 scripts/nfl_games.py --test
