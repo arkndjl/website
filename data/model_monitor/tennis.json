@@ -1,11 +1,39 @@
 {
- "asof": "2027-01-01T23:04:51Z",
+ "asof": "2027-01-02T12:44:51Z",
  "sport": "tennis",
  "season": 2027,
  "loss": "win log loss",
- "n": 0,
- "logged": 51,
+ "n": 29,
+ "logged": 89,
  "expectFrom": "the model's own chances",
+ "model": 0.556,
+ "expected": 0.5631,
+ "z": 0.185,
+ "line": 0.6202,
+ "lineN": 26,
+ "modelAtLine": 0.608,
+ "byMonth": [
+  {
+   "month": "jan",
+   "n": 29,
+   "model": 0.556,
+   "expected": 0.5631
+  }
+ ],
+ "test": {
+  "n": 29,
+  "window": 29,
+  "mean": 0.1849,
+  "t": null,
+  "p": null,
+  "days": 1,
+  "sd": 1.0,
+  "cusum": 0.0,
+  "cusumMax": 2.72,
+  "h": 10.0,
+  "stop": false,
+  "why": ""
+ },
  "status": "collecting",
  "why": ""
 }
