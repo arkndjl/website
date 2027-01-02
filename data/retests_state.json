@@ -1,22 +1,21 @@
 {
 "asof":"2027-01-02",
-"n":404,
+"n":405,
 "count":{
 "watching":3,
 "done":3,
 "part shipped":6,
-"failed":13,
+"failed":15,
 "shipped":13,
-"due":3,
-"waiting":363
+"waiting":365
 },
 "next":[
 "understat_return",
-"cbb_live_k_after_refit",
-"cbb_odds_minutes_spread",
 "esea_only_fv",
-"live_cal_cross_sport",
-"cs2_prov_drivers"
+"cs2_prov_drivers",
+"cs2_reach_centred",
+"arkrank_refit",
+"outfits_weights"
 ],
 "rows":[
 {
@@ -279,8 +278,13 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
-"issue":1753,
-"state":"due"
+"result":{
+"d":"2027-01-02",
+"v":"f",
+"e":"cbb_live_backtest.py rerun on the current cbb_fit.json (Nov 26 drivers), game logs 2009-10 to 2025-26 and season lines from the CBB kit: k on the full-season grade with a season held out, newcomers 85 to 85, returners 156 to 141 (a move of 9.6%, under the registered tenth), projected reading kept for both. Held-out blend error against the full-season grade newcomers .734, returners .278. The live weights stand and cbb_live_cal.py is not rerun",
+"pr":1929
+},
+"state":"failed"
 },
 {
 "key":"cbb_odds_minutes_spread",
@@ -297,8 +301,14 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
-"issue":1751,
-"state":"due"
+"result":{
+"d":"2027-01-02",
+"v":"f",
+"e":"scripts/research/cbb_fvdist_dec02/test_c2.py: spread x exp(g0 + g1 x minutes weight), g0 -.3 to .3 and g1 -1.5 to .3, picked on the other six seasons pooled over the three dates, top 300 of each 2010-16 board. Ranked probability score better on every date (Dec 1 .10039, -.00034, t -3.75, 7 of 7; Feb 1 .10732, -.00048, t -2.42, 5 of 7; draft week .09684, -.00085, t -4.03, 6 of 7), top 25 P(60+) and P(under 30) closer on every date (draft week P(60+) .265 to .215 against .149 became), forward 2017-20 better on all three (t -2.77, -7.07, -9.09). Failed the registered gate twice: g0 sat at the grid edge (.3, with g1 -.6) in every fold, and Feb 1 read t -2.42 against the bar of 2.45",
+"tt":-2.42,
+"pr":1930
+},
+"state":"failed"
 },
 {
 "key":"cbb_pre_group_drift",
@@ -383,27 +393,6 @@
 "tt":1.12
 },
 "state":"shipped"
-},
-{
-"key":"live_cal_cross_sport",
-"t":"Live board maps against the live arithmetic, every sport with an in-season FV board",
-"sp":[
-"CFB",
-"NHL",
-"Soccer",
-"Tennis"
-],
-"ar":"players",
-"kind":"deferred",
-"how":"hand",
-"was":"not run (CBB's two maps had been fit on arithmetic the live board no longer used and ran 4 FV low in the top 25)",
-"pr":1629,
-"trigger":"for each board that turns a score into a grade through a fitted map (CFB live FV, hockey prospects, soccer prospects, tennis), rebuild the headline with the code path the live board runs on held-out seasons and read headline given against became in the top 10, 25 and 100",
-"gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
-"due":"2026-12-16",
-"est":0,
-"issue":1752,
-"state":"due"
 },
 {
 "key":"game_input_drift_gate",
@@ -1985,6 +1974,42 @@
 "trigger":"none",
 "gate":"next season's hold and break rates (500+ service games): squared error of xHold / xBreak with the fitted slope against the columns as shown, t <= -2 by season, 9+ of 15",
 "due":"2027-03-01",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cbb_odds_minutes_spread_level",
+"t":"CBB outcome odds: the minutes-weight spread term with its level free",
+"sp":[
+"CBB"
+],
+"ar":"players",
+"kind":"deferred",
+"how":"hand",
+"was":"Jan 2 2027, retest cbb_odds_minutes_spread: the pooled term spread x exp(g0 + g1 x w) helped on every date and on the forward boards, but g0 sat at the top of its grid (.3, g1 -.6) in every fold and Feb 1 read t -2.42 against the bar of 2.45, so its size is still not found. The 2010-16 boards have been read many times, so the registered read is the forward 2017-20 boards",
+"trigger":"g0 on -.3 to 1.2 and g1 on -1.5 to .3, picked on all seven 2010-16 boards pooled over Dec 1, Feb 1 and draft week, then scored once on the forward 2017-20 boards (six-season outcome) against the shipped odds",
+"gate":"forward ranked probability score better at t <= -bar by board season and date pooled, 3 of 4 seasons on each date, the pick inside its grid, top 25 reliability of P(60+) and P(under 30) not worse on the 2010-16 boards held out by season; a pass ships in fv_dist for CBB (scale x0 and x) and is tried on the CFB and hockey odds",
+"due":"2027-03-02",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"live_cal_cross_sport",
+"t":"Live board maps against the live arithmetic, every sport with an in-season FV board",
+"sp":[
+"CFB",
+"NHL",
+"Soccer",
+"Tennis"
+],
+"ar":"players",
+"kind":"deferred",
+"how":"hand",
+"was":"not run (CBB's two maps had been fit on arithmetic the live board no longer used and ran 4 FV low in the top 25) Pushed back Jan 2 2027: the read needs each board's past in-season boards rebuilt through its live code path, and none of the four has a held-out in-season rebuild on file (the held-out tables the boards write are draft-day or October grades, the fit path). On those tables the top bands sit inside 2 FV: hockey top 10 of each 2008-19 class -0.45 (t -.94), top 25 -1.12 (t -1.64); soccer calib 55+ and 60+ within .6; ATP 50 and up within 1.7; WTA runs hot from 50 up (50-54 graded 52.0 and became 47.2, n 127; 55-59 57.1 and 54.3; 60-64 62.3 and 59.0, n 30), which is the first band to read on the live path, with CFB: 65+ graded 71.2 and became 74.9 (n 19) and 50-54 graded 51.8 and became 48.5 (n 64).",
+"pr":1629,
+"trigger":"for each board that turns a score into a grade through a fitted map (CFB live FV, hockey prospects, soccer prospects, tennis), rebuild the headline with the code path the live board runs on held-out seasons and read headline given against became in the top 10, 25 and 100",
+"gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
+"due":"2027-03-02",
 "est":0,
 "state":"waiting"
 },
