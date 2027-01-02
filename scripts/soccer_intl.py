@@ -1339,6 +1339,40 @@ def rank_group(ids, pts, gd, gf, res, rng):
     return order
 
 
+def nl_ties(evs, name):
+    """the knockouts ESPN lists for this edition: {'qf': ties, 'sf': ties, 'fin': ties}. A quarter-final is two legs:
+    x = the second leg's host, y the other, l1 = the first leg's goals (x, y) once played, w = who went through. The
+    semi-finals and the final are one match at a neutral ground: x, y, w."""
+    out = {'qf': {}, 'sf': {}, 'fin': {}}
+
+    def won(e):
+        h, a = name.get(str(e['h'])), name.get(str(e['a']))
+        if e.get('hs') is None:
+            return None
+        if e['hs'] != e['as']:
+            return h if e['hs'] > e['as'] else a
+        if e.get('hp') is not None and e['hp'] != e['ap']:
+            return h if e['hp'] > e['ap'] else a
+        return h if e.get('hw') else a
+    for e in sorted(evs, key=lambda e: e['day']):
+        k = {'quarterfinals': 'qf', 'semifinals': 'sf', 'final': 'fin'}.get(e.get('slug') or '')
+        h, a = name.get(str(e['h'])), name.get(str(e['a']))
+        if not k or not h or not a:
+            continue
+        p = frozenset((h, a))
+        if k != 'qf':
+            out[k][p] = {'x': h, 'y': a, 'w': won(e)}
+        elif p not in out[k]:                         # first leg: its guest hosts the second
+            out[k][p] = {'x': a, 'y': h, 'l1': (e['as'], e['hs']) if e.get('hs') is not None else None, 'w': None}
+        else:
+            t = out[k][p]
+            if e.get('hs') is not None and t['l1'] is not None:
+                gx, gy = (e['hs'], e['as']) if h == t['x'] else (e['as'], e['hs'])
+                d = gx + t['l1'][0] - gy - t['l1'][1]
+                t['w'] = t['x'] if d > 0 else t['y'] if d < 0 else won(dict(e, hs=0, **{'as': 0}))
+    return {k: list(v.values()) for k, v in out.items()}
+
+
 def nations_league(P, rows, fx, mp, rng, rates, rating):
     """UEFA Nations League: the league phase so far (ESPN's standings) plus 10,000 runs of the matches left;
     League A's top two in each group then play the two-legged quarter-finals (winners against runners-up of
@@ -1353,7 +1387,7 @@ def nations_league(P, rows, fx, mp, rng, rates, rating):
     if any(v is None for v in name.values()):
         print('nations league: unmapped', [k for k, v in name.items() if v is None], file=sys.stderr)
     last = max((r['day'] for r in rows if r.get('lg') == 'uefa.nations'), default=dt.date.today().isoformat())
-    season0 = last[:4] + '-08-01'          # league phases run September to November
+    season0 = f'{int(last[:4]) - (last[5:7] < "08")}-08-01'          # league phases run September to November, the knockouts to June
     played = [(r['h'], r['a'], r['hs'], r['as']) for r in rows if r.get('lg') == 'uefa.nations' and r['day'] >= season0
               and 'Nations League' in r['t']]
     left = [e for e in fx if e['lg'] == 'uefa.nations' and (e.get('slug') or '').startswith('league')] or \
@@ -1432,28 +1466,53 @@ def nations_league(P, rows, fx, mp, rng, rates, rating):
                 tie = np.trace(M)
                 cache[k] = float(win + tie * .55)
             return cache[k]
+
+        def through(t):
+            """P(x goes through) of a listed quarter-final, its first leg counted once played"""
+            if t['w']:
+                return float(t['w'] == t['x'])
+            if t['l1'] is None:
+                return leg2(t['x'], t['y'])
+            lh, la = rates(t['x'], t['y'], 0)
+            M = np.outer(pmf(lh), pmf(la))
+            d = np.subtract.outer(np.arange(M.shape[0]), np.arange(M.shape[1])) + t['l1'][0] - t['l1'][1]
+            return float((M[d > 0].sum() + .55 * M[d == 0].sum()) / M.sum())
+        # the draw is known once ESPN lists the ties (until Jan 2 2027 every sim drew its own, so the two sides of a
+        # tie did not sum to 1); the semi-finals are paired at random until they are listed
+        evs = [e for y in {int(season0[:4]), int(season0[:4]) + 1} for e in (D.espn_year('uefa.nations', y) or []) if e['day'] >= season0]
+        KO = nl_ties(evs, name)
+        drawn = [(t['x'], t['y'], through(t)) for t in KO['qf']] if len(KO['qf']) == 4 else None
+        sf_w = {frozenset((t['x'], t['y'])): t['w'] for t in KO['sf']}
+        fin_w = {frozenset((t['x'], t['y'])): t['w'] for t in KO['fin']}
         for s in range(SIMS):
-            w1 = [sims[g][s][0] for g in ga]
-            r2 = [sims[g][s][1] for g in ga]
-            # the draw: winners against runners-up of another group
-            perm = list(range(4))
-            while True:
-                rng.shuffle(perm)
-                if all(perm[i] != i for i in range(4)):
-                    break
-            qf = [(w1[i], r2[perm[i]]) for i in range(4)]
-            semi = [x if rng.random() < leg2(x, y) else y for x, y in qf]
+            if drawn:
+                semi = [x if rng.random() < p else y for x, y, p in drawn]
+            else:
+                w1 = [sims[g][s][0] for g in ga]
+                r2 = [sims[g][s][1] for g in ga]
+                # the draw: winners against runners-up of another group
+                perm = list(range(4))
+                while True:
+                    rng.shuffle(perm)
+                    if all(perm[i] != i for i in range(4)):
+                        break
+                semi = [x if rng.random() < leg2(x, y) else y for x, y in ((w1[i], r2[perm[i]]) for i in range(4))]
             for t in semi:
                 sf[t] += 1
+            if len(sf_w) == 2 and set().union(*sf_w) == set(semi):
+                pairs = [tuple(p) for p in sf_w]
+            else:
+                rng.shuffle(semi)
+                pairs = ((semi[0], semi[1]), (semi[2], semi[3]))
             f2 = []
-            for x, y in ((semi[0], semi[1]), (semi[2], semi[3])):
+            for x, y in pairs:
                 w, d_, l_ = one(x, y, 1)
-                f2.append(x if rng.random() < w + d_ * (w / (w + l_)) else y)
+                f2.append(sf_w.get(frozenset((x, y))) or (x if rng.random() < w + d_ * (w / (w + l_)) else y))
             for t in f2:
                 fin[t] += 1
             x, y = f2
             w, d_, l_ = one(x, y, 1)
-            title[x if rng.random() < w + d_ * (w / (w + l_)) else y] += 1
+            title[fin_w.get(frozenset((x, y))) or (x if rng.random() < w + d_ * (w / (w + l_)) else y)] += 1
         for g in groups_out:
             if g['name'].startswith('A'):
                 for t in g['teams']:

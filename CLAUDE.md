@@ -537,6 +537,12 @@
   (t -.99; `scripts/research/soccer_fmb5_dec15/`). Kept under the ship bar (Dec 26, `FM_STANDIN`): an outage fix on Noah's call, the
   weights were fit with xG on every match, and without it the big five are served with none.
 
+## Soccer seasons turning over (Jan 2 2027)
+
+- ESPN moves MLS, Norway and Sweden to the new year weeks or months before a match: the odds (`build()` in soccer_games.py) and the tables
+  (`not_started()` in fetch_standings.py) keep last season until the new one has clubs or matches. A league's format lives in `SPRINT` / `SPLIT` /
+  `REL`, its tiebreak in `first_tie()`. `python3 scripts/soccer_selftest.py` after a change (build gate); ids and ties are in docs/rules/metrics.md.
+
 ## Market value and lineup credit in the player metrics (Dec 23; `scripts/research/flagship_dec23/`, `prereg.md` first)
 
 - Seven tests on the lead metrics. Shipped: soccer p/90 and 1Y / 3Y GAR read ln of his Transfermarkt value less the season's mean

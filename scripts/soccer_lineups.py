@@ -169,6 +169,21 @@ def fm_matches(fx, d, per):
     return thru
 
 
+def uncovered(miss, fx):
+    """the FotMob rows of Understat matches whose page never reached the cache. miss: [(day, home title, away title)];
+    the same match = a day apart at most and one side's name the same. Until Jan 2 2027 those matches were passed over
+    without a word, and every club's line-ups were 4 to 6 matches short."""
+    import names as NM
+    out, left = [], list(miss)
+    for o in fx:
+        d = dt.date.fromisoformat(o['day'])
+        for x in left:
+            if abs((d - dt.date.fromisoformat(x[0])).days) <= 1 and (NM.same_team(o['hn'], x[1]) or NM.same_team(o['an'], x[2])):
+                out.append(o); left.remove(x)
+                break
+    return out
+
+
 def espn_ids():
     """Understat club id -> ESPN club id (the logo file names): from matches joined in the frozen history
     (scripts/soccer_games_hist.json.gz 'us' = Understat match id), then by name within the league against the live
@@ -195,18 +210,20 @@ def main():
     S = D.current_season()
     out = []
     thru = ''                                            # the newest match read: Understat can trail the results
-    src = {}
+    src, cov = {}, {}
     ids, by_name = espn_ids()
     for lg in D.BIG5:
         d = D.us_league(lg, S)
         if not d:
             continue
-        per = defaultdict(list)
+        per, miss = defaultdict(list), []
         for mt in d['matches']:
             if not mt['res']:
                 continue
             m = D.us_match(mt['id'])
             if not m:
+                tt = lambda t: (d['teams'].get(t) or {}).get('title') or ''
+                miss.append((str(mt.get('t') or '')[:10], tt(mt['hid']), tt(mt['aid'])))
                 continue
             for s, o, tid in (('h', 'a', mt['hid']), ('a', 'h', mt['aid'])):
                 per[tid].append((mt.get('t') or '', m['ro'][s], m['sh'][s], m['sh'][o]))
@@ -215,11 +232,17 @@ def main():
         # since then from FotMob's match pages (cached by the soccer_games run, soccer_data.fm_lineup), each club and
         # player named onto Understat's (scripts/names.py) so a season reads as one
         last = max((str(mt.get('t') or '')[:10] for mt in d['matches'] if mt['res']), default='')
-        fx = [o for o in D.fm_xg(lg, S) if o['day'] > last]
+        every = D.fm_xg(lg, S)
+        fx = [o for o in every if o['day'] > last]
+        gap = uncovered(miss, [o for o in every if o['day'] <= last])
+        if gap:
+            fm_matches(gap, d, per)
         if len(fx) >= 9:
             fm_thru = fm_matches(fx, d, per)
             thru = max(thru, fm_thru)
             src[lg] = {'understat': last or None, 'fotmob': fm_thru or None}
+        cov[lg] = [sum(len(v) for v in per.values()) // 2, len([1 for m in d['matches'] if m['res']]) + (len(fx) if len(fx) >= 9 else 0)]
+        print(f'lineups {lg}: {cov[lg][0]} of {cov[lg][1]} matches ({len(miss)} Understat pages missing, {len(gap)} from FotMob)', flush=True)
         for tid, ms in per.items():
             ms.sort(key=lambda x: x[0])
             c = club(ms)
@@ -231,7 +254,7 @@ def main():
     out.sort(key=lambda c: c['t'])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({'season': S, 'label': f'{S - 1}-{S % 100:02d}', 'asof': dt.date.today().isoformat(), 'thru': thru or None,
-               'fotmob': src or None, 'teams': out},
+               'fotmob': src or None, 'cov': cov, 'teams': out},
               open(OUT, 'w'), separators=(',', ':'), allow_nan=False, ensure_ascii=False)
     print('lineups:', len(out), 'clubs')
 

@@ -391,7 +391,13 @@ def agar90(g90, age):
 def soccer():
     files = sorted(int(f[:-5]) for f in os.listdir(os.path.join(SD, 'soccer-war')) if f.endswith('.json'))
     link = json.load(gzip.open(os.path.join(HERE, 'data', 'soccer_mv_link.json.gz')))
-    tm, dob = link['p'], link['dob']
+    tm, dob = dict(link['p']), link['dob']
+    try:                                      # this season's links and birth dates (scripts/soccer_mv.py)
+        cl = json.load(gzip.open(os.path.join(HERE, 'data', 'soccer_mv_cur.json.gz')))
+    except OSError:
+        cl = {}
+    for u, t in (cl.get('link') or {}).items():
+        tm.setdefault(u, t)
     sp = J('data', 'soccer_prospects.json')
     board = {p['id']: p for p in sp['board']}
     past = {}
@@ -409,7 +415,7 @@ def soccer():
                 continue
             ids.setdefault(S, []).append(p['p'])
             t = tm.get(str(p['p']))
-            b = dob.get(str(t)) if t else None
+            b = (dob.get(str(t)) if t else None) or (cl.get('dob') or {}).get(str(p['p']))
             age = None
             if b:
                 age = round((dt.date(S - 1, 9, 1) - dt.date.fromisoformat(b)).days / 365.25, 2)

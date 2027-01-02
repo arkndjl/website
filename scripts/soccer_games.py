@@ -536,6 +536,16 @@ def tm_top18(tm, max_age_days=3):
     return v
 
 
+# clubs the frozen map has no Transfermarkt id for (new to the big five or the UEFA cups): ESPN id -> Transfermarkt id.
+# A club in neither reads a squad value edge of 0; input_cover lists them and soccer_data.check() goes red on a big-five club
+E2T_ADD = {'2697': '1164', '21615': '2432'}       # Le Mans, Torreense
+
+
+def espn2tm(T=None):
+    m = (T or D.load(MVF))['espn2tm']
+    return {**E2T_ADD, **m}
+
+
 def add_mv(rows, live=False):
     """squad market value edge on each row (mvz: half the home-minus-away log top-18 squad value, Transfermarkt): the
     frozen checkpoints (scripts/data/soccer_squad_mv.json.gz: Jul 25, Sep 2, Feb 3 of every season since 2012, from
@@ -545,7 +555,7 @@ def add_mv(rows, live=False):
         T = D.load(MVF)
     except OSError:
         return rows
-    cps, sq, e2t = T['cp'], T['sq'], T['espn2tm']
+    cps, sq, e2t = T['cp'], T['sq'], espn2tm(T)
     last = cps[-1]
     now = {}
     if live:
@@ -582,7 +592,7 @@ def add_inj(rows, live=False, until=None):
     e2t = None
     if live:
         try:
-            e2t = D.load(MVF)['espn2tm']
+            e2t = espn2tm()
         except OSError:
             e2t = {}
     return TI.add_avz(rows, live=live, until=until, e2t=e2t)
@@ -1480,8 +1490,9 @@ def league_odds(L, lg, S, rng, n=SIMS):
     gh, ga, dl = sim_matches(L, fx, teams, rng, n, share, knobs, with_draws=True)
     ix = {t: i for i, t in enumerate(teams)}
     pts, gd, gf = accumulate(teams, table([r for r in reg if r.get('hs') is not None]), fx, gh, ga)
+    tie = None if sp else first_tie(lg, teams, pts, [r for r in reg if r.get('hs') is not None], fx, gh, ga)
     if not sp:
-        pos = ranks(pts, gd, gf, rng)
+        pos = ranks(pts, gd, gf, rng, tie)
     else:
         pos = ranks(pts, gd, gf, rng)                       # standing at the split
         seat = np.argsort(pos, axis=1)
@@ -1526,11 +1537,11 @@ def league_odds(L, lg, S, rng, n=SIMS):
     if groups:
         por = [r for r in L.rows if r['lg'] == lg and D.season_of(r['day'], lg) == S and 'playoff' in (r.get('slug') or '')
               or r['lg'] == lg and D.season_of(r['day'], lg) == S and r.get('slug') == 'mls-cup']
-        mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, por, out, sprint=(lg, S) in SPRINT)
+        mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, por, out, sprint=(lg, S) in SPRINT, tie=tie)
     return out, left, total, teams
 
 
-def mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, po, out, sprint=False):
+def mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, po, out, sprint=False, tie=None):
     """MLS play-offs (2024+ format) on each simulated final table: the top 9 in each conference; 8 v 9 wild card at
     8; round one best of three (1 v wild card, 2 v 7, 3 v 6, 4 v 5; the better seed hosts games 1 and 3); then one
     match a round, the better seed at home (1/WC v 4/5, 2/7 v 3/6, conference final); MLS Cup at the club with more
@@ -1581,7 +1592,7 @@ def mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, po, o
         w3 = game(x, y, False, 2)
         return np.where(w1 == w2, w1, w3)
     seats = 8 if sprint else 9
-    key = pts * 1e6 + (gd + 500) * 1e3 + gf + rng.random(pts.shape)
+    key = order_key(pts, gd, gf, rng, tie)
     seed = np.zeros((n, nt), int)
     champ = {}
     res = {k: np.zeros((n, nt)) for k in ('po', 'r1', 'cf', 'sf', 'cfin')}
@@ -1742,9 +1753,41 @@ def accumulate(teams, T0, fx, gh, ga):
     return pts, gd, gf
 
 
-def ranks(pts, gd, gf, rng):
-    """positions (0 = top): points, goal difference, goals scored, then a coin flip"""
-    key = pts * 1e6 + (gd + 500) * 1e3 + gf + rng.random(pts.shape)
+# ties on points: the league's own first tiebreak, ahead of goal difference. Read off every ESPN final table 2011-12 to
+# 2025-26 where the two rules part (scripts/research/audit_jan02/soccer/ties.py): head to head 12 of 12 in La Liga, 10 of
+# 10 in Serie A, 11 of 11 in Portugal and 6 of 6 in Turkey since 2014-15; wins 25 of 26 in MLS; goal difference elsewhere
+H2H = {'esp.1', 'ita.1', 'por.1', 'tur.1'}
+
+
+def first_tie(lg, teams, pts, played, fx, gh, ga):
+    """(n sims x clubs) the tiebreak that comes before goal difference: head-to-head points and then goal difference
+    among the clubs level on points (H2H), or wins (MLS); None where goal difference is first"""
+    if lg not in H2H and lg != MLS:
+        return None
+    n, nt = pts.shape
+    ix = {t: i for i, t in enumerate(teams)}
+    ms = [(ix[r['h']], ix[r['a']], r['hs'], r['as']) for r in played] + \
+         [(ix[r['h']], ix[r['a']], gh[:, j], ga[:, j]) for j, r in enumerate(fx)]
+    hp, hg = np.zeros((n, nt)), np.zeros((n, nt))
+    for h, a, x, y in ms:
+        if lg == MLS:
+            hp[:, h] += np.greater(x, y); hp[:, a] += np.greater(y, x)
+            continue
+        lv = pts[:, h] == pts[:, a]
+        d = np.subtract(x, y)
+        hp[:, h] += lv * np.where(d > 0, 3, np.where(d == 0, 1, 0)); hp[:, a] += lv * np.where(d < 0, 3, np.where(d == 0, 1, 0))
+        hg[:, h] += lv * d; hg[:, a] -= lv * d
+    return hp * 500 + hg + 250
+
+
+def order_key(pts, gd, gf, rng, tie=None):
+    """one number a club sorts by: points, the league's first tiebreak, goal difference, goals scored, a coin flip"""
+    return pts * 1e12 + (0 if tie is None else tie * 1e6) + (gd + 500) * 1e3 + gf + rng.random(pts.shape)
+
+
+def ranks(pts, gd, gf, rng, tie=None):
+    """positions (0 = top)"""
+    key = order_key(pts, gd, gf, rng, tie)
     order = np.argsort(-key, axis=1)
     pos = np.empty_like(order)
     pos[np.arange(pts.shape[0])[:, None], order] = np.arange(pts.shape[1])[None, :]
@@ -2250,7 +2293,13 @@ def input_cover(rows, P, today=None):
             c[1] += 1
             c[2] = max(c[2] or '', r['day'])
     up = [r for r in rows if r.get('hs') is None and r['day'] >= t and 'avz' in r]
-    return {'days': COVER_DAYS, 'xg': xg, 'avz': [sum(1 for r in up if r['avz']), len(up)] if P.get('av') else None,
+    up0 = [r for r in rows if r.get('hs') is None and r['day'] >= t and r['lg'] in D.BIG5]
+    try:
+        m = espn2tm()
+        nomap = sorted({f'{t} {n}' for r in up0 for t, n in ((r['h'], r.get('hn')), (r['a'], r.get('an'))) if t not in m})
+    except OSError:
+        nomap = []
+    return {'days': COVER_DAYS, 'xg': xg, 'noMap': nomap, 'avz': [sum(1 for r in up if r['avz']), len(up)] if P.get('av') else None,
             'standin': dict(US_STANDIN) or None}
 
 
