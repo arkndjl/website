@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2027-01-02T06:55:07Z",
+ "asof": "2027-01-02T07:54:55Z",
  "recenter": {
-  "week": 1.23
+  "week": 1.24
  },
  "monitor": {
   "clocks": {
@@ -269,29 +269,13 @@
  },
  "model": {
   "asof": "2027-01-02",
-  "ageH": -17.1,
+  "ageH": -16.1,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401874432",
-   "sport": "cfb",
-   "kick": "2027-01-02T17:00:00.000Z",
-   "home": "Wisconsin",
-   "away": "Oklahoma",
-   "mk": "total",
-   "side": "under",
-   "line": 39.5,
-   "price": -116.0,
-   "edge": 3.2,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": -4.3,
-   "tm": 36.3
-  },
   {
    "id": "401874433",
    "sport": "cfb",
@@ -301,7 +285,7 @@
    "mk": "spread",
    "side": "home",
    "line": -14.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 11.6,
    "x": null,
    "why": "spread market off",
@@ -357,6 +341,22 @@
    "tm": 53.7
   },
   {
+   "id": "401874432",
+   "sport": "cfb",
+   "kick": "2027-01-02T17:00:00.000Z",
+   "home": "Wisconsin",
+   "away": "Oklahoma",
+   "mk": "spread",
+   "side": "away",
+   "line": -1.5,
+   "price": -107.0,
+   "edge": 2.8,
+   "x": null,
+   "why": "spread market off",
+   "m": -4.3,
+   "tm": 36.3
+  },
+  {
    "id": "401874321",
    "sport": "cfb",
    "kick": "2027-01-02T21:00:00.000Z",
@@ -399,16 +399,16 @@
    "state": "off"
   },
   "401874432": {
-   "mk": "total",
-   "side": "under",
-   "line": 39.5,
-   "price": -116.0,
-   "edge": 3.2,
+   "mk": "spread",
+   "side": "away",
+   "line": -1.5,
+   "price": -107.0,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "Wisconsin",
    "away": "Oklahoma",
-   "state": "under"
+   "state": "off"
   },
   "401874395": {
    "mk": "spread",
@@ -426,7 +426,7 @@
    "mk": "spread",
    "side": "home",
    "line": -14.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 11.6,
    "ev": null,
    "units": 0.0,
@@ -499,7 +499,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 38898,
+  "snapshots": 38900,
   "buckets": [
    {
     "when": "24h+",
@@ -512,9 +512,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 1108,
+    "clvN": 1109,
     "clvRet": -0.0586,
-    "clvT": -27.35,
+    "clvT": -27.36,
     "clv": 0.02,
     "beat": 0.225,
     "still": 0.538
@@ -5282,7 +5282,7 @@
    "beat": 1
   }
  ],
- "checked": "2027-01-02T06:55:07Z",
+ "checked": "2027-01-02T07:54:55Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
