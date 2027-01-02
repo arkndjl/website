@@ -30,3 +30,14 @@ A skater with no season before this one is priced at replacement all year, howev
 Arm: one more input, `nw` = home less away sum over dressed newcomers of n / (n + 20), n = the games he had dressed for
 this season before the last lineup. Walk-forward log loss on lined games (`nhl_games.evidence`), tune 2021-23, held 2024-26,
 t clustered by day.
+
+## S2b. Added after S2 was read, before S2b was scored
+S2's rows carry the season's full rates, while the shipped coefficients were fit on rates with a partial season's noise, so
+part of the refit's gain over `live` there is a footing of my own making and S2 ships nothing. S2b repeats it with the
+shipped fit's own noise (`nhl_proj_research.noise`, MoneyPuck components), each player's noise and minutes set by the games he
+had really played by that point, skaters from the lineups file and goalies from the game logs, at the live grid's shares
+(.1 .2 .35 .5 .75, and 1 for `hist`). Arms for the stay chances as in S2. Arms for 3Y: `live` (shipped stay x shipped line),
+`refit` (both refit on the real footing), `hist` (both with the two history inputs). Rows 2012-2023, each season held out,
+tune 2012-2017, held 2018-2023, t clustered by player. Gate: held t <= -2.45 on the in-league log loss and on the 3Y squared
+error, same sign on tune, for the arm against `live`; `hist` over `refit` by the same rule against `refit` on either of the two
+with the other not worse at t > 1. Skaters and goalies decide apart. Guard: calibration of the in-league chance, worst tenth no wider than now.
